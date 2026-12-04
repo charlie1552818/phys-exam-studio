@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160.0" height="630.0" viewBox="0 0 1160.0 630.0">
+<defs><style><![CDATA[
+  text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+]]></style></defs>
+<rect x="0" y="0" width="1160.0" height="630.0" fill="#F8F6F1" />
+<line x1="30" y1="62" x2="1130.0" y2="62" stroke="#161614" stroke-width="1.2" />
+<line x1="30" y1="65.5" x2="1130.0" y2="65.5" stroke="#A79F8F" stroke-width="0.5" />
+<text x="30" y="31" font-size="17" font-weight="700" fill="#161614">第 11 章 真空中的静电场 · 知识结构导图</text>
+<text x="30" y="50" font-size="9.5" fill="#66635B">对应课件：Electrostatic_Field_1 / jingdianchang2 / jingdianchang3 / 雨课堂静电场小结（上、下）</text>
+<rect x="800" y="23" width="102" height="21" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.8" />
+<text x="851" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E4DB7">PPT / 雨课堂高频</text>
+<rect x="912" y="23" width="104" height="21" fill="#F9EAE7" stroke="#A83324" stroke-width="0.8" />
+<text x="964" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A83324">公式 / 真题大题</text>
+<rect x="1026" y="23" width="104" height="21" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<text x="1078" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#373632">教材核心定义</text>
+<path d="M 192.0 336.0 C 216.0 336.0, 216.0 158.0, 240.0 158.0" fill="none" stroke="#1E4DB7" stroke-width="1.6" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 106.0, 488.0 106.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 158.0, 488.0 158.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 210.0, 488.0 210.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 192.0 336.0 C 216.0 336.0, 216.0 332.0, 240.0 332.0" fill="none" stroke="#2B6B46" stroke-width="1.6" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 280.0, 488.0 280.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 332.0, 488.0 332.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 384.0, 488.0 384.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 192.0 336.0 C 216.0 336.0, 216.0 506.0, 240.0 506.0" fill="none" stroke="#8B5A12" stroke-width="1.6" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 454.0, 488.0 454.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 506.0, 488.0 506.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 558.0, 488.0 558.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<rect x="30.0" y="290.0" width="162.0" height="92.0" fill="#161614" stroke="#161614" stroke-width="1.2" />
+<text x="111.0" y="322.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">第 11 章</text>
+<text x="111.0" y="342.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">真空静电场</text>
+<text x="111.0" y="364.0" text-anchor="middle" font-size="8.6" fill="#D4CFC4">E 场 · 通量 · 高斯 · 电势</text>
+<rect x="240.0" y="134.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="134.0" x2="444.0" y2="134.0" stroke="#1E4DB7" stroke-width="2.4" />
+<text x="250.0" y="155.0" font-size="10.4" font-weight="700" fill="#161614">11.1–11.2 电场强度与叠加</text>
+<text x="250.0" y="171.0" font-size="8.1" fill="#1E4DB7">PPT 例1–例4 · 积分求场强</text>
+<rect x="488.0" y="84.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="84.0" x2="488.0" y2="128.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="102.0" font-size="9.1" fill="#161614">库仑定律与电场强度定义 E=F/q0（场强仅由源电荷决定，与试探电荷 q0 大</text>
+<text x="498.0" y="118.0" font-size="9.1" fill="#161614">小正负无关）</text>
+<rect x="1038.0" y="97.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="109.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">作业11-1</text>
+<rect x="488.0" y="136.0" width="642.0" height="44.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="488.0" y1="136.0" x2="488.0" y2="180.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="154.0" font-size="9.1" fill="#161614">电偶极子 pe=ql：中垂线 E=-pe/(4πε0r³)，延长线 E=2pe</text>
+<text x="498.0" y="170.0" font-size="9.1" fill="#161614">/(4πε0r³)；均匀外场力矩 M=pe×E</text>
+<rect x="1038.0" y="149.0" width="84.0" height="18.0" fill="#EFECE4" />
+<text x="1080.0" y="161.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">PPT 例1</text>
+<rect x="488.0" y="188.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="188.0" x2="488.0" y2="232.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="206.0" font-size="9.1" fill="#161614">典型带电体场强：有限长棒延长线/中垂线、带电圆环轴线 E=qx/[4πε0(R</text>
+<text x="498.0" y="222.0" font-size="9.1" fill="#161614">²+x²)^(3/2)]、圆盘与无限大平面 σ/(2ε0)</text>
+<rect x="1038.0" y="201.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="213.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">高频公式</text>
+<rect x="240.0" y="308.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="308.0" x2="444.0" y2="308.0" stroke="#2B6B46" stroke-width="2.4" />
+<text x="250.0" y="329.0" font-size="10.4" font-weight="700" fill="#161614">11.3 电通量与高斯定理</text>
+<text x="250.0" y="345.0" font-size="8.1" fill="#2B6B46">对称性秒杀 E(r) 分布</text>
+<rect x="488.0" y="258.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="258.0" x2="488.0" y2="302.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="276.0" font-size="9.1" fill="#161614">静电场高斯定理：∮E·dS = Σqi/ε0；通量仅与闭合面内净电荷有关，但面</text>
+<text x="498.0" y="292.0" font-size="9.1" fill="#161614">上 E 由内外全部电荷共同决定</text>
+<rect x="1038.0" y="271.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="283.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A/B选2</text>
+<rect x="488.0" y="310.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="310.0" x2="488.0" y2="354.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="328.0" font-size="9.1" fill="#161614">四大高对称模型：均匀带电球面（内0外q/4πε0r²）、球体（内∝r外∝1/r</text>
+<text x="498.0" y="344.0" font-size="9.1" fill="#161614">²）、无限长柱/线 λ/(2πε0r)、无限大平面 σ/(2ε0)</text>
+<rect x="1038.0" y="323.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="335.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">必背结论</text>
+<rect x="488.0" y="362.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="362.0" x2="488.0" y2="406.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="380.0" font-size="9.1" fill="#161614">割补法与立方体对称法：正方形中垂线 a/2 处点电荷通量 q/(6ε0)；缺口</text>
+<text x="498.0" y="396.0" font-size="9.1" fill="#161614">圆环圆心场强等效为负点电荷</text>
+<rect x="1038.0" y="375.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="387.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A填11</text>
+<rect x="240.0" y="482.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="482.0" x2="444.0" y2="482.0" stroke="#8B5A12" stroke-width="2.4" />
+<text x="250.0" y="503.0" font-size="10.4" font-weight="700" fill="#161614">11.4–11.5 环路定理与电势</text>
+<text x="250.0" y="519.0" font-size="8.1" fill="#8B5A12">保守场 · 积分法与叠加法</text>
+<rect x="488.0" y="432.0" width="642.0" height="44.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="488.0" y1="432.0" x2="488.0" y2="476.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="450.0" font-size="9.1" fill="#161614">静电场环路定理：∮E·dl = 0，表明静电场为保守力场，电场力做功 Wab=</text>
+<text x="498.0" y="466.0" font-size="9.1" fill="#161614">q0(Ua-Ub) 与路径无关</text>
+<rect x="1038.0" y="445.0" width="84.0" height="18.0" fill="#EFECE4" />
+<text x="1080.0" y="457.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">核心性质</text>
+<rect x="488.0" y="484.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="484.0" x2="488.0" y2="528.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="502.0" font-size="9.1" fill="#161614">电势求法：定义积分法 Ua=∫a→∞ E·dl（同心球壳必用！）与点电荷叠加法</text>
+<text x="498.0" y="518.0" font-size="9.1" fill="#161614"> U=∫dq/(4πε0r)（有限棒/圆环/球面）</text>
+<rect x="1038.0" y="497.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="509.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A选3</text>
+<rect x="488.0" y="536.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="536.0" x2="488.0" y2="580.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="554.0" font-size="9.1" fill="#161614">场强与电势梯度关系：E = -∇U = -(∂U/∂x i + ∂U/∂y j</text>
+<text x="498.0" y="570.0" font-size="9.1" fill="#161614"> + ∂U/∂z k)；等势面与电场线处处正交</text>
+<rect x="1038.0" y="549.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="561.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">高频计算</text>
+</svg>

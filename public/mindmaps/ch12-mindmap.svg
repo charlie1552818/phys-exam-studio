@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160.0" height="630.0" viewBox="0 0 1160.0 630.0">
+<defs><style><![CDATA[
+  text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+]]></style></defs>
+<rect x="0" y="0" width="1160.0" height="630.0" fill="#F8F6F1" />
+<line x1="30" y1="62" x2="1130.0" y2="62" stroke="#161614" stroke-width="1.2" />
+<line x1="30" y1="65.5" x2="1130.0" y2="65.5" stroke="#A79F8F" stroke-width="0.5" />
+<text x="30" y="31" font-size="17" font-weight="700" fill="#161614">第 12 章 静电场中的导体与电介质 · 知识结构导图</text>
+<text x="30" y="50" font-size="9.5" fill="#66635B">对应课件：daotidianjiezhi1 / daotidianjiezhi2 / daotidianjiezhi3 · 2024 A/B 卷计算大题第 21 题</text>
+<rect x="800" y="23" width="102" height="21" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.8" />
+<text x="851" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E4DB7">PPT / 雨课堂高频</text>
+<rect x="912" y="23" width="104" height="21" fill="#F9EAE7" stroke="#A83324" stroke-width="0.8" />
+<text x="964" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A83324">公式 / 真题大题</text>
+<rect x="1026" y="23" width="104" height="21" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<text x="1078" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#373632">教材核心定义</text>
+<path d="M 192.0 336.0 C 216.0 336.0, 216.0 158.0, 240.0 158.0" fill="none" stroke="#1E4DB7" stroke-width="1.6" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 106.0, 488.0 106.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 158.0, 488.0 158.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 210.0, 488.0 210.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 192.0 336.0 C 216.0 336.0, 216.0 332.0, 240.0 332.0" fill="none" stroke="#2B6B46" stroke-width="1.6" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 280.0, 488.0 280.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 332.0, 488.0 332.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 384.0, 488.0 384.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 192.0 336.0 C 216.0 336.0, 216.0 506.0, 240.0 506.0" fill="none" stroke="#8B5A12" stroke-width="1.6" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 454.0, 488.0 454.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 506.0, 488.0 506.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 558.0, 488.0 558.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<rect x="30.0" y="290.0" width="162.0" height="92.0" fill="#161614" stroke="#161614" stroke-width="1.2" />
+<text x="111.0" y="322.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">第 12 章</text>
+<text x="111.0" y="342.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">导体电介质</text>
+<text x="111.0" y="364.0" text-anchor="middle" font-size="8.6" fill="#D4CFC4">平衡 · 屏蔽 · 极化 · 能量</text>
+<rect x="240.0" y="134.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="134.0" x2="444.0" y2="134.0" stroke="#1E4DB7" stroke-width="2.4" />
+<text x="250.0" y="155.0" font-size="10.4" font-weight="700" fill="#161614">12.1 静电场中的导体</text>
+<text x="250.0" y="171.0" font-size="8.1" fill="#1E4DB7">静电平衡与电荷分布四步法</text>
+<rect x="488.0" y="84.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="84.0" x2="488.0" y2="128.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="102.0" font-size="9.1" fill="#161614">静电平衡充要条件：导体内部 E 处处为 0，整个导体是等势体，表面是等势面，表</text>
+<text x="498.0" y="118.0" font-size="9.1" fill="#161614">面外紧邻处 E=σ/ε0</text>
+<rect x="1038.0" y="97.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="109.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">必考概念</text>
+<rect x="488.0" y="136.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="136.0" x2="488.0" y2="180.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="154.0" font-size="9.1" fill="#161614">空腔导体与静电屏蔽：腔内无电荷则内壁处处 σ=0；接地导体壳可屏蔽腔内对腔外（</text>
+<text x="498.0" y="170.0" font-size="9.1" fill="#161614">及外场对腔内）的影响</text>
+<rect x="1038.0" y="149.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="161.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24B选2</text>
+<rect x="488.0" y="188.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="188.0" x2="488.0" y2="232.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="206.0" font-size="9.1" fill="#161614">平行导体板（电荷守恒+板内E=0→外侧等荷、内侧等量异号）与同心导体球壳（逐层</text>
+<text x="498.0" y="222.0" font-size="9.1" fill="#161614">高斯定理+积分求电势）</text>
+<rect x="1038.0" y="201.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="213.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24B题21</text>
+<rect x="240.0" y="308.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="308.0" x2="444.0" y2="308.0" stroke="#2B6B46" stroke-width="2.4" />
+<text x="250.0" y="329.0" font-size="10.4" font-weight="700" fill="#161614">12.2 静电场中的电介质</text>
+<text x="250.0" y="345.0" font-size="8.1" fill="#2B6B46">有介质的高斯定理 D 矢量</text>
+<rect x="488.0" y="258.0" width="642.0" height="44.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="488.0" y1="258.0" x2="488.0" y2="302.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="276.0" font-size="9.1" fill="#161614">电介质极化（无极分子位移极化 / 有极分子转向极化），极化面电荷 σ'=P·e</text>
+<text x="498.0" y="292.0" font-size="9.1" fill="#161614">n 削弱介质内原电场 E=E0/εr</text>
+<rect x="1038.0" y="271.0" width="84.0" height="18.0" fill="#EFECE4" />
+<text x="1080.0" y="283.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">核心概念</text>
+<rect x="488.0" y="310.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="310.0" x2="488.0" y2="354.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="328.0" font-size="9.1" fill="#161614">电位移矢量 D = ε0E + P = ε0εrE；有介质的高斯定理 ∮D·d</text>
+<text x="498.0" y="344.0" font-size="9.1" fill="#161614">S = Σq0（右侧仅含自由电荷！）</text>
+<rect x="1038.0" y="323.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="335.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A题21</text>
+<rect x="488.0" y="362.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="362.0" x2="488.0" y2="406.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="380.0" font-size="9.1" fill="#161614">解题黄金顺序：先用 ∮D·dS=Σq0 求 D(r) → 再由 E=D/(ε0</text>
+<text x="498.0" y="396.0" font-size="9.1" fill="#161614">εr) 分区写 E(r) → 最后分段积分求电势 U</text>
+<rect x="1038.0" y="375.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="387.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">满分模板</text>
+<rect x="240.0" y="482.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="482.0" x2="444.0" y2="482.0" stroke="#8B5A12" stroke-width="2.4" />
+<text x="250.0" y="503.0" font-size="10.4" font-weight="700" fill="#161614">12.3–12.4 电容与电场能量</text>
+<text x="250.0" y="519.0" font-size="8.1" fill="#8B5A12">断电定 Q vs 接电定 U</text>
+<rect x="488.0" y="432.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="432.0" x2="488.0" y2="476.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="450.0" font-size="9.1" fill="#161614">三大基本电容器：平行板 C=ε0εrS/d、同轴圆柱 C=2πε0εrL/ln</text>
+<text x="498.0" y="466.0" font-size="9.1" fill="#161614">(R2/R1)、同心球形 C=4πε0εrR1R2/(R2-R1)</text>
+<rect x="1038.0" y="445.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="457.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">必背公式</text>
+<rect x="488.0" y="484.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="484.0" x2="488.0" y2="528.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="502.0" font-size="9.1" fill="#161614">串联（1/C=Σ1/Ci，各电容 Q 相同）与并联（C=ΣCi，各电容 U 相</text>
+<text x="498.0" y="518.0" font-size="9.1" fill="#161614">同）；双层串联/并联介质电容拆分法</text>
+<rect x="1038.0" y="497.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="509.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">PPT 例1</text>
+<rect x="488.0" y="536.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="536.0" x2="488.0" y2="580.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="554.0" font-size="9.1" fill="#161614">静电场能量：W = Q²/(2C) = ½CU² = ½QU；能量密度 we </text>
+<text x="498.0" y="570.0" font-size="9.1" fill="#161614">= ½ε0εrE² = ½D·E；接电源定 U、断电源定 Q！</text>
+<rect x="1038.0" y="549.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="561.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A选6</text>
+</svg>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160.0" height="630.0" viewBox="0 0 1160.0 630.0">
+<defs><style><![CDATA[
+  text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+]]></style></defs>
+<rect x="0" y="0" width="1160.0" height="630.0" fill="#F8F6F1" />
+<line x1="30" y1="62" x2="1130.0" y2="62" stroke="#161614" stroke-width="1.2" />
+<line x1="30" y1="65.5" x2="1130.0" y2="65.5" stroke="#A79F8F" stroke-width="0.5" />
+<text x="30" y="31" font-size="17" font-weight="700" fill="#161614">第 14 章 电磁感应与电磁场 · 知识结构导图</text>
+<text x="30" y="50" font-size="9.5" fill="#66635B">对应课件：dianciganying1–3 / RC_04 磁场能量 / RC_05 位移电流 / RC_06 电磁波 / RC_07 磁感小结</text>
+<rect x="800" y="23" width="102" height="21" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.8" />
+<text x="851" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E4DB7">PPT / 雨课堂高频</text>
+<rect x="912" y="23" width="104" height="21" fill="#F9EAE7" stroke="#A83324" stroke-width="0.8" />
+<text x="964" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A83324">公式 / 真题大题</text>
+<rect x="1026" y="23" width="104" height="21" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<text x="1078" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#373632">教材核心定义</text>
+<path d="M 192.0 336.0 C 216.0 336.0, 216.0 158.0, 240.0 158.0" fill="none" stroke="#1E4DB7" stroke-width="1.6" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 106.0, 488.0 106.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 158.0, 488.0 158.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 210.0, 488.0 210.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 192.0 336.0 C 216.0 336.0, 216.0 332.0, 240.0 332.0" fill="none" stroke="#2B6B46" stroke-width="1.6" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 280.0, 488.0 280.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 332.0, 488.0 332.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 384.0, 488.0 384.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 192.0 336.0 C 216.0 336.0, 216.0 506.0, 240.0 506.0" fill="none" stroke="#8B5A12" stroke-width="1.6" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 454.0, 488.0 454.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 506.0, 488.0 506.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 558.0, 488.0 558.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<rect x="30.0" y="290.0" width="162.0" height="92.0" fill="#161614" stroke="#161614" stroke-width="1.2" />
+<text x="111.0" y="322.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">第 14 章</text>
+<text x="111.0" y="342.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">电磁感应场</text>
+<text x="111.0" y="364.0" text-anchor="middle" font-size="8.6" fill="#D4CFC4">动生 · 感生 · 互感 · 电磁波</text>
+<rect x="240.0" y="134.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="134.0" x2="444.0" y2="134.0" stroke="#1E4DB7" stroke-width="2.4" />
+<text x="250.0" y="155.0" font-size="10.4" font-weight="700" fill="#161614">14.1–14.2 感应定律、动生与感生</text>
+<text x="250.0" y="171.0" font-size="8.1" fill="#1E4DB7">计算大题第 23 题核心阵地</text>
+<rect x="488.0" y="84.0" width="642.0" height="44.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="488.0" y1="84.0" x2="488.0" y2="128.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="102.0" font-size="9.1" fill="#161614">法拉第电磁感应定律 ε = -dΨ/dt = -N dΦ/dt；楞次定律判断方</text>
+<text x="498.0" y="118.0" font-size="9.1" fill="#161614">向「增反减同」，感应电量 q = N|ΔΦ|/R</text>
+<rect x="1038.0" y="97.0" width="84.0" height="18.0" fill="#EFECE4" />
+<text x="1080.0" y="109.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">必考基础</text>
+<rect x="488.0" y="136.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="136.0" x2="488.0" y2="180.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="154.0" font-size="9.1" fill="#161614">动生电动势 ε = ∫(v×B)·dl（非静电力为洛伦兹力）：转动直棒 ½Bω</text>
+<text x="498.0" y="170.0" font-size="9.1" fill="#161614">L²，偏心转棒分段积分定电势高低！</text>
+<rect x="1038.0" y="149.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="161.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A填15</text>
+<rect x="488.0" y="188.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="188.0" x2="488.0" y2="232.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="206.0" font-size="9.1" fill="#161614">感生电动势与涡旋电场：∮Ei·dl = -dΦ/dt（非保守场不能定义电势）；</text>
+<text x="498.0" y="222.0" font-size="9.1" fill="#161614">圆柱变磁场内 Ei=r/2·|dB/dt|、外 Ei=R²/(2r)·|dB/</text>
+<rect x="1038.0" y="201.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="213.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A题23</text>
+<rect x="240.0" y="308.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="308.0" x2="444.0" y2="308.0" stroke="#2B6B46" stroke-width="2.4" />
+<text x="250.0" y="329.0" font-size="10.4" font-weight="700" fill="#161614">14.3–14.4 自感、互感与磁场能量</text>
+<text x="250.0" y="345.0" font-size="8.1" fill="#2B6B46">L、M 推导与磁能密度</text>
+<rect x="488.0" y="258.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="258.0" x2="488.0" y2="302.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="276.0" font-size="9.1" fill="#161614">自感系数 L = Ψ/I（仅由几何形状与磁介质决定）：长直螺线管 L = μ0</text>
+<text x="498.0" y="292.0" font-size="9.1" fill="#161614">μrn²V；自感电动势 εL = -L dI/dt</text>
+<rect x="1038.0" y="271.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="283.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">高频推导</text>
+<rect x="488.0" y="310.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="310.0" x2="488.0" y2="354.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="328.0" font-size="9.1" fill="#161614">互感系数 M = Ψ21/I1 = Ψ12/I2：无限长直导线与共面矩形框 M</text>
+<text x="498.0" y="344.0" font-size="9.1" fill="#161614"> = (μ0a/2π)ln(r2/r1)（跨过导线取两区磁通差！）</text>
+<rect x="1038.0" y="323.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="335.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A选7/B23</text>
+<rect x="488.0" y="362.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="362.0" x2="488.0" y2="406.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="380.0" font-size="9.1" fill="#161614">磁场能量：W = ½LI²；磁能密度 wm = B²/(2μ0μr) = ½B</text>
+<text x="498.0" y="396.0" font-size="9.1" fill="#161614">·H；同轴电缆单位长度磁能与自感 L=μ0/(2π)ln(R2/R1)</text>
+<rect x="1038.0" y="375.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="387.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">RC_04 例1</text>
+<rect x="240.0" y="482.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="482.0" x2="444.0" y2="482.0" stroke="#8B5A12" stroke-width="2.4" />
+<text x="250.0" y="503.0" font-size="10.4" font-weight="700" fill="#161614">14.5–14.6 位移电流与麦克斯韦方程组</text>
+<text x="250.0" y="519.0" font-size="8.1" fill="#8B5A12">电生磁、磁生电与电磁波</text>
+<rect x="488.0" y="432.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="432.0" x2="488.0" y2="476.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="450.0" font-size="9.1" fill="#161614">位移电流 Id = dΦD/dt = ∫(∂D/∂t)·dS（本质是变化电场，</text>
+<text x="498.0" y="466.0" font-size="9.1" fill="#161614">不产生焦耳热但激发涡旋磁场）；充电平板 Id = Ic</text>
+<rect x="1038.0" y="445.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="457.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">高频概念</text>
+<rect x="488.0" y="484.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="484.0" x2="488.0" y2="528.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="502.0" font-size="9.1" fill="#161614">麦克斯韦方程组（积分形式四式）：∮D·dS=Σq0、∮B·dS=0、∮E·dl</text>
+<text x="498.0" y="518.0" font-size="9.1" fill="#161614">=-dΦB/dt、∮H·dl=ΣI0+dΦD/dt</text>
+<rect x="1038.0" y="497.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="509.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">核心统领</text>
+<rect x="488.0" y="536.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="536.0" x2="488.0" y2="580.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="554.0" font-size="9.1" fill="#161614">平面电磁波：横波（E⊥B⊥u 且成右手螺旋），E 与 B 同相，√εE = √</text>
+<text x="498.0" y="570.0" font-size="9.1" fill="#161614">μH，波速 u = 1/√(εμ)，能流密度 S = E×H</text>
+<rect x="1038.0" y="549.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="561.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">RC_06 重点</text>
+</svg>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160.0" height="804.0" viewBox="0 0 1160.0 804.0">
+<defs><style><![CDATA[
+  text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+]]></style></defs>
+<rect x="0" y="0" width="1160.0" height="804.0" fill="#F8F6F1" />
+<line x1="30" y1="62" x2="1130.0" y2="62" stroke="#161614" stroke-width="1.2" />
+<line x1="30" y1="65.5" x2="1130.0" y2="65.5" stroke="#A79F8F" stroke-width="0.5" />
+<text x="30" y="31" font-size="17" font-weight="700" fill="#161614">《大学物理 A(2)》第 11–17 章全书知识框架全景导图</text>
+<text x="30" y="50" font-size="9.5" fill="#66635B">依据：广工 2026秋《大学物理 A(2)》教学课件（24 份）+ 雨课堂补录课件（9 份）+ 2024–2025 A2 真题与作业全库</text>
+<rect x="800" y="23" width="102" height="21" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.8" />
+<text x="851" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E4DB7">PPT / 雨课堂高频</text>
+<rect x="912" y="23" width="104" height="21" fill="#F9EAE7" stroke="#A83324" stroke-width="0.8" />
+<text x="964" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A83324">公式 / 真题大题</text>
+<rect x="1026" y="23" width="104" height="21" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<text x="1078" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#373632">教材核心定义</text>
+<path d="M 192.0 423.0 C 216.0 423.0, 216.0 158.0, 240.0 158.0" fill="none" stroke="#1E4DB7" stroke-width="1.6" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 106.0, 488.0 106.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 158.0, 488.0 158.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 444.0 158.0 C 466.0 158.0, 466.0 210.0, 488.0 210.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 192.0 423.0 C 216.0 423.0, 216.0 332.0, 240.0 332.0" fill="none" stroke="#2B6B46" stroke-width="1.6" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 280.0, 488.0 280.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 332.0, 488.0 332.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 444.0 332.0 C 466.0 332.0, 466.0 384.0, 488.0 384.0" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 192.0 423.0 C 216.0 423.0, 216.0 506.0, 240.0 506.0" fill="none" stroke="#8B5A12" stroke-width="1.6" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 454.0, 488.0 454.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 506.0, 488.0 506.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 444.0 506.0 C 466.0 506.0, 466.0 558.0, 488.0 558.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 192.0 423.0 C 216.0 423.0, 216.0 680.0, 240.0 680.0" fill="none" stroke="#A83324" stroke-width="1.6" />
+<path d="M 444.0 680.0 C 466.0 680.0, 466.0 628.0, 488.0 628.0" fill="none" stroke="#A83324" stroke-width="0.95" />
+<path d="M 444.0 680.0 C 466.0 680.0, 466.0 680.0, 488.0 680.0" fill="none" stroke="#A83324" stroke-width="0.95" />
+<path d="M 444.0 680.0 C 466.0 680.0, 466.0 732.0, 488.0 732.0" fill="none" stroke="#A83324" stroke-width="0.95" />
+<rect x="30.0" y="377.0" width="162.0" height="92.0" fill="#161614" stroke="#161614" stroke-width="1.2" />
+<text x="111.0" y="409.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">大学物理 A(2)</text>
+<text x="111.0" y="429.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">全书总纲</text>
+<text x="111.0" y="451.0" text-anchor="middle" font-size="8.6" fill="#D4CFC4">静电 · 稳磁 · 感应 · 近代</text>
+<rect x="240.0" y="134.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="134.0" x2="444.0" y2="134.0" stroke="#1E4DB7" stroke-width="2.4" />
+<text x="250.0" y="155.0" font-size="10.4" font-weight="700" fill="#161614">一、静电场与介质（Ch11–Ch12）</text>
+<text x="250.0" y="171.0" font-size="8.1" fill="#1E4DB7">占比 ~30% · 高斯定理与导体电容</text>
+<rect x="488.0" y="84.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="84.0" x2="488.0" y2="128.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="102.0" font-size="9.1" fill="#161614">第11章 真空中的静电场：库仑定律、E 叠加积分（棒/环/盘）、高斯定理与环路</text>
+<text x="498.0" y="118.0" font-size="9.1" fill="#161614">定理、电势与梯度</text>
+<rect x="1038.0" y="97.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="109.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">必考计算</text>
+<rect x="488.0" y="136.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="136.0" x2="488.0" y2="180.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="154.0" font-size="9.1" fill="#161614">第12章 导体与电介质：静电平衡与屏蔽、同心球壳/平行板电荷分布、D 的高斯定</text>
+<text x="498.0" y="170.0" font-size="9.1" fill="#161614">理、电容与电场能量</text>
+<rect x="1038.0" y="149.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="161.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24真题大题</text>
+<rect x="488.0" y="188.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="188.0" x2="488.0" y2="232.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="498.0" y="206.0" font-size="9.1" fill="#161614">高频易错：电容器「断电源定 Q」vs「接电源定 U」插入电介质时 C/U/E/</text>
+<text x="498.0" y="222.0" font-size="9.1" fill="#161614">W 的单调变化速判</text>
+<rect x="1038.0" y="201.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="213.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">错题核心</text>
+<rect x="240.0" y="308.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="308.0" x2="444.0" y2="308.0" stroke="#2B6B46" stroke-width="2.4" />
+<text x="250.0" y="329.0" font-size="10.4" font-weight="700" fill="#161614">二、稳恒磁场与磁介质（Ch13）</text>
+<text x="250.0" y="345.0" font-size="8.1" fill="#2B6B46">占比 ~25% · 毕萨与安培环路</text>
+<rect x="488.0" y="258.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="258.0" x2="488.0" y2="302.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="276.0" font-size="9.1" fill="#161614">稳恒电流与毕奥-萨伐尔定律：电流密度 J=σE、直导线/圆弧/圆环磁场叠加与方</text>
+<text x="498.0" y="292.0" font-size="9.1" fill="#161614">向右手螺旋判定</text>
+<rect x="1038.0" y="271.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="283.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24B卷计算</text>
+<rect x="488.0" y="310.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="310.0" x2="488.0" y2="354.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="328.0" font-size="9.1" fill="#161614">磁场高斯定理与安培环路定理：无限长实心圆柱、同轴电缆、密绕螺线管/螺绕环 B(</text>
+<text x="498.0" y="344.0" font-size="9.1" fill="#161614">r) 分布</text>
+<rect x="1038.0" y="323.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="335.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A卷计算</text>
+<rect x="488.0" y="362.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="362.0" x2="488.0" y2="406.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="498.0" y="380.0" font-size="9.1" fill="#161614">磁场力与磁介质：洛伦兹力圆周/霍尔效应、安培力与磁力矩 M=m×B、顺磁/抗磁</text>
+<text x="498.0" y="396.0" font-size="9.1" fill="#161614">/铁磁质 H 与 B=μ0μrH</text>
+<rect x="1038.0" y="375.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="387.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">高频选填</text>
+<rect x="240.0" y="482.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="482.0" x2="444.0" y2="482.0" stroke="#8B5A12" stroke-width="2.4" />
+<text x="250.0" y="503.0" font-size="10.4" font-weight="700" fill="#161614">三、电磁感应与电磁场（Ch14）</text>
+<text x="250.0" y="519.0" font-size="8.1" fill="#8B5A12">占比 ~25% · 动生/感生/麦克斯韦</text>
+<rect x="488.0" y="432.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="432.0" x2="488.0" y2="476.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="450.0" font-size="9.1" fill="#161614">法拉第电磁感应定律与楞次定律：动生电动势 ε=∫(v×B)·dl（平动/转动棒</text>
+<text x="498.0" y="466.0" font-size="9.1" fill="#161614">）、感生涡旋电场 Ei</text>
+<rect x="1038.0" y="445.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="457.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A/B大题</text>
+<rect x="488.0" y="484.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="484.0" x2="488.0" y2="528.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="502.0" font-size="9.1" fill="#161614">自感、互感与磁能：长直螺线管自感、长直导线与矩形框互感 M、磁能密度 wm=B</text>
+<text x="498.0" y="518.0" font-size="9.1" fill="#161614">²/(2μ)</text>
+<rect x="1038.0" y="497.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="509.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">必考公式</text>
+<rect x="488.0" y="536.0" width="642.0" height="44.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="488.0" y1="536.0" x2="488.0" y2="580.0" stroke="#8B5A12" stroke-width="2.2" />
+<text x="498.0" y="554.0" font-size="9.1" fill="#161614">位移电流与麦克斯韦方程组：Id=dΦD/dt 全电流连续性、电磁场统一方程组与</text>
+<text x="498.0" y="570.0" font-size="9.1" fill="#161614">平面电磁波横波性质</text>
+<rect x="1038.0" y="549.0" width="84.0" height="18.0" fill="#1E4DB7" />
+<text x="1080.0" y="561.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">雨课堂补录</text>
+<rect x="240.0" y="656.0" width="204.0" height="48.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="240.0" y1="656.0" x2="444.0" y2="656.0" stroke="#A83324" stroke-width="2.4" />
+<text x="250.0" y="677.0" font-size="10.4" font-weight="700" fill="#161614">四、近代物理基础（Ch15–Ch17）</text>
+<text x="250.0" y="693.0" font-size="8.1" fill="#A83324">占比 ~20% · 相对论/量子/激光能带</text>
+<rect x="488.0" y="606.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="606.0" x2="488.0" y2="650.0" stroke="#A83324" stroke-width="2.2" />
+<text x="498.0" y="624.0" font-size="9.1" fill="#161614">第15章 狭义相对论：两基本假设、同时相对性、时间延缓与长度收缩、洛伦兹变换与</text>
+<text x="498.0" y="640.0" font-size="9.1" fill="#161614">质能关系</text>
+<rect x="1038.0" y="619.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="631.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A/B简答</text>
+<rect x="488.0" y="658.0" width="642.0" height="44.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="488.0" y1="658.0" x2="488.0" y2="702.0" stroke="#A83324" stroke-width="2.2" />
+<text x="498.0" y="676.0" font-size="9.1" fill="#161614">第16章 量子物理：黑体/光电效应/康普顿散射、玻尔氢原子能级、德布罗意波、不</text>
+<text x="498.0" y="692.0" font-size="9.1" fill="#161614">确定关系与势阱波函数</text>
+<rect x="1038.0" y="671.0" width="84.0" height="18.0" fill="#A83324" />
+<text x="1080.0" y="683.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">24A/B必考</text>
+<rect x="488.0" y="710.0" width="642.0" height="44.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="488.0" y1="710.0" x2="488.0" y2="754.0" stroke="#A83324" stroke-width="2.2" />
+<text x="498.0" y="728.0" font-size="9.1" fill="#161614">第17章 激光与固体能带：受激辐射与粒子数反转、激光四特性、导体/绝缘体/半导</text>
+<text x="498.0" y="744.0" font-size="9.1" fill="#161614">体禁带宽度对比</text>
+<rect x="1038.0" y="723.0" width="84.0" height="18.0" fill="#EFECE4" />
+<text x="1080.0" y="735.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">送分选填</text>
+</svg>
