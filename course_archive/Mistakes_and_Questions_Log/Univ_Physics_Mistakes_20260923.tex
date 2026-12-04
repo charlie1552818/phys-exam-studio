@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\geometry{left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm}
+\title{大学物理：错题与疑惑记录}
+\author{}
+\date{2026年9月23日整理}
+\begin{document}
+\maketitle
+
+\section{插入电介质前先判断谁保持不变【核心易错点】}
+电容器题的第一步不是立刻套公式，而是先判断电源是否仍连接。
+
+\subsection{断开电源：$Q$ 不变}
+若电容器充电后与电源断开，再完全插入均匀电介质，则
+\[
+Q=\text{常量},\qquad C=\varepsilon_r C_0\uparrow.
+\]
+因此
+\[
+U=\frac{Q}{C}\downarrow,
+\qquad
+E=\frac{U}{d}\downarrow,
+\qquad
+W=\frac{Q^2}{2C}\downarrow.
+\]
+
+\subsection{始终接电源：$U$ 不变}
+若并联电容器始终连接恒压直流电源，插入介质后
+\[
+U=\text{常量},
+\qquad C\uparrow.
+\]
+所以
+\[
+Q=CU\uparrow,
+\qquad
+W=\frac12 CU^2\uparrow.
+\]
+
+一句话记忆：\textbf{接电源先固定 $U$，断电源先固定 $Q$。}
+
+\section{电场能为什么对场强是平方关系【需巩固】}
+电场能量密度
+\[
+w=\frac12\varepsilon E^2.
+\]
+因此在线性静电问题中，若几何、介质和边界条件不变，体电荷密度
+\[
+\rho\rightarrow2\rho
+\]
+会使
+\[
+E\rightarrow2E,
+\]
+进而
+\[
+W\rightarrow4W.
+\]
+
+容易犯的错误是看到 $E\propto\rho$ 后，下意识认为 $W\propto\rho$；
+实际上由于 $W\propto E^2$，最终是二次关系。
+
+\section*{复习自检}
+以后做电容器能量题，按顺序问：
+\begin{enumerate}
+  \item 电源接着还是断开？
+  \item 因此固定的是 $U$ 还是 $Q$？
+  \item 介质改变后 $C$ 怎么变？
+  \item 再选对应的能量公式，而不是混用。
+\end{enumerate}
+
+
+\section{电偶极子与磁偶极子的完整远场对应式【重点对应】}
+电偶极子在远离偶极子的空间点处，其完整矢量电场为
+\[
+\boxed{
+\mathbf E_{\mathrm{dip}}
+=
+\frac{1}{4\pi\varepsilon_0 r^3}
+\left[
+3(\mathbf p\cdot\hat{\mathbf r})\hat{\mathbf r}-\mathbf p
+\right]
+}.
+\]
+其中 $\mathbf p$ 为电偶极矩，$\hat{\mathbf r}$ 为从偶极子指向场点的径向单位矢量。
+
+磁偶极子的完整远场磁场为
+\[
+\boxed{
+\mathbf B_{\mathrm{dip}}
+=
+\frac{\mu_0}{4\pi r^3}
+\left[
+3(\mathbf m\cdot\hat{\mathbf r})\hat{\mathbf r}-\mathbf m
+\right]
+}.
+\]
+其中 $\mathbf m$ 为磁偶极矩。
+
+\subsection*{有限闭合电流回路的磁偶极近似【新记录】}
+当观察点离电流回路足够远，即观察距离远大于回路本身的尺度时，整个有限闭合稳恒电流回路可以在远场近似看成一个\textbf{磁偶极子}。对平面单匝回路，其磁偶极矩可写为
+\[
+\mathbf m=IS\,\hat{\mathbf n},
+\]
+其中 $S$ 为回路面积，$\hat{\mathbf n}$ 的方向由右手螺旋定则确定。
+
+因此，原电流回路在远场产生的磁场可以理解为一个磁偶极子产生的磁场，这种远场称为\textbf{磁偶极场（磁偶极子磁场）}。需要注意：这里说的是\textbf{远场等效/低阶近似}，并不是说实际电流回路在所有空间位置都与一个点磁偶极子完全相同；靠近回路时仍要回到毕奥--萨伐尔定律计算。
+
+二者真正对应的是相同的几何核与 $r^{-3}$ 衰减结构：
+\[
+\mathbf E\leftrightarrow\mathbf B,
+\qquad
+\mathbf p\leftrightarrow\mathbf m,
+\qquad
+\frac{1}{\varepsilon_0}\leftrightarrow\mu_0.
+\]
+因此“相似”并不要求前面的物理常数相同，而是指除去各自体系的耦合常数后，矢量角分布结构完全对应。
+
+\end{document}
+
