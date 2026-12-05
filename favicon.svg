@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#1B1A17"/>
-  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#ECE4D2" stroke-width="2"/>
-  <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(-30 32 32)" fill="none" stroke="#EBD490" stroke-width="2.2"/>
-  <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(30 32 32)" fill="none" stroke="#EBD490" stroke-width="2.2"/>
-  <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(90 32 32)" fill="none" stroke="#ECE4D2" stroke-width="1.6" stroke-opacity="0.75"/>
-  <circle cx="32" cy="32" r="4.5" fill="#FAF6EC"/>
+  <rect width="64" height="64" fill="#F8F5EE"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#1C1B18" stroke-width="4"/>
+  <!-- Back circulation arc (Ampere/Faraday flux loop, broken cleanly behind axis) -->
+  <path d="M11.5 34 A20.5 9.2 0 0 1 25.67 25.25" fill="none" stroke="#1C1B18" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M38.33 25.25 A20.5 9.2 0 0 1 52.5 34" fill="none" stroke="#1C1B18" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Central vertical field/flux/spin vector (broken cleanly behind front arc) -->
+  <path d="M32 54.5 V48.2 M32 37.8 V18.5" fill="none" stroke="#1C1B18" stroke-width="3.8" stroke-linecap="butt"/>
+  <!-- Solid geometric vector arrowhead -->
+  <path d="M32 9.5 L24.2 21 H39.8 Z" fill="#1C1B18"/>
+  <!-- Front circulation arc sweeping over central axis -->
+  <path d="M11.5 34 A20.5 9.2 0 0 0 52.5 34" fill="none" stroke="#1C1B18" stroke-width="3.8" stroke-linecap="round"/>
+  <!-- Orbiting charge / quantum spin node -->
+  <circle cx="48.15" cy="39.66" r="4.6" fill="#1C1B18"/>
 </svg>

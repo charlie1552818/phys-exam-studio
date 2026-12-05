@@ -4,16 +4,16 @@
   "description": "广工 2026 秋《大学物理 A(2)》思维导图、雨课堂课件、交互图解与全量循环刷题库",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ECE4D2",
-  "theme_color": "#1B1A17",
+  "background_color": "#F8F5EE",
+  "theme_color": "#1C1B18",
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "./icons/icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "./icons/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png"
     }
