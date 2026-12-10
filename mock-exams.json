@@ -25854,7 +25854,7 @@
       "answerMarkdown": "**参考答案**：按题面数据两事件为类空间隔（$\\Delta x > c\\Delta t$），不存在惯性系使之同地发生（无实数解）；若题面系数量级误植（如 $\\Delta x = 300\\,\\mathrm{km}$ 或 $\\Delta t = 1.5 \\times 10^{-2}\\,\\mathrm{s}$），则对应 $\\Delta t' = 1.12 \\times 10^{-3}\\,\\mathrm{s}$（或 $1.12 \\times 10^{-2}\\,\\mathrm{s}$）\n\n**解析**：由洛伦兹变换，若 B 测得两事件同地发生（$\\Delta x' = 0$），则飞船速度须满足 $u = \\dfrac{\\Delta x}{\\Delta t}$。代入题面数据得 $c\\Delta t = 3.0 \\times 10^8 \\times 1.5 \\times 10^{-3} = 450\\,\\mathrm{km} < \\Delta x = 3000\\,\\mathrm{km}$，即需 $u = 2.0 \\times 10^9\\,\\mathrm{m/s} = \\dfrac{20}{3}c > c$；由于两事件满足 $(c\\Delta t)^2 - (\\Delta x)^2 < 0$（类空间隔），在狭义相对论框架下不存在任何惯性系能观测到它们同地发生。注：若原教材数值为 $\\Delta x = 300\\,\\mathrm{km}$（或 $\\Delta t = 1.5 \\times 10^{-2}\\,\\mathrm{s}$），则 $u = \\dfrac{2}{3}c < c$，由时空间隔不变性得 $\\Delta t' = \\sqrt{\\Delta t^2 - (\\Delta x/c)^2} = \\dfrac{\\sqrt{5}}{2} \\times 10^{-3}\\,\\mathrm{s} \\approx 1.12 \\times 10^{-3}\\,\\mathrm{s}$（对应 $\\Delta t = 1.5 \\times 10^{-2}\\,\\mathrm{s}$ 时为 $1.12 \\times 10^{-2}\\,\\mathrm{s}$）。",
       "errata": {
         "tag": "教材数据勘误",
-        "note": "原书印刷 Δx=3000 km, Δt=1.5×10⁻³ s 为类空间隔（cΔt < Δx），解析已给出严谨判定及勘误数据答案。",
+        "note": "原书印刷 $\\Delta x = 3000\\,\\mathrm{km}$、$\\Delta t = 1.5\\times 10^{-3}\\,\\mathrm{s}$ 为类空间隔（$c\\Delta t < \\Delta x$），解析已给出严谨判定及勘误数据答案。",
         "severity": "info"
       },
       "hasMermaid": false,
