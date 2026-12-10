@@ -636,7 +636,7 @@ export function ProblemWalkthrough({
                         id={`draft-${activeProblem.id}`}
                         className="textarea"
                         rows={5}
-                        placeholder="先在这里写出关键公式、填空代码、栈状态表或伪代码思路，再点「提交核对标准答案」…"
+                        placeholder="先在这里写出关键公式、场分布分析、积分上下限或推导思路，再点「提交核对标准解答」…"
                         value={userState.problemDrafts[activeProblem.id] ?? ''}
                         onChange={(e) => onPracticeDraftChange(activeProblem.id, e.target.value)}
                       />
@@ -748,9 +748,13 @@ export function ProblemWalkthrough({
                           {activeProblem.triggers.map((t, idx) => (
                             <div key={idx} className="trigger-card">
                               <div className="trigger-pair">
-                                <span className="trigger-pair__cue">「{t.stemClause}」</span>
+                                <span className="trigger-pair__cue">
+                                  「<RichInline text={t.stemClause} />」
+                                </span>
                                 <ArrowRight size={13} className="trigger-pair__arrow" aria-hidden="true" />
-                                <span className="badge badge--accent">{t.knowledgePoint}</span>
+                                <span className="badge badge--accent">
+                                  <RichInline text={t.knowledgePoint} />
+                                </span>
                               </div>
                               <p className="trigger-card__why">
                                 <RichInline text={t.why} />
@@ -792,7 +796,7 @@ export function ProblemWalkthrough({
                                       opt.isCorrect ? 'badge badge--success' : 'badge badge--error'
                                     }
                                   >
-                                    {opt.isCorrect ? '正确 ✓' : '排除 ✕'} · {opt.examReadyVerdict}
+                                    {opt.isCorrect ? '正确 ✓' : '排除 ✕'} · <RichInline text={opt.examReadyVerdict} />
                                   </span>
                                 </header>
                                 <p className="elim-card__body">
@@ -935,11 +939,13 @@ export function ProblemWalkthrough({
                                       </strong>
                                     </div>
                                     <span className="badge">
-                                      {st.kind === 'textbook'
-                                        ? '教材原话'
-                                        : st.kind === 'ppt_priority'
-                                          ? 'PPT 核心'
-                                          : st.derivedFromDefinition ?? '严格推导'}
+                                      {st.kind === 'textbook' ? (
+                                        '教材原话'
+                                      ) : st.kind === 'ppt_priority' ? (
+                                        'PPT 核心'
+                                      ) : (
+                                        <RichInline text={st.derivedFromDefinition ?? '严格推导'} />
+                                      )}
                                     </span>
                                   </header>
                                   <div className="step-card__body">

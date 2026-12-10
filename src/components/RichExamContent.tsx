@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import katex from 'katex';
+import { renderLatexHtml, tokenizeRichInline } from '../utils/autoLatex';
 import { CircuitBlockView } from './CircuitBlockView';
 
 let mermaidInitialized = false;
@@ -66,7 +66,7 @@ async function getMermaid() {
         secondaryColor: '#EAE4D6',
         tertiaryColor: '#F8F6F1',
         edgeLabelBackground: '#F8F6F1',
-        fontFamily: 'Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif',
+        fontFamily: '"PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif',
         fontSize: '13px',
       },
     });
@@ -134,18 +134,6 @@ function MermaidDiagram({ code }: { code: string }) {
   );
 }
 
-function renderLatexHtml(expr: string, displayMode: boolean): string {
-  try {
-    return katex.renderToString(expr.trim(), {
-      throwOnError: false,
-      displayMode,
-      strict: 'ignore',
-    });
-  } catch {
-    return expr;
-  }
-}
-
 export function stripMarkdownPlain(text: string): string {
   return text
     .replace(/\$\$([^$]+)\$\$/g, '$1')
@@ -157,57 +145,52 @@ export function stripMarkdownPlain(text: string): string {
     .trim();
 }
 
-export function RichInline({ text }: { text: string }) {
-  const nodes = useMemo(() => {
-    const out: Array<
-      | { kind: 'text'; val: string }
-      | { kind: 'bold'; val: string }
-      | { kind: 'italic'; val: string }
-      | { kind: 'code'; val: string }
-      | { kind: 'math'; val: string; display: boolean }
-    > = [];
-    const re = /\$\$([^$]+)\$\$|\$([^$\n]+)\$|\*\*([\s\S]+?)\*\*|`([^`\n]+)`|\*([^*\n]+)\*/g;
-    let last = 0;
-    let m: RegExpExecArray | null;
+function renderHighlightedSegment(text: string, highlight?: string) {
+  const q = highlight?.trim();
+  if (!q) return text;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`(${escaped})`, 'gi');
+  const parts = text.split(re);
+  if (parts.length <= 1) return text;
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <mark key={i} className="verbatim-mark">
+            {part}
+          </mark>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </>
+  );
+}
 
-    while ((m = re.exec(text)) !== null) {
-      if (m.index > last) {
-        out.push({ kind: 'text', val: text.slice(last, m.index) });
-      }
-      if (m[1] !== undefined) {
-        out.push({ kind: 'math', val: m[1], display: true });
-      } else if (m[2] !== undefined) {
-        out.push({ kind: 'math', val: m[2], display: false });
-      } else if (m[3] !== undefined) {
-        out.push({ kind: 'bold', val: m[3] });
-      } else if (m[4] !== undefined) {
-        out.push({ kind: 'code', val: m[4] });
-      } else if (m[5] !== undefined) {
-        out.push({ kind: 'italic', val: m[5] });
-      }
-      last = m.index + m[0].length;
-    }
-    if (last < text.length) {
-      out.push({ kind: 'text', val: text.slice(last) });
-    }
-    return out;
-  }, [text]);
+export function RichInline({ text, highlight }: { text: string; highlight?: string }) {
+  const hasSearchHighlight = Boolean(highlight?.trim());
+  const nodes = useMemo(
+    () => tokenizeRichInline(text, !hasSearchHighlight),
+    [text, hasSearchHighlight],
+  );
 
   return (
     <>
       {nodes.map((node, idx) => {
-        if (node.kind === 'text') return <span key={idx}>{node.val}</span>;
+        if (node.kind === 'text') {
+          return <span key={idx}>{renderHighlightedSegment(node.val, highlight)}</span>;
+        }
         if (node.kind === 'bold') {
           return (
             <strong key={idx}>
-              <RichInline text={node.val} />
+              <RichInline text={node.val} highlight={highlight} />
             </strong>
           );
         }
         if (node.kind === 'italic') {
           return (
             <em key={idx}>
-              <RichInline text={node.val} />
+              <RichInline text={node.val} highlight={highlight} />
             </em>
           );
         }
@@ -218,10 +201,15 @@ export function RichInline({ text }: { text: string }) {
             </code>
           );
         }
+        const cls = node.display
+          ? 'katex-display-wrap'
+          : node.isFormula
+            ? 'katex-inline-wrap katex-inline-wrap--formula'
+            : 'katex-inline-wrap katex-inline-wrap--atom';
         return (
           <span
             key={idx}
-            className={node.display ? 'katex-display-wrap' : 'katex-inline-wrap'}
+            className={cls}
             dangerouslySetInnerHTML={{ __html: renderLatexHtml(node.val, node.display) }}
           />
         );

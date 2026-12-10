@@ -1272,16 +1272,33 @@
   border-color: var(--color-textbook-border);
 }
 .textbook-quote-body {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--text-15);
-  line-height: 1.85;
+  line-height: 1.88;
   color: var(--color-text);
 }
-.verbatim-mark {
-  background: var(--color-textbook-mark);
+.verbatim-mark,
+mark.verbatim-mark {
+  font-family: var(--font-highlight);
+  font-size: 1.13em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, var(--color-textbook-mark-top) 0%, var(--color-textbook-mark) 100%);
   color: var(--color-textbook-mark-ink);
-  padding: 1px 4px;
+  border-bottom: 2px solid var(--color-textbook-mark-border);
+  padding: 1px 5px 2px;
   border-radius: 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.verbatim-mark .katex-inline-wrap .katex {
+  font-size: 0.96em;
+}
+.verbatim-mark .katex-inline-wrap--formula {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0;
+  margin-inline: 0.08em;
 }
 
 /* Role 4: 标准答案 */
@@ -1813,8 +1830,8 @@
   letter-spacing: 0.02em;
 }
 .blueprint-formula-line {
-  font-size: var(--text-13);
-  line-height: 1.65;
+  font-size: var(--text-14);
+  line-height: 1.85;
   color: var(--color-text);
 }
 .blueprint-actions {
@@ -3719,11 +3736,170 @@
 .katex-inline-wrap {
   display: inline-block;
   vertical-align: baseline;
+  color: var(--color-math-ink);
+  line-height: 1.3;
+}
+.katex-inline-wrap .katex {
+  font-size: 1.08em;
+  font-weight: 400;
+  color: inherit;
+}
+.katex-inline-wrap .katex .text,
+.katex-display-wrap .katex .text,
+.katex-inline-wrap .katex .mord.text,
+.katex-display-wrap .katex .mord.text {
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  letter-spacing: 0.01em;
+}
+.katex-inline-wrap--atom {
+  margin-inline: 0.06em;
+}
+.katex-inline-wrap--formula {
+  margin-inline: 0.16em;
+  padding: 0.04em 0.34em 0.08em;
+  background: var(--color-math-bg);
+  border-bottom: 1px solid var(--color-math-underline);
+}
+.badge .katex-inline-wrap--formula,
+.chip .katex-inline-wrap--formula,
+.source-chip .katex-inline-wrap--formula,
+.btn .katex-inline-wrap--formula {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0;
+  margin-inline: 0.06em;
+}
+.badge .katex-inline-wrap,
+.chip .katex-inline-wrap,
+.btn .katex-inline-wrap {
+  color: inherit;
 }
 .katex-display-wrap {
   display: block;
   overflow-x: auto;
-  padding-block: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-2) 0;
+  background: var(--color-math-bg);
+  border-left: 2.5px solid var(--color-accent);
+  color: var(--color-math-ink);
+}
+.katex-display-wrap .katex {
+  font-size: 1.14em;
+}
+.data-table .katex-inline-wrap--formula {
+  background: var(--color-math-bg);
+  margin-inline: 0.1em;
+  padding: 0.05em 0.28em 0.08em;
+}
+.data-table td {
+  line-height: 1.75;
+}
+
+/* Interactive physics diagram split layout (SVG plot + crisp KaTeX formula card) */
+.diagram-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(240px, 1fr);
+  gap: var(--space-3);
+  align-items: stretch;
+}
+.diagram-split__plot {
+  min-width: 0;
+  display: flex;
+}
+.diagram-split__plot .diagram-svg {
+  height: 100%;
+}
+.diagram-formula-panel {
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--text-13);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+.diagram-formula-panel__title {
+  font-size: var(--text-14);
+  font-weight: 700;
+  color: var(--color-text);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border);
+}
+.diagram-formula-panel__row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.diagram-formula-panel__row--accent {
+  color: var(--color-error);
+  font-weight: 600;
+}
+.diagram-formula-panel__row--info {
+  color: var(--color-success);
+  font-weight: 600;
+}
+.diagram-formula-panel__tip {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 12.5px;
+  color: var(--color-text-3);
+}
+.diagram-control-bar {
+  padding: 8px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13.5px;
+  flex-wrap: wrap;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+@media (max-width: 780px) {
+  .diagram-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mind map inline KaTeX foreignObject crisp rendering */
+.mm-fo-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  color: #161614;
+  line-height: 1.42;
+  overflow: visible;
+  box-sizing: border-box;
+}
+.mm-fo-box--dark {
+  color: #F8F6F1;
+  justify-content: center;
+  text-align: center;
+}
+.mm-fo-box .katex {
+  font-size: 1.06em;
+  color: inherit;
+}
+.mm-fo-box .katex .text {
+  font-family: var(--font-sans);
+}
+.mm-fo-box .mm-katex-formula {
+  color: #11100C;
+  background: rgba(22, 22, 20, 0.055);
+  border-bottom: 0.7px solid rgba(22, 22, 20, 0.24);
+  padding: 0 2px;
+  margin: 0 1px;
+}
+.mm-fo-box--dark .mm-katex-formula {
+  color: #FAF6EC;
+  background: rgba(250, 246, 236, 0.14);
+  border-bottom-color: rgba(250, 246, 236, 0.35);
 }
 
 /* =====================================================================

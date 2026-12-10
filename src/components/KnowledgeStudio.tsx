@@ -277,7 +277,9 @@ export function KnowledgeStudio({
               <header className="detail-card-head">
                 <div className="detail-card-head__row">
                   <div className="badge-row">
-                    <span className="badge badge--accent">{activeCard.syllabusTag}</span>
+                    <span className="badge badge--accent">
+                      <RichInline text={activeCard.syllabusTag} />
+                    </span>
                     <span className="badge num">含 {activeCard.anchors.length} 处教材逐字定位</span>
                   </div>
                   <div className="btn-group">
@@ -308,7 +310,9 @@ export function KnowledgeStudio({
                   <RichInline text={activeCard.title} />
                 </h2>
                 {activeChapterObj?.recommendedExercises && (
-                  <p className="detail-card-head__ref">{activeChapterObj.recommendedExercises}</p>
+                  <p className="detail-card-head__ref">
+                    <RichInline text={activeChapterObj.recommendedExercises} />
+                  </p>
                 )}
               </header>
 

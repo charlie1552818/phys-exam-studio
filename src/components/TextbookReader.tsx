@@ -455,7 +455,7 @@ export function TextbookReader({
                       <div className="badge-row">
                         <span className="ft-badge ft-badge--docx">DOCX</span>
                         <span className="badge badge--accent">
-                          {r.docFile.replace('AE_textbook_', '')}
+                          {r.docFile.replace(/^Univ_Physics_/, '')}
                         </span>
                         <span className="badge">{r.chapter}</span>
                         <span className="badge num">{r.page}</span>
@@ -514,7 +514,7 @@ export function TextbookReader({
               aria-pressed={pptDocFilter === 'all'}
               onClick={() => setPptDocFilter('all')}
             >
-              全部 25 套课件（461 页）
+              全部 33 套课件（715 页）
             </button>
             {pptDocs.map((d) => (
               <button

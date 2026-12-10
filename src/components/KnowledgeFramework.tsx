@@ -35,6 +35,7 @@ import { formatRelativeTime } from '../utils/resumeStore';
 import type { ResumeState } from '../utils/resumeStore';
 import { stripMarkdownPlain } from '../utils/markdownPlain';
 import { InteractiveMindMapStage } from './InteractiveMindMapStage';
+import { RichInline } from './RichExamContent';
 import { EmptyState, ScrollStrip, SkeletonCards, UsageTipPopover } from './UiPrimitives';
 
 type PdfOpenTarget = Extract<ContextDrawerTarget, { kind: 'pdf' }>;
@@ -109,48 +110,84 @@ const MIND_MAPS: MindMapItem[] = [
 const FIELD_SYMMETRY_ROWS = [
   {
     law: '场源通量定律（高斯定理）',
-    electro: '∮ E·dS = Σqi / ε₀（有源场，电场线起于正荷止于负荷）',
-    magneto: '∮ B·dS = 0（无源场，磁感线必为闭合曲线）',
-    media: '∮ D·dS = Σq₀（仅自由电荷）',
-    trap: '通量只看面内净电荷，但面上 E 由内外全部电荷决定',
+    electro: '$\\oint \\vec{E}\\cdot\\mathrm{d}\\vec{S} = \\dfrac{\\sum q_i}{\\varepsilon_0}$（有源场，电场线起于正荷止于负荷）',
+    magneto: '$\\oint \\vec{B}\\cdot\\mathrm{d}\\vec{S} = 0$（无源场，磁感线必为闭合曲线）',
+    media: '$\\oint \\vec{D}\\cdot\\mathrm{d}\\vec{S} = \\sum q_0$（仅自由电荷）',
+    trap: '通量只看面内净电荷 $\\sum q_i$，但面上 $\\vec{E}$ 由内外全部电荷共同决定',
   },
   {
     law: '环路积分定律（环流定理）',
-    electro: '∮ E·dl = 0（保守无旋场，可引入电势 U）',
-    magneto: '∮ B·dl = μ₀ ΣIi（有旋场，右手螺旋定电流正负）',
-    media: '∮ H·dl = ΣI₀（仅传导电流）',
-    trap: '一段非闭合直导线不可用安培环路定理！感生电场 ∮Ei·dl ≠ 0',
+    electro: '$\\oint \\vec{E}\\cdot\\mathrm{d}\\vec{l} = 0$（保守无旋场，可引入电势 $U$）',
+    magneto: '$\\oint \\vec{B}\\cdot\\mathrm{d}\\vec{l} = \\mu_0 \\sum I_i$（有旋场，右手螺旋定电流正负）',
+    media: '$\\oint \\vec{H}\\cdot\\mathrm{d}\\vec{l} = \\sum I_0$（仅传导电流）',
+    trap: '一段非闭合直导线不可用安培环路定理！感生电场 $\\oint \\vec{E}_i\\cdot\\mathrm{d}\\vec{l} \\neq 0$',
   },
   {
     law: '核心对称分布（柱 / 球）',
-    electro: '球面内 0 外 q/4πε₀r²；无限长线 λ/(2πε₀r)；平面 σ/(2ε₀)',
-    magneto: '直导线 μ₀I/(2πr)；圆心 μ₀Iθ/(4πR)；螺线管 μ₀nI；圆柱内 μ₀Ir/(2πR²)',
-    media: 'E = D/(ε₀εr)；B = μ₀μr H',
-    trap: '同轴电缆 r > c 净电流为 0 故 B = 0；球面内等势 U = q/(4πε₀R)',
+    electro: '球面内 $0$ 外 $\\dfrac{q}{4\\pi\\varepsilon_0 r^2}$；无限长线 $\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$；平面 $\\dfrac{\\sigma}{2\\varepsilon_0}$',
+    magneto: '直导线 $\\dfrac{\\mu_0 I}{2\\pi r}$；圆心 $\\dfrac{\\mu_0 I\\theta}{4\\pi R}$；螺线管 $\\mu_0 nI$；圆柱内 $\\dfrac{\\mu_0 I r}{2\\pi R^2}$',
+    media: '$\\vec{E} = \\dfrac{\\vec{D}}{\\varepsilon_0\\varepsilon_r}$；$\\vec{B} = \\mu_0\\mu_r \\vec{H}$',
+    trap: '同轴电缆 $r > c$ 净电流为 $0$ 故 $B = 0$；球面内等势 $U = \\dfrac{q}{4\\pi\\varepsilon_0 R}$',
   },
   {
     law: '场能量密度与储能',
-    electro: 'we = ½ ε₀εr E² = ½ D·E；W = Q²/(2C) = ½CU²',
-    magneto: 'wm = B²/(2μ₀μr) = ½ B·H；W = ½LI²',
-    media: '电磁波能量均分 we = wm',
-    trap: '电容插介质：断电源定 Q → W 减小；接电源定 U → W 增大',
+    electro: '$w_e = \\dfrac{1}{2}\\varepsilon_0\\varepsilon_r E^2 = \\dfrac{1}{2}\\vec{D}\\cdot\\vec{E}$；$W = \\dfrac{Q^2}{2C} = \\dfrac{1}{2}CU^2$',
+    magneto: '$w_m = \\dfrac{B^2}{2\\mu_0\\mu_r} = \\dfrac{1}{2}\\vec{B}\\cdot\\vec{H}$；$W = \\dfrac{1}{2}LI^2$',
+    media: '电磁波能量均分：$w_e = w_m$',
+    trap: '电容插介质：断电源定 $Q \\Rightarrow W$ 减小；接电源定 $U \\Rightarrow W$ 增大',
   },
   {
     law: '时变电磁耦合（麦克斯韦）',
-    electro: '变化磁场激发涡旋电场：∮ Ei·dl = -dΦB/dt',
-    magneto: '变化电场等价位移电流：∮ H·dl = ΣI₀ + dΦD/dt',
-    media: '波速 u = 1/√(εμ)，S = E×H',
-    trap: '位移电流不生焦耳热，但激发磁场；充电平板电容器 Id = Ic',
+    electro: '变化磁场激发涡旋电场：$\\oint \\vec{E}_i\\cdot\\mathrm{d}\\vec{l} = -\\dfrac{\\mathrm{d}\\Phi_B}{\\mathrm{d}t}$',
+    magneto: '变化电场等价位移电流：$\\oint \\vec{H}\\cdot\\mathrm{d}\\vec{l} = \\sum I_0 + \\dfrac{\\mathrm{d}\\Phi_D}{\\mathrm{d}t}$',
+    media: '波速 $u = \\dfrac{1}{\\sqrt{\\varepsilon\\mu}}$，坡印廷矢量 $\\vec{S} = \\vec{E}\\times\\vec{H}$',
+    trap: '位移电流不生焦耳热，但激发磁场；充电平板电容器 $I_d = I_c$',
   },
 ];
 
 const MODERN_PHYS_ROWS = [
-  { topic: '狭义相对论时空观', formula: 'γ = 1/√(1-v²/c²)，Δt = γΔτ，l = l₀/γ', cond: '原时同地最短，原长静止最长', freq: '24A/B简答·选填', note: '0.6c→γ=5/4；0.8c→γ=5/3；√3/2c→γ=2' },
-  { topic: '相对论质能与动量', formula: 'Ek = (γ-1)m₀c²，E² = (pc)² + (m₀c²)²', cond: '加速做功 W = ΔEk = Δmc²', freq: '24A填16·B选7', note: '完全非弹性碰撞静质量增大，总能守恒' },
-  { topic: '光电效应与康普顿', formula: 'hν = eUa + A；Δλ = λC(1-cosφ)', cond: 'λC = h/(m₀c) ≈ 2.426 pm', freq: '24A填17/简答', note: 'Ua 仅随 ν 增；Δλ 仅与散射角 φ 有关' },
-  { topic: '玻尔氢原子能级', formula: 'En = -13.6/n² eV，1/λ = R(1/k² - 1/n²)', cond: '赖曼 k=1(紫外)，巴耳末 k=2(可见)', freq: '24A填19·B填18', note: '赖曼最长波 2→1 需 10.2 eV；1/λ₃=1/λ₁+1/λ₂' },
-  { topic: '物质波与不确定关系', formula: 'λ = h/p = h/√(2m₀eU)；Δx·Δpx ≥ ħ/2', cond: '波包越窄 Δx 越小，Δp 越大', freq: '24A填18/20·B选9', note: '单缝衍射中央明纹宽 d = 2Dh/(ap)' },
-  { topic: '势阱、量子数与能带', formula: 'En = n²h²/(8ma²)；2n² 电子；ΔEg 窄', cond: 'l=0..n-1，ml=-l..l，ms=±½', freq: '24A选9/10·B填19/20', note: '基态势阱 [a/4,3a/4] 概率 0.5+1/π≈81.8%' },
+  {
+    topic: '狭义相对论时空观',
+    formula: '$\\gamma = \\dfrac{1}{\\sqrt{1-v^2/c^2}}$，$\\Delta t = \\gamma\\Delta\\tau$，$l = \\dfrac{l_0}{\\gamma}$',
+    cond: '原时同地最短，原长静止最长',
+    freq: '24A/B简答·选填',
+    note: '$0.6c \\to \\gamma=\\dfrac{5}{4}$；$0.8c \\to \\gamma=\\dfrac{5}{3}$；$\\dfrac{\\sqrt{3}}{2}c \\to \\gamma=2$',
+  },
+  {
+    topic: '相对论质能与动量',
+    formula: '$E_k = (\\gamma-1)m_0c^2$，$E^2 = (pc)^2 + (m_0c^2)^2$',
+    cond: '加速做功 $W = \\Delta E_k = \\Delta m c^2$',
+    freq: '24A填16·B选7',
+    note: '完全非弹性碰撞静质量增大，总能量守恒',
+  },
+  {
+    topic: '光电效应与康普顿',
+    formula: '$h\\nu = eU_a + A$；$\\Delta\\lambda = \\lambda_C(1-\\cos\\varphi)$',
+    cond: '$\\lambda_C = \\dfrac{h}{m_0c} \\approx 2.426\\,\\mathrm{pm}$',
+    freq: '24A填17/简答',
+    note: '$U_a$ 仅随 $\\nu$ 增；$\\Delta\\lambda$ 仅与散射角 $\\varphi$ 有关',
+  },
+  {
+    topic: '玻尔氢原子能级',
+    formula: '$E_n = -\\dfrac{13.6}{n^2}\\,\\mathrm{eV}$，$\\dfrac{1}{\\lambda} = R\\left(\\dfrac{1}{k^2} - \\dfrac{1}{n^2}\\right)$',
+    cond: '赖曼 $k=1$（紫外），巴耳末 $k=2$（可见）',
+    freq: '24A填19·B填18',
+    note: '赖曼最长波 $2\\to 1$ 需 $10.2\\,\\mathrm{eV}$；$\\dfrac{1}{\\lambda_3}=\\dfrac{1}{\\lambda_1}+\\dfrac{1}{\\lambda_2}$',
+  },
+  {
+    topic: '物质波与不确定关系',
+    formula: '$\\lambda = \\dfrac{h}{p} = \\dfrac{h}{\\sqrt{2m_0eU}}$；$\\Delta x\\cdot\\Delta p_x \\ge \\dfrac{\\hbar}{2}$',
+    cond: '波包越窄 $\\Delta x$ 越小，$\\Delta p$ 越大',
+    freq: '24A填18/20·B选9',
+    note: '单缝衍射中央明纹宽 $d = \\dfrac{2Dh}{ap}$',
+  },
+  {
+    topic: '势阱、量子数与能带',
+    formula: '$E_n = \\dfrac{n^2h^2}{8ma^2}$；主壳层 $2n^2$ 电子；$\\Delta E_g$ 窄',
+    cond: '$l=0,\\dots,n-1$，$m_l=-l,\\dots,+l$，$m_s=\\pm\\dfrac{1}{2}$',
+    freq: '24A选9/10·B填19/20',
+    note: '基态势阱 $[\\frac{a}{4},\\frac{3a}{4}]$ 概率 $\\dfrac{1}{2}+\\dfrac{1}{\\pi}\\approx 81.8\\%$',
+  },
 ];
 
 interface KnowledgeFrameworkProps {
@@ -396,7 +433,7 @@ export function KnowledgeFramework({
             </button>
             {showCollectionDetails && (
               <p className="hero-panel__details">
-                完整收录 24 份大学物理 A(2) 教学主课件（561 页）+ 9 份 2026 秋雨课堂补录高清课件（静电场小结、CH13-1 电流密度、14-4 磁场能量、14-5 位移电流、14-6 电磁波、磁场与电磁感应小结、量子 1/2 2026 版，共 154 页），合计 33 份 715 页全部支持站内 PDF 逐页预览与全文/OCR 检索；题库覆盖广工 2024–2025 秋 A2 真题 A/B 卷（50 题）、2022 B2 真题、雨课堂 21 次课后作业全 140 题（视觉精准转写 LaTeX + 原题插图）、41 节课堂随堂测验全 124 题、33 份 PPT 课件经典例题专项训练，以及《大学物理学（下）》第 13–17 章全量 158 道课后习题与第 11–12 章清华/教材精选习题。
+                <RichInline text="完整收录 24 份大学物理 A(2) 教学主课件（561 页）+ 9 份 2026 秋雨课堂补录高清课件（静电场小结、CH13-1 电流密度、14-4 磁场能量、14-5 位移电流、14-6 电磁波、磁场与电磁感应小结、量子 1/2 2026 版，共 154 页），合计 33 份 715 页全部支持站内 PDF 逐页预览与全文/OCR 检索；题库覆盖广工 2024–2025 秋 A2 真题 A/B 卷（50 题）、2022 B2 真题、雨课堂 21 次课后作业全 140 题（视觉精准转写 LaTeX + 原题插图）、41 节课堂随堂测验全 124 题、33 份 PPT 课件经典例题专项训练，以及《大学物理学（下）》第 13–17 章全量 159 道课后习题与第 11–12 章清华/教材精选习题。" />
               </p>
             )}
           </div>
@@ -532,7 +569,7 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <BookOpen size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">27 卡 · 67 原文</span>
+            <span className="badge num">28 卡 · 36 原文</span>
           </div>
           <h3 className="module-card__title">考点精读</h3>
           <p className="module-card__desc">PPT 考纲提炼与教材逐字原文双栏对照打卡</p>
@@ -742,7 +779,9 @@ export function KnowledgeFramework({
         />
 
         <div className="mindmap-caption">
-          <span>{activeMap.caption}</span>
+          <span>
+            <RichInline text={activeMap.caption} />
+          </span>
           {activeMap.chapterId !== 'all' && (
             <div className="btn-group">
               <button
@@ -782,7 +821,7 @@ export function KnowledgeFramework({
             <p className="fw-section__sub">
               {hasAnyMasteryData
                 ? '已按薄弱程度从低到高排序，优先攻克排在最前的章节。'
-                : '尚未记录复习进度，推荐先从第 1 章考点卡起步，或直接刷一套期末真题卷摸底。'}
+                : '尚未记录复习进度，推荐先从第 11 章考点卡起步，或直接刷一套期末真题卷摸底。'}
             </p>
           </div>
           {!hasAnyMasteryData && (
@@ -792,7 +831,7 @@ export function KnowledgeFramework({
                 className="btn btn--primary btn--sm"
                 onClick={() => onJumpToChapterCards('ch11')}
               >
-                <span>从第 1 章考点卡开始</span>
+                <span>从第 11 章考点卡开始</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </button>
               <button
@@ -1001,18 +1040,22 @@ export function KnowledgeFramework({
                 {FIELD_SYMMETRY_ROWS.map((r) => (
                   <tr key={r.law}>
                     <td>
-                      <strong>{r.law}</strong>
+                      <strong>
+                        <RichInline text={r.law} />
+                      </strong>
                     </td>
                     <td>
-                      <code className="inline-code">{r.electro}</code>
+                      <RichInline text={r.electro} />
                     </td>
                     <td>
-                      <code className="inline-code">{r.magneto}</code>
+                      <RichInline text={r.magneto} />
                     </td>
                     <td>
-                      <code className="inline-code">{r.media}</code>
+                      <RichInline text={r.media} />
                     </td>
-                    <td>{r.trap}</td>
+                    <td>
+                      <RichInline text={r.trap} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -1039,16 +1082,22 @@ export function KnowledgeFramework({
                 {MODERN_PHYS_ROWS.map((r) => (
                   <tr key={r.topic}>
                     <td>
-                      <strong>{r.topic}</strong>
+                      <strong>
+                        <RichInline text={r.topic} />
+                      </strong>
                     </td>
                     <td>
-                      <code className="inline-code num">{r.formula}</code>
+                      <RichInline text={r.formula} />
                     </td>
-                    <td>{r.cond}</td>
+                    <td>
+                      <RichInline text={r.cond} />
+                    </td>
                     <td>
                       <span className="badge badge--accent">{r.freq}</span>
                     </td>
-                    <td>{r.note}</td>
+                    <td>
+                      <RichInline text={r.note} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
