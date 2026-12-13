@@ -250,10 +250,13 @@ export default function App() {
     return loaded;
   }, [fullStudyData]);
 
-  // Lazy-load full 226KB studyData.json only for views that render full cards/problems
+  // Lazy-load full studyData.json for views that render full cards/problems or answer folio cards
   useEffect(() => {
     if (
-      (activeView === 'knowledge' || activeView === 'problems' || activeView === 'reader') &&
+      (activeView === 'knowledge' ||
+        activeView === 'problems' ||
+        activeView === 'reader' ||
+        activeView === 'mockbank') &&
       !fullStudyData
     ) {
       void ensureFullStudyData();
@@ -297,7 +300,7 @@ export default function App() {
   const [mockSeedPaperId, setMockSeedPaperId] = useState<number | undefined>(undefined);
   const [mockSeedQuestionIdx, setMockSeedQuestionIdx] = useState<number | undefined>(undefined);
   const [mockSeedTab, setMockSeedTab] = useState<
-    'paper' | 'custom' | 'srs' | 'wrong' | 'bookmark' | 'browse' | undefined
+    'paper' | 'compose' | 'topic' | 'custom' | 'srs' | 'wrong' | 'bookmark' | 'browse' | undefined
   >(undefined);
   const [mockJumpNonce, setMockJumpNonce] = useState<number>(0);
 
@@ -1680,6 +1683,11 @@ export default function App() {
                 error={mockError}
                 onRetryLoad={fetchMockExams}
                 chapters={STUDY_INDEX.chapters}
+                cards={fullStudyData?.knowledgeCards ?? []}
+                problems={fullStudyData?.problems ?? []}
+                corpus={corpus}
+                checkedIds={userState.checkedIds}
+                customNotes={userState.customNotes}
                 initialChapterFilter={mockSeedChapter}
                 initialPaperId={mockSeedPaperId}
                 initialQuestionIdx={mockSeedQuestionIdx}
@@ -1699,12 +1707,15 @@ export default function App() {
                 onSubmitExamRound={handleSubmitExamRound}
                 onStartNewRound={handleStartNewRound}
                 onUpdateSelfNote={handleUpdateMockSelfNote}
+                onToggleChecked={handleToggleChecked}
+                onUpdateCustomNote={handleUpdateCustomNote}
                 onExportUnifiedBackup={handleExportUnifiedBackup}
                 onImportUnifiedBackup={handleImportUnifiedBackup}
                 onOpenContext={handleOpenContext}
                 onOpenPptRef={handleOpenPptRef}
                 onOpenPdf={handleOpenPdf}
                 onJumpToDeepProblem={handleJumpToProblem}
+                onJumpToReaderSearch={handleJumpToReaderQuery}
               />
             )}
 

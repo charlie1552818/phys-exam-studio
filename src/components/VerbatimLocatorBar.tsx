@@ -118,9 +118,11 @@ export function HighlightedText({
 export function LocatorBar({
   locator,
   onOpenContext,
+  openLabel,
 }: {
   locator: TextbookLocator;
   onOpenContext: (corpusId: string, highlight?: string) => void;
+  openLabel?: string;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -179,7 +181,7 @@ export function LocatorBar({
           onClick={() => onOpenContext(locator.corpusId)}
         >
           <BookOpen size={13} aria-hidden="true" />
-          <span>原书上下文</span>
+          <span>{openLabel ?? '原书上下文'}</span>
         </button>
       </div>
     </div>
