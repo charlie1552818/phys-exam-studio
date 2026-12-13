@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   ClipboardCheck,
+  Flame,
   Keyboard,
   Layers,
   Search,
@@ -39,6 +40,7 @@ const STATIC_PAPER_SHORTCUTS: Array<{ id: number; title: string }> = [
 ];
 
 type PaletteItem =
+  | { kind: 'cheatsheet'; id: string; title: string; meta: string }
   | { kind: 'reader'; id: string; title: string; meta: string }
   | { kind: 'card'; id: string; title: string; meta: string }
   | { kind: 'problem'; id: string; title: string; meta: string }
@@ -53,6 +55,7 @@ export function CommandPaletteModal({
   onSelectCard,
   onSelectProblem,
   onSelectPaper,
+  onJumpToCheatsheet,
   onSearchReader,
 }: {
   open: boolean;
@@ -63,6 +66,7 @@ export function CommandPaletteModal({
   onSelectCard: (cardId: string) => void;
   onSelectProblem: (problemId: string) => void;
   onSelectPaper: (paperId: number) => void;
+  onJumpToCheatsheet?: () => void;
   onSearchReader: (query: string) => void;
 }) {
   const [query, setQuery] = useState('');
@@ -89,6 +93,17 @@ export function CommandPaletteModal({
   const items = useMemo<PaletteItem[]>(() => {
     const out: PaletteItem[] = [];
     const q = query.trim();
+    if (
+      onJumpToCheatsheet &&
+      (!q || /必背|公式|常数|单位|换算|二级结论|结论|模板|套路|简答|避坑|速记/.test(q))
+    ) {
+      out.push({
+        kind: 'cheatsheet',
+        id: 'cheatsheet',
+        title: '打开「考前必背 · 高回报速记宝典」（支持遮盖自测）',
+        meta: '公式总表 · 常数单位换算 · 二级结论 · 大题模板 · 简答话术 · 审题套路',
+      });
+    }
     if (q) {
       out.push({
         kind: 'reader',
@@ -97,7 +112,7 @@ export function CommandPaletteModal({
         meta:
           expanded.expandedAliases.length > 0
             ? `已自动扩展：${expanded.expandedAliases.slice(0, 4).join(' / ')}`
-            : '跨 4,531 段教材 Word、461 页 PPT 与 211 页真题/笔记',
+            : '跨 3,110 段教材 Word、715 页教学/雨课堂 PPT 与真题笔记 PDF',
       });
     }
 
@@ -148,7 +163,8 @@ export function CommandPaletteModal({
   }, [query, exactOnly]);
 
   const runItem = (item: PaletteItem) => {
-    if (item.kind === 'reader') onSearchReader(item.id);
+    if (item.kind === 'cheatsheet') onJumpToCheatsheet?.();
+    else if (item.kind === 'reader') onSearchReader(item.id);
     else if (item.kind === 'card') onSelectCard(item.id);
     else if (item.kind === 'problem') onSelectProblem(item.id);
     else onSelectPaper(item.id);
@@ -195,7 +211,7 @@ export function CommandPaletteModal({
             ref={inputRef}
             type="search"
             className="palette-modal__input"
-            placeholder="搜考点、真题、套卷或缩写（如 快排、BST、MST、hfm、dijksta）…"
+            placeholder="搜考前必背、公式、真题、套卷或缩写（如 高斯定理、安培环路、光电效应、gsdl、gdyx）…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -248,7 +264,9 @@ export function CommandPaletteModal({
                   onClick={() => runItem(item)}
                 >
                   <span className="palette-item__icon" aria-hidden="true">
-                    {item.kind === 'reader' ? (
+                    {item.kind === 'cheatsheet' ? (
+                      <Flame size={15} />
+                    ) : item.kind === 'reader' ? (
                       <Search size={15} />
                     ) : item.kind === 'card' ? (
                       <BookOpen size={15} />
@@ -270,7 +288,7 @@ export function CommandPaletteModal({
         </div>
 
         <footer className="palette-modal__foot">
-          <span>↑ ↓ 选择 · Enter 跳转 · 支持简称（快排 / BST / MST）与拼音首字母（hfm / gjlj）</span>
+          <span>↑ ↓ 选择 · Enter 跳转 · 支持简称（高斯 / 毕萨 / 安培 / 光电）与拼音首字母（gsdl / aphl / gdyx）</span>
         </footer>
       </div>
     </div>

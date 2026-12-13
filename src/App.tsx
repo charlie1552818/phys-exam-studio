@@ -4,6 +4,7 @@ import {
   ClipboardCheck,
   Download,
   FileText,
+  Flame,
   Keyboard,
   Layers,
   Moon,
@@ -52,6 +53,9 @@ import { isWeChatBrowser } from './utils/wechat';
 const KnowledgeFramework = lazy(() =>
   import('./components/KnowledgeFramework').then((m) => ({ default: m.KnowledgeFramework })),
 );
+const ExamCramHub = lazy(() =>
+  import('./components/ExamCramHub').then((m) => ({ default: m.ExamCramHub })),
+);
 const KnowledgeStudio = lazy(() =>
   import('./components/KnowledgeStudio').then((m) => ({ default: m.KnowledgeStudio })),
 );
@@ -78,7 +82,7 @@ const STORAGE_KEY = 'phys-exam-studio-annotations-v1';
 const MOCK_STORAGE_KEY = 'phys-exam-studio-quiz-v1';
 const THEME_STORAGE_KEY = 'phys-exam-studio-theme-v1';
 
-type WorkspaceView = 'framework' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
+type WorkspaceView = 'framework' | 'cheatsheet' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
 type ThemeMode = 'light' | 'dark';
 
 function detectInitialTheme(): ThemeMode {
@@ -107,6 +111,13 @@ const NAV_ITEMS: Array<{
     shortLabel: '导图',
     title: '8 张矢量思维导图、7 章蓝图与 55 份雨课堂/课件/真题原始资料中心',
     icon: Network,
+  },
+  {
+    id: 'cheatsheet',
+    label: '考前必背',
+    shortLabel: '必背',
+    title: '考前高回报速记宝典：核心公式、常数单位换算、选填秒杀二级结论、大题模板与简答话术（支持遮盖自测）',
+    icon: Flame,
   },
   {
     id: 'knowledge',
@@ -143,6 +154,7 @@ function readUrlParams() {
   const rawView = params.get('view');
   const view: WorkspaceView =
     rawView === 'framework' ||
+    rawView === 'cheatsheet' ||
     rawView === 'knowledge' ||
     rawView === 'problems' ||
     rawView === 'mockbank' ||
@@ -1255,6 +1267,21 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const handleJumpToComposeExam = useCallback(() => {
+    setMockSeedChapter(undefined);
+    setMockSeedPaperId(undefined);
+    setMockSeedQuestionIdx(undefined);
+    setMockSeedTab('compose');
+    setMockJumpNonce((n) => n + 1);
+    setActiveView('mockbank');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const handleJumpToCheatsheet = useCallback(() => {
+    setActiveView('cheatsheet');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
   const solvedCount = useMemo(
     () => Object.values(userState.solvedProblems).filter(Boolean).length,
     [userState.solvedProblems],
@@ -1630,6 +1657,15 @@ export default function App() {
               />
             )}
 
+            {activeView === 'cheatsheet' && (
+              <ExamCramHub
+                chapters={STUDY_INDEX.chapters}
+                onJumpToChapterCards={handleJumpToChapterCards}
+                onJumpToChapterQuiz={handleJumpToChapterQuiz}
+                onJumpToComposeExam={handleJumpToComposeExam}
+              />
+            )}
+
             {activeView === 'knowledge' &&
               (fullStudyData ? (
                 <KnowledgeStudio
@@ -1803,6 +1839,7 @@ export default function App() {
             onSelectCard={handleJumpToCard}
             onSelectProblem={handleJumpToProblem}
             onSelectPaper={(pid) => handleJumpToPaper(pid)}
+            onJumpToCheatsheet={handleJumpToCheatsheet}
             onSearchReader={handleJumpToReaderQuery}
           />
         </Suspense>

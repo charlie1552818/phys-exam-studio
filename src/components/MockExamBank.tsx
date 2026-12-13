@@ -542,8 +542,8 @@ export function MockExamBank({
   // React to deep jumps from KnowledgeFramework / Topbar SRS badge / Resume
   useEffect(() => {
     if (!initialJumpNonce) return;
-    if (initialTab === 'srs') {
-      setBankTab('srs');
+    if (initialTab === 'srs' || initialTab === 'compose' || initialTab === 'topic') {
+      setBankTab(initialTab);
       setCurIndex(0);
       setLastSubmission(null);
       return;

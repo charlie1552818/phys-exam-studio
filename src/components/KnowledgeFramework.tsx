@@ -11,6 +11,7 @@ import {
   ExternalLink,
   FileArchive,
   FileText,
+  Flame,
   Image as ImageIcon,
   Layers,
   Lock,
@@ -205,7 +206,7 @@ interface KnowledgeFrameworkProps {
   onRetryManifest: () => void;
   onClearResume: () => void;
   onExportNotesMd: () => void;
-  onSwitchView: (view: 'framework' | 'knowledge' | 'problems' | 'mockbank' | 'reader') => void;
+  onSwitchView: (view: 'framework' | 'cheatsheet' | 'knowledge' | 'problems' | 'mockbank' | 'reader') => void;
   onJumpToCard: (cardId: string) => void;
   onJumpToProblem: (problemId: string) => void;
   onJumpToChapterCards: (chapterId: string) => void;
@@ -554,6 +555,38 @@ export function KnowledgeFramework({
           </div>
         </section>
       )}
+
+      {/* Featured High-ROI Exam Cram Banner */}
+      <section className="cram-home-banner no-print" aria-label="考前必背高回报速记宝典入口">
+        <div className="cram-home-banner__copy">
+          <div className="badge-row">
+            <span className="badge badge--ink">
+              <Flame size={12} aria-hidden="true" />
+              考前 48 小时最高 ROI
+            </span>
+            <span className="badge badge--warning num">8 大板块 · 134 条必背干货</span>
+            <span className="badge badge--success">支持遮盖默背自测 + A4 打印</span>
+          </div>
+          <h2 className="cram-home-banner__title">考前必背 · 公式、常数换算、二级结论与大题模板一站速记</h2>
+          <p className="cram-home-banner__sub">
+            <RichInline text="汇总第 11–17 章必背核心公式、物理常数/SI 单位/$hc \approx 1240\,\mathrm{eV\cdot nm}$ 速算、选填 3 秒二级结论、5 张定性对照大表、广工第 21–23 题采分模板、第 24–25 题简答满分话术与正负号避坑红黑榜。" />
+          </p>
+        </div>
+        <div className="cram-home-banner__action">
+          <a
+            href="?view=cheatsheet"
+            className="btn btn--primary"
+            onClick={(e) => {
+              e.preventDefault();
+              onSwitchView('cheatsheet');
+            }}
+          >
+            <Flame size={15} aria-hidden="true" />
+            <span>进入考前必背</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
 
       {/* 4 Balanced Module Entry Cards (h3 titles, no redundant self-link card) */}
       <section className="module-grid no-print" aria-label="四大工作区模块入口">
