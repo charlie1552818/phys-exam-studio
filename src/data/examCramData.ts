@@ -51,7 +51,7 @@ export const CRAM_SECTIONS: Array<{
     id: 'formulas',
     label: '核心公式总表',
     shortLabel: '核心公式',
-    desc: '第 11–17 章 32 组必背主方程与适用边界',
+    desc: '第 11–17 章 34 组必背主方程与适用边界（含对易关系、简并度、隧道与谐振子）',
     count: CRAM_FORMULAS.length,
   },
   {
@@ -72,7 +72,7 @@ export const CRAM_SECTIONS: Array<{
     id: 'qualitative',
     label: '定性对照大表',
     shortLabel: '定性对照',
-    desc: '电容断电/接电、静电/感生、六大场矢量、磁介质与能带 5 张核心表',
+    desc: '电容断电/接电、静电/感生、六大场矢量、磁介质、能带与量子算符 6 张核心表',
     count: CRAM_COMPARE_TABLES.length,
   },
   {
@@ -86,7 +86,7 @@ export const CRAM_SECTIONS: Array<{
     id: 'essays',
     label: '简答满分话术 (10分)',
     shortLabel: '简答默写',
-    desc: '广工第 24 / 25 题 8 道考场逐条默写得分句',
+    desc: '广工第 24 / 25 题与量子算符简并 9 道考场逐条默写得分句',
     count: CRAM_ESSAYS.length,
   },
   {
@@ -100,7 +100,7 @@ export const CRAM_SECTIONS: Array<{
     id: 'traps',
     label: '高频坑点红黑榜',
     shortLabel: '避坑指南',
-    desc: '专治“会做但正负号/系数/概念算反”的 12 大血泪坑',
+    desc: '专治“会做但正负号/系数/概念算反”的 15 大血泪坑',
     count: CRAM_TRAPS.length,
   },
 ];

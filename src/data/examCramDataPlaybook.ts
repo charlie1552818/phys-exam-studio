@@ -286,6 +286,31 @@ export const CRAM_ESSAYS: CramEssayItem[] = [
     mnemonic: '「不是仪器误差！是波粒二象性固有属性，否定经典轨道概念」。',
   },
   {
+    id: 'ess-ch16-commutator-degeneracy',
+    chapterId: 'ch16',
+    examSlot: '2026雨课堂重点 · 简答/概念必背',
+    question: '写出坐标与动量、角动量算符的基本对易关系及其物理意义，并说明什么是能级简并与简并度（给出氢原子第 $n$ 能级的简并度）。',
+    keyPoints: [
+      {
+        lead: '1. 对易子定义与基本对易关系',
+        body: '两个算符的对易子定义为 $[\\hat{A},\\hat{B}]=\\hat{A}\\hat{B}-\\hat{B}\\hat{A}$。坐标与动量满足 $[\\hat{x},\\hat{p}_x]=\\mathrm{i}\\hbar$（同方向不对易），$[\\hat{x},\\hat{p}_y]=0$、$[\\hat{p}_x,\\hat{p}_y]=0$（不同方向对易）；角动量满足 $[\\hat{L}_x,\\hat{L}_y]=\\mathrm{i}\\hbar\\hat{L}_z$（轮换成立），而 $[\\hat{L}^2,\\hat{L}_z]=0$。',
+      },
+      {
+        lead: '2. 对易关系的物理意义',
+        body: '若两个力学量算符对易（$[\\hat{A},\\hat{B}]=0$），则它们存在共同本征函数，对应力学量可**同时具有确定值**（如氢原子中 $E, L^2, L_z$）；若不对易（$\\neq 0$），则不能同时精确测定（如 $x$ 与 $p_x$，或 $L_x$ 与 $L_y$）。',
+      },
+      {
+        lead: '3. 能级简并与简并度',
+        body: '若对应于同一个能量本征值 $E_n$ 存在多个线性无关的不同量子态（不同波函数），这种现象称为**能级简并**；该能级所包含的不同量子态总数称为**简并度**。',
+      },
+      {
+        lead: '4. 氢原子第 $n$ 能级简并度推导',
+        body: '氢原子能量 $E_n$ 仅取决于主量子数 $n$，与 $l, m_l$ 无关。对给定 $n$，$l=0,1,\\dots,n-1$，每个 $l$ 有 $2l+1$ 个 $m_l$ 取值，故不计电子自旋时简并度为 $g_n=\\sum_{l=0}^{n-1}(2l+1)=n^2$；计入自旋（$m_s=\\pm\\frac{1}{2}$）后总简并度为 $2n^2$。',
+      },
+    ],
+    mnemonic: '「对易 $=0$ 有共同本征态可同测，不对易不可同测；多态同能叫简并，氢原子无自旋 $n^2$、含自旋 $2n^2$」。',
+  },
+  {
     id: 'ess-ch14-maxwell',
     chapterId: 'ch14',
     examSlot: '高频备选 5 分简答',
@@ -503,6 +528,30 @@ export const CRAM_TRIGGERS: CramTriggerItem[] = [
     watchOut: '最常设的坑是 $l = n$（错！）或 $|m_l| > l$（错！）或 $m_s = 0$（错！）',
   },
   {
+    id: 'trg-24',
+    chapterId: 'ch16',
+    cue: '看到「算符对易 $[\\hat{A},\\hat{B}]$」或「哪组力学量可同时确定」',
+    action: '同方向 $(x,p_x)$ 与角动量不同分量 $(L_x,L_y)$ 不对易；异向 $(x,p_y)$、$(L^2,L_z)$、$(H,L^2,L_z)$ 对易为 $0$',
+    formula: '$[\\hat{x},\\hat{p}_x]=\\mathrm{i}\\hbar$；$[\\hat{L}_x,\\hat{L}_y]=\\mathrm{i}\\hbar\\hat{L}_z$；$[\\hat{L}^2,\\hat{L}_z]=0$',
+    watchOut: '注意次序：$[\\hat{p}_x,\\hat{x}]=-\\mathrm{i}\\hbar$；动能算符是 $-\\dfrac{\\hbar^2}{2m}\\nabla^2$（带负号！）',
+  },
+  {
+    id: 'trg-25',
+    chapterId: 'ch16',
+    cue: '看到「氢原子主量子数 $n$ 的能级简并度 / 不同量子态个数」',
+    action: '先看题目是否计入电子自旋：不计自旋直接写 $n^2$，计入自旋写 $2n^2$',
+    formula: '无自旋 $g_n = \\sum_{l=0}^{n-1}(2l+1) = n^2$；含自旋 $2n^2$',
+    watchOut: '若题干只给角量子数 $l$（不计自旋），对应状态数为 $2l+1$（含自旋为 $2(2l+1)$）',
+  },
+  {
+    id: 'trg-26',
+    chapterId: 'ch16',
+    cue: '看到「一维谐振子能级 / 零点能」或「方势垒隧道透射系数 $T$」',
+    action: '谐振子套 $E_n=(n+\\frac{1}{2})\\hbar\\omega$（等距 $\\hbar\\omega$）；势垒套指数衰减式判断增减',
+    formula: '$\\Delta E_{\\text{谐振子}} = \\hbar\\omega$；$T\\sim \\mathrm{e}^{-\\frac{2a}{\\hbar}\\sqrt{2m(U_0-E)}}$',
+    watchOut: '谐振子基态是 $n=0$（$E_0=\\frac{1}{2}\\hbar\\omega$），别错代成 $n=1$！',
+  },
+  {
     id: 'trg-23',
     chapterId: 'ch17',
     cue: '看到「激光全息照相利用了什么特性」或「半导体 vs 绝缘体能带特点」',
@@ -608,5 +657,29 @@ export const CRAM_TRAPS: CramTrapItem[] = [
     wrongWay: '把 $L$ 壳层错记成 $n=1$，或以为 $l$ 可以等于 $n$，或忘记自旋 $m_s$ 的 $2$ 倍简并。',
     rightWay: '$K=1, L=2, M=3, N=4$；$l$ 从 $0$ 到 $n-1$（共 $n$ 个支壳层）；主壳层总电子数必有系数 $2$：**$2n^2$**！',
     why: '24A 选 9 与 24B 填 20 连续两年考察，牢记 $KLMN = 1234$，$spdf = 0123$！',
+  },
+  {
+    id: 'trp-13',
+    chapterId: 'ch16',
+    title: '氢原子简并度漏看「不计自旋」还是「计入自旋」',
+    wrongWay: '见到氢原子 $n=3$ 的不同量子态数目不审题直接写 $18$（或含自旋时少乘 $2$ 写成 $9$）。',
+    rightWay: '不计自旋仅由 $(n,l,m_l)$ 决定，简并度为 **$n^2$**（$n=3\\Rightarrow 9$）；计入自旋由 $(n,l,m_l,m_s)$ 决定，简并度为 **$2n^2$**（$n=3\\Rightarrow 18$）！',
+    why: '2026 雨课堂明确强调「不考虑自旋时简并度为 $n^2$」，审题务必先圈出「是否考虑自旋」。',
+  },
+  {
+    id: 'trp-14',
+    chapterId: 'ch16',
+    title: '算符对易子顺序反写 & 动能算符漏负号',
+    wrongWay: '把 $[\\hat{x},\\hat{p}_x]$ 与 $[\\hat{p}_x,\\hat{x}]$ 混淆成同号，或把动能算符写成 $+\\dfrac{\\hbar^2}{2m}\\nabla^2$。',
+    rightWay: '因为 $\\hat{p}_x = -\\mathrm{i}\\hbar\\dfrac{\\partial}{\\partial x}$，所以 $\\hat{T}=\\dfrac{\\hat{p}^2}{2m}=\\dfrac{(-\\mathrm{i}\\hbar\\nabla)^2}{2m}=-\\dfrac{\\hbar^2}{2m}\\nabla^2$（必带负号）；$[\\hat{x},\\hat{p}_x]=+\\mathrm{i}\\hbar$ 而 $[\\hat{p}_x,\\hat{x}]=-\\mathrm{i}\\hbar$！',
+    why: '对任意试探波函数 $\\psi$ 现场展开 $\\hat{x}(-\\mathrm{i}\\hbar\\psi\') - (-\\mathrm{i}\\hbar)(x\\psi)\' = +\\mathrm{i}\\hbar\\psi$，三秒即可验算正负号。',
+  },
+  {
+    id: 'trp-15',
+    chapterId: 'ch16',
+    title: '一维谐振子与一维无限深势阱基态量子数混淆',
+    wrongWay: '把一维谐振子基态写成 $n=1$（误算 $E_0=\\frac{3}{2}\\hbar\\omega$）或以为一维无限深势阱相邻能级也等间距。',
+    rightWay: '一维谐振子从 **$n=0$** 起步，$E_n=(n+\\frac{1}{2})\\hbar\\omega$，相邻能级等间距 $\\hbar\\omega$；一维无限深势阱从 **$n=1$** 起步，$E_n=n^2 E_1$，间距 $(2n+1)E_1$ 越往上越宽！',
+    why: '两类一维定态模型在 2026 雨课堂连续出题对比，务必区分起始量子数与能级间距规律。',
   },
 ];

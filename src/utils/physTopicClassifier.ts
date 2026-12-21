@@ -150,12 +150,12 @@ export const PHYS_MCQ_TOPICS: PhysMcqTopicMeta[] = [
   {
     id: 'ch16-17-wave-laser',
     chapterTag: '第16–17章',
-    label: '物质波、势阱量子数与激光能带',
+    label: '物质波、势阱算符简并度与激光能带',
     shortLabel: '量子/激光能带',
-    hint: '德布罗意物质波、海森堡不确定关系、波函数与一维势阱、四个量子数/泡利原理、激光与半导体能带',
+    hint: '德布罗意物质波、不确定关系、波函数与势阱、隧道与谐振子、算符对易关系、简并度与泡利原理、激光与半导体能带',
     preferredChapters: ['ch16', 'ch17'],
     patterns: [
-      /德布罗意|物质波|电子衍射|不确定关系|测不准|波函数|概率密度|归一化|薛定谔|势阱|量子数|壳层|支壳层|泡利|自旋|激光|受激辐射|自发辐射|粒子数反转|谐振腔|全息|相干|能带|价带|导带|禁带|满带|半导体|绝缘体|本征|N\s*型|P\s*型/i,
+      /德布罗意|物质波|电子衍射|不确定关系|不确定度|测不准|波函数|概率密度|几率密度|归一化|薛定谔|势阱|势垒|隧道效应|谐振子|零点能|算符|对易|厄米|简并|简并度|量子数|壳层|支壳层|泡利|自旋|激光|受激辐射|自发辐射|粒子数反转|谐振腔|全息|相干|能带|价带|导带|禁带|满带|半导体|绝缘体|本征|N\s*型|P\s*型/i,
     ],
   },
 ];
@@ -228,7 +228,7 @@ export function buildDeduplicatedPhysMcqPool(
     let r = 0;
     if (q.isRealExam) r += 100;
     if (q.paperId <= 3) r += 80;
-    else if (q.paperId >= 4 && q.paperId <= 13) r += 40; // Rain Classroom HW & quizzes
+    else if ((q.paperId >= 4 && q.paperId <= 13) || q.paperId >= 23) r += 40; // Rain Classroom HW & quizzes
     if (q.hasDiagram) r += 12;
     r += Math.min(20, Math.floor(q.answerMarkdown.length / 40));
     return r;

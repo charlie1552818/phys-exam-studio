@@ -307,3 +307,265 @@
   --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.38);
   --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.72), 0 6px 16px rgba(0, 0, 0, 0.48);
 }
+
+/* =====================================================================
+ * Theme 3 (data-theme="suncoast"): 阳光海岸白天（参考 ds-exam-studio / suncoastmath）
+ * ===================================================================== */
+:root[data-theme="suncoast"] {
+  color-scheme: light;
+
+  --font-display: "ZCOOL KuaiLe", "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  --font-highlight: "JiangxiZhuokai", "江西拙楷", "jiangxizhuokai", "STKaiti", "KaiTi", "Kaiti SC", serif;
+
+  /* Suncoast Palette Tokens */
+  --sc-ink: #1F2340;
+  --sc-ink-soft: #4A4766;
+  --sc-ink-muted: #6B6884;
+  --sc-ink-shade: #0B0C1C;
+  --sc-sand: #FFF6E6;
+  --sc-paper: #FFFDF8;
+  --sc-cream: #FFF8EC;
+  --sc-butter: #FFF1C7;
+  --sc-line: #EFE6D6;
+  --sc-shade: #E6DCCB;
+  --sc-btn-shade: #E9D9B8;
+  --sc-deep: #14829A;
+  --sc-deep-soft: #E3F5F9;
+  --sc-hl: #E0604A;
+
+  --sc-yellow: #FFD84D;
+  --sc-yellow-hover: #FFDF66;
+  --sc-yellow-pressed: #F0C424;
+  --sc-yellow-shade: #D9AE1E;
+
+  --sc-pastel-yellow: #FFE58F;
+  --sc-pastel-yellow-shade: #E5C258;
+  --sc-pastel-sky: #CDEBFF;
+  --sc-pastel-sky-shade: #A3D0EE;
+  --sc-pastel-mint: #C9F2DA;
+  --sc-pastel-mint-shade: #9AD8B6;
+  --sc-pastel-pink: #FFD3DE;
+  --sc-pastel-pink-shade: #F0A9BC;
+  --sc-pastel-lavender: #E3DBFF;
+  --sc-pastel-lavender-shade: #BFB1F2;
+  --sc-pastel-peach: #FFE1D2;
+  --sc-pastel-peach-shade: #F2B99C;
+
+  --color-canvas: var(--sc-sand);
+  --color-surface: #FFFFFF;
+  --color-surface-paper: var(--sc-paper);
+  --color-surface-2: var(--sc-cream);
+  --color-surface-3: var(--sc-butter);
+  --color-surface-translucent: rgba(255, 255, 255, 0.90);
+  --color-border: var(--sc-line);
+  --color-border-strong: var(--sc-shade);
+  --color-text: var(--sc-ink);
+  --color-text-2: var(--sc-ink-soft);
+  --color-text-3: var(--sc-ink-muted);
+
+  --color-accent: var(--sc-ink);
+  --color-accent-hover: #2E345E;
+  --color-accent-pressed: var(--sc-ink-shade);
+  --color-accent-soft: var(--sc-butter);
+  --color-on-accent: #FFFFFF;
+  --color-accent-contrast: #FFFFFF;
+  --color-accent-ink: #FFFFFF;
+
+  --color-success: #1F7A50;
+  --color-success-soft: #ECFBF2;
+  --color-success-border: #9AD8B6;
+  --color-error: #C83753;
+  --color-error-soft: #FFF0F4;
+  --color-error-border: #F0A9BC;
+  --color-warning: #A35A0B;
+  --color-warning-soft: #FFF5DE;
+  --color-warning-border: #E5C258;
+  --color-info: #146E85;
+  --color-info-soft: #EBF7FF;
+  --color-info-border: #A3D0EE;
+
+  --color-textbook-bg: #FFFDF8;
+  --color-textbook-border: #EFE6D6;
+  --color-textbook-mark: rgba(255, 212, 82, 0.45);
+  --color-textbook-mark-top: rgba(255, 229, 143, 0.30);
+  --color-textbook-mark-border: #E0604A;
+  --color-textbook-mark-line: #E0604A;
+  --color-textbook-mark-strong: #C84B31;
+  --color-textbook-mark-ink: #1F2340;
+  --color-gold-accent: #D97706;
+  --color-gold-soft: #FFF5DE;
+  --color-gold-border: #E5C258;
+  --color-gold-ink: #7C4408;
+  --color-math-ink: #1F2340;
+  --color-math-bg: rgba(31, 35, 64, 0.05);
+  --color-math-inline-bg: rgba(31, 35, 64, 0.045);
+  --color-math-underline: rgba(31, 35, 64, 0.22);
+  --color-viewer-canvas: #F3ECDD;
+  --color-dot-grid: #DDD2BE;
+  --color-scrim: rgba(31, 35, 64, 0.45);
+  --color-focus: var(--sc-deep);
+
+  --color-ft-pdf-bg: #FFD3DE;
+  --color-ft-pdf-ink: #7F1D3A;
+  --color-ft-ppt-bg: #FFE1D2;
+  --color-ft-ppt-ink: #8A3912;
+  --color-ft-docx-bg: #CDEBFF;
+  --color-ft-docx-ink: #134A6E;
+  --color-ft-img-bg: #C9F2DA;
+  --color-ft-img-ink: #175C3B;
+
+  --radius-input: 14px;
+  --radius-chip: 9999px;
+  --radius-btn: 14px;
+  --radius-card: 22px;
+  --radius-modal: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 2px 0 var(--sc-shade);
+  --shadow-sm: 0 3px 0 var(--sc-shade);
+  --shadow-card: 0 6px 0 var(--sc-shade);
+  --shadow-md: 0 8px 0 rgba(31, 35, 64, 0.14);
+  --shadow-lg: 0 12px 0 rgba(31, 35, 64, 0.18);
+  --shadow-btn-yellow: 0 4px 0 var(--sc-yellow-shade);
+  --shadow-btn-ink: 0 4px 0 var(--sc-ink-shade);
+  --shadow-btn-neutral: 0 4px 0 var(--sc-btn-shade);
+  --shadow-nav: 0 6px 0 rgba(31, 35, 64, 0.13);
+
+  --container: 1240px;
+  --reading-max: 780px;
+  --banner-height: 76px;
+  --tracking-display: 0.01em;
+}
+
+/* =====================================================================
+ * Theme 4 (data-theme="suncoast-dark"): 海岸黑夜（12:30–13:45 午休自动启用）
+ * ===================================================================== */
+:root[data-theme="suncoast-dark"] {
+  color-scheme: dark;
+
+  --font-display: "ZCOOL KuaiLe", "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  --font-highlight: "JiangxiZhuokai", "江西拙楷", "jiangxizhuokai", "STKaiti", "KaiTi", "Kaiti SC", serif;
+
+  /* Suncoast Coastal Twilight Palette */
+  --sc-ink: #F2F0FC;
+  --sc-ink-soft: #C2C0DC;
+  --sc-ink-muted: #9896BA;
+  --sc-ink-shade: #080914;
+  --sc-sand: #141629;
+  --sc-paper: #232744;
+  --sc-cream: #272C4B;
+  --sc-butter: #36345C;
+  --sc-line: #343A63;
+  --sc-shade: #0B0D1B;
+  --sc-btn-shade: #0D0F20;
+  --sc-deep: #5CC8DF;
+  --sc-deep-soft: rgba(92, 200, 223, 0.16);
+  --sc-hl: #FF8E78;
+
+  --sc-yellow: #FFD84D;
+  --sc-yellow-hover: #FFE170;
+  --sc-yellow-pressed: #E8BC20;
+  --sc-yellow-shade: #B2890C;
+
+  --sc-pastel-yellow: #3B3522;
+  --sc-pastel-yellow-shade: #181409;
+  --sc-pastel-sky: #1E354A;
+  --sc-pastel-sky-shade: #0D1A26;
+  --sc-pastel-mint: #1D3A32;
+  --sc-pastel-mint-shade: #0C1B17;
+  --sc-pastel-pink: #422638;
+  --sc-pastel-pink-shade: #1D0E18;
+  --sc-pastel-lavender: #2E2952;
+  --sc-pastel-lavender-shade: #15122B;
+  --sc-pastel-peach: #422B24;
+  --sc-pastel-peach-shade: #1D120F;
+
+  --color-canvas: var(--sc-sand);
+  --color-surface: #1D2038;
+  --color-surface-paper: var(--sc-paper);
+  --color-surface-2: var(--sc-cream);
+  --color-surface-3: var(--sc-butter);
+  --color-surface-translucent: rgba(29, 32, 56, 0.92);
+  --color-border: var(--sc-line);
+  --color-border-strong: #4A5285;
+  --color-text: var(--sc-ink);
+  --color-text-2: var(--sc-ink-soft);
+  --color-text-3: var(--sc-ink-muted);
+
+  --color-accent: #FFD84D;
+  --color-accent-hover: #FFE170;
+  --color-accent-pressed: #E8BC20;
+  --color-accent-soft: rgba(255, 216, 77, 0.14);
+  --color-on-accent: #1F2340;
+  --color-accent-contrast: #1F2340;
+  --color-accent-ink: #1F2340;
+
+  --color-success: #7CE0AE;
+  --color-success-soft: rgba(124, 224, 174, 0.14);
+  --color-success-border: rgba(124, 224, 174, 0.36);
+  --color-error: #FF8DA8;
+  --color-error-soft: rgba(255, 141, 168, 0.14);
+  --color-error-border: rgba(255, 141, 168, 0.36);
+  --color-warning: #FFD073;
+  --color-warning-soft: rgba(255, 208, 115, 0.14);
+  --color-warning-border: rgba(255, 208, 115, 0.36);
+  --color-info: #7CD5EC;
+  --color-info-soft: rgba(124, 213, 236, 0.14);
+  --color-info-border: rgba(124, 213, 236, 0.34);
+
+  --color-textbook-bg: #232744;
+  --color-textbook-border: #3B4270;
+  --color-textbook-mark: rgba(255, 216, 77, 0.30);
+  --color-textbook-mark-top: rgba(255, 216, 77, 0.18);
+  --color-textbook-mark-border: #FFD84D;
+  --color-textbook-mark-line: #FFD84D;
+  --color-textbook-mark-strong: #FFD84D;
+  --color-textbook-mark-ink: #FFF8E6;
+  --color-gold-accent: #FFD84D;
+  --color-gold-soft: rgba(255, 216, 77, 0.14);
+  --color-gold-border: rgba(255, 216, 77, 0.42);
+  --color-gold-ink: #FFE891;
+  --color-math-ink: #F8F6FF;
+  --color-math-bg: rgba(242, 240, 252, 0.085);
+  --color-math-inline-bg: rgba(242, 240, 252, 0.08);
+  --color-math-underline: rgba(242, 240, 252, 0.30);
+  --color-viewer-canvas: #171A30;
+  --color-dot-grid: #CFC6B4;
+  --color-scrim: rgba(7, 8, 18, 0.72);
+  --color-focus: var(--sc-deep);
+
+  --color-ft-pdf-bg: rgba(255, 141, 168, 0.18);
+  --color-ft-pdf-ink: #FFB3C6;
+  --color-ft-ppt-bg: rgba(255, 176, 133, 0.18);
+  --color-ft-ppt-ink: #FFC7A8;
+  --color-ft-docx-bg: rgba(124, 213, 236, 0.18);
+  --color-ft-docx-ink: #A3E4F5;
+  --color-ft-img-bg: rgba(124, 224, 174, 0.18);
+  --color-ft-img-ink: #A3ECC6;
+
+  --radius-input: 14px;
+  --radius-chip: 9999px;
+  --radius-btn: 14px;
+  --radius-card: 22px;
+  --radius-modal: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 2px 0 #0B0D1B;
+  --shadow-sm: 0 3px 0 #0B0D1B;
+  --shadow-card: 0 6px 0 #0B0D1B;
+  --shadow-md: 0 8px 0 rgba(5, 6, 14, 0.72);
+  --shadow-lg: 0 12px 0 rgba(5, 6, 14, 0.82);
+  --shadow-btn-yellow: 0 4px 0 #A67E08;
+  --shadow-btn-ink: 0 4px 0 #05060F;
+  --shadow-btn-neutral: 0 4px 0 #0B0D1B;
+  --shadow-nav: 0 6px 0 rgba(5, 6, 14, 0.62);
+
+  --container: 1240px;
+  --reading-max: 780px;
+  --banner-height: 76px;
+  --tracking-display: 0.01em;
+}

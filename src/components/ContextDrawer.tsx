@@ -69,6 +69,9 @@ export const PPT_PDF_MAP: Record<string, { pdfUrl: string; totalSlides: number; 
   'liangzi5.pdf': { pdfUrl: 'materials/ppt-pdf/liangzi5.pdf', totalSlides: 22, displayName: '第16章 量子物理(5)：氢原子量子数与电子自旋' },
   'RC_08_Ch16_Quantum1_2026_20261129.pdf': { pdfUrl: 'materials/ppt-pdf/RC_08_Ch16_Quantum1_2026_20261129.pdf', totalSlides: 16, displayName: '雨课堂补录 · 量子1(2026新版) (2026-11-29)' },
   'RC_09_Ch16_Quantum2_2026_20261129.pdf': { pdfUrl: 'materials/ppt-pdf/RC_09_Ch16_Quantum2_2026_20261129.pdf', totalSlides: 19, displayName: '雨课堂补录 · 量子2(2026新版) (2026-11-29)' },
+  'RC_10_Ch16_Quantum2_WaveFunc_20261206.pdf': { pdfUrl: 'materials/ppt-pdf/RC_10_Ch16_Quantum2_WaveFunc_20261206.pdf', totalSlides: 35, displayName: '雨课堂补录 · 量子2(不确定关系与波函数) (2026-12-06)' },
+  'RC_11_Ch16_Quantum2_Schrodinger_Well_Harmonic_20261213.pdf': { pdfUrl: 'materials/ppt-pdf/RC_11_Ch16_Quantum2_Schrodinger_Well_Harmonic_20261213.pdf', totalSlides: 32, displayName: '雨课堂补录 · 量子2(势阱、隧道效应与谐振子) (2026-12-13)' },
+  'RC_12_Ch16_Quantum2_Operators_Degeneracy_20261220.pdf': { pdfUrl: 'materials/ppt-pdf/RC_12_Ch16_Quantum2_Operators_Degeneracy_20261220.pdf', totalSlides: 31, displayName: '雨课堂补录 · 量子2(算符对易与简并度) (2026-12-20)' },
   'jiguang.pdf': { pdfUrl: 'materials/ppt-pdf/jiguang.pdf', totalSlides: 19, displayName: '第17章 激光原理与特性' },
   'gutidenengdaijiegou.pdf': { pdfUrl: 'materials/ppt-pdf/gutidenengdaijiegou.pdf', totalSlides: 31, displayName: '第17章 固体的能带结构与半导体' },
 };

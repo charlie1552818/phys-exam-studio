@@ -267,9 +267,10 @@ export function PaperCombobox({
   const grouped = useMemo(() => {
     const q = query.trim().toLowerCase();
     const groups: Array<{ label: string; items: MockPaper[] }> = [
-      { label: '历年真题试卷', items: [] },
-      { label: '分章专项强化', items: [] },
-      { label: '雨课堂实验专题', items: [] },
+      { label: '历年真题与模考', items: [] },
+      { label: '雨课堂 2026秋作业与随堂', items: [] },
+      { label: '课件经典例题', items: [] },
+      { label: '教材课后习题全量', items: [] },
     ];
     for (const p of papers) {
       if (
@@ -280,12 +281,14 @@ export function PaperCombobox({
       ) {
         continue;
       }
-      if (p.id === 1 || p.id === 2 || p.title.includes('真题')) {
+      if (p.id <= 3 || p.title.includes('真题')) {
         groups[0].items.push(p);
-      } else if (p.title.includes('实验')) {
+      } else if (p.title.includes('雨课堂')) {
+        groups[1].items.push(p);
+      } else if (p.title.includes('例题')) {
         groups[2].items.push(p);
       } else {
-        groups[1].items.push(p);
+        groups[3].items.push(p);
       }
     }
     return groups.filter((g) => g.items.length > 0);

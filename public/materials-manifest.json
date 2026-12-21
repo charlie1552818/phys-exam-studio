@@ -1,8 +1,8 @@
 {
-  "totalFiles": 55,
-  "totalSizeMB": 99.48,
-  "pptSlidesIndexed": 715,
-  "textbookParagraphsIndexed": 3110,
+  "totalFiles": 58,
+  "totalSizeMB": 111.62,
+  "pptSlidesIndexed": 813,
+  "textbookParagraphsIndexed": 3107,
   "syllabusLinesIndexed": 112,
   "notesPagesIndexed": 113,
   "deckCounts": {
@@ -38,7 +38,10 @@
     "RC_06_Ch14_6_EM_Waves_20261102.pdf": 16,
     "RC_07_Ch13_14_Magnetic_Induction_Summary_20261102.pdf": 33,
     "RC_08_Ch16_Quantum1_2026_20261129.pdf": 16,
-    "RC_09_Ch16_Quantum2_2026_20261129.pdf": 19
+    "RC_09_Ch16_Quantum2_2026_20261129.pdf": 19,
+    "RC_10_Ch16_Quantum2_WaveFunc_20261206.pdf": 35,
+    "RC_11_Ch16_Quantum2_Schrodinger_Well_Harmonic_20261213.pdf": 32,
+    "RC_12_Ch16_Quantum2_Operators_Degeneracy_20261220.pdf": 31
   },
   "files": [
     {
@@ -855,6 +858,51 @@
       "chapterId": "ch13",
       "indexed": true,
       "note": "稳恒电流界面切向电场连续与微观欧姆定律辨析"
+    },
+    {
+      "id": "rcppt-rc_10_ch16_quantum2_wavefunc_20261206",
+      "category": "雨课堂2026秋补充课件",
+      "title": "【雨课堂补录】量子2 (2026-12-06 · 不确定关系与波函数)（35 页）",
+      "fileName": "RC_10_Ch16_Quantum2_WaveFunc_20261206.pdf",
+      "urlPath": "materials/ppt-pdf/RC_10_Ch16_Quantum2_WaveFunc_20261206.pdf",
+      "ext": "pdf",
+      "sizeBytes": 4569206,
+      "sizeLabel": "4.36 MB",
+      "chapterId": "ch16",
+      "indexed": true,
+      "note": "从 2026 秋雨课堂 12-06 课堂无损合成的高清 PDF，涵盖 §16.6 不确定关系、§16.7 波函数与态叠加原理、§16.8 薛定谔方程，已做全页中文 OCR 检索",
+      "previewPdfUrl": "materials/ppt-pdf/RC_10_Ch16_Quantum2_WaveFunc_20261206.pdf",
+      "pages": 35
+    },
+    {
+      "id": "rcppt-rc_11_ch16_quantum2_schrodinger_well_harmonic_20261213",
+      "category": "雨课堂2026秋补充课件",
+      "title": "【雨课堂补录】量子2 (2026-12-13 · 一维势阱、隧道效应与谐振子)（32 页）",
+      "fileName": "RC_11_Ch16_Quantum2_Schrodinger_Well_Harmonic_20261213.pdf",
+      "urlPath": "materials/ppt-pdf/RC_11_Ch16_Quantum2_Schrodinger_Well_Harmonic_20261213.pdf",
+      "ext": "pdf",
+      "sizeBytes": 3882762,
+      "sizeLabel": "3.70 MB",
+      "chapterId": "ch16",
+      "indexed": true,
+      "note": "从 2026 秋雨课堂 12-13 课堂无损合成的高清 PDF，涵盖一维无限深势阱、方势垒隧道效应、STM、一维线性谐振子与力学量算符引入，已做全页中文 OCR 检索",
+      "previewPdfUrl": "materials/ppt-pdf/RC_11_Ch16_Quantum2_Schrodinger_Well_Harmonic_20261213.pdf",
+      "pages": 32
+    },
+    {
+      "id": "rcppt-rc_12_ch16_quantum2_operators_degeneracy_20261220",
+      "category": "雨课堂2026秋补充课件",
+      "title": "【雨课堂补录】量子2 (2026-12-20 · 对易关系、能级简并度与壳层)（31 页）",
+      "fileName": "RC_12_Ch16_Quantum2_Operators_Degeneracy_20261220.pdf",
+      "urlPath": "materials/ppt-pdf/RC_12_Ch16_Quantum2_Operators_Degeneracy_20261220.pdf",
+      "ext": "pdf",
+      "sizeBytes": 4276658,
+      "sizeLabel": "4.08 MB",
+      "chapterId": "ch16",
+      "indexed": true,
+      "note": "从 2026 秋雨课堂 12-20 课堂无损合成的高清 PDF，涵盖 §16.9 力学量算符与对易关系、§16.10 氢原子量子数与能级简并度、§16.11 电子自旋与 §16.12 泡利原理，已做全页中文 OCR 检索",
+      "previewPdfUrl": "materials/ppt-pdf/RC_12_Ch16_Quantum2_Operators_Degeneracy_20261220.pdf",
+      "pages": 31
     }
   ]
 }

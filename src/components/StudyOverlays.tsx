@@ -36,7 +36,9 @@ const STATIC_PAPER_SHORTCUTS: Array<{ id: number; title: string }> = [
   { id: 19, title: '教材课后习题全量 · 第 14 章 电磁感应与电磁场（37 题）' },
   { id: 20, title: '教材课后习题全量 · 第 15 章 狭义相对论基础（23 题）' },
   { id: 21, title: '教材课后习题全量 · 第 16 章 量子物理基础（50 题）' },
-  { id: 22, title: '教材课后习题全量 · 第 17 章 激光与固体物理（12 题）' },
+  { id: 22, title: '教材课后习题全量 · 第 17 章 激光与固体物理（13 题）' },
+  { id: 23, title: '雨课堂 2026秋作业 · 第 16 章 波函数与一维定态（16.7–8，5 题）' },
+  { id: 24, title: '雨课堂 2026秋随堂测验 · 第 16 章 量子2（波函数/势阱/算符/简并度，15 题）' },
 ];
 
 type PaletteItem =
@@ -112,7 +114,7 @@ export function CommandPaletteModal({
         meta:
           expanded.expandedAliases.length > 0
             ? `已自动扩展：${expanded.expandedAliases.slice(0, 4).join(' / ')}`
-            : '跨 3,110 段教材 Word、715 页教学/雨课堂 PPT 与真题笔记 PDF',
+            : '跨 3,107 段教材 Word、813 页教学/雨课堂 PPT 与真题笔记 PDF',
       });
     }
 

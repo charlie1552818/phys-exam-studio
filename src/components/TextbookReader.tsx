@@ -514,7 +514,7 @@ export function TextbookReader({
               aria-pressed={pptDocFilter === 'all'}
               onClick={() => setPptDocFilter('all')}
             >
-              全部 33 套课件（715 页）
+              全部 36 套课件（813 页）
             </button>
             {pptDocs.map((d) => (
               <button

@@ -176,7 +176,7 @@ const SPECS = [
   {
     file: 'overview-mindmap.svg',
     title: '《大学物理 A(2)》第 11–17 章全书知识框架全景导图',
-    subtitle: '依据：广工 2026 秋《大学物理 A(2)》教学课件（24 份）+ 雨课堂补录课件（9 份）+ 2024–2025 A2 真题与作业全库',
+    subtitle: '依据：广工 2026 秋《大学物理 A(2)》教学课件（24 份）+ 雨课堂补录课件（12 份）+ 2024–2025 A2 真题与作业全库',
     centerLine1: '大学物理 A(2)',
     centerLine2: '全书总纲',
     centerSub: '静电 · 稳磁 · 感应 · 近代',
@@ -217,7 +217,7 @@ const SPECS = [
         color: '#A83324',
         leaves: [
           { kind: 'formula', badge: '24A/B简答', text: '第 15 章 狭义相对论：两条基本假设、同时相对性、时间延缓与长度收缩、洛伦兹变换与质能关系' },
-          { kind: 'formula', badge: '24A/B必考', text: '第 16 章 量子物理：黑体/光电效应/康普顿散射、玻尔氢原子能级、德布罗意波、不确定关系与势阱波函数' },
+          { kind: 'formula', badge: '24A/B必考', text: '第 16 章 量子物理：黑体/光电/康普顿、玻尔能级、德布罗意波、不确定关系、势阱/隧道/谐振子、算符对易与氢原子简并度' },
           { kind: 'def', badge: '送分选填', text: '第 17 章 激光与固体能带：受激辐射与粒子数反转、激光四特性、导体/绝缘体/半导体禁带宽度 $\\Delta E_g$ 对比' },
         ],
       },
@@ -426,10 +426,10 @@ const SPECS = [
   {
     file: 'ch16-mindmap.svg',
     title: '第 16 章 量子物理基础 · 知识结构导图',
-    subtitle: '对应课件：liangzi1–5 + RC_08/09 量子 1/2 (2026) · 2024 A/B 卷选填与简答重头戏',
+    subtitle: '对应课件：liangzi1–5 + RC_08–12 量子 1–2 (2026) · 含算符对易关系、隧道效应、谐振子与能级简并度',
     centerLine1: '第 16 章',
     centerLine2: '量子物理基础',
-    centerSub: '光子 · 玻尔 · 物质波 · 势阱',
+    centerSub: '光子 · 势阱 · 对易 · 简并',
     branches: [
       {
         title: '16.1–16.3 黑体、光电与康普顿',
@@ -452,13 +452,23 @@ const SPECS = [
         ],
       },
       {
-        title: '16.7–16.12 波函数、势阱与原子壳层',
-        sub: '概率解释与四个量子数',
+        title: '16.7–16.8 波函数、势阱、隧道与谐振子',
+        sub: '定态薛定谔方程三大典型解',
         color: '#8B5A12',
         leaves: [
-          { kind: 'formula', badge: '24B填19', text: '波函数统计解释：$|\\psi(\\vec{r},t)|^2$ 为概率密度；标准条件（单值、有限、连续）与归一化条件 $\\int|\\psi|^2\\mathrm{d}V=1$' },
-          { kind: 'formula', badge: 'PPT 例1', text: '一维无限深势阱（宽 $a$）：$\\psi_n(x)=\\sqrt{\\frac{2}{a}}\\sin\\frac{n\\pi x}{a}$，$E_n=\\frac{n^2h^2}{8ma^2}$；基态 $[\\frac{a}{4},\\frac{3a}{4}]$ 概率 $P=\\frac{1}{2}+\\frac{1}{\\pi}\\approx 81.8\\%$' },
-          { kind: 'formula', badge: '24A选9/B20', text: '四个量子数 $(n, l, m_l, m_s)$：$l=0,\\dots,n-1$，$m_l=-l,\\dots,+l$，$m_s=\\pm\\frac{1}{2}$；泡利原理 → 主壳层 $n$ 含 $n$ 个支壳层、最多 $2n^2$ 电子' },
+          { kind: 'formula', badge: '24B填19', text: '波函数统计解释 $|\\Psi|^2$ 为概率密度；三标准条件（单值、有限、连续）与归一化 $\\int|\\Psi|^2\\mathrm{d}V=1$；定态因子 $\\mathrm{e}^{-\\mathrm{i}Et/\\hbar}$' },
+          { kind: 'formula', badge: '雨课堂重点', text: '一维无限深势阱 $\\psi_n=\\sqrt{\\frac{2}{a}}\\sin\\frac{n\\pi x}{a}$，$E_n=\\frac{n^2h^2}{8ma^2}$（$\\psi(0)=0\\Rightarrow D=0$）；基态 $[\\frac{a}{4},\\frac{3a}{4}]$ 概率 $81.8\\%$' },
+          { kind: 'ppt', badge: '2026新授', text: '一维方势垒隧道透射 $T\\sim\\mathrm{e}^{-\\frac{2a}{\\hbar}\\sqrt{2m(U_0-E)}}$（STM）；一维谐振子 $E_n=(n+\\frac{1}{2})\\hbar\\omega$（$n=0,1,\\dots$，等距 $\\hbar\\omega$）' },
+        ],
+      },
+      {
+        title: '16.9–16.12 算符对易、简并度与壳层',
+        sub: '力学量算符 · 简并度 $n^2/2n^2$ · 泡利',
+        color: '#A83324',
+        leaves: [
+          { kind: 'formula', badge: '2026必考', text: '力学量算符 $\\hat{p}=-\\mathrm{i}\\hbar\\nabla$、$\\hat{T}=-\\frac{\\hbar^2}{2m}\\nabla^2$、$\\hat{L}_x=-\\mathrm{i}\\hbar(y\\partial_z-z\\partial_y)$；基本对易 $[\\hat{x},\\hat{p}_x]=\\mathrm{i}\\hbar$、$[\\hat{x},\\hat{p}_y]=0$' },
+          { kind: 'formula', badge: '2026必考', text: '角动量对易 $[\\hat{L}_x,\\hat{L}_y]=\\mathrm{i}\\hbar\\hat{L}_z$、$[\\hat{L}^2,\\hat{L}_z]=0$；对易 $=0 \\iff$ 有共同本征态可同时精确测定；$L=\\sqrt{l(l+1)}\\hbar$，$L_z=m_l\\hbar$' },
+          { kind: 'formula', badge: '24A选9/S99', text: '能级简并度：氢原子无自旋 $g_n=\\sum_{l=0}^{n-1}(2l+1)=n^2$，含自旋 $2n^2$；四个量子数 $(n,l,m_l,m_s)$ 与泡利原理（$KLMN$ 最多 $2n^2$ 电子）' },
         ],
       },
     ],

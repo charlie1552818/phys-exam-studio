@@ -209,61 +209,64 @@ export function buildPhysQuestionFolioItems(
     });
   };
 
-  // 1. Direct question anchors
+  // 1. Direct question anchors (exact topic-linked curated textbook/PPT anchors)
   for (const anc of q.anchors ?? []) {
     pushCorpusId(anc.corpusId);
   }
 
-  // 2. Chapter-matched curated KnowledgeCard anchors (1-to-1 synced with KnowledgeStudio)
-  const hay = [
-    q.stemMarkdown,
-    q.options.map((o) => o.text).join(' '),
-    q.answerMarkdown.slice(0, 420),
-    q.searchKeyword ?? '',
-    q.sourceLabel ?? '',
-  ].join(' ');
-  const qTokens = extractMatchTokens(hay);
+  // 2. High-confidence chapter KnowledgeCard fallback (only when direct anchors < 2, strict score threshold)
+  if (items.length < 2) {
+    const hay = [
+      q.stemMarkdown,
+      q.options.map((o) => o.text).join(' '),
+      q.answerMarkdown.slice(0, 420),
+      q.searchKeyword ?? '',
+      q.sourceLabel ?? '',
+    ].join(' ');
+    const qTokens = extractMatchTokens(hay);
 
-  const chapterCards = cards.filter((c) => c.chapterId === q.chapterId);
-  const scoredCurated: Array<{ cur: CuratedPhysAnchor; score: number }> = [];
+    const chapterCards = cards.filter((c) => c.chapterId === q.chapterId);
+    const scoredCurated: Array<{ cur: CuratedPhysAnchor; score: number }> = [];
 
-  for (const card of chapterCards) {
-    const cardHay = `${card.title} ${card.syllabusTag} ${card.pptPriority.points.join(' ')} ${card.pptPriority.diffNote}`;
-    let cardScore = 0;
-    if (q.relatedProblemId && card.linkedProblems.includes(q.relatedProblemId)) {
-      cardScore += 6;
-    }
-    for (const tok of qTokens) {
-      if (cardHay.includes(tok)) cardScore += tok.length >= 3 ? 4 : 2;
-    }
-
-    card.anchors.forEach((anc) => {
-      const cur = curatedMap[anc.corpusId];
-      if (!cur) return;
-      let sc = cardScore;
-      const ancHay = `${anc.highlight} ${anc.marginNote} ${anc.fullText}`;
-      if (anc.highlight && hay.includes(anc.highlight)) sc += 10;
+    for (const card of chapterCards) {
+      const cardHay = `${card.title} ${card.syllabusTag} ${card.pptPriority.points.join(' ')} ${card.pptPriority.diffNote}`;
+      let cardScore = 0;
       for (const tok of qTokens) {
-        if (ancHay.includes(tok)) sc += tok.length >= 3 ? 4 : 2;
+        if (cardHay.includes(tok)) cardScore += tok.length >= 3 ? 4 : 2;
       }
-      // Bonus if question PPT anchor shares same PDF deck
-      if (q.pptAnchors?.some((pa) => pa.docFile === anc.docFile)) {
-        sc += 5;
-      }
-      scoredCurated.push({ cur, score: sc });
-    });
+
+      card.anchors.forEach((anc) => {
+        const cur = curatedMap[anc.corpusId];
+        if (!cur) return;
+        let sc = cardScore;
+        const ancHay = `${anc.highlight} ${anc.marginNote} ${anc.fullText}`;
+        if (anc.highlight && hay.includes(anc.highlight)) sc += 10;
+        for (const tok of qTokens) {
+          if (ancHay.includes(tok)) sc += tok.length >= 3 ? 4 : 2;
+        }
+        if (q.pptAnchors?.some((pa) => pa.docFile === anc.docFile)) {
+          sc += 4;
+        }
+        scoredCurated.push({ cur, score: sc });
+      });
+    }
+
+    scoredCurated.sort((a, b) => b.score - a.score);
+    const needed = 2 - items.length;
+    let added = 0;
+    for (const entry of scoredCurated) {
+      if (added >= needed) break;
+      if (entry.score < 6) break;
+      if (seen.has(entry.cur.corpusId)) continue;
+      seen.add(entry.cur.corpusId);
+      const tip = entry.cur.diffNote ? `避坑提醒：${entry.cur.diffNote}` : undefined;
+      items.push(fromCurated(entry.cur, tip, entry.cur.syllabusTag));
+      added += 1;
+    }
   }
 
-  scoredCurated.sort((a, b) => b.score - a.score);
-  for (const entry of scoredCurated.slice(0, 2)) {
-    if (seen.has(entry.cur.corpusId)) continue;
-    seen.add(entry.cur.corpusId);
-    const tip = entry.cur.diffNote ? `避坑提醒：${entry.cur.diffNote}` : undefined;
-    items.push(fromCurated(entry.cur, tip, entry.cur.syllabusTag));
-  }
-
-  // 3. Linked Problem citations / annotationBundle (add up to 1 distinct mother-problem citation)
-  if (relatedProblem) {
+  // 3. Linked Problem citations / annotationBundle (add up to 1 distinct mother-problem citation if < 3)
+  if (relatedProblem && items.length < 3) {
     const bundleNoteByCid = new Map<string, { note: string; tag: string; id: string }>();
     for (const ab of relatedProblem.annotationBundle ?? []) {
       if (ab.corpusId && !bundleNoteByCid.has(ab.corpusId)) {

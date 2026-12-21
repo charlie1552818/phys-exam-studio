@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react
 import {
   BookOpen,
   ClipboardCheck,
+  CloudMoon,
   Download,
   FileText,
   Flame,
@@ -12,6 +13,7 @@ import {
   RefreshCw,
   Search,
   Sun,
+  Waves,
   X,
 } from 'lucide-react';
 import { STUDY_INDEX } from './data/studyIndex.generated';
@@ -48,6 +50,13 @@ import {
 import type { BackupMetaState } from './utils/backupMeta';
 import { loadExamDate, saveExamDate } from './utils/examPlanStore';
 import { isWeChatBrowser } from './utils/wechat';
+import {
+  THEME_CYCLE,
+  THEME_META,
+  cycleThemeManually,
+  loadEffectiveTheme,
+} from './utils/themeSchedule';
+import type { EffectiveThemeResult } from './utils/themeSchedule';
 
 // Route-level & overlay code splitting for faster first load on mobile & mainland networks
 const KnowledgeFramework = lazy(() =>
@@ -80,23 +89,8 @@ const ShortcutsHelpModal = lazy(() =>
 
 const STORAGE_KEY = 'phys-exam-studio-annotations-v1';
 const MOCK_STORAGE_KEY = 'phys-exam-studio-quiz-v1';
-const THEME_STORAGE_KEY = 'phys-exam-studio-theme-v1';
 
 type WorkspaceView = 'framework' | 'cheatsheet' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
-type ThemeMode = 'light' | 'dark';
-
-function detectInitialTheme(): ThemeMode {
-  try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // Ignore storage read errors
-  }
-  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    return 'dark';
-  }
-  return 'light';
-}
 
 const NAV_ITEMS: Array<{
   id: WorkspaceView;
@@ -109,7 +103,7 @@ const NAV_ITEMS: Array<{
     id: 'framework',
     label: '导图与资料',
     shortLabel: '导图',
-    title: '8 张矢量思维导图、7 章蓝图与 55 份雨课堂/课件/真题原始资料中心',
+    title: '8 张矢量思维导图、7 章蓝图与 58 份雨课堂/课件/真题原始资料中心',
     icon: Network,
   },
   {
@@ -123,7 +117,7 @@ const NAV_ITEMS: Array<{
     id: 'knowledge',
     label: '考点精读',
     shortLabel: '考点',
-    title: '28 张分章高频考纲卡片与教材整理版逐字对照',
+    title: '31 张分章高频考纲卡片与教材整理版逐字对照',
     icon: BookOpen,
   },
   {
@@ -137,14 +131,14 @@ const NAV_ITEMS: Array<{
     id: 'mockbank',
     label: '在线刷题',
     shortLabel: '刷题',
-    title: '22 套卷全量循环刷题（广工真题 + 雨课堂作业/随堂 + 课件例题 + 教材习题）',
+    title: '24 套卷全量循环刷题（广工真题 + 雨课堂作业/随堂 + 课件例题 + 教材习题）',
     icon: Layers,
   },
   {
     id: 'reader',
     label: '全文检索',
     shortLabel: '检索',
-    title: '秒搜教材整理版 Word、33 份教学/雨课堂 PPT 与清华题库/真题笔记 PDF',
+    title: '秒搜教材整理版 Word、36 份教学/雨课堂 PPT 与清华题库/真题笔记 PDF',
     icon: Search,
   },
 ];
@@ -338,7 +332,8 @@ export default function App() {
   const [mockError, setMockError] = useState<string | null>(null);
 
   const [drawerTarget, setDrawerTarget] = useState<ContextDrawerTarget | null>(null);
-  const [theme, setTheme] = useState<ThemeMode>(() => detectInitialTheme());
+  const [themeState, setThemeState] = useState<EffectiveThemeResult>(() => loadEffectiveTheme());
+  const theme = themeState.theme;
   const [scrolled, setScrolled] = useState(false);
   const [readerFocusNonce, setReaderFocusNonce] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -347,30 +342,77 @@ export default function App() {
   const inWeChat = useMemo(() => isWeChatBrowser(), []);
   const [wechatDismissed, setWechatDismissed] = useState(false);
 
-  // Theme sync
+  // Sync data-theme + meta theme-color across all 4 UI modes
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', THEME_META[theme].themeColor);
+    }
   }, [theme]);
+
+  // Automatic Beijing-time (UTC+8) UI schedule watcher (every 20s + on tab visibility return)
+  useEffect(() => {
+    const syncByBeijingClock = () => {
+      const next = loadEffectiveTheme();
+      setThemeState((prev) => {
+        if (prev.theme !== next.theme) {
+          const root = document.documentElement;
+          root.classList.add('theme-switching');
+          root.setAttribute('data-theme', next.theme);
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              root.classList.remove('theme-switching');
+            });
+          });
+          setGlobalToast(
+            `北京时间 ${next.scheduled.timeLabel}（${next.scheduled.slotLabel}），已自动切换至：${THEME_META[next.theme].label}`,
+          );
+          window.setTimeout(() => setGlobalToast(null), 3000);
+          return next;
+        }
+        if (
+          prev.isManual !== next.isManual ||
+          prev.scheduled.slotKey !== next.scheduled.slotKey ||
+          prev.scheduled.timeLabel !== next.scheduled.timeLabel
+        ) {
+          return next;
+        }
+        return prev;
+      });
+    };
+
+    const timerId = window.setInterval(syncByBeijingClock, 20000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        syncByBeijingClock();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(timerId);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
 
   const handleToggleTheme = useCallback(() => {
     const root = document.documentElement;
     root.classList.add('theme-switching');
-    setTheme((prev) => {
-      const next: ThemeMode = prev === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      try {
-        window.localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {
-        // Ignore storage write errors
-      }
-      return next;
-    });
+    const next = cycleThemeManually(themeState.theme);
+    root.setAttribute('data-theme', next.theme);
+    setThemeState(next);
+    setGlobalToast(
+      next.isManual
+        ? `已手动切换至：${THEME_META[next.theme].label}（当前时段内有效，下一北京时间时段自动恢复）`
+        : `已恢复当前北京时间自动主题：${THEME_META[next.theme].label}`,
+    );
+    window.setTimeout(() => setGlobalToast(null), 2600);
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         root.classList.remove('theme-switching');
       });
     });
-  }, []);
+  }, [themeState.theme]);
 
   // Scroll state
   useEffect(() => {
@@ -734,6 +776,16 @@ export default function App() {
     }));
   }, []);
 
+  const handleMarkSubjectiveDone = useCallback((dedupeKey: string) => {
+    setMockPractice((prev) => {
+      if (prev.doneKeys[dedupeKey]) return prev;
+      return {
+        ...prev,
+        doneKeys: { ...prev.doneKeys, [dedupeKey]: true },
+      };
+    });
+  }, []);
+
   const handleRecordOptionSelect = useCallback(
     (
       dedupeKey: string,
@@ -742,13 +794,17 @@ export default function App() {
       instantGrade: boolean,
       answerKeys: string[] | undefined,
       round: number,
+      forceFreshRedo = false,
     ) => {
-      // Lock graded questions in the current round so clicking the right option cannot overwrite a wrong grade
-      if (mockPractice.submittedKeys[dedupeKey]) {
+      // Lock graded questions in the current round unless explicitly redoing in wrong-book / SRS mode
+      if (!forceFreshRedo && mockPractice.submittedKeys[dedupeKey]) {
         return;
       }
 
-      const curNow = mockPractice.selectedOptions[dedupeKey] ?? [];
+      const curNow =
+        forceFreshRedo && mockPractice.submittedKeys[dedupeKey]
+          ? []
+          : mockPractice.selectedOptions[dedupeKey] ?? [];
       const nextNow = isMulti
         ? curNow.includes(optionKey)
           ? curNow.filter((k) => k !== optionKey)
@@ -761,10 +817,13 @@ export default function App() {
           : undefined;
 
       setMockPractice((prev) => {
-        if (prev.submittedKeys[dedupeKey]) {
+        if (!forceFreshRedo && prev.submittedKeys[dedupeKey]) {
           return prev;
         }
-        const cur = prev.selectedOptions[dedupeKey] ?? [];
+        const cur =
+          forceFreshRedo && prev.submittedKeys[dedupeKey]
+            ? []
+            : prev.selectedOptions[dedupeKey] ?? [];
         const next = isMulti
           ? cur.includes(optionKey)
             ? cur.filter((k) => k !== optionKey)
@@ -812,8 +871,13 @@ export default function App() {
   );
 
   const handleSubmitMultiOption = useCallback(
-    (dedupeKey: string, answerKeys: string[] | undefined, round: number) => {
-      if (mockPractice.submittedKeys[dedupeKey]) return;
+    (
+      dedupeKey: string,
+      answerKeys: string[] | undefined,
+      round: number,
+      forceFreshRedo = false,
+    ) => {
+      if (!forceFreshRedo && mockPractice.submittedKeys[dedupeKey]) return;
       const selNow = mockPractice.selectedOptions[dedupeKey] ?? [];
       if (selNow.length === 0) return;
 
@@ -823,7 +887,7 @@ export default function App() {
           : undefined;
 
       setMockPractice((prev) => {
-        if (prev.submittedKeys[dedupeKey]) return prev;
+        if (!forceFreshRedo && prev.submittedKeys[dedupeKey]) return prev;
         const sel = prev.selectedOptions[dedupeKey] ?? [];
         if (sel.length === 0) return prev;
         const ok =
@@ -1410,33 +1474,22 @@ export default function App() {
             }}
           >
             <span className="brand__mark" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M3 13 A9 4 0 0 1 8.92 9.24"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M15.08 9.24 A9 4 0 0 1 21 13"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M12 22 V19.5 M12 14.3 V6.2"
-                  stroke="currentColor"
-                  strokeWidth="1.95"
-                  strokeLinecap="butt"
-                />
-                <path d="M12 1.8 L8.4 7.2 H15.6 Z" fill="currentColor" />
-                <path
-                  d="M3 13 A9 4 0 0 0 21 13"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <circle cx="19.09" cy="15.46" r="2.15" fill="currentColor" />
+              <svg width="20" height="20" viewBox="5.5 5.5 53 53" fill="none">
+                <path d="M 9.60 37.50 A 22.40 7.80 0 0 1 18.50 31.28" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" />
+                <path d="M 24.48 30.15 A 22.40 7.80 0 0 1 29.01 29.77" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" />
+                <path d="M 34.99 29.77 A 22.40 7.80 0 0 1 39.52 30.15" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" />
+                <path d="M 45.50 31.28 A 22.40 7.80 0 0 1 54.40 37.50" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" />
+                <path d="M 32 55.2 V 48.2 M 32 41.0 V 15.2" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+                <path d="M 32.00 9.00 L 35.70 16.80 L 32.00 15.20 L 28.30 16.80 Z" fill="currentColor" />
+                <path d="M 13.00 54.40 C 15.31 52.19, 17.58 49.72, 19.25 46.91" stroke="currentColor" strokeWidth="3.25" strokeLinecap="round" />
+                <path d="M 21.57 41.31 C 21.85 40.10, 22.00 38.83, 22.00 37.50" stroke="currentColor" strokeWidth="3.25" strokeLinecap="round" />
+                <path d="M 22.00 37.50 C 22.00 28.95, 19.25 22.02, 14.90 16.86" stroke="currentColor" strokeWidth="3.25" strokeLinecap="round" />
+                <path d="M 11.51 13.27 L 18.98 16.17 L 15.57 17.41 L 14.27 20.79 Z" fill="currentColor" />
+                <path d="M 51.00 54.40 C 48.69 52.19, 46.42 49.72, 44.75 46.91" stroke="currentColor" strokeWidth="3.25" strokeLinecap="round" />
+                <path d="M 42.43 41.31 C 42.15 40.10, 42.00 38.83, 42.00 37.50" stroke="currentColor" strokeWidth="3.25" strokeLinecap="round" />
+                <path d="M 42.00 37.50 C 42.00 28.95, 44.75 22.02, 49.10 16.86" stroke="currentColor" strokeWidth="3.25" strokeLinecap="round" />
+                <path d="M 52.49 13.27 L 49.73 20.79 L 48.43 17.41 L 45.02 16.17 Z" fill="currentColor" />
+                <path d="M 9.60 37.50 A 22.40 7.80 0 0 0 54.40 37.50" stroke="currentColor" strokeWidth="3.7" strokeLinecap="round" />
               </svg>
             </span>
             <span className="brand__name">大学物理 A(2) 工作台</span>
@@ -1517,19 +1570,36 @@ export default function App() {
               <Keyboard size={16} aria-hidden="true" />
             </button>
 
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={handleToggleTheme}
-              aria-label={theme === 'dark' ? '切换至浅色模式' : '切换至深色模式'}
-              title={theme === 'dark' ? '切换至浅色模式' : '切换至深色模式'}
-            >
-              {theme === 'dark' ? (
-                <Sun size={17} aria-hidden="true" />
-              ) : (
-                <Moon size={17} aria-hidden="true" />
-              )}
-            </button>
+            {(() => {
+              const nextTheme =
+                THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
+              const sch = themeState.scheduled;
+              const modeHint = themeState.isManual
+                ? `手动覆盖中（当前北京时间 ${sch.timeLabel} · ${sch.slotLabel}）`
+                : `按北京时间 ${sch.timeLabel} 自动生效（${sch.slotLabel}）`;
+              const pairHint = `今日白天随机：上午${THEME_META[sch.amTheme].short} / 下午${THEME_META[sch.pmTheme].short} · 午休海岸夜 · 夜晚直角黑夜`;
+              const fullTitle = `当前：${THEME_META[theme].label} · ${modeHint} · ${pairHint} · 点击切换至「${THEME_META[nextTheme].short}」`;
+              return (
+                <button
+                  type="button"
+                  className="theme-cycle-btn"
+                  onClick={handleToggleTheme}
+                  aria-label={fullTitle}
+                  title={fullTitle}
+                >
+                  {theme === 'suncoast' ? (
+                    <Waves size={16} aria-hidden="true" />
+                  ) : theme === 'suncoast-dark' ? (
+                    <CloudMoon size={16} aria-hidden="true" />
+                  ) : theme === 'light' ? (
+                    <Sun size={16} aria-hidden="true" />
+                  ) : (
+                    <Moon size={16} aria-hidden="true" />
+                  )}
+                  <span className="theme-cycle-btn__label">{THEME_META[theme].short}</span>
+                </button>
+              );
+            })()}
           </div>
         </div>
       </header>
@@ -1546,7 +1616,7 @@ export default function App() {
               <div className="page-header__main">
                 <h1>考点精读</h1>
                 <p className="page-header__sub">
-                  28 张分章高频考纲卡片，提炼 33 份课件要点与第 13–17 章整理版教材逐字原文左右对照。
+                  31 张分章高频考纲卡片，提炼 36 份课件要点与第 13–17 章整理版教材逐字原文左右对照。
                 </p>
               </div>
               <div className="page-header__meta">
@@ -1606,7 +1676,7 @@ export default function App() {
               <div className="page-header__main">
                 <h1>全文检索</h1>
                 <p className="page-header__sub">
-                  跨教材整理版 Word（3,110 段）、33 份教学与雨课堂补充 PPT（715 页）及清华题库/真题/公式笔记智能检索。
+                  跨教材整理版 Word（3,107 段）、36 份教学与雨课堂补充 PPT（813 页）及清华题库/真题/公式笔记智能检索。
                 </p>
               </div>
               <div className="page-header__meta">
@@ -1684,7 +1754,7 @@ export default function App() {
                   onJumpToProblem={handleJumpToProblem}
                 />
               ) : (
-                <SkeletonCards count={4} label="正在载入 28 张大物考纲精读卡片…" />
+                <SkeletonCards count={4} label="正在载入 31 张大物考纲精读卡片…" />
               ))}
 
             {activeView === 'problems' &&
@@ -1735,6 +1805,7 @@ export default function App() {
                 onTrackQuizProgress={handleTrackQuizProgress}
                 onQuizFocusChange={setMobileQuizFocus}
                 onToggleDone={handleToggleMockDone}
+                onMarkSubjectiveDone={handleMarkSubjectiveDone}
                 onToggleBookmark={handleToggleMockBookmark}
                 onRecordOptionSelect={handleRecordOptionSelect}
                 onSubmitMultiOption={handleSubmitMultiOption}

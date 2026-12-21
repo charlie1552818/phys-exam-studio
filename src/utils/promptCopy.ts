@@ -29,7 +29,9 @@ const KNOWN_PHYSICS_TERMS: Array<{ term: string; pattern: RegExp }> = [
   { term: '德布罗意波', pattern: /德布罗意|物质波|电子衍射/i },
   { term: '不确定关系', pattern: /不确定关系|测不准|波包/i },
   { term: '波函数与势阱', pattern: /波函数|概率密度|薛定谔|势阱/i },
-  { term: '四个量子数', pattern: /量子数|壳层|泡利|自旋/i },
+  { term: '隧道效应与谐振子', pattern: /隧道效应|势垒|透射系数|谐振子|零点能/i },
+  { term: '算符与对易关系', pattern: /对易|算符|厄米|本征值|哈密顿/i },
+  { term: '能级简并度与量子数', pattern: /简并|简并度|量子数|壳层|泡利|自旋/i },
   { term: '激光原理', pattern: /激光|受激辐射|粒子数反转|全息/i },
   { term: '能带与半导体', pattern: /能带|禁带|价带|导带|半导体|绝缘体/i },
 ];

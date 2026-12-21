@@ -408,13 +408,13 @@ export function KnowledgeFramework({
                 </button>
                 <UsageTipPopover
                   label="使用说明"
-                  summary="本页集成 8 张纯矢量思维导图、第 11–17 章考点蓝图、电磁/近代物理速查表与 55 份原始资料（含 24 份主课件 + 9 份 2026秋雨课堂补录 PPT 共 715 页）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、22 套全量刷题（含 2024–2025 广工 A2 真题 A/B 卷、21 次雨课堂作业 140 题、41 节随堂测验 124 题、课件全部例题与第 11–17 章教材习题）与全文检索。"
+                  summary="本页集成 8 张纯矢量思维导图、第 11–17 章考点蓝图、电磁/近代物理速查表与 58 份原始资料（含 24 份主课件 + 12 份 2026秋雨课堂补录 PPT 共 813 页）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、24 套全量刷题（含 2024–2025 广工 A2 真题 A/B 卷、22 次雨课堂作业 145 题、44 节随堂测验 139 题、课件全部例题与第 11–17 章教材习题）与全文检索。"
                 />
               </div>
             </div>
             <h1 className="hero-panel__title">导图与资料总览</h1>
             <p className="hero-panel__lead">
-              一站汇聚 2026 秋《大学物理 A(2)》全部 33 份教学与雨课堂补录课件（715 页）、2024–2025 广工真题 A/B 卷、21 次雨课堂课后作业、41 节随堂测验、课件例题与教材习题全量在线刷题库。
+              一站汇聚 2026 秋《大学物理 A(2)》全部 36 份教学与雨课堂补录课件（813 页）、2024–2025 广工真题 A/B 卷、22 次雨课堂课后作业、44 节随堂测验、课件例题与教材习题全量在线刷题库。
             </p>
             <button
               type="button"
@@ -434,7 +434,7 @@ export function KnowledgeFramework({
             </button>
             {showCollectionDetails && (
               <p className="hero-panel__details">
-                <RichInline text="完整收录 24 份大学物理 A(2) 教学主课件（561 页）+ 9 份 2026 秋雨课堂补录高清课件（静电场小结、CH13-1 电流密度、14-4 磁场能量、14-5 位移电流、14-6 电磁波、磁场与电磁感应小结、量子 1/2 2026 版，共 154 页），合计 33 份 715 页全部支持站内 PDF 逐页预览与全文/OCR 检索；题库覆盖广工 2024–2025 秋 A2 真题 A/B 卷（50 题）、2022 B2 真题、雨课堂 21 次课后作业全 140 题（视觉精准转写 LaTeX + 原题插图）、41 节课堂随堂测验全 124 题、33 份 PPT 课件经典例题专项训练，以及《大学物理学（下）》第 13–17 章全量 159 道课后习题与第 11–12 章清华/教材精选习题。" />
+                <RichInline text="完整收录 24 份大学物理 A(2) 教学主课件（561 页）+ 12 份 2026 秋雨课堂补录高清课件（静电场小结、CH13-1 电流密度、14-4 磁场能量、14-5 位移电流、14-6 电磁波、磁场与电磁感应小结、量子 1/2 2026 版及 12 月最新波函数、势阱/隧道/谐振子、算符对易与简并度，共 252 页），合计 36 份 813 页全部支持站内 PDF 逐页预览与全文/OCR 检索；题库覆盖广工 2024–2025 秋 A2 真题 A/B 卷（50 题）、2022 B2 真题、雨课堂 22 次课后作业全 145 题（视觉精准转写 LaTeX + 原题插图）、44 节课堂随堂测验全 139 题、36 份 PPT 课件经典例题专项训练，以及《大学物理学（下）》第 13–17 章全量 159 道课后习题与第 11–12 章清华/教材精选习题。" />
               </p>
             )}
           </div>
@@ -455,7 +455,7 @@ export function KnowledgeFramework({
               <Layers size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">575</span>
+              <span className="kpi-tile__val num">595</span>
               <span className="kpi-tile__label">全量题库（真题+作业+随堂+例题+教材）</span>
             </div>
           </div>
@@ -464,7 +464,7 @@ export function KnowledgeFramework({
               <Presentation size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">{manifest?.pptSlidesIndexed ?? 715}</span>
+              <span className="kpi-tile__val num">{manifest?.pptSlidesIndexed ?? 813}</span>
               <span className="kpi-tile__label">页教学与雨课堂补录 PPT</span>
             </div>
           </div>
@@ -473,7 +473,7 @@ export function KnowledgeFramework({
               <FileArchive size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">{manifest?.totalFiles ?? 55}</span>
+              <span className="kpi-tile__val num">{manifest?.totalFiles ?? 58}</span>
               <span className="kpi-tile__label">份可查可下课程原件</span>
             </div>
           </div>
@@ -644,7 +644,7 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Layers size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">22 卷 · 575 题</span>
+            <span className="badge num">24 卷 · 595 题</span>
           </div>
           <h3 className="module-card__title">在线刷题</h3>
           <p className="module-card__desc">真题 + 雨课堂作业/随堂 + 课件例题 + 教材课后全收录</p>
@@ -665,10 +665,10 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Search size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">3,938 单元</span>
+            <span className="badge num">4,033 单元</span>
           </div>
           <h3 className="module-card__title">全文检索</h3>
-          <p className="module-card__desc">秒搜教材整理版 Word、715 页 PPT 与真题/清华题库</p>
+          <p className="module-card__desc">秒搜教材整理版 Word、813 页 PPT 与真题/清华题库</p>
           <span className="module-card__go">
             打开检索 <ArrowRight size={14} aria-hidden="true" />
           </span>
@@ -1145,7 +1145,7 @@ export function KnowledgeFramework({
           <div>
             <h2 className="fw-section__title">资料中心</h2>
             <p className="fw-section__sub">
-              全部 33 份教学与雨课堂补录 PPT（715 页）、教材整理版 Word、广工真题试卷、清华大物题库与错题公式笔记均支持站内预览与原件下载。
+              全部 36 份教学与雨课堂补录 PPT（813 页）、教材整理版 Word、广工真题试卷、清华大物题库与错题公式笔记均支持站内预览与原件下载。
             </p>
           </div>
           {manifest && (

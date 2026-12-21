@@ -44,9 +44,9 @@ export const STUDY_INDEX: StudyIndex = {
         "detail": "8 张纯矢量思维导图（总纲 + Ch11–17）+ 8 个交互电磁/相对论/量子原理图解 + 3,110 段教材整理版逐字定位"
       }
     ],
-    "verifiedQuotesCount": 36,
-    "wordParagraphsIndexed": 3110,
-    "pptSlidesIndexed": 715
+    "verifiedQuotesCount": 63,
+    "wordParagraphsIndexed": 3107,
+    "pptSlidesIndexed": 813
   },
   "chapters": [
     {
@@ -98,10 +98,10 @@ export const STUDY_INDEX: StudyIndex = {
       "id": "ch16",
       "num": 16,
       "title": "量子物理基础",
-      "syllabusScope": "黑体辐射、光电效应爱因斯坦方程、康普顿散射、玻尔氢原子能级跃迁、德布罗意波与不确定关系、波函数标准条件与一维无限深势阱、四个量子数与泡利原理",
-      "pptSource": "liangzi1–5 / RC_08–09 量子1–2(2026) (177页) · 教材第16章全文",
+      "syllabusScope": "黑体辐射、光电效应与康普顿散射、玻尔氢原子能级、德布罗意波与不确定关系、波函数/定态薛定谔方程、一维势阱/势垒隧道效应/一维谐振子、力学量算符与对易关系、氢原子能级简并度（n²/2n²）与泡利原理",
+      "pptSource": "liangzi1–5 / RC_08–12 量子1–2(2026) · 教材第16章全文",
       "recommendedExercises": "24A选9·填17–20·简答25 / 24B选8–9·填18–20 / 教材习题16全50题",
-      "summary": "选填与简答高分密布区！光电效应量子解释必背，康普顿/德布罗意/玻尔能级/一维势阱/四个量子数道道都是稳拿分题。"
+      "summary": "选填与简答高分密布区！除光电效应、康普顿、玻尔、势阱与四个量子数外，务必掌握 2026 课堂重点：隧道效应、一维谐振子、算符对易关系与氢原子能级简并度。"
     },
     {
       "id": "ch17",
@@ -120,7 +120,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "库仑定律、场强定义与连续带电体叠加积分",
       "syllabusTag": "11.1–11.2 电场强度与叠加",
       "anchorCount": 2,
-      "searchText": "库仑定律、场强定义与连续带电体叠加积分 11.1–11.2 电场强度与叠加 electrostatic_field_1.pdf p13–p20 电场强度定义 $\\vec{e} = \\vec{f}/q_0$，反映源电荷自身产生的场，与试探电荷 $q_0$ 的大小、正负及存在与否完全无关。 电偶极子 $\\vec{p}_e = q\\vec{l}$（由 $-q$ 指向 $+q$）：中垂线远处 $e = \\dfrac{p_e}{4\\pi\\varepsilon_0 r^3}$（与 $\\vec{p}_e$ 反向）；均匀外场受力矩 $\\vec{m} = \\vec{p}_e\\times\\vec{e}$。 均匀带电圆环轴线 $e = \\dfrac{qx}{4\\pi\\varepsilon_0(r^2+x^2)^{3/2}}$（极大值在 $x = \\pm r/\\sqrt{2}$）；均匀带电圆盘轴线 $e = \\dfrac{\\sigma}{2\\varepsilon_0}\\left(1 - \\dfrac{x}{\\sqrt{r^2+x^2}}\\right)$。 高频易错：总电量 $q$ 拆为 $q$ 和 $q-q$ 时，$q = q/2$ 库仑力最大（24a 选 1）；带缺口圆环圆心场强直接用「补全法」等效为缺口处一异号点电荷！ 第11章 静电场 (1) 电场强度 · p13 电偶极子 电偶极子中垂线场强推导（ppt 例 1） 第11章 静电场 (1) 电场强度 · p1 均匀带电圆环 带电圆环轴线场强对称分解（ppt 例 3）"
+      "searchText": "库仑定律、场强定义与连续带电体叠加积分 11.1–11.2 电场强度与叠加 electrostatic_field_1.pdf p13–p20 电场强度定义 $\\vec{e} = \\vec{f}/q_0$，反映源电荷自身产生的场，与试探电荷 $q_0$ 的大小、正负及存在与否完全无关。 电偶极子 $\\vec{p}_e = q\\vec{l}$（由 $-q$ 指向 $+q$）：中垂线远处 $e = \\dfrac{p_e}{4\\pi\\varepsilon_0 r^3}$（与 $\\vec{p}_e$ 反向）；均匀外场受力矩 $\\vec{m} = \\vec{p}_e\\times\\vec{e}$。 均匀带电圆环轴线 $e = \\dfrac{qx}{4\\pi\\varepsilon_0(r^2+x^2)^{3/2}}$（极大值在 $x = \\pm r/\\sqrt{2}$）；均匀带电圆盘轴线 $e = \\dfrac{\\sigma}{2\\varepsilon_0}\\left(1 - \\dfrac{x}{\\sqrt{r^2+x^2}}\\right)$。 高频易错：总电量 $q$ 拆为 $q$ 和 $q-q$ 时，$q = q/2$ 库仑力最大（24a 选 1）；带缺口圆环圆心场强直接用「补全法」等效为缺口处一异号点电荷！ 第11章 静电场 (1) 电场强度 · p13 电偶极矩定义为 $\\vec{p}_e = q\\vec{l}$ 电偶极子中垂线场强与 $\\vec{p}_e$ 反向，延长线同向且为中垂线两倍（ppt 例 1） 第11章 静电场 (1) 电场强度 · p18 $e(x) = \\dfrac{qx}{4\\pi\\varepsilon_0(r^2+x^2)^{3/2}}$ 连续带电体叠加积分核心母题：先写 $\\mathrm{d}e$，再按对称性投影分解（ppt 例 3）"
     },
     {
       "id": "kc-ch11-2",
@@ -128,31 +128,31 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "静电场高斯定理、典型对称场强与立方体割补法",
       "syllabusTag": "11.3 高斯定理与对称应用",
       "anchorCount": 2,
-      "searchText": "静电场高斯定理、典型对称场强与立方体割补法 11.3 高斯定理与对称应用 jingdianchang2.pdf p15–p20 · rc_01_jingdianchang_summary_part1_20260921.pdf p5–p12 真空静电场高斯定理 $\\displaystyle\\oint_s \\vec{e}\\cdot\\mathrm{d}\\vec{s} = \\dfrac{1}{\\varepsilon_0}\\sum q_i$：电通量仅取决于闭合面内净电荷，但面上各点场强 $\\vec{e}$ 由面内外全部电荷共同激发。 四大必背对称结果：均匀带电球面（内 $0$，外 $\\frac{q}{4\\pi\\varepsilon_0 r^2}$）、球体（内 $\\frac{qr}{4\\pi\\varepsilon_0 r^3}$，外 $\\frac{q}{4\\pi\\varepsilon_0 r^2}$）、无限长直线 $\\frac{\\lambda}{2\\pi\\varepsilon_0 r}$、无限大平面 $\\frac{\\sigma}{2\\varepsilon_0}$。 正方体对称技巧：点电荷位于边长 $a$ 正方形中垂线 $a/2$ 处 $\\rightarrow \\phi_e = q/(6\\varepsilon_0)$；位于正方体顶角处，穿过不相邻三个面的每一面通量为 $q/(24\\varepsilon_0)$。 2024 a 选 2 & b 选 1 均原题考查正方形中垂线电通量 $q/(6\\varepsilon_0)$！记住非对称几何优先构造闭合对称面。 第11章 静电场 (2) 高斯定理 · p2 高斯定理 静电场高斯定理与对称高斯面选取 第11章 静电场 (2) 高斯定理 · p16 均匀带电球体 球体与球面内外场强对比（ppt 例 6–7）"
+      "searchText": "静电场高斯定理、典型对称场强与立方体割补法 11.3 高斯定理与对称应用 jingdianchang2.pdf p15–p20 · rc_01_jingdianchang_summary_part1_20260921.pdf p5–p12 真空静电场高斯定理 $\\displaystyle\\oint_s \\vec{e}\\cdot\\mathrm{d}\\vec{s} = \\dfrac{1}{\\varepsilon_0}\\sum q_i$：电通量仅取决于闭合面内净电荷，但面上各点场强 $\\vec{e}$ 由面内外全部电荷共同激发。 四大必背对称结果：均匀带电球面（内 $0$，外 $\\frac{q}{4\\pi\\varepsilon_0 r^2}$）、球体（内 $\\frac{qr}{4\\pi\\varepsilon_0 r^3}$，外 $\\frac{q}{4\\pi\\varepsilon_0 r^2}$）、无限长直线 $\\frac{\\lambda}{2\\pi\\varepsilon_0 r}$、无限大平面 $\\frac{\\sigma}{2\\varepsilon_0}$。 正方体对称技巧：点电荷位于边长 $a$ 正方形中垂线 $a/2$ 处 $\\rightarrow \\phi_e = q/(6\\varepsilon_0)$；位于正方体顶角处，穿过不相邻三个面的每一面通量为 $q/(24\\varepsilon_0)$。 2024 a 选 2 & b 选 1 均原题考查正方形中垂线电通量 $q/(6\\varepsilon_0)$！记住非对称几何优先构造闭合对称面。 第11章 静电场 (2) 高斯定理 · p9 $\\oint_s \\vec{e}\\cdot\\mathrm{d}\\vec{s} = \\dfrac{1}{\\varepsilon_0}\\sum_{i\\text{内}} q_i$ 注意：右侧仅含面内电荷，但左侧面上 $\\vec{e}$ 由面内外全部电荷共同决定（p9/p13） 第11章 静电场 (2) 高斯定理 · p16 球内（$r<r$）包围电量 $q' = q\\dfrac{r^3}{r^3}$ 对称球体内部 $e\\propto r$、外部 $e\\propto 1/r^2$，球面内则 $e=0$（ppt 例 7）"
     },
     {
       "id": "kc-ch11-3",
       "chapterId": "ch11",
       "title": "静电场保守性、电势积分法与叠加法",
       "syllabusTag": "11.4 环路定理与电势",
-      "anchorCount": 1,
-      "searchText": "静电场保守性、电势积分法与叠加法 11.4 环路定理与电势 jingdianchang3.pdf p10–p17 · rc_02_jingdianchang_summary_part2_20260924.pdf p3–p10 静电场环路定理 $\\displaystyle\\oint_l \\vec{e}\\cdot\\mathrm{d}\\vec{l} = 0$，表明静电场是保守力场，电场力做功 $w_{ab} = q_0(u_a - u_b)$ 与路径无关。 电势两大求法：① 场强已知（如球壳/同轴柱）用**定义积分法** $u_a = \\int_a^\\infty \\vec{e}\\cdot\\mathrm{d}\\vec{l}$；② 离散/简单线电荷用**点电荷叠加法** $u = \\int \\dfrac{\\mathrm{d}q}{4\\pi\\varepsilon_0 r}$。 同心均匀带电球面（内 $r, q$，外 $r, q$）：两球面间场强仅与 $q$ 有关，故 $u_1 - u_2 = \\dfrac{q}{4\\pi\\varepsilon_0}\\left(\\dfrac{1}{r} - \\dfrac{1}{r}\\right)$（24a 选 3 原题！）。 易错辨析：无限长带电直线/无限大带电平面的电荷分布延伸至无穷远，不能选无穷远处作为零电势点，必须另选有限参考点。 第11章 静电场 (3) 电势与电势梯度 · p2 电势 均匀带电圆环与有限长细棒电势求法（ppt 例 1–2）"
+      "anchorCount": 2,
+      "searchText": "静电场保守性、电势积分法与叠加法 11.4 环路定理与电势 jingdianchang3.pdf p10–p17 · rc_02_jingdianchang_summary_part2_20260924.pdf p3–p10 静电场环路定理 $\\displaystyle\\oint_l \\vec{e}\\cdot\\mathrm{d}\\vec{l} = 0$，表明静电场是保守力场，电场力做功 $w_{ab} = q_0(u_a - u_b)$ 与路径无关。 电势两大求法：① 场强已知（如球壳/同轴柱）用**定义积分法** $u_a = \\int_a^\\infty \\vec{e}\\cdot\\mathrm{d}\\vec{l}$；② 离散/简单线电荷用**点电荷叠加法** $u = \\int \\dfrac{\\mathrm{d}q}{4\\pi\\varepsilon_0 r}$。 同心均匀带电球面（内 $r, q$，外 $r, q$）：两球面间场强仅与 $q$ 有关，故 $u_1 - u_2 = \\dfrac{q}{4\\pi\\varepsilon_0}\\left(\\dfrac{1}{r} - \\dfrac{1}{r}\\right)$（24a 选 3 原题！）。 易错辨析：无限长带电直线/无限大带电平面的电荷分布延伸至无穷远，不能选无穷远处作为零电势点，必须另选有限参考点。 第11章 静电场 (3) 电势与电势梯度 · p5 $\\oint_l \\vec{e}\\cdot\\mathrm{d}\\vec{l} = 0$ 静电场保守性判据：环流为零才可定义单值电势 $u$（对比第 14 章感生涡旋电场！） 第11章 静电场 (3) 电势与电势梯度 · p8 $u_{ab} = u_a - u_b = \\int_a^b \\vec{e}\\cdot\\mathrm{d}\\vec{l}$ 求电势两条路：对称球/柱用定义积分，棒/环/孤立面用标量叠加法（ppt p8/p13）"
     },
     {
       "id": "kc-ch11-4",
       "chapterId": "ch11",
       "title": "等势面性质与梯度关系 $\\vec{E} = -\\nabla U$",
       "syllabusTag": "11.5 场强与电势梯度",
-      "anchorCount": 1,
-      "searchText": "等势面性质与梯度关系 $\\vec{e} = -\\nabla u$ 11.5 场强与电势梯度 jingdianchang3.pdf p18–p22 场强沿任一方向的分量等于电势沿该方向变化率的负值：$\\vec{e} = -\\nabla u = -\\left(\\dfrac{\\partial u}{\\partial x}\\vec{i} + \\dfrac{\\partial u}{\\partial y}\\vec{j} + \\dfrac{\\partial u}{\\partial z}\\vec{k}\\right)$。 电场线处处垂直于等势面，且指向电势降低最快的方向；等势面越密处电场强度越大。 「某区域电势处处相等」$\\rightarrow$「该区域场强处处为零」，但单一点 $u=0$ 不代表 $e=0$，$e=0$ 也不代表 $u=0$。 已知 $u(x,y,z)$ 求场强切勿漏掉负号！如 $u = 3x^2 - 4x + 5 \\rightarrow e_x = -(6x-4)$。 第11章 静电场 (3) 电势与电势梯度 · p2 电势梯度 场强与电势微分关系"
+      "anchorCount": 2,
+      "searchText": "等势面性质与梯度关系 $\\vec{e} = -\\nabla u$ 11.5 场强与电势梯度 jingdianchang3.pdf p18–p22 场强沿任一方向的分量等于电势沿该方向变化率的负值：$\\vec{e} = -\\nabla u = -\\left(\\dfrac{\\partial u}{\\partial x}\\vec{i} + \\dfrac{\\partial u}{\\partial y}\\vec{j} + \\dfrac{\\partial u}{\\partial z}\\vec{k}\\right)$。 电场线处处垂直于等势面，且指向电势降低最快的方向；等势面越密处电场强度越大。 「某区域电势处处相等」$\\rightarrow$「该区域场强处处为零」，但单一点 $u=0$ 不代表 $e=0$，$e=0$ 也不代表 $u=0$。 已知 $u(x,y,z)$ 求场强切勿漏掉负号！如 $u = 3x^2 - 4x + 5 \\rightarrow e_x = -(6x-4)$。 第11章 静电场 (3) 电势与电势梯度 · p20 等势面与电场线处处正交 沿等势面移动电荷电场力做功为零，场强沿电势降落最快方向（ppt p20） 第11章 静电场 (3) 电势与电势梯度 · p23 $\\vec{e} = -\\nabla u$ 已知 $u(x,y,z)$ 求场强必带负号；已知均匀带电圆环轴线电势求偏导立得轴线场强"
     },
     {
       "id": "kc-ch12-1",
       "chapterId": "ch12",
       "title": "静电平衡四条件、空腔导体与接地电势为零",
       "syllabusTag": "12.1 导体静电平衡与屏蔽",
-      "anchorCount": 1,
-      "searchText": "静电平衡四条件、空腔导体与接地电势为零 12.1 导体静电平衡与屏蔽 daotidianjiezhi1.pdf p5–p15 静电平衡充要条件：①导体内部 $\\vec{e} = 0$；②导体为等势体、表面为等势面；③净电荷只分布在导体外表面；④表面外紧邻处 $e = \\sigma/\\varepsilon_0$。 空腔导体：腔内无电荷则内壁处处 $\\sigma = 0$、腔内无电场；腔内放电荷 $+q$ 则内壁感应 $-q$，若外壳接地则外壁不带电，实现内对外的完全静电屏蔽。 接地导体不代表「不带电」，而是代表「导体电势 $u = 0$」！如接地金属球旁放 $+q$（距球心 $d$），由球心 $u_o = 0$ 立即解得感应电量 $q' = -\\frac{r}{d}q$（24a 填 13）。 高频大题（24b 题 21 & ppt 例 1–3）：平行导体板用「电荷守恒 + 板内 $e=0$」秒求四表面面密度；同心导体球壳先由高斯定理定内/外壁电荷再叠加求电势。 第12章 导体与电介质 (1) 静电平衡导体 · p3 静电平衡 同心导体球壳与平行导体板（ppt 例 1–3）"
+      "anchorCount": 2,
+      "searchText": "静电平衡四条件、空腔导体与接地电势为零 12.1 导体静电平衡与屏蔽 daotidianjiezhi1.pdf p5–p15 静电平衡充要条件：①导体内部 $\\vec{e} = 0$；②导体为等势体、表面为等势面；③净电荷只分布在导体外表面；④表面外紧邻处 $e = \\sigma/\\varepsilon_0$。 空腔导体：腔内无电荷则内壁处处 $\\sigma = 0$、腔内无电场；腔内放电荷 $+q$ 则内壁感应 $-q$，若外壳接地则外壁不带电，实现内对外的完全静电屏蔽。 接地导体不代表「不带电」，而是代表「导体电势 $u = 0$」！如接地金属球旁放 $+q$（距球心 $d$），由球心 $u_o = 0$ 立即解得感应电量 $q' = -\\frac{r}{d}q$（24a 填 13）。 高频大题（24b 题 21 & ppt 例 1–3）：平行导体板用「电荷守恒 + 板内 $e=0$」秒求四表面面密度；同心导体球壳先由高斯定理定内/外壁电荷再叠加求电势。 第12章 导体与电介质 (1) 静电平衡导体 · p4 导体内部场强处处为零 静电平衡四条件：内 $e=0$、内无净电荷、等势体、表外 $e=\\sigma/\\varepsilon_0$（别误除 $2$！） 第12章 导体与电介质 (1) 静电平衡导体 · p11 接地的空腔导体令外壳电势 $u=0$ 接地 = 电势为零（不是电荷为零！）；导体腔内放 $+q$ 时内壁感应 $-q$、外壁感应 $+q$"
     },
     {
       "id": "kc-ch12-2",
@@ -160,15 +160,15 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "电介质极化与有介质的高斯定理 $\\oint\\vec{D}\\cdot\\mathrm{d}\\vec{S} = \\sum q_0$",
       "syllabusTag": "12.2 电介质与电位移矢量",
       "anchorCount": 1,
-      "searchText": "电介质极化与有介质的高斯定理 $\\oint\\vec{d}\\cdot\\mathrm{d}\\vec{s} = \\sum q_0$ 12.2 电介质与电位移矢量 daotidianjiezhi2.pdf p6–p14 各向同性线性电介质极化后产生束缚（极化）电荷，削弱介质内原电场：$e = e_0 / \\varepsilon_r$。 引入电位移矢量 $\\vec{d} = \\varepsilon_0\\vec{e} + \\vec{p} = \\varepsilon_0\\varepsilon_r\\vec{e}$，有介质高斯定理 $\\displaystyle\\oint_s \\vec{d}\\cdot\\mathrm{d}\\vec{s} = \\sum q_0$（右侧**仅含自由电荷**！）。 有介质球壳/双层平板标准解题三步法：①对称高斯面求 $d(r)$；②分区写 $e(r) = d/(\\varepsilon_0\\varepsilon_r)$；③分段积分求电势 $u$（24a 计算题 21 满分模板）。 区分通量与场矢量：闭合面 $\\vec{d}$ 通量只看面内自由电荷，但 $\\vec{e}$ 永远由自由电荷与极化电荷共同激发。 第12章 导体与电介质 (2) 电容与电介质 · p9 电位移 有电介质时的高斯定理与双层平板例题"
+      "searchText": "电介质极化与有介质的高斯定理 $\\oint\\vec{d}\\cdot\\mathrm{d}\\vec{s} = \\sum q_0$ 12.2 电介质与电位移矢量 daotidianjiezhi2.pdf p6–p14 各向同性线性电介质极化后产生束缚（极化）电荷，削弱介质内原电场：$e = e_0 / \\varepsilon_r$。 引入电位移矢量 $\\vec{d} = \\varepsilon_0\\vec{e} + \\vec{p} = \\varepsilon_0\\varepsilon_r\\vec{e}$，有介质高斯定理 $\\displaystyle\\oint_s \\vec{d}\\cdot\\mathrm{d}\\vec{s} = \\sum q_0$（右侧**仅含自由电荷**！）。 有介质球壳/双层平板标准解题三步法：①对称高斯面求 $d(r)$；②分区写 $e(r) = d/(\\varepsilon_0\\varepsilon_r)$；③分段积分求电势 $u$（24a 计算题 21 满分模板）。 区分通量与场矢量：闭合面 $\\vec{d}$ 通量只看面内自由电荷，但 $\\vec{e}$ 永远由自由电荷与极化电荷共同激发。 第12章 导体与电介质 (2) 电容与电介质 · p10 $\\oint_s \\vec{d}\\cdot\\mathrm{d}\\vec{s} = \\sum q_0$ 有介质大题三步模板：先用自由电荷求 $d$，再除 $\\varepsilon_0\\varepsilon_r$ 得 $e$，最后分段积分求电势 $u$"
     },
     {
       "id": "kc-ch12-3",
       "chapterId": "ch12",
       "title": "三大基本电容器公式与复合介质串并联拆分",
       "syllabusTag": "12.3 电容与电容器",
-      "anchorCount": 1,
-      "searchText": "三大基本电容器公式与复合介质串并联拆分 12.3 电容与电容器 daotidianjiezhi3.pdf p4–p12 平行板电容器 $c = \\dfrac{\\varepsilon_0\\varepsilon_r s}{d}$；同轴圆柱电容器 $c = \\dfrac{2\\pi\\varepsilon_0\\varepsilon_r l}{\\ln(r_2/r_1)}$；同心球形电容器 $c = \\dfrac{4\\pi\\varepsilon_0\\varepsilon_r r_1 r_2}{r_2 - r_1}$。 上下分层填介质（分界面平行极板）：等价于两电容**串联**（$1/c = 1/c_1 + 1/c_2$）；左右分半填介质（分界面垂直极板）：等价于两电容**并联**（$c = c_1 + c_2$）。 电容 $c = q/u$ 仅由电容器的几何尺寸与内部介质决定，与是否带电及所加电压无关。 记住同轴圆柱和球形电容器的推导四步：设电荷 $\\pm q \\to$ 高斯求 $d, e \\to$ 积分求 $u \\to c = q/u$。 第12章 导体与电介质 (3) 电场能量 · p2 电容器 双层介质平板与同轴/球形电容器推导"
+      "anchorCount": 2,
+      "searchText": "三大基本电容器公式与复合介质串并联拆分 12.3 电容与电容器 daotidianjiezhi3.pdf p4–p12 平行板电容器 $c = \\dfrac{\\varepsilon_0\\varepsilon_r s}{d}$；同轴圆柱电容器 $c = \\dfrac{2\\pi\\varepsilon_0\\varepsilon_r l}{\\ln(r_2/r_1)}$；同心球形电容器 $c = \\dfrac{4\\pi\\varepsilon_0\\varepsilon_r r_1 r_2}{r_2 - r_1}$。 上下分层填介质（分界面平行极板）：等价于两电容**串联**（$1/c = 1/c_1 + 1/c_2$）；左右分半填介质（分界面垂直极板）：等价于两电容**并联**（$c = c_1 + c_2$）。 电容 $c = q/u$ 仅由电容器的几何尺寸与内部介质决定，与是否带电及所加电压无关。 记住同轴圆柱和球形电容器的推导四步：设电荷 $\\pm q \\to$ 高斯求 $d, e \\to$ 积分求 $u \\to c = q/u$。 第12章 导体与电介质 (3) 电场能量 · p6 $c=\\dfrac{\\varepsilon_0\\varepsilon_r s}{d}$ 平行板/柱形/球形三大电容推导均按「设 $\\pm q$ → 求 $e$ → 积分 $u$ → $c=q/u$」四步走 第12章 导体与电介质 (3) 电场能量 · p9 相当于两个电容器串联 复合介质切分原则：界面垂直电场线（分层）按串联，界面平行电场线（分块）按并联"
     },
     {
       "id": "kc-ch12-4",
@@ -176,7 +176,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "电容器储能与「断电定 Q / 接电定 U」核心判法",
       "syllabusTag": "12.4 静电场能量",
       "anchorCount": 1,
-      "searchText": "电容器储能与「断电定 q / 接电定 u」核心判法 12.4 静电场能量 daotidianjiezhi3.pdf p13–p17 电容器静电场总能量 $w = \\dfrac{q^2}{2c} = \\dfrac{1}{2}cu^2 = \\dfrac{1}{2}qu$；静电场能量密度 $w_e = \\dfrac{1}{2}\\varepsilon_0\\varepsilon_r e^2 = \\dfrac{1}{2}\\vec{d}\\cdot\\vec{e}$。 **断开电源**（固定 $q$）：插入介质或金属板使 $c\\uparrow \\rightarrow u\\downarrow, e\\downarrow, w = q^2/(2c)\\downarrow$；拉开极板使 $c\\downarrow \\rightarrow u\\uparrow, e\\text{不变}, w\\uparrow$。 **始终接电源**（固定 $u$）：拉开极板使 $c\\downarrow \\rightarrow q\\downarrow, e=u/d\\downarrow, w=\\frac{1}{2}cu^2\\downarrow$（24a 选 6 & 22b2 填 2 原题！）；插入介质使 $c\\uparrow \\rightarrow q\\uparrow, e\\text{不变}, w\\uparrow$。 错题日志头号铁律：做电容器动态变化题，第一步先圈出「断开电源（定 $q$）」还是「接电源（定 $u$）」！ 第12章 导体与电介质 (3) 电场能量 · p14 电场能量 静电场能量密度与插拔介质能量分析"
+      "searchText": "电容器储能与「断电定 q / 接电定 u」核心判法 12.4 静电场能量 daotidianjiezhi3.pdf p13–p17 电容器静电场总能量 $w = \\dfrac{q^2}{2c} = \\dfrac{1}{2}cu^2 = \\dfrac{1}{2}qu$；静电场能量密度 $w_e = \\dfrac{1}{2}\\varepsilon_0\\varepsilon_r e^2 = \\dfrac{1}{2}\\vec{d}\\cdot\\vec{e}$。 **断开电源**（固定 $q$）：插入介质或金属板使 $c\\uparrow \\rightarrow u\\downarrow, e\\downarrow, w = q^2/(2c)\\downarrow$；拉开极板使 $c\\downarrow \\rightarrow u\\uparrow, e\\text{不变}, w\\uparrow$。 **始终接电源**（固定 $u$）：拉开极板使 $c\\downarrow \\rightarrow q\\downarrow, e=u/d\\downarrow, w=\\frac{1}{2}cu^2\\downarrow$（24a 选 6 & 22b2 填 2 原题！）；插入介质使 $c\\uparrow \\rightarrow q\\uparrow, e\\text{不变}, w\\uparrow$。 错题日志头号铁律：做电容器动态变化题，第一步先圈出「断开电源（定 $q$）」还是「接电源（定 $u$）」！ 第12章 导体与电介质 (3) 电场能量 · p14 $w_e = \\dfrac{1}{2}\\varepsilon_0\\varepsilon_r e^2 = \\dfrac{1}{2}\\vec{d}\\cdot\\vec{e}$ 动态变化铁律：断电源锁死 $q$ 用 $q^2/(2c)$，接电源锁死 $u$ 用 $\\frac{1}{2}cu^2$"
     },
     {
       "id": "kc-ch13-1",
@@ -184,7 +184,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "微观欧姆定律与毕奥-萨伐尔定律分段叠加",
       "syllabusTag": "13.1–13.2 稳恒电流与毕-萨定律",
       "anchorCount": 2,
-      "searchText": "微观欧姆定律与毕奥-萨伐尔定律分段叠加 13.1–13.2 稳恒电流与毕-萨定律 rc_03_ch13_1_current_density_20260924.pdf p1–p10 · cichang1.pdf p12–p21 电流密度 $\\vec{j} = \\sigma\\vec{e}$；并联复合导体（如镀银铜导线，2026-09-24 真题）切向电场 $e = u/l$ 相等，而电流密度按电导率 $\\sigma$ 分配。 毕奥-萨伐尔定律 $\\mathrm{d}\\vec{b} = \\dfrac{\\mu_0}{4\\pi}\\dfrac{i\\,\\mathrm{d}\\vec{l}\\times\\vec{e}_r}{r^2}$：延长线上点场强为 $0$；有限直导线 $b = \\dfrac{\\mu_0 i}{4\\pi a}(\\cos\\theta_1 - \\cos\\theta_2)$；无限长直导线 $b = \\dfrac{\\mu_0 i}{2\\pi a}$。 圆弧电流圆心磁场 $b = \\dfrac{\\mu_0 i\\theta}{4\\pi r}$；圆环轴线 $b = \\dfrac{\\mu_0 ir^2}{2(r^2+x^2)^{3/2}}$（远处 $x\\gg r$ 时 $b \\approx \\dfrac{\\mu_0 ir^2}{2x^3} \\propto ir^2$）。 2024 a 选 5 & b 卷计算题 22 均为弯折直导线 + 圆弧组合磁场！切记逐段判断 $\\otimes$（入纸面）还是 $\\odot$（出纸面）再代数加减。 第13章 稳恒磁场 (1) 毕奥-萨伐尔定律 · p10 毕奥-萨伐尔 直导线与圆弧载流磁场推导（ppt 例题） §13.3 安培环路定理的应用 稳恒电流 教材第 13 章稳恒磁场基础"
+      "searchText": "微观欧姆定律与毕奥-萨伐尔定律分段叠加 13.1–13.2 稳恒电流与毕-萨定律 rc_03_ch13_1_current_density_20260924.pdf p1–p10 · cichang1.pdf p12–p21 电流密度 $\\vec{j} = \\sigma\\vec{e}$；并联复合导体（如镀银铜导线，2026-09-24 真题）切向电场 $e = u/l$ 相等，而电流密度按电导率 $\\sigma$ 分配。 毕奥-萨伐尔定律 $\\mathrm{d}\\vec{b} = \\dfrac{\\mu_0}{4\\pi}\\dfrac{i\\,\\mathrm{d}\\vec{l}\\times\\vec{e}_r}{r^2}$：延长线上点场强为 $0$；有限直导线 $b = \\dfrac{\\mu_0 i}{4\\pi a}(\\cos\\theta_1 - \\cos\\theta_2)$；无限长直导线 $b = \\dfrac{\\mu_0 i}{2\\pi a}$。 圆弧电流圆心磁场 $b = \\dfrac{\\mu_0 i\\theta}{4\\pi r}$；圆环轴线 $b = \\dfrac{\\mu_0 ir^2}{2(r^2+x^2)^{3/2}}$（远处 $x\\gg r$ 时 $b \\approx \\dfrac{\\mu_0 ir^2}{2x^3} \\propto ir^2$）。 2024 a 选 5 & b 卷计算题 22 均为弯折直导线 + 圆弧组合磁场！切记逐段判断 $\\otimes$（入纸面）还是 $\\odot$（出纸面）再代数加减。 第13章 稳恒磁场 (1) 毕奥-萨伐尔定律 · p10 $\\mathrm{d}\\vec{b} = \\dfrac{\\mu_0}{4\\pi}\\dfrac{i\\,\\mathrm{d}\\vec{l}\\times\\vec{e}_r}{r^2}$ 2024 b 卷第 22 题母题：弯折/圆弧组合导线先划掉延长线过场点的段，再用右手定则叠加 13.3.5　安培环路定理的应用 当电流分布具有某种对称性 先判对称性：轴对称无限长用安培环路定理，弯折/有限长/圆弧用毕-萨定律"
     },
     {
       "id": "kc-ch13-2",
@@ -192,39 +192,39 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "无源涡旋场性质与圆柱/同轴电缆/螺线管 B(r)",
       "syllabusTag": "13.3 磁场高斯与安培环路定理",
       "anchorCount": 2,
-      "searchText": "无源涡旋场性质与圆柱/同轴电缆/螺线管 b(r) 13.3 磁场高斯与安培环路定理 cichang2.pdf p6–p19 · 教材 p85–p90 磁场高斯定理 $\\displaystyle\\oint_s \\vec{b}\\cdot\\mathrm{d}\\vec{s} = 0$（磁感线必闭合）；闭合曲面内磁通净量为 $0$，半球面磁通等于其底面圆的磁通（习题 13-7）。 安培环路定理 $\\displaystyle\\oint_l \\vec{b}\\cdot\\mathrm{d}\\vec{l} = \\mu_0\\sum i_i$，仅对**闭合稳恒电流**成立！有限长一段直导线不可直接套安培环路定理。 高频对称分布：无限长实心圆柱内 $b = \\dfrac{\\mu_0 ir}{2\\pi r^2}$、外 $b = \\dfrac{\\mu_0 i}{2\\pi r}$；同轴电缆四区分布（24a 题 22）且电缆外 $b = 0$；密绕螺线管内 $b = \\mu_0 ni$，面电流圆筒内 $b = \\mu_0 j$。 偏心挖孔载流圆柱（习题 13-6）：用「补全反向电流叠加法」，空腔内为**均匀磁场** $b = \\dfrac{\\mu_0 j a}{2} = \\dfrac{\\mu_0 i a}{2\\pi(r^2-r^2)}$！ §13.3 安培环路定理的应用 安培环路定理 教材第 85 页：安培环路定理与无限长载流圆柱例 13-5 §13.3 安培环路定理的应用 无限长 教材例 13-5 圆柱体内外磁场分布完整推导"
+      "searchText": "无源涡旋场性质与圆柱/同轴电缆/螺线管 b(r) 13.3 磁场高斯与安培环路定理 cichang2.pdf p6–p19 · 教材 p85–p90 磁场高斯定理 $\\displaystyle\\oint_s \\vec{b}\\cdot\\mathrm{d}\\vec{s} = 0$（磁感线必闭合）；闭合曲面内磁通净量为 $0$，半球面磁通等于其底面圆的磁通（习题 13-7）。 安培环路定理 $\\displaystyle\\oint_l \\vec{b}\\cdot\\mathrm{d}\\vec{l} = \\mu_0\\sum i_i$，仅对**闭合稳恒电流**成立！有限长一段直导线不可直接套安培环路定理。 高频对称分布：无限长实心圆柱内 $b = \\dfrac{\\mu_0 ir}{2\\pi r^2}$、外 $b = \\dfrac{\\mu_0 i}{2\\pi r}$；同轴电缆四区分布（24a 题 22）且电缆外 $b = 0$；密绕螺线管内 $b = \\mu_0 ni$，面电流圆筒内 $b = \\mu_0 j$。 偏心挖孔载流圆柱（习题 13-6）：用「补全反向电流叠加法」，空腔内为**均匀磁场** $b = \\dfrac{\\mu_0 j a}{2} = \\dfrac{\\mu_0 i a}{2\\pi(r^2-r^2)}$！ §13.3 安培环路定理的应用 安培环路定理中的电流都应该是闭合的恒定电流 磁场高斯定理 $\\oint\\vec{b}\\cdot\\mathrm{d}\\vec{s}=0$（无源）与安培环路定理（有旋）共同刻画稳恒磁场 13.3.5　安培环路定理的应用 $b = \\dfrac{\\mu_0 i r}{2\\pi r^2}$ 2024 a 卷压轴第 22 题（同轴电缆）同源推导：分区按截面面积比算包围电流 $i_{\\text{内}}$"
     },
     {
       "id": "kc-ch13-3",
       "chapterId": "ch13",
       "title": "洛伦兹力偏转、霍尔极性判别与载流线圈力矩",
       "syllabusTag": "13.4 磁场力、霍尔效应与磁力矩",
-      "anchorCount": 2,
-      "searchText": "洛伦兹力偏转、霍尔极性判别与载流线圈力矩 13.4 磁场力、霍尔效应与磁力矩 cichang3.pdf p4–p18 · 教材 §13.4 洛伦兹力 $\\vec{f} = q\\vec{v}\\times\\vec{b}$ 永不做功：垂直入射匀速圆周运动 $r = \\dfrac{mv}{qb}$、$t = \\dfrac{2\\pi m}{qb}$（与速率 $v$ 无关）；电子穿过宽 $d$ 匀强磁场偏转角 $\\sin\\theta = \\dfrac{ebd}{p}$（24a 选 4）。 霍尔效应：金属中自由电子漂移速度 $\\vec{v}_d$ 与电流 $\\vec{i}$ **反向**，由 $(-e)\\vec{v}_d\\times\\vec{b}$ 判电荷聚集面；洛伦兹力大小 $f_m = e v_d b = \\dfrac{ib}{ns}$（24b 填 13）。 安培力 $\\vec{f} = \\int i\\,\\mathrm{d}\\vec{l}\\times\\vec{b}$（匀强磁场弯曲导线等效首尾直连）；磁力矩 $\\vec{m} = \\vec{m}\\times\\vec{b}$，大小 $m = nisb\\sin\\alpha = i\\phi\\tan\\alpha$（24a 填 14）。 绕线圈匝数变 $n$ 倍（导线总长不变）：半径变 $1/n$、面积变 $1/n^2$，故磁矩 $m=nis$ 变为 $1/n$ 倍（24b 填 15），而圆心 $b$ 变为 $n^2$ 倍（习题 13-13）！ 13.4.1　洛伦兹力 洛伦兹力 教材 §13.4 磁力：洛伦兹力、霍尔效应与安培力 13.4.5　载流线圈在均匀外磁场中受到的磁力矩 磁力矩 载流线圈在均匀磁场中的磁力矩"
+      "anchorCount": 3,
+      "searchText": "洛伦兹力偏转、霍尔极性判别与载流线圈力矩 13.4 磁场力、霍尔效应与磁力矩 cichang3.pdf p4–p18 · 教材 §13.4 洛伦兹力 $\\vec{f} = q\\vec{v}\\times\\vec{b}$ 永不做功：垂直入射匀速圆周运动 $r = \\dfrac{mv}{qb}$、$t = \\dfrac{2\\pi m}{qb}$（与速率 $v$ 无关）；电子穿过宽 $d$ 匀强磁场偏转角 $\\sin\\theta = \\dfrac{ebd}{p}$（24a 选 4）。 霍尔效应：金属中自由电子漂移速度 $\\vec{v}_d$ 与电流 $\\vec{i}$ **反向**，由 $(-e)\\vec{v}_d\\times\\vec{b}$ 判电荷聚集面；洛伦兹力大小 $f_m = e v_d b = \\dfrac{ib}{ns}$（24b 填 13）。 安培力 $\\vec{f} = \\int i\\,\\mathrm{d}\\vec{l}\\times\\vec{b}$（匀强磁场弯曲导线等效首尾直连）；磁力矩 $\\vec{m} = \\vec{m}\\times\\vec{b}$，大小 $m = nisb\\sin\\alpha = i\\phi\\tan\\alpha$（24a 填 14）。 绕线圈匝数变 $n$ 倍（导线总长不变）：半径变 $1/n$、面积变 $1/n^2$，故磁矩 $m=nis$ 变为 $1/n$ 倍（24b 填 15），而圆心 $b$ 变为 $n^2$ 倍（习题 13-13）！ 13.4.1　洛伦兹力 $\\vec{f} = q\\vec{v}\\times\\vec{b}$ 洛伦兹力永不做功！穿宽 $d$ 磁场偏转角 $\\sin\\theta = d/r = qbd/p$（24a 选 4） 13.4.3　带电粒子在均匀磁场中的应用实例 当载流子受到的电场力与洛伦兹力达到平衡时 24b 填 13 高频考点：用洛伦兹力判断载流子偏转侧，负电子与正空穴聚集的极性恰好相反！ 13.4.5　载流线圈在均匀外磁场中受到的磁力矩 $\\vec{m} = \\vec{m}\\times\\vec{b}$ 闭合载流线圈在均匀场中只转动不平动，在非均匀场中既转动又平动（p95）"
     },
     {
       "id": "kc-ch13-4",
       "chapterId": "ch13",
       "title": "顺磁/抗磁/铁磁质与磁介质安培环路定理 $\\oint\\vec{H}\\cdot\\mathrm{d}\\vec{l}=\\sum I_0$",
       "syllabusTag": "13.5 磁场中的磁介质",
-      "anchorCount": 1,
-      "searchText": "顺磁/抗磁/铁磁质与磁介质安培环路定理 $\\oint\\vec{h}\\cdot\\mathrm{d}\\vec{l}=\\sum i_0$ 13.5 磁场中的磁介质 cichang4cijiezhi.pdf p5–p16 · 教材 §13.5 三类磁介质：抗磁质（$\\mu_r < 1$，附加磁场削弱原场）、顺磁质（$\\mu_r > 1$，附加磁场略增强原场）、铁磁质（$\\mu_r \\gg 1$，非线性、磁滞回线、居里温度、软磁用于变压器芯/硬磁用于永磁体）。 磁介质中的安培环路定理 $\\displaystyle\\oint_l \\vec{h}\\cdot\\mathrm{d}\\vec{l} = \\sum i_0$（右侧仅含**传导电流**！），各向同性线性介质中 $\\vec{b} = \\mu_0\\mu_r\\vec{h}$。 充铁芯细螺绕环：$h = ni$，$b = \\mu_0\\mu_r ni$，实测 $b$ 可反求相对磁导率 $\\mu_r = \\dfrac{b}{\\mu_0 n i}$（习题 13-15）。 辨析（习题 13-14）：$\\vec{h}$ 环流只看传导电流，若 $\\vec{h}$ 沿闭合回路处处为 $0$ 则包围的传导电流代数和必为 $0$，但反之不成立。 §13.5　磁场中的磁介质 磁介质 教材 §13.5 磁介质中的安培环路定理与铁磁质"
+      "anchorCount": 2,
+      "searchText": "顺磁/抗磁/铁磁质与磁介质安培环路定理 $\\oint\\vec{h}\\cdot\\mathrm{d}\\vec{l}=\\sum i_0$ 13.5 磁场中的磁介质 cichang4cijiezhi.pdf p5–p16 · 教材 §13.5 三类磁介质：抗磁质（$\\mu_r < 1$，附加磁场削弱原场）、顺磁质（$\\mu_r > 1$，附加磁场略增强原场）、铁磁质（$\\mu_r \\gg 1$，非线性、磁滞回线、居里温度、软磁用于变压器芯/硬磁用于永磁体）。 磁介质中的安培环路定理 $\\displaystyle\\oint_l \\vec{h}\\cdot\\mathrm{d}\\vec{l} = \\sum i_0$（右侧仅含**传导电流**！），各向同性线性介质中 $\\vec{b} = \\mu_0\\mu_r\\vec{h}$。 充铁芯细螺绕环：$h = ni$，$b = \\mu_0\\mu_r ni$，实测 $b$ 可反求相对磁导率 $\\mu_r = \\dfrac{b}{\\mu_0 n i}$（习题 13-15）。 辨析（习题 13-14）：$\\vec{h}$ 环流只看传导电流，若 $\\vec{h}$ 沿闭合回路处处为 $0$ 则包围的传导电流代数和必为 $0$，但反之不成立。 13.5.1　三类磁介质 顺磁质 $b'$ 与外场同向 记忆三类 $\\mu_r$ 范围：抗磁 $<1$、顺磁 $>1$、铁磁 $\\gg 1$ 且非线性（有磁滞回线） 13.5.3　磁介质中的安培环路定理 $\\oint_l \\vec{h}\\cdot\\mathrm{d}\\vec{l} = \\sum_{l\\text{内}} i_0$ 类比电位移 $\\vec{d}$：$\\vec{h}$ 环流只看传导电流 $i_0$，求出 $h$ 再乘 $\\mu_0\\mu_r$ 得 $b$"
     },
     {
       "id": "kc-ch14-1",
       "chapterId": "ch14",
       "title": "法拉第定律、楞次定律与平动/转动导体棒电动势",
       "syllabusTag": "14.1–14.2 电磁感应与动生电动势",
-      "anchorCount": 1,
-      "searchText": "法拉第定律、楞次定律与平动/转动导体棒电动势 14.1–14.2 电磁感应与动生电动势 dianciganying1.pdf p5–p24 · 教材 §14.1–14.2 法拉第电磁感应定律 $\\varepsilon = -\\dfrac{\\mathrm{d}\\psi}{\\mathrm{d}t} = -n\\dfrac{\\mathrm{d}\\phi}{\\mathrm{d}t}$；感应电荷量 $q = \\dfrac{n|\\delta\\phi|}{r}$（仅与初末磁通差有关，与变化快慢无关）。 动生电动势 $\\varepsilon = \\int_a^b (\\vec{v}\\times\\vec{b})\\cdot\\mathrm{d}\\vec{l}$（非静电力是洛伦兹力）：转动直棒 $|\\varepsilon| = \\dfrac{1}{2}b\\omega l^2$；曲线绕端点转动等效于首尾直连弦棒（24b 填 16）。 偏心转动棒（转轴 $c$ 将棒分为 $l_1, l_2$，24a 填 15）：分段积分求 $u_c - u_a = \\pm\\frac{1}{2}b\\omega l_1^2$ 与 $u_c - u_b = \\pm\\frac{1}{2}b\\omega l_2^2$，方向由 $\\vec{v}\\times\\vec{b}$ 指向高电势端！ 电动势方向（内部由负极指向正极）与电势差正负号最易混淆：记住 $\\vec{v}\\times\\vec{b}$ 的指向就是**高电势（正极）**方向！ §14.2　动生电动势与感生电动势 动生电动势 教材 §14.2 动生电动势原理与典型推导"
+      "anchorCount": 2,
+      "searchText": "法拉第定律、楞次定律与平动/转动导体棒电动势 14.1–14.2 电磁感应与动生电动势 dianciganying1.pdf p5–p24 · 教材 §14.1–14.2 法拉第电磁感应定律 $\\varepsilon = -\\dfrac{\\mathrm{d}\\psi}{\\mathrm{d}t} = -n\\dfrac{\\mathrm{d}\\phi}{\\mathrm{d}t}$；感应电荷量 $q = \\dfrac{n|\\delta\\phi|}{r}$（仅与初末磁通差有关，与变化快慢无关）。 动生电动势 $\\varepsilon = \\int_a^b (\\vec{v}\\times\\vec{b})\\cdot\\mathrm{d}\\vec{l}$（非静电力是洛伦兹力）：转动直棒 $|\\varepsilon| = \\dfrac{1}{2}b\\omega l^2$；曲线绕端点转动等效于首尾直连弦棒（24b 填 16）。 偏心转动棒（转轴 $c$ 将棒分为 $l_1, l_2$，24a 填 15）：分段积分求 $u_c - u_a = \\pm\\frac{1}{2}b\\omega l_1^2$ 与 $u_c - u_b = \\pm\\frac{1}{2}b\\omega l_2^2$，方向由 $\\vec{v}\\times\\vec{b}$ 指向高电势端！ 电动势方向（内部由负极指向正极）与电势差正负号最易混淆：记住 $\\vec{v}\\times\\vec{b}$ 的指向就是**高电势（正极）**方向！ 14.1.3　法拉第电磁感应定律 $\\mathscr{e} = -n\\dfrac{\\mathrm{d}\\phi_m}{\\mathrm{d}t}$ 算感应电量 $q$ 直接用初末磁通差除电阻，翻转 $180^\\circ$ 时 $|\\delta\\phi|=2bs$ 14.2.1　动生电动势 产生动生电动势的非静电力是洛伦兹力 24a 填 15 / 24b 填 16 原题：绕非端点转棒分段抵消 $|\\mathscr{e}|=\\frac{1}{2}b\\omega|l_2^2-l_1^2|$"
     },
     {
       "id": "kc-ch14-2",
       "chapterId": "ch14",
       "title": "变化磁场激发非保守感生电场 $\\vec{E}_i(r)$",
       "syllabusTag": "14.2 感生电动势与涡旋电场",
-      "anchorCount": 1,
-      "searchText": "变化磁场激发非保守感生电场 $\\vec{e}_i(r)$ 14.2 感生电动势与涡旋电场 dianciganying1.pdf p25–p38 · 教材 §14.2 麦克斯韦假说：变化的磁场在其周围空间激发涡旋状感生电场 $\\vec{e}_i$，满足 $\\displaystyle\\oint_l \\vec{e}_i\\cdot\\mathrm{d}\\vec{l} = -\\dfrac{\\mathrm{d}\\phi_b}{\\mathrm{d}t}$。 感生电场是**非保守无源涡旋场**（电场线闭合），因此**不能**像静电场那样引入电势概念（24b 选 5 原题！）。 半径 $r$ 无限长圆柱形均匀变化磁场：柱内 $e_i = \\dfrac{r}{2}\\left|\\dfrac{\\mathrm{d}b}{\\mathrm{d}t}\\right|$，柱外 $e_i = \\dfrac{r^2}{2r}\\left|\\dfrac{\\mathrm{d}b}{\\mathrm{d}t}\\right|$；闭合导线框（如 24a 题 23 等腰梯形框）直接用 $|\\varepsilon| = s_{\\text{效}}\\left|\\dfrac{\\mathrm{d}b}{\\mathrm{d}t}\\right|$ 最快！ 求一段开路直棒 $ab$ 在圆柱变化磁场中的感生电动势：将 $ab$ 与过圆心 $o$ 的两条半径 $oa, ob$ 围成闭合三角形 $oab$（径向段 $e_i \\perp \\mathrm{d}l$ 积分为 $0$！），立即得 $|\\varepsilon_{ab}| = s_{\\triangle oab}\\left|\\frac{\\mathrm{d}b}{\\mathrm{d}t}\\right|$！ §14.2　动生电动势与感生电动势 感生电动势 教材 §14.2 感生电场与圆柱变化磁场例题"
+      "anchorCount": 2,
+      "searchText": "变化磁场激发非保守感生电场 $\\vec{e}_i(r)$ 14.2 感生电动势与涡旋电场 dianciganying1.pdf p25–p38 · 教材 §14.2 麦克斯韦假说：变化的磁场在其周围空间激发涡旋状感生电场 $\\vec{e}_i$，满足 $\\displaystyle\\oint_l \\vec{e}_i\\cdot\\mathrm{d}\\vec{l} = -\\dfrac{\\mathrm{d}\\phi_b}{\\mathrm{d}t}$。 感生电场是**非保守无源涡旋场**（电场线闭合），因此**不能**像静电场那样引入电势概念（24b 选 5 原题！）。 半径 $r$ 无限长圆柱形均匀变化磁场：柱内 $e_i = \\dfrac{r}{2}\\left|\\dfrac{\\mathrm{d}b}{\\mathrm{d}t}\\right|$，柱外 $e_i = \\dfrac{r^2}{2r}\\left|\\dfrac{\\mathrm{d}b}{\\mathrm{d}t}\\right|$；闭合导线框（如 24a 题 23 等腰梯形框）直接用 $|\\varepsilon| = s_{\\text{效}}\\left|\\dfrac{\\mathrm{d}b}{\\mathrm{d}t}\\right|$ 最快！ 求一段开路直棒 $ab$ 在圆柱变化磁场中的感生电动势：将 $ab$ 与过圆心 $o$ 的两条半径 $oa, ob$ 围成闭合三角形 $oab$（径向段 $e_i \\perp \\mathrm{d}l$ 积分为 $0$！），立即得 $|\\varepsilon_{ab}| = s_{\\triangle oab}\\left|\\frac{\\mathrm{d}b}{\\mathrm{d}t}\\right|$！ 14.2.2　感生电场　感生电动势 $\\oint_l \\vec{e}_i\\cdot\\mathrm{d}\\vec{l} = -\\dfrac{\\mathrm{d}\\phi_m}{\\mathrm{d}t}$ 2024 a 卷压轴第 23 题核心：圆柱变磁场内 $e_i=\\frac{r}{2}|\\frac{\\mathrm{d}b}{\\mathrm{d}t}|$，外 $e_i=\\frac{r^2}{2r}|\\frac{\\mathrm{d}b}{\\mathrm{d}t}|$ 14.2.2　感生电场　感生电动势 感生电场环流非零是非保守场 高频概念辨析：感生电场不可定义电势，直棒感生电动势用圆心三角形面积法秒杀！"
     },
     {
       "id": "kc-ch14-3",
@@ -232,47 +232,55 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "自感互感推导模板与磁场能量密度",
       "syllabusTag": "14.3–14.4 自感、互感与磁能",
       "anchorCount": 2,
-      "searchText": "自感互感推导模板与磁场能量密度 14.3–14.4 自感、互感与磁能 dianciganying2.pdf p4–p25 · rc_04_ch14_4_magnetic_energy_20261029.pdf p1–p14 自感 $l = \\psi/i$（仅与几何与磁介质有关）：长直螺线管 $l = \\mu_0\\mu_r n^2 v$；同轴电缆单位长度自感 $l_0 = \\dfrac{\\mu_0}{2\\pi}\\ln\\dfrac{r_2}{r_1}$。 互感 $m = \\psi_{21}/i_1 = \\psi_{12}/i_2$：长直导线与共面矩形框（高 $b$、近边距 $r_1$、远边距 $r_2$）$m = \\dfrac{\\mu_0 b}{2\\pi}\\ln\\dfrac{r_2}{r_1}$（24b 题 23）；若直导线穿过框内两侧宽 $b, 4b$，左右磁通抵消后 $m = \\dfrac{\\mu_0 a}{2\\pi}\\ln 4$（24a 选 7）。 磁场能量 $w = \\dfrac{1}{2}li^2$，磁能密度 $w_m = \\dfrac{b^2}{2\\mu_0\\mu_r} = \\dfrac{1}{2}\\vec{b}\\cdot\\vec{h}$；同长度同匝数两螺线管通同电流时磁能 $w \\propto l \\propto d^2$（24b 填 17）。 求互感电动势 $\\varepsilon_{21} = -m\\,\\mathrm{d}i_1/\\mathrm{d}t$ 时别忘了对 $i_0\\sin\\omega t$ 求导要乘出 $\\omega\\cos\\omega t$ 和负号！ 习题 13 互感 教材 §14.3 自感、互感系数计算模板 §14.4　磁场的能量 磁场的能量 教材 §14.4 磁场能量与磁能密度"
+      "searchText": "自感互感推导模板与磁场能量密度 14.3–14.4 自感、互感与磁能 dianciganying2.pdf p4–p25 · rc_04_ch14_4_magnetic_energy_20261029.pdf p1–p14 自感 $l = \\psi/i$（仅与几何与磁介质有关）：长直螺线管 $l = \\mu_0\\mu_r n^2 v$；同轴电缆单位长度自感 $l_0 = \\dfrac{\\mu_0}{2\\pi}\\ln\\dfrac{r_2}{r_1}$。 互感 $m = \\psi_{21}/i_1 = \\psi_{12}/i_2$：长直导线与共面矩形框（高 $b$、近边距 $r_1$、远边距 $r_2$）$m = \\dfrac{\\mu_0 b}{2\\pi}\\ln\\dfrac{r_2}{r_1}$（24b 题 23）；若直导线穿过框内两侧宽 $b, 4b$，左右磁通抵消后 $m = \\dfrac{\\mu_0 a}{2\\pi}\\ln 4$（24a 选 7）。 磁场能量 $w = \\dfrac{1}{2}li^2$，磁能密度 $w_m = \\dfrac{b^2}{2\\mu_0\\mu_r} = \\dfrac{1}{2}\\vec{b}\\cdot\\vec{h}$；同长度同匝数两螺线管通同电流时磁能 $w \\propto l \\propto d^2$（24b 填 17）。 求互感电动势 $\\varepsilon_{21} = -m\\,\\mathrm{d}i_1/\\mathrm{d}t$ 时别忘了对 $i_0\\sin\\omega t$ 求导要乘出 $\\omega\\cos\\omega t$ 和负号！ 14.3.2　互感 $m = \\dfrac{\\psi_{21}}{i_1} = \\dfrac{\\psi_{12}}{i_2}$ 2024 b 卷压轴第 23 题（直导线与共面矩形框）：先假定通电流 $i$ → 求 $b$ → 积磁通 $\\phi$ → 除 $i$ 得 $m$ 14.4.3　磁场的能量　磁能密度 $w_m = \\dfrac{b^2}{2\\mu} = \\dfrac{1}{2}bh$ 同轴电缆单位长度自感可用磁能法 $\\frac{1}{2}l_0 i^2 = \\int_{r_1}^{r_2} \\frac{b^2}{2\\mu_0}2\\pi r\\,\\mathrm{d}r$ 一击求出（rc_04）"
     },
     {
       "id": "kc-ch14-4",
       "chapterId": "ch14",
       "title": "麦克斯韦方程组四式统领与平面电磁波性质",
       "syllabusTag": "14.5–14.6 位移电流与电磁波",
-      "anchorCount": 1,
-      "searchText": "麦克斯韦方程组四式统领与平面电磁波性质 14.5–14.6 位移电流与电磁波 rc_05_ch14_5_displacement_current_maxwell_20261102.pdf p1–p11 · rc_06_ch14_6_em_waves_20261102.pdf p1–p16 位移电流 $i_d = \\dfrac{\\mathrm{d}\\phi_d}{\\mathrm{d}t} = \\int \\dfrac{\\partial\\vec{d}}{\\partial t}\\cdot\\mathrm{d}\\vec{s}$，本质是变化的电场，不产生焦耳热但能激发涡旋磁场；平板电容器充电时板间 $i_d = i_c$，全电流永远连续。 麦克斯韦方程组积分四式：$\\oint\\vec{d}\\cdot\\mathrm{d}\\vec{s}=\\sum q_0$、$\\oint\\vec{b}\\cdot\\mathrm{d}\\vec{s}=0$、$\\oint\\vec{e}\\cdot\\mathrm{d}\\vec{l}=-\\mathrm{d}\\phi_b/\\mathrm{d}t$、$\\oint\\vec{h}\\cdot\\mathrm{d}\\vec{l}=\\sum i_0+\\mathrm{d}\\phi_d/\\mathrm{d}t$。 平面电磁波核心性质：横波（$\\vec{e}\\perp\\vec{b}\\perp\\vec{u}$ 且成右手螺旋）、$\\vec{e}$ 与 $\\vec{b}$ 同相、波速 $u = 1/\\sqrt{\\varepsilon\\mu}$（真空 $c = 1/\\sqrt{\\varepsilon_0\\mu_0}$）、能量均分 $w_e = w_m$、坡印廷能流密度 $\\vec{s} = \\vec{e}\\times\\vec{h}$。 必考概念陷阱：平行板电容器充放电时，极板间圆形回路（半径 $r < r$）包围的位移电流为 $i_d(r) = i\\dfrac{r^2}{r^2}$，故板间磁场 $b = \\dfrac{\\mu_0 i r}{2\\pi r^2}$！ § 14.5 位移电流 麦克斯韦电磁场理论 位移电流 教材 §14.5 位移电流与麦克斯韦方程组"
+      "anchorCount": 2,
+      "searchText": "麦克斯韦方程组四式统领与平面电磁波性质 14.5–14.6 位移电流与电磁波 rc_05_ch14_5_displacement_current_maxwell_20261102.pdf p1–p11 · rc_06_ch14_6_em_waves_20261102.pdf p1–p16 位移电流 $i_d = \\dfrac{\\mathrm{d}\\phi_d}{\\mathrm{d}t} = \\int \\dfrac{\\partial\\vec{d}}{\\partial t}\\cdot\\mathrm{d}\\vec{s}$，本质是变化的电场，不产生焦耳热但能激发涡旋磁场；平板电容器充电时板间 $i_d = i_c$，全电流永远连续。 麦克斯韦方程组积分四式：$\\oint\\vec{d}\\cdot\\mathrm{d}\\vec{s}=\\sum q_0$、$\\oint\\vec{b}\\cdot\\mathrm{d}\\vec{s}=0$、$\\oint\\vec{e}\\cdot\\mathrm{d}\\vec{l}=-\\mathrm{d}\\phi_b/\\mathrm{d}t$、$\\oint\\vec{h}\\cdot\\mathrm{d}\\vec{l}=\\sum i_0+\\mathrm{d}\\phi_d/\\mathrm{d}t$。 平面电磁波核心性质：横波（$\\vec{e}\\perp\\vec{b}\\perp\\vec{u}$ 且成右手螺旋）、$\\vec{e}$ 与 $\\vec{b}$ 同相、波速 $u = 1/\\sqrt{\\varepsilon\\mu}$（真空 $c = 1/\\sqrt{\\varepsilon_0\\mu_0}$）、能量均分 $w_e = w_m$、坡印廷能流密度 $\\vec{s} = \\vec{e}\\times\\vec{h}$。 必考概念陷阱：平行板电容器充放电时，极板间圆形回路（半径 $r < r$）包围的位移电流为 $i_d(r) = i\\dfrac{r^2}{r^2}$，故板间磁场 $b = \\dfrac{\\mu_0 i r}{2\\pi r^2}$！ 14.5.2 电磁场 麦克斯韦方程组的积分形式 变化的电场（位移电流 $i_d = \\dfrac{\\mathrm{d}\\phi_d}{\\mathrm{d}t}$）激发涡旋磁场 位移电流存在于真空/介质中，能激发磁场但不产生焦耳热；充电平行板间 $i_d = i_c$ 14.6.2 平面电磁波及其基本性质 $\\vec{e}\\perp\\vec{h}$ 且二者均垂直于波速 $\\vec{u}$，为横波 平面电磁波四大考点：横波右手螺旋、同相位、波速 $1/\\sqrt{\\varepsilon\\mu}$、能流 $\\vec{s}=\\vec{e}\\times\\vec{h}$"
     },
     {
       "id": "kc-ch15-1",
       "chapterId": "ch15",
       "title": "狭义相对论两条基本原理与异地同时的相对性",
       "syllabusTag": "15.1–15.2 基本假设与同时相对性",
-      "anchorCount": 1,
-      "searchText": "狭义相对论两条基本原理与异地同时的相对性 15.1–15.2 基本假设与同时相对性 xiangduilun1.pdf p10–p26 · 教材 §15.2 两条基本假设（24a/b 卷简答第 1 题必背）：①**狭义相对性原理**（一切惯性系中物理规律形式相同）；②**光速不变原理**（真空光速 $c$ 在所有惯性系中相同，与光源和观察者运动无关）。 同时性的相对性：在 $s$ 系中不同地点同时发生的两个事件（$\\delta t = 0, \\delta x \\neq 0$），在以速度 $u$ 沿 $+x$ 运动的 $s'$ 系中测得 $\\delta t' = -\\gamma \\dfrac{u\\delta x}{c^2} \\neq 0$，位于运动前方（$x$ 较大）的事件先发生！ 同一参考系内的力学/运动学测量（如在火箭上测火箭内子弹飞行时间，24a 选 8）直接用固有长度与相对速度 $t = l/v_2$。 记住「前先发生」：飞船从北京飞往上海，地面同时发车，飞船测得上海车先开出（ppt 例 4）！ § 15.2 狭义相对论的基本原理 相对论时空观 狭义相对论的基本原理 教材 §15.2 狭义相对论两条基本假设与同时相对性"
+      "anchorCount": 2,
+      "searchText": "狭义相对论两条基本原理与异地同时的相对性 15.1–15.2 基本假设与同时相对性 xiangduilun1.pdf p10–p26 · 教材 §15.2 两条基本假设（24a/b 卷简答第 1 题必背）：①**狭义相对性原理**（一切惯性系中物理规律形式相同）；②**光速不变原理**（真空光速 $c$ 在所有惯性系中相同，与光源和观察者运动无关）。 同时性的相对性：在 $s$ 系中不同地点同时发生的两个事件（$\\delta t = 0, \\delta x \\neq 0$），在以速度 $u$ 沿 $+x$ 运动的 $s'$ 系中测得 $\\delta t' = -\\gamma \\dfrac{u\\delta x}{c^2} \\neq 0$，位于运动前方（$x$ 较大）的事件先发生！ 同一参考系内的力学/运动学测量（如在火箭上测火箭内子弹飞行时间，24a 选 8）直接用固有长度与相对速度 $t = l/v_2$。 记住「前先发生」：飞船从北京飞往上海，地面同时发车，飞船测得上海车先开出（ppt 例 4）！ 15.2.1 狭义相对论的基本原理 物理定律在所有惯性系中都有相同的形式 2024 a/b 卷简答题第 24 题原题（5 分）：逐字背下这两条假设，一分不丢！ 15.2.2 同时的相对性 一个惯性系中同时但不同地点发生的两个事件 同地同时在一切惯性系都同时；异地同时则因系而异！"
     },
     {
       "id": "kc-ch15-2",
       "chapterId": "ch15",
       "title": "原时最短、原长最长与倾斜杆长度收缩",
       "syllabusTag": "15.2 时钟延缓与长度收缩",
-      "anchorCount": 1,
-      "searchText": "原时最短、原长最长与倾斜杆长度收缩 15.2 时钟延缓与长度收缩 xiangduilun2.pdf p8–p18 · 教材 §15.2 洛伦兹因子 $\\gamma = \\dfrac{1}{\\sqrt{1 - u^2/c^2}} \\ge 1$，三大考场高频勾股数：$u=0.6c\\to\\gamma=5/4$；$u=0.8c\\to\\gamma=5/3$；$u=\\frac{\\sqrt{3}}{2}c\\to\\gamma=2$。 **时间延缓**：同一地点发生两事件的时间间隔为**原时 $\\delta\\tau$**（最短），异地观测者测得 $\\delta t = \\gamma\\delta\\tau > \\delta\\tau$（运动的时钟走得慢，如宇宙射线 $\\mu$ 子寿命延长）。 **长度收缩**：静止系测得的**固有长度 $l_0$** 最长，沿长度方向高速运动观测者测得 $l = l_0/\\gamma = l_0\\sqrt{1 - u^2/c^2}$；垂直于运动方向的长度不变（如沿对角线运动的正方形面积缩为 $s_0/\\gamma$）。 2024 b 卷选 6：将 5 光年路程缩短为 3 光年 $\\rightarrow \\sqrt{1-v^2/c^2} = 3/5 \\rightarrow v = 4c/5$！ 15.2.3 时间延缓 时间延缓 教材 §15.2 时间延缓与长度收缩推导"
+      "anchorCount": 2,
+      "searchText": "原时最短、原长最长与倾斜杆长度收缩 15.2 时钟延缓与长度收缩 xiangduilun2.pdf p8–p18 · 教材 §15.2 洛伦兹因子 $\\gamma = \\dfrac{1}{\\sqrt{1 - u^2/c^2}} \\ge 1$，三大考场高频勾股数：$u=0.6c\\to\\gamma=5/4$；$u=0.8c\\to\\gamma=5/3$；$u=\\frac{\\sqrt{3}}{2}c\\to\\gamma=2$。 **时间延缓**：同一地点发生两事件的时间间隔为**原时 $\\delta\\tau$**（最短），异地观测者测得 $\\delta t = \\gamma\\delta\\tau > \\delta\\tau$（运动的时钟走得慢，如宇宙射线 $\\mu$ 子寿命延长）。 **长度收缩**：静止系测得的**固有长度 $l_0$** 最长，沿长度方向高速运动观测者测得 $l = l_0/\\gamma = l_0\\sqrt{1 - u^2/c^2}$；垂直于运动方向的长度不变（如沿对角线运动的正方形面积缩为 $s_0/\\gamma$）。 2024 b 卷选 6：将 5 光年路程缩短为 3 光年 $\\rightarrow \\sqrt{1-v^2/c^2} = 3/5 \\rightarrow v = 4c/5$！ 15.2.3 时间延缓 固有时最短，运动的时钟变慢 24b 选 6 高频考点：先找“谁对事件静止”确定固有时 $\\delta\\tau$，再乘 $\\gamma$ 得另一系测量时 15.2.4 长度收缩 $l = l_0\\sqrt{1-u^2/c^2} = \\dfrac{l_0}{\\gamma}$ 倾斜杆或沿对角线运动正方形：仅沿运动方向分量除 $\\gamma$，垂直分量保持不变！"
     },
     {
       "id": "kc-ch15-3",
       "chapterId": "ch15",
       "title": "时空坐标正逆变换与相对论速度合成公式",
       "syllabusTag": "15.3 洛伦兹变换",
-      "anchorCount": 1,
-      "searchText": "时空坐标正逆变换与相对论速度合成公式 15.3 洛伦兹变换 xiangduilun2.pdf p19–p23 · 教材 §15.3 洛伦兹坐标变换（$s'$ 相对 $s$ 以 $u$ 沿 $+x$ 运动）：$x' = \\gamma(x - ut),\\; t' = \\gamma\\left(t - \\dfrac{ux}{c^2}\\right),\\; y'=y,\\; z'=z$；逆变换将 $u$ 换为 $-u$。 两事件若存在某惯性系测得同时发生（$\\delta t' = 0$），须满足类空间隔 $|\\delta x| > c|\\delta t|$，对应相对速度 $u = \\dfrac{c^2\\delta t}{\\delta x}$。 相对论速度变换：$v_x' = \\dfrac{v_x - u}{1 - u v_x/c^2}$，逆变换 $v_x = \\dfrac{v_x' + u}{1 + u v_x'/c^2}$；两束相向高速粒子相对速率永不超过 $c$。 检验相对论速度合成：把 $v_x = c$ 代入得 $v_x' = c$，自动满足光速不变原理。 § 15.3 洛伦兹变换 洛伦兹变换 教材 §15.3 洛伦兹坐标与速度变换"
+      "anchorCount": 2,
+      "searchText": "时空坐标正逆变换与相对论速度合成公式 15.3 洛伦兹变换 xiangduilun2.pdf p19–p23 · 教材 §15.3 洛伦兹坐标变换（$s'$ 相对 $s$ 以 $u$ 沿 $+x$ 运动）：$x' = \\gamma(x - ut),\\; t' = \\gamma\\left(t - \\dfrac{ux}{c^2}\\right),\\; y'=y,\\; z'=z$；逆变换将 $u$ 换为 $-u$。 两事件若存在某惯性系测得同时发生（$\\delta t' = 0$），须满足类空间隔 $|\\delta x| > c|\\delta t|$，对应相对速度 $u = \\dfrac{c^2\\delta t}{\\delta x}$。 相对论速度变换：$v_x' = \\dfrac{v_x - u}{1 - u v_x/c^2}$，逆变换 $v_x = \\dfrac{v_x' + u}{1 + u v_x'/c^2}$；两束相向高速粒子相对速率永不超过 $c$。 检验相对论速度合成：把 $v_x = c$ 代入得 $v_x' = c$，自动满足光速不变原理。 15.3.1 洛伦兹坐标变换 $x' = \\gamma(x - ut)$ 常用勾股因子秒算：$0.6c\\to\\gamma=5/4$，$0.8c\\to\\gamma=5/3$，$\\frac{\\sqrt{3}}{2}c\\to\\gamma=2$ 15.3.4 洛伦兹速度变换 $v_x' = \\dfrac{v_x - u}{1 - v_x u/c^2}$ 两飞船相向各以 $0.6c$ 飞行，相对速率为 $\\frac{1.2c}{1+0.36} = \\frac{15}{17}c < c$，绝不可直接相加！"
     },
     {
       "id": "kc-ch15-4",
       "chapterId": "ch15",
       "title": "质速关系、相对论动能与能量-动量不变式",
       "syllabusTag": "15.4 相对论动力学基础",
-      "anchorCount": 1,
-      "searchText": "质速关系、相对论动能与能量-动量不变式 15.4 相对论动力学基础 xiangduilun3.pdf p5–p21 · 教材 §15.4 质速关系 $m = \\gamma m_0$；相对论动量 $\\vec{p} = \\gamma m_0\\vec{v}$；总能 $e = mc^2 = \\gamma m_0 c^2$，静能 $e_0 = m_0 c^2$。 相对论动能 $e_k = e - e_0 = (\\gamma - 1)m_0 c^2 = \\delta m\\,c^2$：从静止加速到 $v = 0.8c$ 做功 $w = (5/3 - 1)m_0c^2 = \\frac{2}{3}m_0c^2$（24a 填 16）；$\\delta m/m_0 = e_k/e_0$（24b 选 7）。 能量-动量关系 $e^2 = (pc)^2 + (m_0 c^2)^2$；完全非弹性碰撞（ppt 例 1）中动量与总能守恒，但合成粒子的静质量 $m_0 > \\sum m_{0i}$（动能转化为静能！）。 电子静能常数熟记 $m_0 c^2 = 0.511\\,\\text{mev}$，遇到 $e_k = 0.25\\,\\text{mev}$ 等题直接心算 $\\delta m/m_0 \\approx 0.5$！ 习题 14-2 选项图 相对论动力学 教材 §15.4 质速、质能与能量-动量关系"
+      "anchorCount": 2,
+      "searchText": "质速关系、相对论动能与能量-动量不变式 15.4 相对论动力学基础 xiangduilun3.pdf p5–p21 · 教材 §15.4 质速关系 $m = \\gamma m_0$；相对论动量 $\\vec{p} = \\gamma m_0\\vec{v}$；总能 $e = mc^2 = \\gamma m_0 c^2$，静能 $e_0 = m_0 c^2$。 相对论动能 $e_k = e - e_0 = (\\gamma - 1)m_0 c^2 = \\delta m\\,c^2$：从静止加速到 $v = 0.8c$ 做功 $w = (5/3 - 1)m_0c^2 = \\frac{2}{3}m_0c^2$（24a 填 16）；$\\delta m/m_0 = e_k/e_0$（24b 选 7）。 能量-动量关系 $e^2 = (pc)^2 + (m_0 c^2)^2$；完全非弹性碰撞（ppt 例 1）中动量与总能守恒，但合成粒子的静质量 $m_0 > \\sum m_{0i}$（动能转化为静能！）。 电子静能常数熟记 $m_0 c^2 = 0.511\\,\\text{mev}$，遇到 $e_k = 0.25\\,\\text{mev}$ 等题直接心算 $\\delta m/m_0 \\approx 0.5$！ 15.4.2 能量与质量的关系 $e_k = mc^2 - m_0 c^2 = (\\gamma - 1)m_0 c^2$ 24a 填 16 原题：加速到 $0.8c$ 做功 $w = (\\frac{5}{3}-1)m_0c^2 = \\frac{2}{3}m_0c^2$，切勿用 $\\frac{1}{2}m_0v^2$！ 15.4.3 动量与能量的关系 $e^2 = (pc)^2 + (m_0 c^2)^2$ 已知动能求动量免求速度：$pc = \\sqrt{e_k(e_k + 2m_0c^2)}$（高频秒算恒等式）"
+    },
+    {
+      "id": "kc-ch16-0",
+      "chapterId": "ch16",
+      "title": "黑体辐射实验定律（斯特藩/维恩）与普朗克能量子假设",
+      "syllabusTag": "16.1 热辐射、黑体辐射与普朗克能量子假设",
+      "anchorCount": 2,
+      "searchText": "黑体辐射实验定律（斯特藩/维恩）与普朗克能量子假设 16.1 热辐射、黑体辐射与普朗克能量子假设 liangzi1.pdf p4–p16 · 教材 §16.1 绝对黑体是能**全部吸收**入射到其表面各种波长电磁波的理想物体（单色吸收比恒为 $1$），其辐射本领仅与热力学温度 $t$ 和波长有关，与材料无关；空腔小孔可近似视为黑体。 斯特藩-玻尔兹曼定律：$m_b(t) = \\sigma t^4$（$\\sigma = 5.67\\times 10^{-8}\\,\\mathrm{w/(m^2\\cdot k^4)}$）；维恩位移定律：$\\lambda_m t = b \\approx 2.898\\times 10^{-3}\\,\\mathrm{m\\cdot k}$（温度越高峰值波长越短）。 经典瑞利-金斯公式在短波段发散（紫外灾难）；1900 年普朗克提出能量子假设：谐振子能量只能取 $\\varepsilon = nh\\nu$（$n=1,2,\\dots$）的分立值，宣告量子论诞生。 习题 16-1 必考辨析：黑体不是“黑色不发光的物体”，高温黑体可以发出极强白光（如太阳近似为 $t\\approx 5800\\,\\mathrm{k}$ 的黑体）！ 第16章 量子物理 (1) 黑体辐射与光电效应 · p8 维恩位移定律 $\\lambda_m t = b$ 由峰值波长 $\\lambda_m$ 可直接反推太阳/恒星表面温度 $t = b/\\lambda_m$，再代入 $\\sigma t^4$ 求辐射总功率 第16章 量子物理 (1) 黑体辐射与光电效应 · p15 最小能量单元为能量子 $\\varepsilon = h\\nu$ 普朗克只提出振子能量量子化，1905 年爱因斯坦进一步把电磁辐射本身量子化为光子"
     },
     {
       "id": "kc-ch16-1",
@@ -280,39 +288,55 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "光的量子性：爱因斯坦光电方程与康普顿散射公式",
       "syllabusTag": "16.1–16.3 黑体、光电与康普顿",
       "anchorCount": 2,
-      "searchText": "光的量子性：爱因斯坦光电方程与康普顿散射公式 16.1–16.3 黑体、光电与康普顿 liangzi1.pdf p6–p29 · liangzi3.pdf p8–p14 · 教材 §16.2–16.3 黑体辐射：斯特藩-玻尔兹曼定律 $m(t) = \\sigma t^4$、维恩位移定律 $\\lambda_m t = b = 2.898\\times 10^{-3}\\,\\text{m}\\cdot\\text{k}$、普朗克能量子 $\\varepsilon = h\\nu$。 光电效应（24a/b 卷简答第 2 题）：$h\\nu = \\frac{1}{2}mv_m^2 + a = eu_a + a$；红限 $\\nu_0 = a/h$；$u_a$ 仅随频率线性增大，饱和电流正比于光强。 康普顿散射：$\\delta\\lambda = \\lambda - \\lambda_0 = \\lambda_c(1 - \\cos\\varphi)$（$\\lambda_c = h/(m_0c) \\approx 2.426\\times 10^{-12}\\,\\text{m}$）；动量守恒与相对论能量守恒联立（24a 填 17 & b 选 8）。 康普顿波长偏移 $\\delta\\lambda$ 仅取决于散射角 $\\varphi$（$90^\\circ\\to\\lambda_c$，$180^\\circ\\to 2\\lambda_c$），与入射光波长和散射物质均无关！ 思考题 16 光电效应 教材 §16.2 光电效应与爱因斯坦光子理论 思考题 16 康普顿散射 教材 §16.3 康普顿散射动量能量守恒"
+      "searchText": "光的量子性：爱因斯坦光电方程与康普顿散射公式 16.1–16.3 黑体、光电与康普顿 liangzi1.pdf p6–p29 · liangzi3.pdf p8–p14 · 教材 §16.2–16.3 黑体辐射：斯特藩-玻尔兹曼定律 $m(t) = \\sigma t^4$、维恩位移定律 $\\lambda_m t = b = 2.898\\times 10^{-3}\\,\\text{m}\\cdot\\text{k}$、普朗克能量子 $\\varepsilon = h\\nu$。 光电效应（24a/b 卷简答第 2 题）：$h\\nu = \\frac{1}{2}mv_m^2 + a = eu_a + a$；红限 $\\nu_0 = a/h$；$u_a$ 仅随频率线性增大，饱和电流正比于光强。 康普顿散射：$\\delta\\lambda = \\lambda - \\lambda_0 = \\lambda_c(1 - \\cos\\varphi)$（$\\lambda_c = h/(m_0c) \\approx 2.426\\times 10^{-12}\\,\\text{m}$）；动量守恒与相对论能量守恒联立（24a 填 17 & b 选 8）。 康普顿波长偏移 $\\delta\\lambda$ 仅取决于散射角 $\\varphi$（$90^\\circ\\to\\lambda_c$，$180^\\circ\\to 2\\lambda_c$），与入射光波长和散射物质均无关！ 16.2.2 爱因斯坦光子理论 $h\\nu = \\dfrac{1}{2}mv_m^2 + a = eu_c + a$ 2024 a/b 卷第 25 题原题（5 分）：背牢光电方程及红限、遏止电压、瞬时性、饱和电流四条规律！ 16.3.2 康普顿散射公式 $\\delta\\lambda = \\lambda - \\lambda_0 = \\dfrac{h}{m_0 c}(1 - \\cos\\varphi)$ 24a 填 17 / 24b 选 8 原题：$\\varphi=90^\\circ$ 增 $1\\lambda_c$，$180^\\circ$ 增 $2\\lambda_c$；原波长成分来自内层紧束缚电子"
     },
     {
       "id": "kc-ch16-2",
       "chapterId": "ch16",
       "title": "轨道/角动量/能量量子化与氢原子光谱跃迁",
       "syllabusTag": "16.4 玻尔氢原子理论",
-      "anchorCount": 1,
-      "searchText": "轨道/角动量/能量量子化与氢原子光谱跃迁 16.4 玻尔氢原子理论 liangzi2.pdf p12–p24 · rc_08_ch16_quantum1_2026_20261129.pdf p1–p16 玻尔三条假设：定态轨道不辐射、角动量量子化 $l = n\\hbar$、跃迁频率条件 $h\\nu = |e_k - e_n|$。 氢原子能级 $e_n = \\dfrac{-13.6}{n^2}\\,\\text{ev}$（$e_1=-13.6, e_2=-3.4, e_3=-1.51, e_4=-0.85\\,\\text{ev}$），轨道半径 $r_n = n^2 r_1$。 四大谱系：赖曼系（跃迁至 $n=1$，紫外，最长波 $2\\to 1$ 需 $10.2\\,\\text{ev}$，24b 填 18）、巴耳末系（至 $n=2$，可见光）、帕邢系（至 $n=3$，红外）；三能级波长关系 $\\dfrac{1}{\\lambda_3} = \\dfrac{1}{\\lambda_1} + \\dfrac{1}{\\lambda_2}$（24a 填 19）。 注意「一个氢原子」vs「一群氢原子」处于 $n=3$ 态：一个氢原子可吸收红外光子跃迁到更高能级，但向下跃迁到 $n=2$ 发可见光、到 $n=1$ 发紫外光，不能发射红外光子！ 思考题 16 玻尔 教材 §16.4 玻尔氢原子理论与光谱规律"
+      "anchorCount": 2,
+      "searchText": "轨道/角动量/能量量子化与氢原子光谱跃迁 16.4 玻尔氢原子理论 liangzi2.pdf p12–p24 · rc_08_ch16_quantum1_2026_20261129.pdf p1–p16 玻尔三条假设：定态轨道不辐射、角动量量子化 $l = n\\hbar$、跃迁频率条件 $h\\nu = |e_k - e_n|$。 氢原子能级 $e_n = \\dfrac{-13.6}{n^2}\\,\\text{ev}$（$e_1=-13.6, e_2=-3.4, e_3=-1.51, e_4=-0.85\\,\\text{ev}$），轨道半径 $r_n = n^2 r_1$。 四大谱系：赖曼系（跃迁至 $n=1$，紫外，最长波 $2\\to 1$ 需 $10.2\\,\\text{ev}$，24b 填 18）、巴耳末系（至 $n=2$，可见光）、帕邢系（至 $n=3$，红外）；三能级波长关系 $\\dfrac{1}{\\lambda_3} = \\dfrac{1}{\\lambda_1} + \\dfrac{1}{\\lambda_2}$（24a 填 19）。 注意「一个氢原子」vs「一群氢原子」处于 $n=3$ 态：一个氢原子可吸收红外光子跃迁到更高能级，但向下跃迁到 $n=2$ 发可见光、到 $n=1$ 发紫外光，不能发射红外光子！ 16.4.2 玻尔的氢原子理论 $l = mvr = n\\dfrac{h}{2\\pi} = n\\hbar$ 玻尔理论三大支柱：定态不辐射 + 角动量 $n\\hbar$ + 跃迁 $h\\nu=|e_n-e_k|$ 16.4.2 玻尔的氢原子理论 $e_n = -\\dfrac{13.6}{n^2}\\,\\mathrm{ev}$ 24a 填 19 / 24b 填 18 原题：赖曼系最长波 $2\\to 1$ 需 $10.2\\,\\mathrm{ev}$；$n=3$ 激发态可发 $3$ 条谱线"
     },
     {
       "id": "kc-ch16-3",
       "chapterId": "ch16",
       "title": "德布罗意波长、单缝电子衍射与海森堡关系",
       "syllabusTag": "16.5–16.6 物质波与不确定关系",
-      "anchorCount": 1,
-      "searchText": "德布罗意波长、单缝电子衍射与海森堡关系 16.5–16.6 物质波与不确定关系 liangzi3.pdf p15–p22 · liangzi4.pdf p1–p9 · rc_09_ch16_quantum2_2026_20261129.pdf 德布罗意关系 $\\lambda = \\dfrac{h}{p},\\; \\nu = \\dfrac{e}{h}$；非相对论电子经电压 $u$ 加速后 $\\lambda = \\dfrac{h}{\\sqrt{2m_0 e u}} \\approx \\dfrac{1.226}{\\sqrt{u}}\\text{ nm}$（24a 填 18）；物质波相速 $v_p = \\lambda\\nu = c^2/v$。 电子单缝衍射（24b 选 9）：第一级暗纹 $a\\sin\\theta_1 = \\lambda = h/p$，中央明纹全宽度 $d = 2d\\lambda/a = \\dfrac{2dh}{ap}$；加速电压 $u$ 增大 $\\rightarrow \\lambda$ 变短 $\\rightarrow$ 衍射更不明显。 海森堡不确定关系 $\\delta x\\cdot\\delta p_x \\ge \\hbar/2$（$\\delta e\\cdot\\delta t \\ge \\hbar/2$）：是波粒二象性的内禀属性，波包越宽 $\\delta x$ 越大、$\\delta p$ 越小（24a 填 20）。 不同质量粒子若德布罗意波长相同，则它们的**动量大小 $p = h/\\lambda$ 必然相同**，但动能 $p^2/(2m)$ 与速度 $p/m$ 不同！ 思考题 16 德布罗意波 教材 §16.5–16.6 德布罗意波与不确定关系"
+      "anchorCount": 2,
+      "searchText": "德布罗意波长、单缝电子衍射与海森堡关系 16.5–16.6 物质波与不确定关系 liangzi3.pdf p15–p22 · liangzi4.pdf p1–p9 · rc_09_ch16_quantum2_2026_20261129.pdf 德布罗意关系 $\\lambda = \\dfrac{h}{p},\\; \\nu = \\dfrac{e}{h}$；非相对论电子经电压 $u$ 加速后 $\\lambda = \\dfrac{h}{\\sqrt{2m_0 e u}} \\approx \\dfrac{1.226}{\\sqrt{u}}\\text{ nm}$（24a 填 18）；物质波相速 $v_p = \\lambda\\nu = c^2/v$。 电子单缝衍射（24b 选 9）：第一级暗纹 $a\\sin\\theta_1 = \\lambda = h/p$，中央明纹全宽度 $d = 2d\\lambda/a = \\dfrac{2dh}{ap}$；加速电压 $u$ 增大 $\\rightarrow \\lambda$ 变短 $\\rightarrow$ 衍射更不明显。 海森堡不确定关系 $\\delta x\\cdot\\delta p_x \\ge \\hbar/2$（$\\delta e\\cdot\\delta t \\ge \\hbar/2$）：是波粒二象性的内禀属性，波包越宽 $\\delta x$ 越大、$\\delta p$ 越小（24a 填 20）。 不同质量粒子若德布罗意波长相同，则它们的**动量大小 $p = h/\\lambda$ 必然相同**，但动能 $p^2/(2m)$ 与速度 $p/m$ 不同！ § 16.5 粒子的波动性 德布罗意波 $\\lambda = \\dfrac{h}{p} = \\dfrac{h}{mv}$ 24a 填 18 / 24b 选 9 原题：德布罗意波长相同 $\\iff$ 动量相同！电子单缝衍射中央明纹宽 $\\delta x=\\frac{2dh}{ap}$ §16.6 不确定关系 $\\delta x\\cdot\\delta p_x \\ge \\dfrac{\\hbar}{2}$ 24a 填 20 与雨课堂高频：波形越窄（空间集中）$\\rightarrow$ 位置越确定、动量越不确定！激发态寿命越短能级越宽"
     },
     {
       "id": "kc-ch16-4",
       "chapterId": "ch16",
-      "title": "波函数统计解释、一维无限深势阱与四个量子数",
-      "syllabusTag": "16.7–16.12 波函数、势阱与量子数",
-      "anchorCount": 2,
-      "searchText": "波函数统计解释、一维无限深势阱与四个量子数 16.7–16.12 波函数、势阱与量子数 liangzi4.pdf p10–p40 · liangzi5.pdf p1–p22 · 教材 §16.7–16.12 波函数标准条件：**单值、有限、连续**；归一化条件 $\\int |\\psi|^2\\,\\mathrm{d}v = 1$（24b 填 19 原题）；概率密度 $w = |\\psi|^2$。 一维无限深势阱（宽 $a$）：本征波函数 $\\psi_n(x) = \\sqrt{\\dfrac{2}{a}}\\sin\\dfrac{n\\pi x}{a}$，本征能量 $e_n = \\dfrac{n^2 h^2}{8ma^2}$；基态在 $[a/4, 3a/4]$ 概率 $p = \\dfrac{1}{2} + \\dfrac{1}{\\pi} \\approx 0.818$（ppt 必考例题）。 四个量子数 $(n, l, m_l, m_s)$：$l = 0, 1, \\dots, n-1$；$m_l = 0, \\pm 1, \\dots, \\pm l$；$m_s = \\pm\\frac{1}{2}$。泡利不相容原理决定主壳层 $n$ 含 $n$ 个支壳层、最多容纳 $2n^2$ 个电子（24a 选 9 & b 填 20）。 角动量大小 $l = \\sqrt{l(l+1)}\\hbar$，外磁场 $z$ 方向分量 $l_z = m_l\\hbar$（空间量子化取 $2l+1$ 个分立值）。 思考题 16 薛定谔方程 教材 §16.8 一维定态薛定谔方程与无限深势阱 思考题 16 泡利不相容原理 教材 §16.12 四个量子数与原子壳层结构"
+      "title": "波函数统计解释、一维无限深势阱、隧道效应与一维谐振子",
+      "syllabusTag": "16.7–16.8 波函数、势阱、隧道与谐振子",
+      "anchorCount": 3,
+      "searchText": "波函数统计解释、一维无限深势阱、隧道效应与一维谐振子 16.7–16.8 波函数、势阱、隧道与谐振子 liangzi4.pdf p13–p38 · rc_10/11 量子2(2026) 波函数 $|\\psi(\\vec{r},t)|^2$ 为概率密度，须满足**单值、有限、连续**三标准条件与归一化 $\\int|\\psi|^2\\mathrm{d}v=1$；定态波函数含时间因子 $\\mathrm{e}^{-\\mathrm{i}et/\\hbar}$。 一维无限深势阱（$0<x<a$）：$\\psi_n(x)=\\sqrt{\\frac{2}{a}}\\sin\\frac{n\\pi x}{a}$，$e_n=\\frac{n^2h^2}{8ma^2}$（$n=1,2,\\dots$）；连续性条件 $\\psi(0)=0$ 确定 $d=0$；基态 $[\\frac{a}{4},\\frac{3a}{4}]$ 概率 $\\frac{1}{2}+\\frac{1}{\\pi}\\approx 81.8\\%$。 一维方势垒（$e<u_0$）存在量子隧道效应，透射系数 $t\\sim\\mathrm{e}^{-\\frac{2a}{\\hbar}\\sqrt{2m(u_0-e)}}$（stm 原理）；一维谐振子能级 $e_n=(n+\\frac{1}{2})\\hbar\\omega$（$n=0,1,2,\\dots$），相邻能级等距 $\\hbar\\omega$。 高频易错：一维谐振子从 $n=0$ 起步（零点能 $\\frac{1}{2}\\hbar\\omega$，能级等距）；一维无限深势阱从 $n=1$ 起步（能级间距 $(2n+1)e_1$ 越往上越宽）！ 16.7.1 波函数及统计解释 波函数必须满足单值、有限、连续三个标准条件 24b 填 19 / 2026 雨课堂作业原题：振幅同乘 $n$ 倍后经归一化概率分布不变；定态时间因子 $\\mathrm{e}^{-\\mathrm{i}et/\\hbar}$ 16.8.3 一维无限深势阱 $e_n = \\dfrac{n^2\\pi^2\\hbar^2}{2ma^2}$ 基态 $n=1$ 零点能 $e_1>0$，中央 $[a/4,3a/4]$ 概率 $\\frac{1}{2}+\\frac{1}{\\pi}\\approx 81.8\\%$；$n=2$ 最概然位置在 $a/4, 3a/4$ 16.8.4 一维势垒及隧道效应 粒子能穿透比其总能更高的势垒的现象，称为隧道效应 2026-12-13 雨课堂新授重点：势垒越宽/越高 $t$ 指数下降；谐振子从 $n=0$ 起步且相邻能级恒等距 $\\hbar\\omega$！"
+    },
+    {
+      "id": "kc-ch16-5",
+      "chapterId": "ch16",
+      "title": "力学量算符（动量/动能/角动量）、厄米算符与基本对易关系",
+      "syllabusTag": "16.9 力学量算符与对易关系",
+      "anchorCount": 3,
+      "searchText": "力学量算符（动量/动能/角动量）、厄米算符与基本对易关系 16.9 力学量算符与对易关系 教材 §16.9 (p207–p210) · rc_11/12 量子2(2026) 常用力学量算符：坐标 $\\hat{x}=x$，动量 $\\hat{\\vec{p}}=-\\mathrm{i}\\hbar\\nabla$（$\\hat{p}_x=-\\mathrm{i}\\hbar\\frac{\\partial}{\\partial x}$），动能 $\\hat{t}=-\\frac{\\hbar^2}{2m}\\nabla^2$，哈密顿 $\\hat{h}=\\hat{t}+u$，角动量 $\\hat{l}_x=-\\mathrm{i}\\hbar(y\\frac{\\partial}{\\partial z}-z\\frac{\\partial}{\\partial y})$。 厄米算符本征值为实数、本征函数构成完全系；测量力学量 $f$ 所得结果必为 $\\hat{f}$ 的本征值之一，测得 $\\lambda_n$ 的概率为 $|c_n|^2$。 对易子 $[\\hat{a},\\hat{b}]=\\hat{a}\\hat{b}-\\hat{b}\\hat{a}$：$[\\hat{x},\\hat{p}_x]=\\mathrm{i}\\hbar$（不对易），$[\\hat{x},\\hat{p}_y]=0$、$[\\hat{p}_x,\\hat{p}_y]=0$（对易）；角动量 $[\\hat{l}_x,\\hat{l}_y]=\\mathrm{i}\\hbar\\hat{l}_z$（循环轮换），但 $[\\hat{l}^2,\\hat{l}_z]=0$。两算符对易 $\\iff$ 有共同本征态、可同时精确测定。 2026-12-13/20 雨课堂随堂原题：动能算符必带负号 $-\\frac{\\hbar^2}{2m}\\nabla^2$；角动量 $\\hat{l}_x$ 记得按 $(x,y,z)$ 轮换写 $y\\partial_z - z\\partial_y$ 并带 $-\\mathrm{i}\\hbar$；注意 $[\\hat{p}_x,\\hat{x}]=-\\mathrm{i}\\hbar$ 符号反号！ 16.9.1 力学量与算符 动量算符 $\\hat{\\vec{p}} = -\\mathrm{i}\\hbar\\nabla$ 规则：把经典表达式 $f(\\vec{r},\\vec{p})$ 中的 $\\vec{p}$ 替换为 $-\\mathrm{i}\\hbar\\nabla$ 即得对应量子算符（教材 p208） 16.9.2 对易关系 $[\\hat{x},\\hat{p}_x] = \\hat{x}\\hat{p}_x - \\hat{p}_x\\hat{x} = \\mathrm{i}\\hbar$ 对易关系物理意义：对易（$=0$）才能有共同本征态、同时精确测定；不对易则受海森堡不确定关系约束！ 16.9.2 对易关系 动量分量和它的对应坐标是不对易的，而和它不对应的坐标是对易的 氢原子中 $\\hat{h}, \\hat{l}^2, \\hat{l}_z$ 两两对易，因此可同时由 $(n,l,m_l)$ 确定 $e, l, l_z$，而 $l_x, l_y$ 不能确定"
+    },
+    {
+      "id": "kc-ch16-6",
+      "chapterId": "ch16",
+      "title": "氢原子能级简并、简并度（$n^2/2n^2$）、电子自旋与泡利不相容原理",
+      "syllabusTag": "16.10–16.12 氢原子能级简并度、自旋与泡利原理",
+      "anchorCount": 3,
+      "searchText": "氢原子能级简并、简并度（$n^2/2n^2$）、电子自旋与泡利不相容原理 16.10–16.12 氢原子能级简并度、自旋与泡利原理 教材 §16.10–16.12 (p210–p214) · liangzi5.pdf p10–p16 · rc_12 量子2(2026) 氢原子定态由 $(n, l, m_l)$ 共同决定，但能级 $e_n = -13.6/n^2\\,\\mathrm{ev}$ 仅取决于主量子数 $n$；多个不同量子态共享同一能量称为**能级简并**，对应量子态总数称为**简并度**。 不计电子自旋时，对给定 $n$，$l=0,1,\\dots,n-1$、$m_l=-l,\\dots,+l$，氢原子第 $n$ 能级简并度 $g_n = \\sum_{l=0}^{n-1}(2l+1) = n^2$（如 $n=3$ 有 $9$ 个态）；计入电子自旋（$m_s=\\pm\\frac{1}{2}$）后总简并度为 $2n^2$（如 $n=3$ 为 $18$）。 轨道角动量大小 $l=\\sqrt{l(l+1)}\\hbar$，空间投影 $l_z=m_l\\hbar$（$2l+1$ 种取向）；施特恩-格拉赫实验证实电子自旋（$s=\\frac{1}{2}, m_s=\\pm\\frac{1}{2}$）；泡利不相容原理决定主壳层 $k/l/m/n$ 最多容纳 $2n^2$ 个电子。 2026-12-20 雨课堂连考 3 题：① $n=3$ 时 $l$ 只能取 $0,1,2$（不可能为 $3$）；② $l=1$ 时 $l_z$ 只能取 $0,\\pm\\hbar$（不可能为 $2\\hbar$）；③ 不计自旋时 $n=3$ 简并度为 $n^2 = 9$！ § 16.10 氢原子的能量和角动量量子化 这种情况称为能级的简并，而对应于主量子数为 $n$ 的简并能级，所有可能的量子态数目称为简并度 必考区分：不计电子自旋简并度 $n^2$（$n=1,2,3,4 \\to 1,4,9,16$）；计入自旋翻倍为 $2n^2$！ 第16章 量子物理 (5) 氢原子与电子自旋 · p10 简并度指一个能级所允许的不同量子态数目 课件原页对应：liangzi5.pdf p10 与 2026-12-20 雨课堂 s99 第16章 量子物理 (5) 氢原子与电子自旋 · p15 不可能有两个或两个以上的电子具有完全相同的四个量子数 24a 选 9 / 24b 填 20 连续必考：先排 $l<n$，再排 $|m_l|\\le l$，最后排 $m_s=\\pm 1/2$"
     },
     {
       "id": "kc-ch17-1",
       "chapterId": "ch17",
       "title": "自发辐射、受激吸收、受激辐射与粒子数反转",
       "syllabusTag": "17.1 激光产生机理",
-      "anchorCount": 1,
-      "searchText": "自发辐射、受激吸收、受激辐射与粒子数反转 17.1 激光产生机理 jiguang.pdf p3–p13 · 教材 §17.1 受激辐射产生的光子与入射外来光子具有**完全相同的频率、相位、偏振态和传播方向**（全同光子，光放大的物理根源）。 实现光放大必须满足**粒子数反转**（高能级粒子数 $n_2 >$ 低能级 $n_1$），热平衡玻尔兹曼分布无法自然反转，必须依赖激励源泵浦 + 亚稳态（三能级/四能级系统）。 光学谐振腔三大作用：正反馈延长光程实现持续放大、选模（选频提高单色性）、限定轴向传播（获得极佳方向性）。 区分自发辐射（各原子独立发光、非相干普通光源）与受激辐射（全同相干激光）。 习题 16 受激辐射 教材 §17.1 激光产生条件与谐振腔"
+      "anchorCount": 2,
+      "searchText": "自发辐射、受激吸收、受激辐射与粒子数反转 17.1 激光产生机理 jiguang.pdf p3–p13 · 教材 §17.1 受激辐射产生的光子与入射外来光子具有**完全相同的频率、相位、偏振态和传播方向**（全同光子，光放大的物理根源）。 实现光放大必须满足**粒子数反转**（高能级粒子数 $n_2 >$ 低能级 $n_1$），热平衡玻尔兹曼分布无法自然反转，必须依赖激励源泵浦 + 亚稳态（三能级/四能级系统）。 光学谐振腔三大作用：正反馈延长光程实现持续放大、选模（选频提高单色性）、限定轴向传播（获得极佳方向性）。 区分自发辐射（各原子独立发光、非相干普通光源）与受激辐射（全同相干激光）。 17.1.1 激光的原理 频率、相位、偏振状态与传播方向完全相同 产生激光三要素：工作物质（亚稳态能级）+ 泵浦激励源（粒子数反转）+ 光学谐振腔 17.1.1 激光的原理 谐振腔可对光束的方向及频率进行有效的选择 教材习题 17-1 原题：谐振腔提供正反馈光放大、选定方向与频率（保证高方向性与单色性）"
     },
     {
       "id": "kc-ch17-2",
@@ -320,23 +344,23 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "方向性、单色性、相干性、高亮度对应考点",
       "syllabusTag": "17.1 激光四大特性与应用",
       "anchorCount": 1,
-      "searchText": "方向性、单色性、相干性、高亮度对应考点 17.1 激光四大特性与应用 jiguang.pdf p14–p19 · 教材 §17.1 **相干性好**：激光全息照相、激光干涉精密测量（2024 b 卷选 10 原题！）。 **方向性好**：激光测距、激光准直与制导。 **单色性好**（谱线极窄 $\\delta\\lambda$ 极小、相干长度极大）与**亮度极高**（激光切割/焊接/核聚变点火）。 送分记忆：见到「全息照相」直接秒选**相干性好**！ 习题 16 激光 教材 §17.1 激光特性与应用"
+      "searchText": "方向性、单色性、相干性、高亮度对应考点 17.1 激光四大特性与应用 jiguang.pdf p14–p19 · 教材 §17.1 **相干性好**：激光全息照相、激光干涉精密测量（2024 b 卷选 10 原题！）。 **方向性好**：激光测距、激光准直与制导。 **单色性好**（谱线极窄 $\\delta\\lambda$ 极小、相干长度极大）与**亮度极高**（激光切割/焊接/核聚变点火）。 送分记忆：见到「全息照相」直接秒选**相干性好**！ 17.1.2 激光的特性及其应用 方向性极好（发散角极小）、亮度极高 2024 b 卷第 10 题原题：激光全息照相核心利用激光的**相干性好**；激光准直/测距利用方向性好"
     },
     {
       "id": "kc-ch17-3",
       "chapterId": "ch17",
       "title": "共有化电子能级分裂与导体/绝缘体/半导体判别",
       "syllabusTag": "17.3 固体的能带结构",
-      "anchorCount": 1,
-      "searchText": "共有化电子能级分裂与导体/绝缘体/半导体判别 17.3 固体的能带结构 gutidenengdaijiegou.pdf p4–p20 · 教材 §17.3 晶体中大量原子靠近，外层共有化电子波函数交叠，受泡利不相容原理制约使单一能级分裂为大量极密能级，形成**允带（满带/价带/导带）**与**禁带**。 **导体（金属）**：最高有电子能带为未满带（部分填充），或满带与空带重叠，外电场下电子极易获能跃迁导电。 **绝缘体 vs 半导体**：绝对零度下均为满价带 + 空导带，但绝缘体禁带极宽（$> 5\\,\\text{ev}$），半导体**禁带宽度较窄**（$\\sim 0.1\\text{–}2\\,\\text{ev}$，2024 a 卷选 10 原题！）。 满带中的电子在外电场下不能定向净加速，因此不参与导电；只有未满带（导带电子或价带空穴）才能导电！ 习题 16 能带结构 教材 §17.3 固体能带结构与三类固体对比"
+      "anchorCount": 2,
+      "searchText": "共有化电子能级分裂与导体/绝缘体/半导体判别 17.3 固体的能带结构 gutidenengdaijiegou.pdf p4–p20 · 教材 §17.3 晶体中大量原子靠近，外层共有化电子波函数交叠，受泡利不相容原理制约使单一能级分裂为大量极密能级，形成**允带（满带/价带/导带）**与**禁带**。 **导体（金属）**：最高有电子能带为未满带（部分填充），或满带与空带重叠，外电场下电子极易获能跃迁导电。 **绝缘体 vs 半导体**：绝对零度下均为满价带 + 空导带，但绝缘体禁带极宽（$> 5\\,\\text{ev}$），半导体**禁带宽度较窄**（$\\sim 0.1\\text{–}2\\,\\text{ev}$，2024 a 卷选 10 原题！）。 满带中的电子在外电场下不能定向净加速，因此不参与导电；只有未满带（导带电子或价带空穴）才能导电！ 17.3.2 能带的形成和电子的分布 分裂成一系列和原来能级很接近的新能级 导体存在未满带或满带与空带重叠；满带中的电子在外电场下无法形成净电流 17.3.3 导体 绝缘体 半导体 所不同的是半导体的禁带宽度 $\\delta e_g$ 较窄 2024 a 卷第 10 题原题：选「禁带宽度较窄」直接拿满分！"
     },
     {
       "id": "kc-ch17-4",
       "chapterId": "ch17",
       "title": "本征半导体、N/P 型掺杂与费米/施主受主能级",
       "syllabusTag": "17.4 半导体导电机理",
-      "anchorCount": 1,
-      "searchText": "本征半导体、n/p 型掺杂与费米/施主受主能级 17.4 半导体导电机理 gutidenengdaijiegou.pdf p21–p31 · 教材 §17.4 **本征半导体**（纯净 si/ge）：热激发使价带电子跃过窄禁带进入导带，同时在价带留下等量空穴，电子与空穴成对产生，导电性随温度升高急剧增强。 **n 型半导体**（电子型）：掺入五价元素（磷/砷），在禁带中紧靠**导带底**下方形成**施主能级**，极易电离向导带提供电子（多子自由电子，少子空穴）。 **p 型半导体**（空穴型）：掺入三价元素（硼/铝/铟），在禁带中紧靠**价带顶**上方形成**受主能级**，俘获价带电子留下空穴（多子空穴，少子电子）。 注意掺杂半导体宏观上仍保持**电中性**！施主能级靠近导带底，受主能级靠近价带顶，切勿记反。 习题 16 半导体 教材 §17.4 本征与杂质半导体导电机理"
+      "anchorCount": 2,
+      "searchText": "本征半导体、n/p 型掺杂与费米/施主受主能级 17.4 半导体导电机理 gutidenengdaijiegou.pdf p21–p31 · 教材 §17.4 **本征半导体**（纯净 si/ge）：热激发使价带电子跃过窄禁带进入导带，同时在价带留下等量空穴，电子与空穴成对产生，导电性随温度升高急剧增强。 **n 型半导体**（电子型）：掺入五价元素（磷/砷），在禁带中紧靠**导带底**下方形成**施主能级**，极易电离向导带提供电子（多子自由电子，少子空穴）。 **p 型半导体**（空穴型）：掺入三价元素（硼/铝/铟），在禁带中紧靠**价带顶**上方形成**受主能级**，俘获价带电子留下空穴（多子空穴，少子电子）。 注意掺杂半导体宏观上仍保持**电中性**！施主能级靠近导带底，受主能级靠近价带顶，切勿记反。 17.4.1 电子和空穴 满带中电子的运动相当于空穴顺着电场方向移动 半导体升温电阻率**减小**（负温度系数），与金属导体升温电阻率增大截然相反 17.4.2 杂质的影响 多出的一个价电子 口诀：「五价施主 n 多电子（近导带底），三价受主 p 多空穴（近满带顶）」"
     }
   ],
   "problemIndex": [

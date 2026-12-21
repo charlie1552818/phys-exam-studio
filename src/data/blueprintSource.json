@@ -89,15 +89,15 @@
     "layerTag": "微观量子 · 量子物理基础",
     "sections": [
       "黑体辐射（斯特藩 $M=\\sigma T^4$、维恩 $\\lambda_m T=b$、普朗克能量子）、光电效应（爱因斯坦方程与量子解释，2024 A/B 卷简答第 2 题）",
-      "康普顿散射 $\\Delta\\lambda=\\lambda_C(1-\\cos\\varphi)$（动量与能量守恒分量式，2024 A填17/B选8）与玻尔氢原子能级跃迁（$E_n=-13.6/n^2\\text{ eV}$）",
-      "德布罗意物质波 $\\lambda=h/p=h/\\sqrt{2m_0eU}$、电子单缝衍射中央明纹宽与海森堡不确定关系 $\\Delta x\\cdot\\Delta p_x\\ge\\hbar/2$",
-      "波函数统计解释、标准条件（单值/有限/连续）与归一化、一维无限深势阱能量与概率积分、四个量子数 $(n,l,m_l,m_s)$ 与泡利原理"
+      "康普顿散射 $\\Delta\\lambda=\\lambda_C(1-\\cos\\varphi)$ 与玻尔氢原子能级跃迁（$E_n=-13.6/n^2\\text{ eV}$）、德布罗意波与海森堡不确定关系 $\\Delta x\\cdot\\Delta p_x\\ge\\hbar/2$",
+      "波函数统计解释、标准条件与归一化、定态薛定谔方程、一维无限深势阱、方势垒隧道效应 $T\\sim\\exp(-\\frac{2a}{\\hbar}\\sqrt{2m(U_0-E)})$ 与一维谐振子 $E_n=(n+\\frac{1}{2})\\hbar\\omega$",
+      "力学量算符（$\\hat{p}_x=-\\mathrm{i}\\hbar\\partial_x$、$\\hat{T}=-\\frac{\\hbar^2}{2m}\\nabla^2$、$\\hat{L}_x$）、基本对易关系 $[\\hat{x},\\hat{p}_x]=\\mathrm{i}\\hbar$、氢原子四个量子数、能级简并度（不计自旋 $n^2$ / 计自旋 $2n^2$）与泡利原理"
     ],
     "formulas": [
-      "光电与康普顿：$h\\nu=eU_a+A$；$\\Delta\\lambda=\\dfrac{h}{m_0c}(1-\\cos\\varphi)$（$\\lambda_C\\approx 2.426\\text{ pm}$）；德布罗意 $\\lambda=\\dfrac{h}{\\sqrt{2m_0eU}}$",
-      "势阱与壳层：一维势阱 $\\psi_n=\\sqrt{\\frac{2}{a}}\\sin\\frac{n\\pi x}{a}$，$E_n=\\frac{n^2h^2}{8ma^2}$；主壳层 $n$ 含 $n$ 个支壳层、最多容纳 $2n^2$ 个电子"
+      "光电与势阱：$h\\nu=eU_a+A$；$\\Delta\\lambda=\\dfrac{h}{m_0c}(1-\\cos\\varphi)$；一维势阱 $\\psi_n=\\sqrt{\\frac{2}{a}}\\sin\\frac{n\\pi x}{a}$，$E_n=\\frac{n^2\\pi^2\\hbar^2}{2ma^2}$；谐振子 $E_n=(n+\\frac{1}{2})\\hbar\\omega$",
+      "算符与简并：$[\\hat{x},\\hat{p}_x]=\\mathrm{i}\\hbar$，$[\\hat{L}_x,\\hat{L}_y]=\\mathrm{i}\\hbar\\hat{L}_z$；氢原子能级简并度：不计自旋 $g_n=\\sum_{l=0}^{n-1}(2l+1)=n^2$，计自旋 $g_n=2n^2$"
     ],
-    "examTraps": "四个量子数必须严格满足 $l\\in\\{0,\\dots,n-1\\}$、$|m_l|\\le l$、$m_s=\\pm\\frac{1}{2}$！康普顿反冲电子能量守恒中电子动能必须用**相对论动能** $(m-m_0)c^2$ 而非 $\\frac{1}{2}mv^2$（2024 B选8）！",
+    "examTraps": "简并度审题第一步确认是否计入电子自旋：不计自旋为 $n^2$，计自旋翻倍为 $2n^2$！四个量子数必须满足 $l\\in\\{0,\\dots,n-1\\}$、$|m_l|\\le l$、$m_s=\\pm\\frac{1}{2}$！康普顿反冲电子能量守恒必须用**相对论动能** $(m-m_0)c^2$ 而不是 $\\frac{1}{2}mv^2$（2024 B选8）！",
     "pptFile": "liangzi2.pdf",
     "textbookDoc": "Univ_Physics_Ch13_17_LaTeX.docx"
   },
