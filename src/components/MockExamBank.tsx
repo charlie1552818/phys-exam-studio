@@ -7,6 +7,7 @@ import {
   Award,
   Bookmark,
   BookOpen,
+  Camera,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -21,6 +22,7 @@ import {
   History,
   Layers,
   List,
+  Loader2,
   Pause,
   Play,
   Presentation,
@@ -86,6 +88,10 @@ import {
   type ReinforceEntry,
 } from '../utils/mcqReinforcementEngine';
 import { buildAiTutorPrompt, extractSmartPhysicsKeyword } from '../utils/promptCopy';
+import {
+  captureQuestionToClipboard,
+  type CaptureAnswerTone,
+} from '../utils/questionScreenshot';
 import {
   AnswerFolioCards,
   buildPhysCuratedMap,
@@ -544,6 +550,11 @@ export function MockExamBank({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const quizAreaRef = useRef<HTMLDivElement | null>(null);
+  const questionCaptureRef = useRef<HTMLDivElement | null>(null);
+  const [captureStatus, setCaptureStatus] = useState<'idle' | 'capturing' | 'copied'>('idle');
+  const [browseCaptureStatus, setBrowseCaptureStatus] = useState<
+    Record<string, 'capturing' | 'copied'>
+  >({});
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -1383,6 +1394,191 @@ export function MockExamBank({
       document.body.removeChild(ta);
     }
     showToast('已复制 AI 精讲提问词（含题干、选项与参考解析）');
+  };
+
+  useEffect(() => {
+    setCaptureStatus('idle');
+  }, [currentSlot?.uid]);
+
+  const handleCaptureCurrentQuestion = async () => {
+    if (!currentQ || !currentSlot || !questionCaptureRef.current) return;
+    if (captureStatus === 'capturing') return;
+
+    let answerSummary = '我的作答：未作答';
+    let answerTone: CaptureAnswerTone = 'neutral';
+
+    if (currentQ.options.length > 0 && currentShuffled) {
+      const sel = isReinforceSlot
+        ? retryLocal?.selected ?? []
+        : isFreshRedoSlot && Boolean(practiceState.submittedKeys[currentQ.dedupeKey])
+          ? []
+          : practiceState.selectedOptions[currentQ.dedupeKey] ?? [];
+      const submitted = isReinforceSlot
+        ? Boolean(retryLocal?.submitted)
+        : isFreshRedoSlot
+          ? false
+          : Boolean(practiceState.submittedKeys[currentQ.dedupeKey]);
+      const gradeNow: 'ungraded' | 'correct' | 'wrong' = isReinforceSlot
+        ? !submitted || sel.length === 0 || !currentQ.answerKeys?.length
+          ? 'ungraded'
+          : isExactMatch(sel, currentQ.answerKeys)
+            ? 'correct'
+            : 'wrong'
+        : isFreshRedoSlot
+          ? 'ungraded'
+          : getGradeResult(currentQ, practiceState);
+      const selDisplayLabels = sel
+        .map((k) => currentShuffled.origToDisplay[k] ?? k)
+        .sort();
+
+      if (selDisplayLabels.length > 0) {
+        const pickedText = selDisplayLabels.join('');
+        if (!submitted) {
+          answerSummary = `我的作答：${pickedText}`;
+          answerTone = 'selected';
+        } else if (gradeNow === 'correct') {
+          answerSummary = `我的作答：${pickedText} · 已答对`;
+          answerTone = 'correct';
+        } else if (gradeNow === 'wrong') {
+          answerSummary = `我的作答：${pickedText} · 判错`;
+          answerTone = 'wrong';
+        } else {
+          answerSummary = `我的作答：${pickedText} · 已提交`;
+          answerTone = 'selected';
+        }
+      }
+    } else {
+      const subjRating = isReinforceSlot
+        ? retryLocal?.rating
+        : isFreshRedoSlot
+          ? undefined
+          : practiceState.selfRatings[currentQ.dedupeKey];
+      const subjNoteValue = (
+        isReinforceSlot
+          ? retryLocal?.note ?? ''
+          : practiceState.selfNotes[currentQ.dedupeKey] ?? ''
+      ).trim();
+      const awardedPts =
+        bankTab === 'compose' && currentComposedSlot && composedPaper
+          ? composedScores[`${composedPaper.seed}:${currentQ.dedupeKey}`]
+          : undefined;
+      const ptsPart = typeof awardedPts === 'number' ? ` · 自评 ${awardedPts} 分` : '';
+      const ratingLabel =
+        subjRating === 'mastered'
+          ? '已掌握'
+          : subjRating === 'fuzzy'
+            ? '有点模糊'
+            : subjRating === 'missed'
+              ? '不会'
+              : '';
+
+      if (subjRating) {
+        answerSummary = `我的作答：${subjNoteValue ? '已填写 · ' : ''}自评「${ratingLabel}」${ptsPart}`;
+        answerTone =
+          subjRating === 'mastered' ? 'correct' : subjRating === 'missed' ? 'wrong' : 'selected';
+      } else if (subjNoteValue) {
+        answerSummary = `我的作答：已填写作答内容${ptsPart}`;
+        answerTone = 'selected';
+      } else if (typeof awardedPts === 'number') {
+        answerSummary = `我的作答：自评 ${awardedPts} 分`;
+        answerTone = 'selected';
+      }
+    }
+
+    setCaptureStatus('capturing');
+    try {
+      const res = await captureQuestionToClipboard({
+        sourceEl: questionCaptureRef.current,
+        answerSummary,
+        answerTone,
+        footerRightText: `${currentQ.id} · 不含解析`,
+        filename: `${currentQ.id}-无解析截图.png`,
+      });
+      setCaptureStatus('copied');
+      showToast(
+        res.status === 'copied'
+          ? '已复制题目与我的作答截图到剪贴板，直接 Ctrl+V 即可粘贴'
+          : '剪贴板权限受限，已自动下载题目与作答截图 PNG',
+      );
+      window.setTimeout(() => {
+        setCaptureStatus((cur) => (cur === 'copied' ? 'idle' : cur));
+      }, 2200);
+    } catch {
+      setCaptureStatus('idle');
+      showToast('截图生成失败，请重试');
+    }
+  };
+
+  const handleCaptureBrowseQuestion = async (
+    q: MockQuestion,
+    triggerBtn: HTMLButtonElement,
+  ) => {
+    const zone = triggerBtn.closest('.result-card')?.querySelector<HTMLElement>('.browse-capture-zone');
+    if (!zone) return;
+    if (browseCaptureStatus[q.id] === 'capturing') return;
+
+    let answerSummary = '我的作答：未作答';
+    let answerTone: CaptureAnswerTone = 'neutral';
+    if (q.options.length > 0) {
+      const sel = practiceState.selectedOptions[q.dedupeKey] ?? [];
+      const grade = getGradeResult(q, practiceState);
+      if (sel.length > 0) {
+        const pickedText = [...sel].sort().join('');
+        if (grade === 'correct') {
+          answerSummary = `我的作答：${pickedText} · 已答对`;
+          answerTone = 'correct';
+        } else if (grade === 'wrong') {
+          answerSummary = `我的作答：${pickedText} · 判错`;
+          answerTone = 'wrong';
+        } else {
+          answerSummary = `我的作答：${pickedText}`;
+          answerTone = 'selected';
+        }
+      }
+    } else {
+      const note = (practiceState.selfNotes[q.dedupeKey] ?? '').trim();
+      const rating = practiceState.selfRatings[q.dedupeKey];
+      if (rating) {
+        const rText = rating === 'mastered' ? '已掌握' : rating === 'fuzzy' ? '有点模糊' : '不会';
+        answerSummary = `我的作答：${note ? '已填写 · ' : ''}自评「${rText}」`;
+        answerTone = rating === 'mastered' ? 'correct' : rating === 'missed' ? 'wrong' : 'selected';
+      } else if (note) {
+        answerSummary = '我的作答：已填写作答内容';
+        answerTone = 'selected';
+      }
+    }
+
+    setBrowseCaptureStatus((prev) => ({ ...prev, [q.id]: 'capturing' }));
+    try {
+      const res = await captureQuestionToClipboard({
+        sourceEl: zone,
+        answerSummary,
+        answerTone,
+        footerRightText: `${q.id} · 不含解析`,
+        filename: `${q.id}-无解析截图.png`,
+      });
+      setBrowseCaptureStatus((prev) => ({ ...prev, [q.id]: 'copied' }));
+      showToast(
+        res.status === 'copied'
+          ? `已复制 ${q.id} 题目与作答截图到剪贴板，可直接粘贴`
+          : `剪贴板权限受限，已自动下载 ${q.id} 题目截图 PNG`,
+      );
+      window.setTimeout(() => {
+        setBrowseCaptureStatus((prev) => {
+          if (prev[q.id] !== 'copied') return prev;
+          const next = { ...prev };
+          delete next[q.id];
+          return next;
+        });
+      }, 2200);
+    } catch {
+      setBrowseCaptureStatus((prev) => {
+        const next = { ...prev };
+        delete next[q.id];
+        return next;
+      });
+      showToast('截图生成失败，请重试');
+    }
   };
 
   // Keyboard shortcuts: A-E / 1-5 to pick option, Enter to submit/advance, Left/Right to navigate
@@ -3287,6 +3483,8 @@ export function MockExamBank({
                     </div>
                   )}
 
+                  {/* Capturable Question + Options + User Answer Zone (excludes explanations & controls) */}
+                  <div ref={questionCaptureRef} className="question-capture-zone">
                   {/* Question Meta Header */}
                   <header className="quiz-card-head">
                     <div className="badge-row">
@@ -3314,13 +3512,39 @@ export function MockExamBank({
                       </span>
                       {currentQ.sourceLabel && <span className="badge">{currentQ.sourceLabel}</span>}
                       {formatSrsStatus(srsState[currentQ.dedupeKey]) && (
-                        <span className="badge badge--warning num">
+                        <span className="badge badge--warning num" data-capture-ignore="true">
                           <Clock size={11} aria-hidden="true" />
                           {formatSrsStatus(srsState[currentQ.dedupeKey])}
                         </span>
                       )}
                     </div>
-                    <div className="btn-group">
+                    <div className="btn-group" data-capture-ignore="true">
+                      <button
+                        type="button"
+                        className={
+                          captureStatus === 'copied'
+                            ? 'btn btn--success btn--xs question-capture-btn'
+                            : 'btn btn--secondary btn--xs question-capture-btn'
+                        }
+                        disabled={captureStatus === 'capturing'}
+                        title="把当前题目、选项与我的作答截图复制到剪贴板（不含解析），可直接粘贴"
+                        onClick={() => void handleCaptureCurrentQuestion()}
+                      >
+                        {captureStatus === 'capturing' ? (
+                          <Loader2 size={14} className="spin-icon" aria-hidden="true" />
+                        ) : captureStatus === 'copied' ? (
+                          <Check size={14} aria-hidden="true" />
+                        ) : (
+                          <Camera size={14} aria-hidden="true" />
+                        )}
+                        <span>
+                          {captureStatus === 'capturing'
+                            ? '截图中…'
+                            : captureStatus === 'copied'
+                              ? '已复制图片'
+                              : '截图复制'}
+                        </span>
+                      </button>
                       <button
                         type="button"
                         className={
@@ -3367,13 +3591,15 @@ export function MockExamBank({
                             : `原题 · 第 ${safeIndex + 1} / ${baseQuestions.length} 题`}
                         </span>
                         {currentShuffled && (
-                          <span className="badge">
+                          <span className="badge" data-capture-ignore="true">
                             <Shuffle size={12} aria-hidden="true" />
                             {currentShuffled.isShuffled ? '选项已自动乱序' : '原卷选项顺序'}
                           </span>
                         )}
                       </div>
-                      <span className="kbd-tip">快捷键：A–E / 1–5 作答 · Enter 确认/下一题 · ← / → 切题</span>
+                      <span className="kbd-tip" data-capture-ignore="true">
+                        快捷键：A–E / 1–5 作答 · Enter 确认/下一题 · ← / → 切题
+                      </span>
                     </div>
                     <RichExamContent markdown={currentQ.stemMarkdown} />
                   </div>
@@ -3466,7 +3692,7 @@ export function MockExamBank({
                         })}
 
                         {submitted && (
-                          <div className="option-lock-bar" role="status">
+                          <div className="option-lock-bar" role="status" data-capture-ignore="true">
                             <span
                               className={
                                 gradeNow === 'correct'
@@ -3506,6 +3732,7 @@ export function MockExamBank({
                             type="button"
                             className="btn btn--primary btn--sm"
                             style={{ alignSelf: 'flex-start' }}
+                            data-capture-ignore="true"
                             disabled={sel.length === 0}
                             onClick={handleSubmitMulti}
                           >
@@ -3540,7 +3767,7 @@ export function MockExamBank({
                           subjShowAns);
                     return (
                       <div className="practice-draft-wrap">
-                        <div className="practice-draft-head">
+                        <div className="practice-draft-head" data-capture-ignore="true">
                           <span className="section-hint">
                             {isReinforceSlot
                               ? '强化巩固草稿区（自评不会覆盖原卷历史记录）'
@@ -3578,7 +3805,7 @@ export function MockExamBank({
                             }
                           }}
                         />
-                        <div className="practice-draft-actions">
+                        <div className="practice-draft-actions" data-capture-ignore="true">
                           <button
                             type="button"
                             className="btn btn--primary btn--sm"
@@ -3623,7 +3850,7 @@ export function MockExamBank({
 
                         {/* Composed 100-Point Subjective Score Picker (填空 / 计算 / 简答) */}
                         {bankTab === 'compose' && currentComposedSlot && composedPaper && (
-                          <div className="calc-score-picker" role="group" aria-label="本题百分制自评分">
+                          <div className="calc-score-picker" role="group" aria-label="本题百分制自评分" data-capture-ignore="true">
                             <span className="calc-score-picker__label num">
                               {currentComposedSlot.slotLabel}自评（满分 {currentComposedSlot.points} 分）：
                             </span>
@@ -3647,6 +3874,7 @@ export function MockExamBank({
                       </div>
                     );
                   })()}
+                  </div>
 
                   {/* Peek Answer Ghost Button */}
                   {currentQ.options.length > 0 &&
@@ -4227,31 +4455,85 @@ export function MockExamBank({
             />
           ) : (
             <div className="result-stack">
-              {browseList.slice((browsePage - 1) * 20, browsePage * 20).map((q) => (
-                <article key={q.id} className="result-card">
-                  <div className="badge-row">
-                    <span className="badge badge--accent num">{q.id}</span>
-                    <span className="badge">{q.type}</span>
-                    <span className="badge">{q.sourceLabel}</span>
-                    {q.answerKeys && (
-                      <span className="badge badge--success">标答 {q.answerKeys.join('')}</span>
-                    )}
-                  </div>
-                  <RichExamContent markdown={q.stemMarkdown} />
-                  {q.options.length > 0 && (
-                    <div className="browse-opts">
-                      {q.options.map((o) => (
-                        <span key={o.key} className="browse-opt-pill">
-                          <strong>{o.key}.</strong> <RichInline text={o.text} />
-                        </span>
-                      ))}
+              {browseList.slice((browsePage - 1) * 20, browsePage * 20).map((q) => {
+                const bStatus = browseCaptureStatus[q.id];
+                const bSelected = practiceState.selectedOptions[q.dedupeKey] ?? [];
+                const bNote = (practiceState.selfNotes[q.dedupeKey] ?? '').trim();
+                return (
+                  <article key={q.id} className="result-card">
+                    <div className="browse-capture-zone">
+                      <div className="result-card__head">
+                        <div className="badge-row">
+                          <span className="badge badge--accent num">{q.id}</span>
+                          <span className="badge">{q.type}</span>
+                          <span className="badge">{q.sourceLabel}</span>
+                          {q.answerKeys && (
+                            <span className="badge badge--success" data-capture-ignore="true">
+                              标答 {q.answerKeys.join('')}
+                            </span>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          className={
+                            bStatus === 'copied'
+                              ? 'btn btn--success btn--xs question-capture-btn'
+                              : 'btn btn--secondary btn--xs question-capture-btn'
+                          }
+                          data-capture-ignore="true"
+                          disabled={bStatus === 'capturing'}
+                          title="截图复制本题题干、选项与我的作答（不含解析）"
+                          onClick={(e) => void handleCaptureBrowseQuestion(q, e.currentTarget)}
+                        >
+                          {bStatus === 'capturing' ? (
+                            <Loader2 size={13} className="spin-icon" aria-hidden="true" />
+                          ) : bStatus === 'copied' ? (
+                            <Check size={13} aria-hidden="true" />
+                          ) : (
+                            <Camera size={13} aria-hidden="true" />
+                          )}
+                          <span>
+                            {bStatus === 'capturing'
+                              ? '截图中…'
+                              : bStatus === 'copied'
+                                ? '已复制图片'
+                                : '截图复制'}
+                          </span>
+                        </button>
+                      </div>
+                      <RichExamContent markdown={q.stemMarkdown} />
+                      <DiagramRenderer type={q.diagramType} />
+                      {q.options.length > 0 && (
+                        <div className="browse-opts">
+                          {q.options.map((o) => (
+                            <span
+                              key={o.key}
+                              className={
+                                bSelected.includes(o.key)
+                                  ? 'browse-opt-pill browse-opt-pill--selected'
+                                  : 'browse-opt-pill'
+                              }
+                            >
+                              <strong>{o.key}.</strong> <RichInline text={o.text} />
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {q.options.length === 0 && bNote && (
+                        <div className="capture-only-block">
+                          <div className="capture-draft-readonly">
+                            <div className="capture-draft-readonly__label">我的作答</div>
+                            <div className="capture-draft-readonly__text">{bNote}</div>
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  )}
-                  <div className="role-card role-card--guide" style={{ marginTop: 'var(--space-2)' }}>
-                    <RichExamContent markdown={q.answerMarkdown} />
-                  </div>
-                </article>
-              ))}
+                    <div className="role-card role-card--guide" style={{ marginTop: 'var(--space-2)' }}>
+                      <RichExamContent markdown={q.answerMarkdown} />
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>

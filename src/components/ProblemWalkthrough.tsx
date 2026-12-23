@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Camera,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -11,6 +12,7 @@ import {
   EyeOff,
   History,
   ListFilter,
+  Loader2,
   Presentation,
   RotateCcw,
   Search,
@@ -26,7 +28,11 @@ import { LocatorBar, VerbatimCitationBlock } from './VerbatimLocatorBar';
 import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamContent';
 import { parsePptRefChips } from '../utils/pptRefParser';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
-import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
+import {
+  captureQuestionToClipboard,
+  type CaptureAnswerTone,
+} from '../utils/questionScreenshot';
+import { EmptyState, MobileSheet, ScrollStrip, ToastNotice } from './UiPrimitives';
 
 type SelfRating = 'mastered' | 'fuzzy' | 'missed';
 const RATING_LABELS: Record<SelfRating, string> = {
@@ -110,6 +116,9 @@ export function ProblemWalkthrough({
   const [retryNonceMap, setRetryNonceMap] = useState<Record<string, number>>({});
   const [copiedWhich, setCopiedWhich] = useState<string | null>(null);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
+  const problemCaptureRef = useRef<HTMLDivElement | null>(null);
+  const [captureStatus, setCaptureStatus] = useState<'idle' | 'capturing' | 'copied'>('idle');
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Step-by-step walkthrough player state (guided mode)
   const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
@@ -150,6 +159,7 @@ export function ProblemWalkthrough({
 
   useEffect(() => {
     setCopiedWhich(null);
+    setCaptureStatus('idle');
     setActiveStepIdx(0);
     setStepPlayerFocused(false);
     if (studyMode === 'blind') {
@@ -165,6 +175,76 @@ export function ProblemWalkthrough({
     await copyText(text);
     setCopiedWhich(id);
     window.setTimeout(() => setCopiedWhich(null), 1800);
+  };
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    window.setTimeout(() => setToastMsg(null), 2400);
+  };
+
+  const handleCaptureProblem = async () => {
+    if (!activeProblem || !problemCaptureRef.current) return;
+    if (captureStatus === 'capturing') return;
+
+    let answerSummary = '我的作答：未作答';
+    let answerTone: CaptureAnswerTone = 'neutral';
+
+    if (activeProblem.type === 'mcq' && activeProblem.options) {
+      const picked = userState.problemMcqPicks[activeProblem.id];
+      if (picked) {
+        let displayLabel = picked;
+        if (studyMode === 'practice') {
+          const shuffled = buildShuffledOptions(
+            activeProblem.options,
+            (o) => o.label,
+            (o) => o.optionText,
+            `prob:${activeProblem.id}`,
+            1,
+            retryNonceMap[activeProblem.id] ?? 0,
+            sessionSalt,
+            '单选题',
+          );
+          displayLabel = shuffled.origToDisplay[picked] ?? picked;
+        }
+        const isCorrect = Boolean(activeProblem.options.find((o) => o.label === picked)?.isCorrect);
+        answerSummary = `我的作答：${displayLabel} · ${isCorrect ? '已答对' : '判错'}`;
+        answerTone = isCorrect ? 'correct' : 'wrong';
+      }
+    } else {
+      const draft = (userState.problemDrafts[activeProblem.id] ?? '').trim();
+      const rating = userState.problemRatings[activeProblem.id];
+      if (rating) {
+        const label = rating === 'mastered' ? '已掌握' : rating === 'fuzzy' ? '有点模糊' : '不会';
+        answerSummary = `我的作答：${draft ? '已填写 · ' : ''}自评「${label}」`;
+        answerTone = rating === 'mastered' ? 'correct' : rating === 'missed' ? 'wrong' : 'selected';
+      } else if (draft) {
+        answerSummary = '我的作答：已填写解题草稿';
+        answerTone = 'selected';
+      }
+    }
+
+    setCaptureStatus('capturing');
+    try {
+      const res = await captureQuestionToClipboard({
+        sourceEl: problemCaptureRef.current,
+        answerSummary,
+        answerTone,
+        footerRightText: `${activeProblem.sourceBadge} · 不含解析`,
+        filename: `${activeProblem.id}-无解析截图.png`,
+      });
+      setCaptureStatus('copied');
+      showToast(
+        res.status === 'copied'
+          ? '已复制真题与我的作答截图到剪贴板，直接 Ctrl+V 即可粘贴'
+          : '剪贴板权限受限，已自动下载真题截图 PNG',
+      );
+      window.setTimeout(() => {
+        setCaptureStatus((cur) => (cur === 'copied' ? 'idle' : cur));
+      }, 2200);
+    } catch {
+      setCaptureStatus('idle');
+      showToast('截图生成失败，请重试');
+    }
   };
 
   const renderDirectLocateBar = (prob: Problem) => {
@@ -344,6 +424,7 @@ export function ProblemWalkthrough({
 
   return (
     <div className="problems-page">
+      <ToastNotice message={toastMsg} />
       {/* Single-row Toolbar: Type/Paper Chips + Chapter Select + Mode Segmented */}
       <div className="toolbar-row toolbar-row--problems">
         <button
@@ -442,6 +523,7 @@ export function ProblemWalkthrough({
             />
           ) : (
             <div className="reading-flow">
+              <div ref={problemCaptureRef} className="question-capture-zone">
               {/* Problem Header */}
               <header className="detail-card-head">
                 <div className="detail-card-head__row">
@@ -449,11 +531,39 @@ export function ProblemWalkthrough({
                     <span className="badge badge--accent">{activeProblem.sourceBadge}</span>
                     <span className="badge">{activeProblem.typeLabel}</span>
                     {activeProblem.diagramType && (
-                      <span className="badge badge--info">含交互图解</span>
+                      <span className="badge badge--info" data-capture-ignore="true">
+                        含交互图解
+                      </span>
                     )}
                   </div>
 
-                  <div className="btn-group">
+                  <div className="btn-group" data-capture-ignore="true">
+                    <button
+                      type="button"
+                      className={
+                        captureStatus === 'copied'
+                          ? 'btn btn--success btn--sm question-capture-btn'
+                          : 'btn btn--secondary btn--sm question-capture-btn'
+                      }
+                      disabled={captureStatus === 'capturing'}
+                      title="将当前题目、选项与我的作答截图复制到剪贴板（不含解析），可直接粘贴"
+                      onClick={() => void handleCaptureProblem()}
+                    >
+                      {captureStatus === 'capturing' ? (
+                        <Loader2 size={14} className="spin-icon" aria-hidden="true" />
+                      ) : captureStatus === 'copied' ? (
+                        <Check size={14} aria-hidden="true" />
+                      ) : (
+                        <Camera size={14} aria-hidden="true" />
+                      )}
+                      <span>
+                        {captureStatus === 'capturing'
+                          ? '截图中…'
+                          : captureStatus === 'copied'
+                            ? '已复制图片'
+                            : '截图复制'}
+                      </span>
+                    </button>
                     <button
                       type="button"
                       className="btn btn--secondary btn--sm"
@@ -499,27 +609,65 @@ export function ProblemWalkthrough({
               <section className="role-card role-card--question" aria-label="真题原题题面">
                 <div className="role-card__meta">
                   <span className="badge badge--ink">原题</span>
-                  <button
-                    type="button"
-                    className="btn btn--ghost btn--xs"
-                    onClick={() =>
-                      handleCopyBlock('stem', `${activeProblem.title}\n\n${activeProblem.stem}`)
-                    }
-                  >
-                    {copiedWhich === 'stem' ? <Check size={13} /> : <Copy size={13} />}
-                    <span>{copiedWhich === 'stem' ? '已复制题面' : '复制题面'}</span>
-                  </button>
+                  <div className="btn-group" data-capture-ignore="true">
+                    <button
+                      type="button"
+                      className="btn btn--ghost btn--xs"
+                      onClick={() =>
+                        handleCopyBlock('stem', `${activeProblem.title}\n\n${activeProblem.stem}`)
+                      }
+                    >
+                      {copiedWhich === 'stem' ? <Check size={13} /> : <Copy size={13} />}
+                      <span>{copiedWhich === 'stem' ? '已复制题面' : '复制题面'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 <RichExamContent markdown={activeProblem.stem} />
-                {renderDirectLocateBar(activeProblem)}
+                <div data-capture-ignore="true">{renderDirectLocateBar(activeProblem)}</div>
                 <DiagramRenderer type={activeProblem.diagramType} />
               </section>
+
+              {/* Capture-only Options / Draft Snapshot when in Guided or Blind Mode */}
+              {studyMode !== 'practice' && activeProblem.type === 'mcq' && activeProblem.options && (
+                <div className="capture-only-block">
+                  <div className="option-list">
+                    {activeProblem.options.map((opt) => {
+                      const picked = userState.problemMcqPicks[activeProblem.id];
+                      const isPicked = picked === opt.label;
+                      let cls = 'option-card option-card--locked';
+                      if (picked && opt.isCorrect) cls += ' option-card--correct';
+                      else if (picked && isPicked && !opt.isCorrect) cls += ' option-card--wrong';
+                      else if (isPicked) cls += ' option-card--selected';
+                      return (
+                        <div key={opt.label} className={cls}>
+                          <span className="option-card__bubble">{opt.label}</span>
+                          <span className="option-card__text">
+                            <RichInline text={opt.optionText} />
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+              {studyMode !== 'practice' &&
+                activeProblem.type !== 'mcq' &&
+                (userState.problemDrafts[activeProblem.id] ?? '').trim() && (
+                  <div className="capture-only-block">
+                    <div className="capture-draft-readonly">
+                      <div className="capture-draft-readonly__label">我的作答</div>
+                      <div className="capture-draft-readonly__text">
+                        {(userState.problemDrafts[activeProblem.id] ?? '').trim()}
+                      </div>
+                    </div>
+                  </div>
+                )}
 
               {/* Practice Mode Interactive Area */}
               {studyMode === 'practice' && (
                 <section className="surface-card" aria-label="实战自测区">
-                  <div className="content-section__head">
+                  <div className="content-section__head" data-capture-ignore="true">
                     <div className="badge-row">
                       <h3>实战自测</h3>
                       {activeProblem.type === 'mcq' && activeProblem.options && (
@@ -603,7 +751,7 @@ export function ProblemWalkthrough({
                         })}
 
                         {isAnswered && (
-                          <div className="option-lock-bar" role="status">
+                          <div className="option-lock-bar" role="status" data-capture-ignore="true">
                             <span
                               className={
                                 pickedCorrect ? 'badge badge--success' : 'badge badge--error'
@@ -640,7 +788,7 @@ export function ProblemWalkthrough({
                         value={userState.problemDrafts[activeProblem.id] ?? ''}
                         onChange={(e) => onPracticeDraftChange(activeProblem.id, e.target.value)}
                       />
-                      <div className="practice-draft-actions">
+                      <div className="practice-draft-actions" data-capture-ignore="true">
                         <button
                           type="button"
                           className="btn btn--primary btn--sm"
@@ -673,9 +821,10 @@ export function ProblemWalkthrough({
                     </div>
                   )}
 
-                  {renderProblemHistory(activeProblem)}
+                  <div data-capture-ignore="true">{renderProblemHistory(activeProblem)}</div>
                 </section>
               )}
+              </div>
 
               {/* Blind Mode Controls */}
               {studyMode === 'blind' && (

@@ -1539,6 +1539,33 @@
   color: var(--sc-yellow);
 }
 
+/* Question Screenshot Capture Frame (Suncoast Light & Dark) */
+:root[data-theme^='suncoast'] .question-capture-frame {
+  border-radius: 22px;
+  border: 2px solid var(--color-border);
+  background: var(--color-canvas);
+}
+:root[data-theme^='suncoast'] .capture-draft-readonly {
+  border-radius: 14px;
+  border-width: 2px;
+}
+:root[data-theme^='suncoast'] .capture-answer-footer__pill {
+  border-radius: 999px;
+  border-width: 2px;
+}
+:root[data-theme='suncoast-dark'] .option-card--correct {
+  background: #1b3630;
+}
+:root[data-theme='suncoast-dark'] .option-card--correct .option-card__bubble {
+  color: #141629;
+}
+:root[data-theme='suncoast-dark'] .option-card--wrong {
+  background: #3a2030;
+}
+:root[data-theme='suncoast-dark'] .option-card--wrong .option-card__bubble {
+  color: #141629;
+}
+
 @media print {
   :root[data-theme^='suncoast'] body,
   :root[data-theme^='suncoast'] .app-shell {
