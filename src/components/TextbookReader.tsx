@@ -367,7 +367,7 @@ export function TextbookReader({
             onClick={() => setSubTab('ppt')}
           >
             <span>课件 PPT</span>
-            <span className="underline-tab__count num">{pptCorpus?.length ?? 715} 页</span>
+            <span className="underline-tab__count num">{pptCorpus?.length ?? 813} 页</span>
           </button>
           <button
             type="button"

@@ -103,7 +103,7 @@ const NAV_ITEMS: Array<{
     id: 'framework',
     label: '导图与资料',
     shortLabel: '导图',
-    title: '8 张矢量思维导图、7 章蓝图与 58 份雨课堂/课件/真题原始资料中心',
+    title: '8 张矢量思维导图、7 章蓝图与 59 份雨课堂、课件及真题原始资料中心',
     icon: Network,
   },
   {
@@ -131,7 +131,7 @@ const NAV_ITEMS: Array<{
     id: 'mockbank',
     label: '在线刷题',
     shortLabel: '刷题',
-    title: '24 套卷全量循环刷题（广工真题 + 雨课堂作业/随堂 + 课件例题 + 教材习题）',
+    title: '28 套卷 713 题全量循环刷题：广工真题、雨课堂 23 次作业与随堂、课件例题、教材习题、死角补全与跨章交叉卷',
     icon: Layers,
   },
   {

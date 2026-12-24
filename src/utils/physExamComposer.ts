@@ -106,7 +106,7 @@ function questionWeight(
   if (preset === 'highfreq') {
     if (q.isRealExam) w += 90;
     if (q.paperId <= 3) w += 70; // GDUT 24A / 24B / 22B
-    else if (q.paperId >= 4 && q.paperId <= 16) w += 42; // Rain Classroom + PPT examples
+    else if ((q.paperId >= 4 && q.paperId <= 16) || q.paperId >= 23) w += 42; // Rain Classroom + PPT examples + blindspot/cross-chapter
     if (q.hasDiagram) w += 10;
   } else if (preset === 'unseen' && ps) {
     if (isWrongNow(q, ps)) w += 120;
@@ -116,7 +116,7 @@ function questionWeight(
   } else {
     // balanced: slight bonus for rich answers and real exams without starving exercises
     if (q.isRealExam) w += 20;
-    if (q.paperId >= 4 && q.paperId <= 16) w += 12;
+    if ((q.paperId >= 4 && q.paperId <= 16) || q.paperId >= 23) w += 12;
   }
   return w;
 }

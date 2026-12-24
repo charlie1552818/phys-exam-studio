@@ -34,7 +34,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch11',
     label: '电通量与静电场高斯定理',
     patterns: [
-      /(高斯定理|电通量|高斯面|立方体|正方体|均匀带电球|带电球壳|无限长.*带电圆柱|无限大.*带电平面|电荷面密度)/i,
+      /(高斯定理|电通量|高斯面|立方体|正方体|均匀带电球|带电球壳|非均匀.*球|体电荷密度|偏心.*腔|割补|挖去|无限长.*带电圆柱|无限大.*带电平面|电荷面密度)/i,
     ],
     coreKeywords: ['高斯定理', '电通量', '高斯面', '带电球面', '带电平面', '立方体'],
     sectionHints: ['11.4', '11.5'],
@@ -66,7 +66,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch12',
     label: '电介质极化、电位移 D 与电容能量',
     patterns: [
-      /(电介质|介电常数|极化|电位移|束缚电荷|电容器|平行板|极板|断开电源|接电源|电场能量|能量密度)/i,
+      /(电介质|介电常数|极化|极化强度|有极分子|无极分子|双层介质|电位移|束缚电荷|电容器|平行板|极板|断开电源|接电源|电场能量|能量密度)/i,
     ],
     coreKeywords: ['电介质', '电位移矢量', '电容器', '平行板', '束缚电荷', '电场能量'],
     sectionHints: ['12.3', '12.4', '12.5', '12.6'],
@@ -88,7 +88,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch13',
     label: '安培环路定理与轴对称磁场',
     patterns: [
-      /(安培环路|环路定理|同轴电缆|螺线管|螺绕环|载流圆柱|空心圆柱|载流平面|磁场.*高斯定理|磁通量)/i,
+      /(安培环路|环路定理|同轴电缆|螺线管|螺绕环|载流圆柱|实心圆柱|空心圆柱|偏心.*空腔|载流平面|磁场.*高斯定理|磁通量)/i,
     ],
     coreKeywords: ['安培环路定理', '同轴电缆', '螺线管', '螺绕环', '载流圆柱', '磁通量'],
     sectionHints: ['13.4', '13.5'],
@@ -98,7 +98,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch13',
     label: '洛伦兹力、安培力、磁力矩与霍尔效应',
     patterns: [
-      /(洛伦兹|回旋|安培力|载流导线.*力|磁力矩|磁矩|霍尔|载流子|速度选择器|带电粒子.*磁场)/i,
+      /(洛伦兹|回旋|螺距|质谱仪|安培力|载流导线.*力|磁力矩|磁矩|霍尔|载流子|迁移率|高斯计|速度选择器|带电粒子.*磁场)/i,
     ],
     coreKeywords: ['洛伦兹力', '安培力', '磁力矩', '霍尔效应', '载流子', '回旋半径'],
     sectionHints: ['13.6', '13.7'],
@@ -120,7 +120,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch14',
     label: '法拉第定律、楞次定律与动生电动势',
     patterns: [
-      /(法拉第|楞次|动生|切割磁感线|导体棒|金属棒|转动.*电动势|金属半圆|拉出.*磁场|感应电流)/i,
+      /(法拉第|楞次|动生|切割磁感线|导体棒|金属棒|转动.*电动势|金属半圆|拉出.*磁场|收尾速度|焦耳热|滑轨|导轨|感应电流)/i,
     ],
     coreKeywords: ['法拉第定律', '楞次定律', '动生电动势', '导体棒', '切割磁感线'],
     sectionHints: ['14.1', '14.2', '14.3'],
@@ -130,7 +130,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch14',
     label: '感生电动势与涡旋电场',
     patterns: [
-      /(感生|涡旋电场|感生电场|变化.*磁场.*电场|\\oint.*E|螺线管.*变化)/i,
+      /(感生|涡旋电场|感生电场|贝塔加速器|电子感应加速器|变化.*磁场.*电场|\\oint.*E|螺线管.*变化)/i,
     ],
     coreKeywords: ['感生电动势', '涡旋电场', '感生电场', '变化磁场'],
     sectionHints: ['14.4'],
@@ -140,7 +140,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch14',
     label: '自感互感、磁能、位移电流与电磁波',
     patterns: [
-      /(自感|互感|磁场能量|磁能|位移电流|全电流|麦克斯韦|电磁波|坡印廷|能流密度)/i,
+      /(自感|互感|顺接|反接|RL\s*电路|时间常数|磁场能量|磁能|位移电流|全电流|麦克斯韦|电磁波|坡印廷|能流密度|光压|辐射压)/i,
     ],
     coreKeywords: ['自感', '互感', '磁场能量', '位移电流', '麦克斯韦', '电磁波'],
     sectionHints: ['14.5', '14.6', '14.7', '14.8'],
@@ -152,7 +152,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch15',
     label: '狭义相对论假设、时空变换与速度合成',
     patterns: [
-      /(基本假设|光速不变|同时|时间延缓|时钟|长度收缩|固有长度|固有时间|洛伦兹变换|速度变换|火箭|飞船|宇航员)/i,
+      /(基本假设|光速不变|同时|时间延缓|时钟|长度收缩|固有长度|固有时间|倾角|洛伦兹变换|速度变换|多普勒|时空间隔|类时|类空|火箭|飞船|宇航员)/i,
     ],
     coreKeywords: ['基本假设', '同时相对性', '时间延缓', '长度收缩', '洛伦兹变换', '速度变换'],
     sectionHints: ['15.1', '15.2', '15.3', '15.4'],
@@ -204,7 +204,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch16',
     label: '玻尔氢原子理论、能级跃迁与光谱系',
     patterns: [
-      /(玻尔|氢原子.*能级|能级跃迁|跃迁.*光子|赖曼|巴耳末|帕邢|里德伯|电离能|基态.*激发态)/i,
+      /(玻尔|氢原子.*能级|类氢|弗兰克|杜安|伦琴|能级跃迁|跃迁.*光子|赖曼|巴耳末|帕邢|里德伯|电离能|基态.*激发态)/i,
     ],
     coreKeywords: ['玻尔理论', '氢原子能级', '跃迁', '赖曼系', '巴耳末系', '里德伯'],
     sectionHints: ['16.5'],
@@ -276,7 +276,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch17',
     label: '激光原理、受激辐射、粒子数反转与全息',
     patterns: [
-      /(激光|受激辐射|自发辐射|受激吸收|粒子数反转|亚稳态|光学谐振腔|谐振腔|全息|方向性|单色性|相干性)/i,
+      /(激光|受激辐射|自发辐射|受激吸收|粒子数反转|亚稳态|光学谐振腔|谐振腔|纵模|三能级|四能级|泵浦|全息|方向性|单色性|相干性)/i,
     ],
     coreKeywords: ['激光', '受激辐射', '粒子数反转', '谐振腔', '全息'],
     sectionHints: ['17.1', '17.2'],
@@ -286,7 +286,7 @@ export const PHYS_KNOWLEDGE_TAXONOMY: readonly PhysKnowledgeNode[] = [
     chapterId: 'ch17',
     label: '固体能带结构、导体/绝缘体与半导体',
     patterns: [
-      /(能带|价带|导带|禁带|满带|半导体|绝缘体|本征半导体|杂质半导体|N\s*型|P\s*型|空穴|施主|受主|PN\s*结)/i,
+      /(能带|能带交叠|价带|导带|禁带|满带|费米能级|超导|迈斯纳|半导体|绝缘体|本征半导体|杂质半导体|N\s*型|P\s*型|空穴|施主|受主|PN\s*结)/i,
     ],
     coreKeywords: ['能带', '价带', '导带', '禁带', '半导体', '空穴'],
     sectionHints: ['17.3', '17.4'],

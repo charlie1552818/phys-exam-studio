@@ -269,6 +269,7 @@ export function PaperCombobox({
     const groups: Array<{ label: string; items: MockPaper[] }> = [
       { label: '历年真题与模考', items: [] },
       { label: '雨课堂 2026秋作业与随堂', items: [] },
+      { label: '死角补全与跨章交叉卷', items: [] },
       { label: '课件经典例题', items: [] },
       { label: '教材课后习题全量', items: [] },
     ];
@@ -285,10 +286,12 @@ export function PaperCombobox({
         groups[0].items.push(p);
       } else if (p.title.includes('雨课堂')) {
         groups[1].items.push(p);
-      } else if (p.title.includes('例题')) {
+      } else if (p.id >= 25 || p.title.includes('死角补全') || p.title.includes('跨章节')) {
         groups[2].items.push(p);
-      } else {
+      } else if (p.title.includes('例题')) {
         groups[3].items.push(p);
+      } else {
+        groups[4].items.push(p);
       }
     }
     return groups.filter((g) => g.items.length > 0);

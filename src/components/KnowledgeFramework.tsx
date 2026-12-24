@@ -407,14 +407,14 @@ export function KnowledgeFramework({
                   <span>导出我的笔记</span>
                 </button>
                 <UsageTipPopover
-                  label="使用说明"
-                  summary="本页集成 8 张纯矢量思维导图、第 11–17 章考点蓝图、电磁/近代物理速查表与 58 份原始资料（含 24 份主课件 + 12 份 2026秋雨课堂补录 PPT 共 813 页）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、24 套全量刷题（含 2024–2025 广工 A2 真题 A/B 卷、22 次雨课堂作业 145 题、44 节随堂测验 139 题、课件全部例题与第 11–17 章教材习题）与全文检索。"
+                  label="功能说明"
+                  summary="该页集成 8 张纯矢量思维导图、第 11–17 章考点蓝图、电磁与近代物理速查表与 59 份原始资料（含 24 份主课件 + 12 份 2026 秋雨课堂补录 PPT 共 813 页 + 最新作业原件）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、28 套 713 题全量刷题（含 2024–2025 广工 A2 真题 A/B 卷、23 次雨课堂作业 150 题、44 节随堂测验 139 题、课件例题、第 11–17 章教材习题，以及 4 套死角补全与跨章交叉综合卷 113 题）与全文检索。"
                 />
               </div>
             </div>
             <h1 className="hero-panel__title">导图与资料总览</h1>
             <p className="hero-panel__lead">
-              一站汇聚 2026 秋《大学物理 A(2)》全部 36 份教学与雨课堂补录课件（813 页）、2024–2025 广工真题 A/B 卷、22 次雨课堂课后作业、44 节随堂测验、课件例题与教材习题全量在线刷题库。
+              一站汇聚 2026 秋《大学物理 A(2)》全部 36 份教学与雨课堂补录课件（813 页）、2024–2025 广工真题 A/B 卷、23 次雨课堂课后作业、44 节随堂测验、课件例题、教材习题，以及 4 套全书死角补全与跨章交叉综合卷，合计 28 套 713 题在线刷题。
             </p>
             <button
               type="button"
@@ -434,7 +434,7 @@ export function KnowledgeFramework({
             </button>
             {showCollectionDetails && (
               <p className="hero-panel__details">
-                <RichInline text="完整收录 24 份大学物理 A(2) 教学主课件（561 页）+ 12 份 2026 秋雨课堂补录高清课件（静电场小结、CH13-1 电流密度、14-4 磁场能量、14-5 位移电流、14-6 电磁波、磁场与电磁感应小结、量子 1/2 2026 版及 12 月最新波函数、势阱/隧道/谐振子、算符对易与简并度，共 252 页），合计 36 份 813 页全部支持站内 PDF 逐页预览与全文/OCR 检索；题库覆盖广工 2024–2025 秋 A2 真题 A/B 卷（50 题）、2022 B2 真题、雨课堂 22 次课后作业全 145 题（视觉精准转写 LaTeX + 原题插图）、44 节课堂随堂测验全 139 题、36 份 PPT 课件经典例题专项训练，以及《大学物理学（下）》第 13–17 章全量 159 道课后习题与第 11–12 章清华/教材精选习题。" />
+                <RichInline text="完整收录 24 份大学物理 A(2) 教学主课件（561 页）+ 12 份 2026 秋雨课堂补录高清课件（静电场小结、CH13-1 电流密度、14-4 磁场能量、14-5 位移电流、14-6 电磁波、磁场与电磁感应小结、量子 1/2 2026 版及 12 月最新波函数、势阱/隧道/谐振子、算符对易与简并度，共 252 页），合计 36 份 813 页全部支持站内 PDF 逐页预览与全文/OCR 检索；题库覆盖广工 2024–2025 秋 A2 真题 A/B 卷（50 题）、2022 B2 真题、雨课堂 23 次课后作业全 150 题（含 12-23 第 23 次氢原子与四个量子数作业）、44 节课堂随堂测验全 139 题、36 份 PPT 课件经典例题专项训练、《大学物理学（下）》第 13–17 章全量 159 道课后习题与第 11–12 章教材精选习题，以及 4 套全书考点死角补全卷与跨章节交叉融合卷（113 题），总计 28 套 713 题。" />
               </p>
             )}
           </div>
@@ -455,8 +455,8 @@ export function KnowledgeFramework({
               <Layers size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">595</span>
-              <span className="kpi-tile__label">全量题库（真题+作业+随堂+例题+教材）</span>
+              <span className="kpi-tile__val num">713</span>
+              <span className="kpi-tile__label">全量题库（真题+作业+随堂+教材+死角交叉）</span>
             </div>
           </div>
           <div className="kpi-tile">
@@ -473,7 +473,7 @@ export function KnowledgeFramework({
               <FileArchive size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">{manifest?.totalFiles ?? 58}</span>
+              <span className="kpi-tile__val num">{manifest?.totalFiles ?? 59}</span>
               <span className="kpi-tile__label">份可查可下课程原件</span>
             </div>
           </div>
@@ -602,7 +602,7 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <BookOpen size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">28 卡 · 36 原文</span>
+            <span className="badge num">31 卡 · 63 原文</span>
           </div>
           <h3 className="module-card__title">考点精读</h3>
           <p className="module-card__desc">PPT 考纲提炼与教材逐字原文双栏对照打卡</p>
@@ -644,10 +644,10 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Layers size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">24 卷 · 595 题</span>
+            <span className="badge num">28 卷 · 713 题</span>
           </div>
           <h3 className="module-card__title">在线刷题</h3>
-          <p className="module-card__desc">真题 + 雨课堂作业/随堂 + 课件例题 + 教材课后全收录</p>
+          <p className="module-card__desc">真题、雨课堂作业与随堂、课件例题、教材习题及 4 套死角交叉卷全收录</p>
           <span className="module-card__go">
             开始刷题 <ArrowRight size={14} aria-hidden="true" />
           </span>
