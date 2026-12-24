@@ -1,6 +1,6 @@
 {
-  "totalFiles": 58,
-  "totalSizeMB": 111.62,
+  "totalFiles": 59,
+  "totalSizeMB": 112.82,
   "pptSlidesIndexed": 813,
   "textbookParagraphsIndexed": 3107,
   "syllabusLinesIndexed": 112,
@@ -903,6 +903,21 @@
       "note": "从 2026 秋雨课堂 12-20 课堂无损合成的高清 PDF，涵盖 §16.9 力学量算符与对易关系、§16.10 氢原子量子数与能级简并度、§16.11 电子自旋与 §16.12 泡利原理，已做全页中文 OCR 检索",
       "previewPdfUrl": "materials/ppt-pdf/RC_12_Ch16_Quantum2_Operators_Degeneracy_20261220.pdf",
       "pages": 31
+    },
+    {
+      "id": "rchw-hw23-16-10-hydrogen-qnum-20261223",
+      "category": "雨课堂2026秋补充课件",
+      "title": "【雨课堂作业原件】16-10 氢原子的能量和角动量量子化 四个量子数(1) (2026-12-23)（5 页）",
+      "fileName": "RC_HW23_16_10_Hydrogen_QuantumNumbers_20261223.pdf",
+      "urlPath": "materials/exams/RC_HW23_16_10_Hydrogen_QuantumNumbers_20261223.pdf",
+      "ext": "pdf",
+      "sizeBytes": 1262301,
+      "sizeLabel": "1.20 MB",
+      "chapterId": "ch16",
+      "indexed": true,
+      "note": "从 2026 秋雨课堂 12-23 第 23 次课后作业原图合成的白底高清 PDF，全 5 题及标准答案已合并入套卷 23",
+      "previewPdfUrl": "materials/exams/RC_HW23_16_10_Hydrogen_QuantumNumbers_20261223.pdf",
+      "pages": 5
     }
   ]
 }
