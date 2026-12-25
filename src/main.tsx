@@ -7,6 +7,7 @@ import './styles/zcool-kuaile-woff2.css';
 import 'katex/dist/katex.min.css';
 import './styles/app.css';
 import './styles/suncoast-theme.css';
+import './styles/minimal-theme.css';
 import App from './App';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

@@ -2,18 +2,14 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react
 import {
   BookOpen,
   ClipboardCheck,
-  CloudMoon,
   Download,
   FileText,
   Flame,
   Keyboard,
   Layers,
-  Moon,
   Network,
   RefreshCw,
   Search,
-  Sun,
-  Waves,
   X,
 } from 'lucide-react';
 import { STUDY_INDEX } from './data/studyIndex.generated';
@@ -50,15 +46,20 @@ import {
 import type { BackupMetaState } from './utils/backupMeta';
 import { loadExamDate, saveExamDate } from './utils/examPlanStore';
 import { isWeChatBrowser } from './utils/wechat';
+import { AppearanceMenu } from './components/AppearanceMenu';
 import {
-  THEME_CYCLE,
   THEME_META,
-  cycleThemeManually,
+  isMinimalTheme,
   loadEffectiveTheme,
+  resetThemeToAuto,
+  setThemeManually,
 } from './utils/themeSchedule';
-import type { EffectiveThemeResult } from './utils/themeSchedule';
+import type { EffectiveThemeResult, ThemeMode } from './utils/themeSchedule';
 
 // Route-level & overlay code splitting for faster first load on mobile & mainland networks
+const MinimalStudyApp = lazy(() =>
+  import('./components/MinimalStudyApp').then((m) => ({ default: m.MinimalStudyApp })),
+);
 const KnowledgeFramework = lazy(() =>
   import('./components/KnowledgeFramework').then((m) => ({ default: m.KnowledgeFramework })),
 );
@@ -395,24 +396,32 @@ export default function App() {
     };
   }, []);
 
-  const handleToggleTheme = useCallback(() => {
+  const applyThemeTransition = useCallback((next: EffectiveThemeResult, message: string) => {
     const root = document.documentElement;
     root.classList.add('theme-switching');
-    const next = cycleThemeManually(themeState.theme);
     root.setAttribute('data-theme', next.theme);
     setThemeState(next);
-    setGlobalToast(
-      next.isManual
-        ? `已手动切换至：${THEME_META[next.theme].label}（当前时段内有效，下一北京时间时段自动恢复）`
-        : `已恢复当前北京时间自动主题：${THEME_META[next.theme].label}`,
-    );
+    setGlobalToast(message);
     window.setTimeout(() => setGlobalToast(null), 2600);
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         root.classList.remove('theme-switching');
       });
     });
-  }, [themeState.theme]);
+  }, []);
+
+  const handleSelectTheme = useCallback(
+    (nextTheme: ThemeMode) => {
+      const next = setThemeManually(nextTheme);
+      applyThemeTransition(next, `已切换外观：${THEME_META[next.theme].label}`);
+    },
+    [applyThemeTransition],
+  );
+
+  const handleResetThemeAuto = useCallback(() => {
+    const next = resetThemeToAuto();
+    applyThemeTransition(next, `已恢复按北京时间自动切换：${THEME_META[next.theme].label}`);
+  }, [applyThemeTransition]);
 
   // Scroll state
   useEffect(() => {
@@ -424,6 +433,7 @@ export default function App() {
 
   // Global keyboard shortcuts: Ctrl/Cmd + K (Command Palette), ? (Shortcut Help)
   useEffect(() => {
+    if (isMinimalTheme(theme)) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -449,7 +459,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [theme]);
 
   // Sync URL query params (strictly preserved format)
   useEffect(() => {
@@ -672,10 +682,15 @@ export default function App() {
   }, [activeView, manifest, manifestLoading, manifestError, fetchManifest]);
 
   useEffect(() => {
-    if (activeView === 'mockbank' && !mockDataset && !mockLoading && !mockError) {
+    if (
+      (activeView === 'mockbank' || isMinimalTheme(theme)) &&
+      !mockDataset &&
+      !mockLoading &&
+      !mockError
+    ) {
       void fetchMockExams();
     }
-  }, [activeView, mockDataset, mockLoading, mockError, fetchMockExams]);
+  }, [activeView, theme, mockDataset, mockLoading, mockError, fetchMockExams]);
 
   // Handlers for annotations & problems
   const handleToggleChecked = useCallback(
@@ -1419,6 +1434,74 @@ export default function App() {
     typeof navigator !== 'undefined' &&
     /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
 
+  if (isMinimalTheme(theme)) {
+    return (
+      <>
+        <ToastNotice message={globalToast} />
+        <Suspense fallback={<SkeletonCards count={3} label="正在加载极简复习视图…" />}>
+          <MinimalStudyApp
+            chapters={STUDY_INDEX.chapters}
+            dataset={mockDataset}
+            loading={mockLoading}
+            error={mockError}
+            onRetryLoad={fetchMockExams}
+            practiceState={mockPractice}
+            onRecordOptionSelect={handleRecordOptionSelect}
+            onSubmitMultiOption={handleSubmitMultiOption}
+            onResetQuestionRound={handleResetQuestionRound}
+            themeState={themeState}
+            onSelectTheme={handleSelectTheme}
+            onResetThemeAuto={handleResetThemeAuto}
+            onOpenPdf={handleOpenPdf}
+            initialTab={
+              initial.view === 'mockbank' || initial.view === 'problems' ? 'practice' : 'formulas'
+            }
+          />
+        </Suspense>
+
+        {drawerTarget && (
+          <Suspense fallback={null}>
+            <ContextDrawer
+              target={drawerTarget}
+              corpus={corpus}
+              corpusLoading={corpusLoading}
+              corpusError={corpusError}
+              onRetryCorpus={fetchCorpus}
+              pptCorpus={pptCorpus}
+              pptLoading={pptLoading}
+              pptError={pptError}
+              onRetryPpt={fetchPptCorpus}
+              notesCorpus={notesCorpus}
+              onClose={() => setDrawerTarget(null)}
+            />
+          </Suspense>
+        )}
+
+        {swWaitingWorker && (
+          <div className="sw-update-toast no-print" role="status" aria-live="polite">
+            <span>发现新版本内容已就绪</span>
+            <button
+              type="button"
+              className="btn btn--primary btn--xs"
+              onClick={() => swWaitingWorker.postMessage({ type: 'SKIP_WAITING' })}
+            >
+              <RefreshCw size={13} aria-hidden="true" />
+              <span>点击刷新</span>
+            </button>
+            <button
+              type="button"
+              className="icon-btn icon-btn--xs"
+              aria-label="稍后刷新"
+              onClick={() => setSwWaitingWorker(null)}
+            >
+              <X size={14} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </>
+    );
+  }
+
   return (
     <div className={mobileQuizFocus ? 'app-shell app-shell--quiz-focus' : 'app-shell'}>
       <ToastNotice message={globalToast} />
@@ -1570,36 +1653,11 @@ export default function App() {
               <Keyboard size={16} aria-hidden="true" />
             </button>
 
-            {(() => {
-              const nextTheme =
-                THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
-              const sch = themeState.scheduled;
-              const modeHint = themeState.isManual
-                ? `手动覆盖中（当前北京时间 ${sch.timeLabel} · ${sch.slotLabel}）`
-                : `按北京时间 ${sch.timeLabel} 自动生效（${sch.slotLabel}）`;
-              const pairHint = `今日白天随机：上午${THEME_META[sch.amTheme].short} / 下午${THEME_META[sch.pmTheme].short} · 午休海岸夜 · 夜晚直角黑夜`;
-              const fullTitle = `当前：${THEME_META[theme].label} · ${modeHint} · ${pairHint} · 点击切换至「${THEME_META[nextTheme].short}」`;
-              return (
-                <button
-                  type="button"
-                  className="theme-cycle-btn"
-                  onClick={handleToggleTheme}
-                  aria-label={fullTitle}
-                  title={fullTitle}
-                >
-                  {theme === 'suncoast' ? (
-                    <Waves size={16} aria-hidden="true" />
-                  ) : theme === 'suncoast-dark' ? (
-                    <CloudMoon size={16} aria-hidden="true" />
-                  ) : theme === 'light' ? (
-                    <Sun size={16} aria-hidden="true" />
-                  ) : (
-                    <Moon size={16} aria-hidden="true" />
-                  )}
-                  <span className="theme-cycle-btn__label">{THEME_META[theme].short}</span>
-                </button>
-              );
-            })()}
+            <AppearanceMenu
+              themeState={themeState}
+              onSelectTheme={handleSelectTheme}
+              onResetAuto={handleResetThemeAuto}
+            />
           </div>
         </div>
       </header>
@@ -1684,7 +1742,7 @@ export default function App() {
                   {(
                     STUDY_INDEX.meta.wordParagraphsIndexed +
                     STUDY_INDEX.meta.pptSlidesIndexed +
-                    113
+                    126
                   ).toLocaleString()}{' '}
                   检索单元
                 </span>

@@ -1,34 +1,82 @@
-export type ThemeMode = 'suncoast' | 'suncoast-dark' | 'light' | 'dark';
+export type ThemeMode =
+  | 'minimal'
+  | 'minimal-dark'
+  | 'suncoast'
+  | 'suncoast-dark'
+  | 'light'
+  | 'dark';
 
 export type BeijingSlotId = 'am' | 'nap' | 'pm' | 'night';
 
-export const THEME_STORAGE_KEY = 'phys-exam-studio-theme-v2';
+export const THEME_STORAGE_KEY = 'phys-exam-studio-theme-v3';
 export const DAILY_THEME_STORAGE_KEY = 'phys-exam-studio-daily-theme-v1';
 
-export const THEME_CYCLE: ThemeMode[] = ['suncoast', 'suncoast-dark', 'light', 'dark'];
+export const THEME_CYCLE: ThemeMode[] = [
+  'minimal',
+  'minimal-dark',
+  'suncoast',
+  'suncoast-dark',
+  'light',
+  'dark',
+];
+
+export const MINIMAL_THEMES: ThemeMode[] = ['minimal', 'minimal-dark'];
+export const CLASSIC_THEMES: ThemeMode[] = ['suncoast', 'suncoast-dark', 'light', 'dark'];
+
+export function isMinimalTheme(theme: ThemeMode): boolean {
+  return theme === 'minimal' || theme === 'minimal-dark';
+}
 
 export const THEME_META: Record<
   ThemeMode,
-  { short: string; label: string; themeColor: string }
+  {
+    short: string;
+    label: string;
+    desc: string;
+    layout: 'minimal' | 'classic';
+    themeColor: string;
+  }
 > = {
+  minimal: {
+    short: '极简白',
+    label: '极简专注 · 浅色',
+    desc: '只保留公式应用场景与刷题详解',
+    layout: 'minimal',
+    themeColor: '#F7F6F2',
+  },
+  'minimal-dark': {
+    short: '极简夜',
+    label: '极简专注 · 深色',
+    desc: '深色护眼两段式极简刷题视图',
+    layout: 'minimal',
+    themeColor: '#121316',
+  },
   suncoast: {
     short: '海岸',
-    label: '阳光海岸 UI（圆角暖沙白天）',
+    label: '阳光海岸 · 完整工作台',
+    desc: '圆角暖沙白天与全部 6 大板块',
+    layout: 'classic',
     themeColor: '#FFF6E6',
   },
   'suncoast-dark': {
     short: '海岸夜',
-    label: '海岸黑夜 UI（圆角海夜深色）',
+    label: '海岸黑夜 · 完整工作台',
+    desc: '圆角海夜深色与全部 6 大板块',
+    layout: 'classic',
     themeColor: '#141629',
   },
   light: {
-    short: '白天',
-    label: '米纸白天 UI（直角浅色纸墨）',
+    short: '纸墨白',
+    label: '米纸白天 · 完整工作台',
+    desc: '直角暖纸浅色与全部 6 大板块',
+    layout: 'classic',
     themeColor: '#ECE4D2',
   },
   dark: {
-    short: '黑夜',
-    label: '暗炭黑夜 UI（直角深色炭墨）',
+    short: '炭墨夜',
+    label: '暗炭黑夜 · 完整工作台',
+    desc: '直角深色炭墨与全部 6 大板块',
+    layout: 'classic',
     themeColor: '#141311',
   },
 };
@@ -60,6 +108,7 @@ interface StoredManualOverride {
   mode: 'manual';
   theme: ThemeMode;
   slotKey: string;
+  persist?: boolean;
 }
 
 interface StoredDailyPair {
@@ -71,6 +120,8 @@ const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000;
 
 export function isValidThemeMode(value: unknown): value is ThemeMode {
   return (
+    value === 'minimal' ||
+    value === 'minimal-dark' ||
     value === 'suncoast' ||
     value === 'suncoast-dark' ||
     value === 'light' ||
@@ -79,14 +130,11 @@ export function isValidThemeMode(value: unknown): value is ThemeMode {
 }
 
 /**
- * Computes exact Beijing Time (UTC+8, China Standard Time, no DST)
- * independently of the user's local OS timezone.
- *
- * Schedule:
- * - 06:00 <= t < 12:30 -> 'am'    (random pick: suncoast or light)
- * - 12:30 <= t < 13:45 -> 'nap'   (suncoast-dark)
- * - 13:45 <= t < 18:00 -> 'pm'    (opposite daytime theme of today's 'am')
- * - 18:00 <= t || t < 06:00 -> 'night' (dark)
+ * Computes exact Beijing Time (UTC+8, China Standard Time, no DST).
+ * New default UI schedule:
+ * - Daytime (06:00–18:00): 'minimal' (极简白)
+ * - Nighttime (18:00–06:00): 'minimal-dark' (极简夜)
+ * Users can switch freely to any of the 6 appearances via the Appearance switcher.
  */
 export function getBeijingClock(now = Date.now()): BeijingClockInfo {
   const bj = new Date(now + BEIJING_OFFSET_MS);
@@ -103,16 +151,16 @@ export function getBeijingClock(now = Date.now()): BeijingClockInfo {
   let slotLabel: string;
   if (totalMinutes >= 360 && totalMinutes < 750) {
     slotId = 'am';
-    slotLabel = '上午（06:00–12:30）';
+    slotLabel = '上午 06:00–12:30';
   } else if (totalMinutes >= 750 && totalMinutes < 825) {
     slotId = 'nap';
-    slotLabel = '午休（12:30–13:45）';
+    slotLabel = '午休 12:30–13:45';
   } else if (totalMinutes >= 825 && totalMinutes < 1080) {
     slotId = 'pm';
-    slotLabel = '下午（13:45–18:00）';
+    slotLabel = '下午 13:45–18:00';
   } else {
     slotId = 'night';
-    slotLabel = '夜晚（18:00–06:00）';
+    slotLabel = '夜晚 18:00–06:00';
   }
 
   let slotDateKey = dateKey;
@@ -164,16 +212,7 @@ export function resolveScheduledTheme(now = Date.now()): ScheduledThemeInfo {
   const amTheme = getOrCreateDailyAmTheme(clock.dateKey);
   const pmTheme: 'suncoast' | 'light' = amTheme === 'suncoast' ? 'light' : 'suncoast';
 
-  let theme: ThemeMode;
-  if (clock.slotId === 'am') {
-    theme = amTheme;
-  } else if (clock.slotId === 'nap') {
-    theme = 'suncoast-dark';
-  } else if (clock.slotId === 'pm') {
-    theme = pmTheme;
-  } else {
-    theme = 'dark';
-  }
+  const theme: ThemeMode = clock.slotId === 'night' ? 'minimal-dark' : 'minimal';
 
   return {
     ...clock,
@@ -190,8 +229,8 @@ function readManualOverride(expectedSlotKey: string): ThemeMode | null {
     const parsed = JSON.parse(raw) as Partial<StoredManualOverride>;
     if (
       parsed.mode === 'manual' &&
-      parsed.slotKey === expectedSlotKey &&
-      isValidThemeMode(parsed.theme)
+      isValidThemeMode(parsed.theme) &&
+      (parsed.persist || parsed.slotKey === expectedSlotKey)
     ) {
       return parsed.theme;
     }
@@ -203,9 +242,53 @@ function readManualOverride(expectedSlotKey: string): ThemeMode | null {
 
 export function loadEffectiveTheme(now = Date.now()): EffectiveThemeResult {
   const scheduled = resolveScheduledTheme(now);
+  // Allow explicit URL override ?ui=classic or ?ui=minimal
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const uiParam = params.get('ui');
+    if (uiParam === 'classic') {
+      const classicDefault: ThemeMode = scheduled.slotId === 'night' ? 'dark' : scheduled.amTheme;
+      return { theme: classicDefault, isManual: true, scheduled };
+    }
+    if (uiParam === 'minimal') {
+      return { theme: scheduled.theme, isManual: false, scheduled };
+    }
+  } catch {
+    // Ignore URL parse error
+  }
+
   const manual = readManualOverride(scheduled.slotKey);
-  if (manual && manual !== scheduled.theme) {
-    return { theme: manual, isManual: true, scheduled };
+  if (manual) {
+    return { theme: manual, isManual: manual !== scheduled.theme, scheduled };
+  }
+  return { theme: scheduled.theme, isManual: false, scheduled };
+}
+
+export function setThemeManually(
+  nextTheme: ThemeMode,
+  now = Date.now(),
+): EffectiveThemeResult {
+  const scheduled = resolveScheduledTheme(now);
+  const payload: StoredManualOverride = {
+    mode: 'manual',
+    theme: nextTheme,
+    slotKey: scheduled.slotKey,
+    persist: true,
+  };
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage write errors
+  }
+  return { theme: nextTheme, isManual: nextTheme !== scheduled.theme, scheduled };
+}
+
+export function resetThemeToAuto(now = Date.now()): EffectiveThemeResult {
+  const scheduled = resolveScheduledTheme(now);
+  try {
+    window.localStorage.removeItem(THEME_STORAGE_KEY);
+  } catch {
+    // Ignore storage write errors
   }
   return { theme: scheduled.theme, isManual: false, scheduled };
 }
@@ -214,28 +297,7 @@ export function cycleThemeManually(
   currentTheme: ThemeMode,
   now = Date.now(),
 ): EffectiveThemeResult {
-  const scheduled = resolveScheduledTheme(now);
   const idx = THEME_CYCLE.indexOf(currentTheme);
   const next: ThemeMode = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
-
-  if (next === scheduled.theme) {
-    try {
-      window.localStorage.removeItem(THEME_STORAGE_KEY);
-    } catch {
-      // Ignore storage write errors
-    }
-    return { theme: next, isManual: false, scheduled };
-  }
-
-  const payload: StoredManualOverride = {
-    mode: 'manual',
-    theme: next,
-    slotKey: scheduled.slotKey,
-  };
-  try {
-    window.localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(payload));
-  } catch {
-    // Ignore storage write errors
-  }
-  return { theme: next, isManual: true, scheduled };
+  return setThemeManually(next, now);
 }

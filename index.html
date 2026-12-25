@@ -8,7 +8,7 @@
       name="description"
       content="广工 2026 秋《大学物理 A(2)》（第 11–17 章）一站式期末复习工作台：2026 秋官方期末复习要点与重点习题清单、8 张纯矢量思维导图、31 张考纲精读卡、21 道真题与母题精讲、8 个交互物理图解、36 份教学与雨课堂补充 PPT（813 页）逐页检索，以及覆盖 2026 秋官方模拟题 A/B 卷、2024–2025 广工真题 A/B 卷、23 次雨课堂作业、44 节随堂测验、课件例题、教材习题与 4 套死角补全和跨章交叉综合卷的 30 套 763 题循环刷题库。"
     />
-    <meta name="theme-color" content="#FFF6E6" />
+    <meta name="theme-color" content="#F7F6F2" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="大学物理 A(2) 工作台 · 思维导图、雨课堂课件与全量刷题" />
     <meta
@@ -70,28 +70,39 @@
             );
           }
           var pmTheme = amTheme === 'suncoast' ? 'light' : 'suncoast';
-          var theme =
-            slotId === 'am'
-              ? amTheme
-              : slotId === 'nap'
-                ? 'suncoast-dark'
-                : slotId === 'pm'
-                  ? pmTheme
-                  : 'dark';
+          var theme = slotId === 'night' ? 'minimal-dark' : 'minimal';
 
-          var rawManual = localStorage.getItem('phys-exam-studio-theme-v2');
-          if (rawManual && rawManual.charAt(0) === '{') {
-            var parsedManual = JSON.parse(rawManual);
-            if (
-              parsedManual &&
-              parsedManual.mode === 'manual' &&
-              parsedManual.slotKey === slotKey &&
-              (parsedManual.theme === 'suncoast' ||
-                parsedManual.theme === 'suncoast-dark' ||
-                parsedManual.theme === 'light' ||
-                parsedManual.theme === 'dark')
-            ) {
-              theme = parsedManual.theme;
+          var uiParam = null;
+          try {
+            uiParam = new URLSearchParams(window.location.search).get('ui');
+          } catch (e) {}
+
+          if (uiParam === 'classic') {
+            theme =
+              slotId === 'am'
+                ? amTheme
+                : slotId === 'nap'
+                  ? 'suncoast-dark'
+                  : slotId === 'pm'
+                    ? pmTheme
+                    : 'dark';
+          } else if (uiParam !== 'minimal') {
+            var rawManual = localStorage.getItem('phys-exam-studio-theme-v3');
+            if (rawManual && rawManual.charAt(0) === '{') {
+              var parsedManual = JSON.parse(rawManual);
+              if (
+                parsedManual &&
+                parsedManual.mode === 'manual' &&
+                (parsedManual.persist || parsedManual.slotKey === slotKey) &&
+                (parsedManual.theme === 'minimal' ||
+                  parsedManual.theme === 'minimal-dark' ||
+                  parsedManual.theme === 'suncoast' ||
+                  parsedManual.theme === 'suncoast-dark' ||
+                  parsedManual.theme === 'light' ||
+                  parsedManual.theme === 'dark')
+              ) {
+                theme = parsedManual.theme;
+              }
             }
           }
 
@@ -99,12 +110,14 @@
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) {
             var colors = {
+              minimal: '#F7F6F2',
+              'minimal-dark': '#121316',
               suncoast: '#FFF6E6',
               'suncoast-dark': '#141629',
               light: '#ECE4D2',
               dark: '#141311',
             };
-            meta.setAttribute('content', colors[theme] || '#FFF6E6');
+            meta.setAttribute('content', colors[theme] || '#F7F6F2');
           }
         } catch (e) {}
       })();

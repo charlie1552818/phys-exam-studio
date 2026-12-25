@@ -99,6 +99,7 @@ import {
 } from './AnswerFolioCards';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { DiagramRenderer } from './InteractiveDiagrams';
+import { QuestionPhysicsVisualizer } from './QuestionPhysicsVisualizer';
 import {
   EmptyState,
   MobileSheet,
@@ -3617,6 +3618,19 @@ export function MockExamBank({
 
                   <DiagramRenderer type={currentQ.diagramType} />
 
+                  <QuestionPhysicsVisualizer
+                    question={currentQ}
+                    defaultOpen
+                    showDerivationFlow={Boolean(
+                      isReinforceSlot
+                        ? retryLocal?.submitted || retryLocal?.showAns
+                        : isFreshRedoSlot
+                          ? false
+                          : practiceState.submittedKeys[currentQ.dedupeKey] ||
+                            showAnswerMap[currentQ.dedupeKey],
+                    )}
+                  />
+
                   {/* Selectable Option Cards (auto-shuffled per round/retry & isolated on reinforcement/redo) */}
                   {currentQ.options.length > 0 && currentShuffled && (() => {
                     const isMulti = currentQ.type === '多选题' || (currentQ.answerKeys?.length ?? 0) > 1;
@@ -4503,6 +4517,11 @@ export function MockExamBank({
                       </div>
                       <RichExamContent markdown={q.stemMarkdown} />
                       <DiagramRenderer type={q.diagramType} />
+                      <QuestionPhysicsVisualizer
+                        question={q}
+                        defaultOpen={false}
+                        showDerivationFlow
+                      />
                       {q.options.length > 0 && (
                         <div className="browse-opts">
                           {q.options.map((o) => (
