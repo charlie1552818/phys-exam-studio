@@ -109,7 +109,7 @@ function Ch11CoulombVisual({ spec }: { spec: QuestionVisualSpec }) {
               <circle cx={86 + xr * 62} cy="90" r="4.5" fill="var(--vis-blue)" />
               <line x1={86 + xr * 62} y1="90" x2={Math.min(295, 86 + xr * 62 + 48)} y2="90" stroke="var(--vis-blue)" strokeWidth="2.5" />
               <text x="58" y="26" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)">均匀带电圆环 +q</text>
-              <text x="150" y="164" fontSize="11" fontFamily={FONT} fill="var(--vis-ink-2)">径向分量两两抵消，仅保留轴向分量</text>
+              <text x="160" y="164" textAnchor="middle" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">径向分量两两抵消，仅保留轴向分量</text>
             </>
           )}
           {mode === 'disk' && (
@@ -119,7 +119,7 @@ function Ch11CoulombVisual({ spec }: { spec: QuestionVisualSpec }) {
               <circle cx={86 + xr * 62} cy="90" r="4.5" fill="var(--vis-blue)" />
               <line x1={86 + xr * 62} y1="90" x2={Math.min(295, 86 + xr * 62 + 52)} y2="90" stroke="var(--vis-blue)" strokeWidth="2.5" />
               <text x="52" y="26" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)">面密度 +σ 圆盘</text>
-              <text x="140" y="164" fontSize="11" fontFamily={FONT} fill="var(--vis-ink-2)">当 x 趋近 0 时退化为无限大平面 σ/(2ε₀)</text>
+              <text x="160" y="164" textAnchor="middle" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">当 x 趋近 0 时退化为无限大平面 σ/(2ε₀)</text>
             </>
           )}
           {mode === 'dipole' && (
@@ -137,7 +137,7 @@ function Ch11CoulombVisual({ spec }: { spec: QuestionVisualSpec }) {
               <line x1="224" y1="90" x2="278" y2="90" stroke="var(--vis-crimson)" strokeWidth="2.2" />
               <polygon points="282,90 274,86 274,94" fill="var(--vis-crimson)" />
               <text x="218" y="76" fontSize="10.5" fontFamily={FONT} fill="var(--vis-crimson)">延长线 2 倍同 p</text>
-              <text x="72" y="164" fontSize="11" fontFamily={FONT} fill="var(--vis-ink-2)">远场按 1/r³ 衰减，延长线场强为中垂线 2 倍</text>
+              <text x="160" y="164" textAnchor="middle" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">远场按 1/r³ 衰减，延长线场强为中垂线 2 倍</text>
             </>
           )}
           {mode === 'rod' && (
@@ -150,7 +150,7 @@ function Ch11CoulombVisual({ spec }: { spec: QuestionVisualSpec }) {
                   <polygon points={`214,${yy} 206,${yy - 4} 206,${yy + 4}`} fill="var(--vis-blue)" />
                 </g>
               ))}
-              <text x="115" y="166" fontSize="11" fontFamily={FONT} fill="var(--vis-ink-2)">场强垂直线轴向外，E = λ/(2πε₀r)</text>
+              <text x="160" y="166" textAnchor="middle" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">场强垂直线轴向外，E = λ/(2πε₀r)</text>
             </>
           )}
         </svg>
@@ -323,9 +323,9 @@ function Ch11CavityFluxVisual({ spec }: { spec: QuestionVisualSpec }) {
               <circle cx="136" cy="90" r="2.6" fill="var(--vis-crimson)" />
               <circle cx={136 + offset * 56} cy="90" r="2.6" fill="var(--vis-blue)" />
               <line x1="136" y1="90" x2={136 + offset * 56} y2="90" stroke="var(--vis-amber)" strokeWidth="2.4" />
-              <text x="206" y="64" fontSize="11" fontFamily={FONT} fill="var(--vis-ink)">空腔内为匀强场</text>
-              <text x="206" y="84" fontSize="11" fontFamily={FONT} fill="var(--vis-blue)" fontWeight="600">E = ρa / (3ε₀)</text>
-              <text x="206" y="104" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">方向沿 O 指向 O&apos;</text>
+              <text x="198" y="64" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink)">空腔内为匀强场</text>
+              <text x="198" y="84" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)" fontWeight="600">E = ρa / (3ε₀)</text>
+              <text x="198" y="104" fontSize="10" fontFamily={FONT} fill="var(--vis-ink-2)">方向沿 O 指向 O&apos;</text>
               <text x="32" y="166" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">完整正球 (+ρ) 叠加小负球 (-ρ) 抵消位置矢量 r</text>
             </>
           ) : (
@@ -352,7 +352,7 @@ function Ch11CavityFluxVisual({ spec }: { spec: QuestionVisualSpec }) {
               <line x1="188" y1="108" x2={188 - (1 - offset) * 140} y2="108" stroke="var(--vis-blue)" strokeWidth="2.4" />
               <text x="36" y="100" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">小负球：E₂ = -ρ r₂ / (3ε₀)</text>
               <line x1="36" y1="142" x2={36 + offset * 152} y2="142" stroke="var(--vis-green)" strokeWidth="3.2" />
-              <text x="36" y="134" fontSize="11" fontFamily={FONT} fill="var(--vis-green)" fontWeight="700">合场强：E = ρ (r₁ - r₂) / (3ε₀) = ρa / (3ε₀)</text>
+              <text x="20" y="134" fontSize="10.5" fontFamily={FONT} fill="var(--vis-green)" fontWeight="700">合场强 E = ρ(r₁ - r₂)/(3ε₀) = ρa/(3ε₀)</text>
             </>
           ) : (
             <>
@@ -483,7 +483,7 @@ function Ch12ConductorVisual({ spec }: { spec: QuestionVisualSpec }) {
               <line x1="108" y1="86" x2={220 - Math.min(48, 20 * Math.sqrt(rRatio))} y2="86" stroke="var(--vis-ink)" strokeWidth="1.8" />
               <text x="72" y="90" fontSize="11" fontFamily={FONT} fill="var(--vis-blue)" fontWeight="600">R_A</text>
               <text x="210" y="90" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="600">R_B</text>
-              <text x="42" y="162" fontSize="11" fontFamily={FONT} fill="var(--vis-ink-2)">等势平衡：Q_A/R_A = Q_B/R_B，面密度 σ ∝ 1/R</text>
+              <text x="160" y="162" textAnchor="middle" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">等势平衡：Q_A/R_A = Q_B/R_B，面密度 σ ∝ 1/R</text>
             </>
           )}
         </svg>
@@ -633,7 +633,7 @@ function Ch13BiotSavartVisual({ spec }: { spec: QuestionVisualSpec }) {
           <polyline points={polyPoints(xs, ys)} fill="none" stroke="var(--vis-blue)" strokeWidth="2.4" />
           <circle cx="36" cy="36" r="4" fill="var(--vis-crimson)" />
           <text x="46" y="38" fontSize="10.5" fontFamily={FONT} fill="var(--vis-crimson)">圆心最大 B₀ = μ₀I/(2R)</text>
-          <text x="118" y="88" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">B(x) = μ₀IR² / [2(R²+x²)^(3/2)]</text>
+          <text x="92" y="88" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">B(x) = μ₀IR² / [2(R²+x²)^(3/2)]</text>
           <text x="290" y="166" fontSize="11" fontFamily={MATH} fontStyle="italic" fill="var(--vis-ink)">x/R</text>
         </svg>
       </div>
@@ -745,10 +745,10 @@ function Ch13LorentzVisual() {
           <circle cx="88" cy={34 + r1} r={r1} fill="none" stroke="var(--vis-blue)" strokeWidth="2.2" />
           <circle cx="88" cy={34 + r2} r={Math.min(68, r2)} fill="none" stroke="var(--vis-crimson)" strokeWidth="2.2" />
           <circle cx="88" cy="34" r="4" fill="var(--vis-ink)" />
-          <text x="174" y="42" fontSize="11" fontFamily={FONT} fill="var(--vis-blue)">低速轨 R_B = mv_B/(qB)</text>
-          <text x="174" y="62" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)">高速轨 R_A = {vRatio.toFixed(1)} R_B</text>
-          <text x="174" y="84" fontSize="11" fontFamily={FONT} fill="var(--vis-green)" fontWeight="700">周期 T = 2πm/(qB) 恒等</text>
-          <text x="174" y="106" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">洛伦兹力始终垂直速度，不做功</text>
+          <text x="162" y="42" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">低速轨 R_B = mv_B/(qB)</text>
+          <text x="162" y="62" fontSize="10.5" fontFamily={FONT} fill="var(--vis-crimson)">高速轨 R_A = {vRatio.toFixed(1)} R_B</text>
+          <text x="162" y="84" fontSize="10.5" fontFamily={FONT} fill="var(--vis-green)" fontWeight="700">周期 T = 2πm/(qB) 恒等</text>
+          <text x="162" y="106" fontSize="10" fontFamily={FONT} fill="var(--vis-ink-2)">洛伦兹力垂直速度不做功</text>
         </svg>
 
         <svg viewBox="0 0 320 180" className="qvis-svg" role="img" aria-label="回旋半径与周期随速率变化关系">
@@ -757,8 +757,8 @@ function Ch13LorentzVisual() {
           <line x1="36" y1="22" x2="36" y2="154" stroke="var(--vis-ink)" strokeWidth="1.2" />
           <line x1="36" y1="150" x2="294" y2="34" stroke="var(--vis-crimson)" strokeWidth="2.4" />
           <line x1="36" y1="92" x2="294" y2="92" stroke="var(--vis-green)" strokeWidth="2.4" strokeDasharray="5 3" />
-          <text x="168" y="54" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="600">回旋半径 R ∝ v（斜直线）</text>
-          <text x="168" y="84" fontSize="11" fontFamily={FONT} fill="var(--vis-green)" fontWeight="600">回旋周期 T = 常数（水平线）</text>
+          <text x="150" y="54" fontSize="10.5" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="600">回旋半径 R ∝ v（斜直线）</text>
+          <text x="150" y="84" fontSize="10.5" fontFamily={FONT} fill="var(--vis-green)" fontWeight="600">回旋周期 T = 常数（水平线）</text>
           <text x="292" y="166" fontSize="11" fontFamily={MATH} fontStyle="italic" fill="var(--vis-ink)">v</text>
         </svg>
       </div>
@@ -850,7 +850,7 @@ function Ch13ForceMediaVisual({ spec }: { spec: QuestionVisualSpec }) {
               <path d="M 160 44 A 48 48 0 1 0 208 92" fill="none" stroke="var(--vis-blue)" strokeWidth="3" />
               <line x1="160" y1="44" x2="208" y2="92" stroke="var(--vis-crimson)" strokeWidth="2.4" strokeDasharray="5 3" />
               <line x1="184" y1="68" x2="226" y2="28" stroke="var(--vis-green)" strokeWidth="2.6" />
-              <text x="230" y="34" fontSize="11" fontFamily={FONT} fill="var(--vis-green)" fontWeight="700">F = √2 a I B</text>
+              <text x="218" y="34" fontSize="10.5" fontFamily={FONT} fill="var(--vis-green)" fontWeight="700">F = √2 a I B</text>
               <text x="18" y="164" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">匀强磁场中弯导线安培力仅由起点至终点等效弦长决定</text>
             </>
           )}
@@ -988,7 +988,7 @@ function Ch14MotionalVisual({ spec }: { spec: QuestionVisualSpec }) {
           <line x1="36" y1="40" x2="302" y2="40" stroke="var(--vis-green)" strokeWidth="1.3" strokeDasharray="5 3" />
           <polyline points={polyPoints(xs, ys)} fill="none" stroke="var(--vis-blue)" strokeWidth="2.4" />
           <circle cx={36 + (tVal / 4.5) * 266} cy={150 - vNorm * 110} r="4.5" fill="var(--vis-crimson)" />
-          <text x="174" y="34" fontSize="10.5" fontFamily={FONT} fill="var(--vis-green)">收尾速度 v_m = mgR sinθ / (B²L²)</text>
+          <text x="114" y="34" fontSize="10.5" fontFamily={FONT} fill="var(--vis-green)">收尾速度 v_m = mgR sinθ/(B²L²)</text>
           <text x="48" y="88" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">v(t) = v_m (1 - e^(-t/τ))</text>
           <text x="292" y="166" fontSize="11" fontFamily={MATH} fontStyle="italic" fill="var(--vis-ink)">t</text>
         </svg>
@@ -1044,7 +1044,7 @@ function Ch14VortexVisual() {
           <line x1={36 + (rr / 2.8) * 268} y1="24" x2={36 + (rr / 2.8) * 268} y2="152" stroke="var(--vis-amber)" strokeWidth="1.3" strokeDasharray="3 2" />
           <polyline points={polyPoints(xs, ys)} fill="none" stroke="var(--vis-crimson)" strokeWidth="2.4" />
           <text x="44" y="34" fontSize="10.5" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="600">柱内 E_i = (r/2)|dB/dt|</text>
-          <text x="180" y="64" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">柱外 E_i = (R²/2r)|dB/dt|</text>
+          <text x="152" y="64" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">柱外 E_i = (R²/2r)|dB/dt|</text>
           <text x={36 + (1 / 2.8) * 268 - 4} y="166" fontSize="11" fontFamily={MATH} fontStyle="italic" fill="var(--vis-ink)">R</text>
         </svg>
       </div>
@@ -1106,8 +1106,8 @@ function Ch14InductanceVisual({ spec }: { spec: QuestionVisualSpec }) {
           <polyline points={polyPoints(xs, yUp)} fill="none" stroke="var(--vis-blue)" strokeWidth="2.4" />
           <polyline points={polyPoints(xs, yDn)} fill="none" stroke="var(--vis-crimson)" strokeWidth="2" strokeDasharray="4 3" />
           <circle cx={36 + (tauT / 5) * 266} cy={150 - (1 - Math.exp(-tauT)) * 110} r="4.5" fill="var(--vis-green)" />
-          <text x="150" y="36" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">通电增长 1 - e^(-t/τ)</text>
-          <text x="150" y="54" fontSize="10.5" fontFamily={FONT} fill="var(--vis-crimson)">断电衰减 e^(-t/τ)，τ = L/R</text>
+          <text x="136" y="36" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">通电增长 1 - e^(-t/τ)</text>
+          <text x="136" y="54" fontSize="10.5" fontFamily={FONT} fill="var(--vis-crimson)">断电衰减 e^(-t/τ)，τ = L/R</text>
           <text x="284" y="166" fontSize="11" fontFamily={MATH} fontStyle="italic" fill="var(--vis-ink)">t/τ</text>
         </svg>
       </div>
@@ -1152,8 +1152,8 @@ function Ch14MaxwellWaveVisual({ spec }: { spec: QuestionVisualSpec }) {
               <line x1="22" y1="90" x2="298" y2="90" stroke="var(--vis-ink)" strokeWidth="1.2" />
               <polyline points={ePts.join(' ')} fill="none" stroke="var(--vis-crimson)" strokeWidth="2.4" />
               <polyline points={bPts.join(' ')} fill="none" stroke="var(--vis-blue)" strokeWidth="2.2" strokeDasharray="4 2" />
-              <text x="18" y="24" fontSize="10.5" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="700">红实线：电矢量 E（竖直面）</text>
-              <text x="176" y="24" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)" fontWeight="700">蓝虚线：磁矢量 B（水平面）</text>
+              <text x="14" y="24" fontSize="10" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="700">红实线：电矢量 E（竖直）</text>
+              <text x="164" y="24" fontSize="10" fontFamily={FONT} fill="var(--vis-blue)" fontWeight="700">蓝虚线：磁矢量 B（水平）</text>
               <text x="18" y="166" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">横波同相，E = cB，坡印廷能流 S = E × H 沿传播方向</text>
             </>
           ) : (

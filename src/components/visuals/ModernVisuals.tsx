@@ -716,7 +716,7 @@ function Ch16OperatorsQnumVisual({ spec }: { spec: QuestionVisualSpec }) {
                   </g>
                 );
               })}
-              <text x="206" y="164" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">L 不能完全平行 z 轴</text>
+              <text x="190" y="164" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">L 不能完全平行 z 轴</text>
             </>
           )}
           {mode === 'commutator' && (
