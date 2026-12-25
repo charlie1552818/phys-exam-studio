@@ -105,7 +105,7 @@ function questionWeight(
   let w = 0;
   if (preset === 'highfreq') {
     if (q.isRealExam) w += 90;
-    if (q.paperId <= 3) w += 70; // GDUT 24A / 24B / 22B
+    if (q.paperId <= 3 || q.paperId === 29 || q.paperId === 30) w += 70; // GDUT 26 Official Mock A/B + 24A / 24B / 22B
     else if ((q.paperId >= 4 && q.paperId <= 16) || q.paperId >= 23) w += 42; // Rain Classroom + PPT examples + blindspot/cross-chapter
     if (q.hasDiagram) w += 10;
   } else if (preset === 'unseen' && ps) {

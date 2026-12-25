@@ -250,6 +250,7 @@ export function KnowledgeFramework({
   const [matCategory, setMatCategory] = useState<string>('all');
   const [matQuery, setMatQuery] = useState<string>('');
   const [showCollectionDetails, setShowCollectionDetails] = useState(false);
+  const [showOfficialOutline, setShowOfficialOutline] = useState(true);
   const [previewImgUrl, setPreviewImgUrl] = useState<{ url: string; title: string } | null>(null);
   const baseUrl = import.meta.env.BASE_URL;
 
@@ -408,13 +409,13 @@ export function KnowledgeFramework({
                 </button>
                 <UsageTipPopover
                   label="功能说明"
-                  summary="该页集成 8 张纯矢量思维导图、第 11–17 章考点蓝图、电磁与近代物理速查表与 59 份原始资料（含 24 份主课件 + 12 份 2026 秋雨课堂补录 PPT 共 813 页 + 最新作业原件）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、28 套 713 题全量刷题（含 2024–2025 广工 A2 真题 A/B 卷、23 次雨课堂作业 150 题、44 节随堂测验 139 题、课件例题、第 11–17 章教材习题，以及 4 套死角补全与跨章交叉综合卷 113 题）与全文检索。"
+                  summary="该页集成 2026 秋官方期末复习要点、8 张纯矢量思维导图、第 11–17 章考点蓝图、电磁与近代物理速查表与 65 份原始资料（含 24 份主课件 + 12 份雨课堂补录 PPT 共 813 页 + 官方复习要点与模拟 A/B 卷原件）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、30 套 763 题全量刷题与全文检索。"
                 />
               </div>
             </div>
             <h1 className="hero-panel__title">导图与资料总览</h1>
             <p className="hero-panel__lead">
-              一站汇聚 2026 秋《大学物理 A(2)》全部 36 份教学与雨课堂补录课件（813 页）、2024–2025 广工真题 A/B 卷、23 次雨课堂课后作业、44 节随堂测验、课件例题、教材习题，以及 4 套全书死角补全与跨章交叉综合卷，合计 28 套 713 题在线刷题。
+              一站汇聚 2026 秋《大学物理 A(2)》官方期末复习要点与模拟题 A/B 卷、36 份教学与雨课堂补录课件（813 页）、2024–2025 广工真题 A/B 卷、23 次雨课堂课后作业、44 节随堂测验、课件例题、教材习题，以及 4 套全书死角补全与跨章交叉综合卷，合计 30 套 763 题在线刷题。
             </p>
             <button
               type="button"
@@ -434,7 +435,7 @@ export function KnowledgeFramework({
             </button>
             {showCollectionDetails && (
               <p className="hero-panel__details">
-                <RichInline text="完整收录 24 份大学物理 A(2) 教学主课件（561 页）+ 12 份 2026 秋雨课堂补录高清课件（静电场小结、CH13-1 电流密度、14-4 磁场能量、14-5 位移电流、14-6 电磁波、磁场与电磁感应小结、量子 1/2 2026 版及 12 月最新波函数、势阱/隧道/谐振子、算符对易与简并度，共 252 页），合计 36 份 813 页全部支持站内 PDF 逐页预览与全文/OCR 检索；题库覆盖广工 2024–2025 秋 A2 真题 A/B 卷（50 题）、2022 B2 真题、雨课堂 23 次课后作业全 150 题（含 12-23 第 23 次氢原子与四个量子数作业）、44 节课堂随堂测验全 139 题、36 份 PPT 课件经典例题专项训练、《大学物理学（下）》第 13–17 章全量 159 道课后习题与第 11–12 章教材精选习题，以及 4 套全书考点死角补全卷与跨章节交叉融合卷（113 题），总计 28 套 713 题。" />
+                <RichInline text="完整收录肖万能老师 2026-12-24 发布的《26秋物理A(2)复习要点》与两套官方模拟题 A/B 卷及评分标准（50 题 18 幅配图，附完整原压缩包下载）；24 份大学物理 A(2) 教学主课件（561 页）+ 12 份 2026 秋雨课堂补录高清课件（252 页），合计 36 份 813 页支持站内 PDF 逐页预览与全文/OCR 检索；题库还覆盖广工 2024–2025 秋 A2 真题 A/B 卷（50 题）、2022 B2 真题、雨课堂 23 次课后作业全 150 题、44 节课堂随堂测验全 139 题、36 份 PPT 课件经典例题、《大学物理学（下）》第 13–17 章全量 159 道课后习题与第 11–12 章精选习题，以及 4 套死角补全与跨章交叉融合卷（113 题），总计 30 套 763 题。" />
               </p>
             )}
           </div>
@@ -455,8 +456,8 @@ export function KnowledgeFramework({
               <Layers size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">713</span>
-              <span className="kpi-tile__label">全量题库（真题+作业+随堂+教材+死角交叉）</span>
+              <span className="kpi-tile__val num">763</span>
+              <span className="kpi-tile__label">全量题库（官方模拟+真题+作业+教材+交叉）</span>
             </div>
           </div>
           <div className="kpi-tile">
@@ -473,7 +474,7 @@ export function KnowledgeFramework({
               <FileArchive size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">{manifest?.totalFiles ?? 59}</span>
+              <span className="kpi-tile__val num">{manifest?.totalFiles ?? 65}</span>
               <span className="kpi-tile__label">份可查可下课程原件</span>
             </div>
           </div>
@@ -564,7 +565,7 @@ export function KnowledgeFramework({
               <Flame size={12} aria-hidden="true" />
               考前 48 小时最高 ROI
             </span>
-            <span className="badge badge--warning num">8 大板块 · 134 条必背干货</span>
+            <span className="badge badge--warning num">8 大板块 · 135 条必背干货</span>
             <span className="badge badge--success">支持遮盖默背自测 + A4 打印</span>
           </div>
           <h2 className="cram-home-banner__title">考前必背 · 公式、常数换算、二级结论与大题模板一站速记</h2>
@@ -644,10 +645,10 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Layers size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">28 卷 · 713 题</span>
+            <span className="badge num">30 卷 · 763 题</span>
           </div>
           <h3 className="module-card__title">在线刷题</h3>
-          <p className="module-card__desc">真题、雨课堂作业与随堂、课件例题、教材习题及 4 套死角交叉卷全收录</p>
+          <p className="module-card__desc">2026 官方模拟 A/B 卷、历年真题、雨课堂作业随堂、教材习题与 4 套死角交叉卷</p>
           <span className="module-card__go">
             开始刷题 <ArrowRight size={14} aria-hidden="true" />
           </span>
@@ -675,14 +676,234 @@ export function KnowledgeFramework({
         </a>
       </section>
 
+      {/* Official 2026 Fall Final Review Outline & Mock Exams Panel */}
+      <section className="official-outline-card no-print" aria-label="2026秋大物A2官方期末复习要点与模拟卷">
+        <div className="official-outline-card__head">
+          <div className="official-outline-card__title-wrap">
+            <div className="badge-row">
+              <span className="badge badge--ink">2026-12-24 肖万能老师雨课堂公告</span>
+              <span className="badge badge--accent num">期末官方复习提纲</span>
+              <span className="badge badge--success num">答疑 2026.1.12 15:00–21:00 · 实验四号楼 604 室</span>
+            </div>
+            <h2 className="official-outline-card__title">2026 秋《大学物理 A(2)》期末考试官方复习要点与两套模拟卷</h2>
+            <p className="official-outline-card__quote">
+              “各位同学，复习的关键是确保掌握‘复习要点’中提到的所有知识点，复习效果可大致参考两套模拟练习的题量和难度，祝大家取得理想的成绩！”
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn--ghost btn--xs"
+            aria-expanded={showOfficialOutline}
+            onClick={() => setShowOfficialOutline((v) => !v)}
+          >
+            <span>{showOfficialOutline ? '收起五章提纲' : '展开五章提纲'}</span>
+            <ChevronDown
+              size={14}
+              aria-hidden="true"
+              style={{
+                transform: showOfficialOutline ? 'rotate(180deg)' : 'none',
+                transition: 'transform 160ms var(--ease-out)',
+              }}
+            />
+          </button>
+        </div>
+
+        <div className="official-outline-card__metrics" aria-label="官方考试题型与分值分布">
+          <div className="outline-metric">
+            <span className="outline-metric__label">题型分值（满分 100）</span>
+            <strong className="outline-metric__val num">选择 10×3 ＋ 填空 10×3 ＋ 计算 3×10 ＋ 简答 2×5</strong>
+          </div>
+          <div className="outline-metric">
+            <span className="outline-metric__label">静电场（含导体介质）</span>
+            <strong className="outline-metric__val num">25 分（3×5＋10）</strong>
+          </div>
+          <div className="outline-metric">
+            <span className="outline-metric__label">稳恒电流的磁场</span>
+            <strong className="outline-metric__val num">19 分（3×3＋10）</strong>
+          </div>
+          <div className="outline-metric">
+            <span className="outline-metric__label">电磁感应与电磁场</span>
+            <strong className="outline-metric__val num">19 分（3×3＋10）</strong>
+          </div>
+          <div className="outline-metric outline-metric--highlight">
+            <span className="outline-metric__label">近现代物理（相对论/量子/激光固体）</span>
+            <strong className="outline-metric__val num">37 分（3×9＋5＋5）</strong>
+          </div>
+        </div>
+
+        <div className="official-outline-card__actions">
+          <button type="button" className="btn btn--primary btn--sm" onClick={() => onJumpToPaper(29)}>
+            <Play size={14} aria-hidden="true" />
+            <span>在线刷 2026 官方模拟 A 卷（25 题）</span>
+          </button>
+          <button type="button" className="btn btn--primary btn--sm" onClick={() => onJumpToPaper(30)}>
+            <Play size={14} aria-hidden="true" />
+            <span>在线刷 2026 官方模拟 B 卷（25 题）</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={() =>
+              onOpenPdf({
+                kind: 'pdf',
+                pdfUrl: 'materials/notes/gdut-2026-fall-a2-review-outline.pdf',
+                title: '2026 秋大学物理 A(2) 期末考试复习要点',
+                subtitle: '肖万能老师官方原件 PDF · 共 1 页',
+                pageNum: 1,
+                totalPages: 1,
+                docKey: 'rc26-outline',
+              })
+            }
+          >
+            <FileText size={14} aria-hidden="true" />
+            <span>预览复习要点原件 PDF</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--ghost btn--sm"
+            onClick={() =>
+              onOpenPdf({
+                kind: 'pdf',
+                pdfUrl: 'materials/exams/gdut-2026-fall-a2-mock-a.pdf',
+                title: '广工 2026 秋《大学物理 A(2)》官方模拟题 A 卷',
+                subtitle: '4 页官方原卷 PDF',
+                pageNum: 1,
+                totalPages: 4,
+                docKey: 'rc26-mock-a',
+              })
+            }
+          >
+            <FileText size={14} aria-hidden="true" />
+            <span>模拟 A 卷原件</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--ghost btn--sm"
+            onClick={() =>
+              onOpenPdf({
+                kind: 'pdf',
+                pdfUrl: 'materials/exams/gdut-2026-fall-a2-mock-b.pdf',
+                title: '广工 2026 秋《大学物理 A(2)》官方模拟题 B 卷',
+                subtitle: '4 页官方原卷 PDF',
+                pageNum: 1,
+                totalPages: 4,
+                docKey: 'rc26-mock-b',
+              })
+            }
+          >
+            <FileText size={14} aria-hidden="true" />
+            <span>模拟 B 卷原件</span>
+          </button>
+          <a
+            className="btn btn--secondary btn--sm"
+            href={`${baseUrl}materials/exams/gdut-2026-fall-a2-review-pack.zip`}
+            download="2026秋大学物理A2复习大纲.zip"
+          >
+            <Download size={14} aria-hidden="true" />
+            <span>下载完整原压缩包 (.zip)</span>
+          </a>
+        </div>
+
+        {showOfficialOutline && (
+          <div className="official-outline-grid">
+            {[
+              {
+                title: '一、真空中的静电场、静电场中的导体和电介质',
+                weight: '25 分 · 3×5+10',
+                chapterId: 'ch11',
+                points:
+                  '库仑定律；电场、电势的概念；高斯定理应用；电势的求解；电场能；静电平衡求解电荷分布和电场；电位移矢量概念及有电介质存在的高斯定理。',
+                exercises:
+                  '第 11 章重点习题：思考题 11-4、5、6、8、10、11；习题 11-4~20、26、28、33。第 12 章重点习题：例题 12-1、2、3；思考题 12-1~5、9、10；习题 12-1~7、10~17、19、20。课件及作业中的相关练习题。',
+              },
+              {
+                title: '二、稳恒电流的磁场',
+                weight: '19 分 · 3×3+10',
+                chapterId: 'ch13',
+                points:
+                  '磁感应强度的求解及磁通量的计算；安培环路定理的理解；洛伦兹力及安培力的求解；霍尔效应；磁矩、磁力矩定义及求解。',
+                exercises:
+                  '重点习题：例题 13-1、4、5、8、10；思考题 13-7、8；习题 13-2~13、18~25、28、31。课件及作业中的相关练习题。',
+              },
+              {
+                title: '三、电磁感应及麦克斯韦电磁场理论',
+                weight: '19 分 · 3×3+10',
+                chapterId: 'ch14',
+                points:
+                  '法拉第电磁感应定律；动生电动势；感生电场及感生电动势；自感、互感系数及互感电动势；自感磁能。',
+                exercises:
+                  '重点习题：例题 14-1、3、7、9、13、14；思考题 14-1~4、6、7、9、11、12；习题 14-1~3、6、7、9~13、17~21、23、25、26、27、32。课件及作业中的相关练习题。',
+              },
+              {
+                title: '四、狭义相对论',
+                weight: '近现代物理 37 分',
+                chapterId: 'ch15',
+                points:
+                  '牛顿时空观；狭义相对性原理及狭义时空观；长度收缩和时间膨胀；相对论质量、相对论动能。',
+                exercises:
+                  '重点习题：例题 15-1、2、3、4；思考题 15-1、2；习题 15-1~15、21、22、23。课件及作业中的相关练习题。',
+              },
+              {
+                title: '五、量子力学、激光原理及固体的能带结构',
+                weight: '近现代物理 37 分',
+                chapterId: 'ch16',
+                points:
+                  '光电效应及其产生机制；康普顿效应；德布罗意波长；玻尔氢原子理论及氢原子光谱；海森堡不确定关系；波函数及其性质；位置、动量、角动量算符及坐标动量的对易关系；四个量子数；费米子、玻色子分类；激光的特性；半导体能带特点。',
+                exercises:
+                  '重点习题：图 16-11；例题 16-1~7；思考题 16-4、8、9、18、20、21；习题 16-2~28、39、40、41、45、49；思考题 17-3；习题 17-1、2、5~9。课件及作业中的相关练习题。',
+              },
+            ].map((mod) => (
+              <article key={mod.title} className="official-outline-item">
+                <div className="official-outline-item__top">
+                  <h3 className="official-outline-item__title">{mod.title}</h3>
+                  <div className="official-outline-item__bar">
+                    <span className="badge badge--accent num">{mod.weight}</span>
+                    <button
+                      type="button"
+                      className="btn btn--ghost btn--xs"
+                      onClick={() => onJumpToChapterQuiz(mod.chapterId)}
+                    >
+                      刷本章题
+                    </button>
+                  </div>
+                </div>
+                <p className="official-outline-item__points">
+                  <strong>必考知识点：</strong>
+                  {mod.points}
+                </p>
+                <p className="official-outline-item__ex">{mod.exercises}</p>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Quick Start Shortcuts + Resource Links */}
       <section className="quick-start-panel no-print" aria-label="快速开始">
         <div className="quick-start-panel__head">
           <h2 className="section-label">快速开始</h2>
-          <span className="section-hint">一键进入 2024–2025 广工 A2 期末真题、雨课堂作业全库与 PPT 课件例题训练</span>
+          <span className="section-hint">一键进入 2026 秋官方模拟 A/B 卷与 2024–2025 广工 A2 期末真题 A/B 卷</span>
         </div>
 
         <div className="shortcut-grid">
+          <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(29)}>
+            <div className="shortcut-card__top">
+              <span className="badge badge--ink">2026 官方模拟 A卷</span>
+              <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
+            </div>
+            <strong className="shortcut-card__title">2026 秋官方模拟题 A 卷（附评分标准）</strong>
+            <span className="shortcut-card__meta num">25 题 · 9 幅原卷高清图 · 偏心球壳 / 互感全解</span>
+          </button>
+
+          <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(30)}>
+            <div className="shortcut-card__top">
+              <span className="badge badge--ink">2026 官方模拟 B卷</span>
+              <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
+            </div>
+            <strong className="shortcut-card__title">2026 秋官方模拟题 B 卷（附评分标准）</strong>
+            <span className="shortcut-card__meta num">25 题 · 9 幅原卷高清图 · 辐条轮 / 旋转环全解</span>
+          </button>
+
           <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(1)}>
             <div className="shortcut-card__top">
               <span className="badge badge--accent">广工真题 A卷</span>
@@ -699,24 +920,6 @@ export function KnowledgeFramework({
             </div>
             <strong className="shortcut-card__title">2024–2025 秋《大学物理 A2》B 卷</strong>
             <span className="shortcut-card__meta num">25 题 · 同心球壳 / 圆弧磁场 / 互感全解</span>
-          </button>
-
-          <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(6)}>
-            <div className="shortcut-card__top">
-              <span className="badge badge--success">雨课堂作业</span>
-              <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
-            </div>
-            <strong className="shortcut-card__title">雨课堂作业 · 第 13 章稳恒磁场</strong>
-            <span className="shortcut-card__meta num">32 题 · 毕萨 / 环路 / 磁力 / 磁介质全解</span>
-          </button>
-
-          <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(15)}>
-            <div className="shortcut-card__top">
-              <span className="badge badge--success">课件例题训练</span>
-              <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
-            </div>
-            <strong className="shortcut-card__title">PPT 课件经典例题 · 磁场与电磁感应</strong>
-            <span className="shortcut-card__meta num">课堂母题全解 · 一键直达课件原页</span>
           </button>
         </div>
 

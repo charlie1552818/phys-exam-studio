@@ -267,7 +267,7 @@ export function PaperCombobox({
   const grouped = useMemo(() => {
     const q = query.trim().toLowerCase();
     const groups: Array<{ label: string; items: MockPaper[] }> = [
-      { label: '历年真题与模考', items: [] },
+      { label: '历年真题与官方模拟', items: [] },
       { label: '雨课堂 2026秋作业与随堂', items: [] },
       { label: '死角补全与跨章交叉卷', items: [] },
       { label: '课件经典例题', items: [] },
@@ -282,7 +282,7 @@ export function PaperCombobox({
       ) {
         continue;
       }
-      if (p.id <= 3 || p.title.includes('真题')) {
+      if (p.id <= 3 || p.id === 29 || p.id === 30 || p.title.includes('真题') || p.title.includes('官方模拟')) {
         groups[0].items.push(p);
       } else if (p.title.includes('雨课堂')) {
         groups[1].items.push(p);
@@ -294,6 +294,11 @@ export function PaperCombobox({
         groups[4].items.push(p);
       }
     }
+    // Put 2026 Official Mock A & B right at the top of group 0 before 2024–2025 finals
+    groups[0].items.sort((a, b) => {
+      const rank = (id: number) => (id === 29 ? 0 : id === 30 ? 1 : id + 10);
+      return rank(a.id) - rank(b.id);
+    });
     return groups.filter((g) => g.items.length > 0);
   }, [papers, query]);
 

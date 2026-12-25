@@ -377,7 +377,7 @@ export function TextbookReader({
             onClick={() => setSubTab('notesPdf')}
           >
             <span>真题·题库·公式 PDF</span>
-            <span className="underline-tab__count num">{notesCorpus?.length ?? 113} 页</span>
+            <span className="underline-tab__count num">{notesCorpus?.length ?? 126} 页</span>
           </button>
           <button
             type="button"

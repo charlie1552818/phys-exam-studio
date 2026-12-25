@@ -103,7 +103,7 @@ const NAV_ITEMS: Array<{
     id: 'framework',
     label: '导图与资料',
     shortLabel: '导图',
-    title: '8 张矢量思维导图、7 章蓝图与 59 份雨课堂、课件及真题原始资料中心',
+    title: '8 张矢量思维导图、2026 秋官方复习要点、7 章蓝图与 65 份课程原始资料中心',
     icon: Network,
   },
   {
@@ -131,7 +131,7 @@ const NAV_ITEMS: Array<{
     id: 'mockbank',
     label: '在线刷题',
     shortLabel: '刷题',
-    title: '28 套卷 713 题全量循环刷题：广工真题、雨课堂 23 次作业与随堂、课件例题、教材习题、死角补全与跨章交叉卷',
+    title: '30 套卷 763 题全量循环刷题：2026 秋官方模拟 A/B 卷、广工真题、雨课堂 23 次作业与随堂、课件例题、教材习题、死角补全与跨章交叉卷',
     icon: Layers,
   },
   {

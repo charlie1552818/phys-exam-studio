@@ -5808,6 +5808,138 @@ mark.verbatim-mark {
   flex-shrink: 0;
 }
 
+/* Official 2026 Fall Final Review Outline Card */
+.official-outline-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.official-outline-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.official-outline-card__title-wrap {
+  flex: 1 1 500px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.official-outline-card__title {
+  margin: 2px 0 0;
+  font-size: var(--text-18);
+  font-weight: 800;
+  color: var(--color-ink);
+  line-height: 1.35;
+}
+
+.official-outline-card__quote {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: var(--text-13);
+  color: var(--color-text-2);
+  background: var(--color-surface-2);
+  border-left: 3px solid var(--color-accent);
+  line-height: 1.6;
+}
+
+.official-outline-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: var(--space-2);
+}
+
+.outline-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+
+.outline-metric--highlight {
+  background: var(--color-gold-soft);
+  border-color: var(--color-ink);
+}
+
+.outline-metric__label {
+  font-size: 11px;
+  color: var(--color-text-3);
+}
+
+.outline-metric__val {
+  font-size: var(--text-13);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.official-outline-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.official-outline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: var(--space-3);
+}
+
+.official-outline-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+
+.official-outline-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.official-outline-item__title {
+  margin: 0;
+  font-size: var(--text-14);
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.official-outline-item__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.official-outline-item__points {
+  margin: 0;
+  font-size: var(--text-13);
+  color: var(--color-text-1);
+  line-height: 1.6;
+}
+
+.official-outline-item__ex {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-2);
+  line-height: 1.55;
+}
+
 .cram-page {
   display: flex;
   flex-direction: column;
