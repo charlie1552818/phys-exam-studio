@@ -1449,6 +1449,8 @@ export default function App() {
             onRecordOptionSelect={handleRecordOptionSelect}
             onSubmitMultiOption={handleSubmitMultiOption}
             onResetQuestionRound={handleResetQuestionRound}
+            onUpdateSelfNote={handleUpdateMockSelfNote}
+            onMarkSubjectiveDone={handleMarkSubjectiveDone}
             themeState={themeState}
             onSelectTheme={handleSelectTheme}
             onResetThemeAuto={handleResetThemeAuto}

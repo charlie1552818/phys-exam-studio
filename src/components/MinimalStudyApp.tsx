@@ -9,6 +9,7 @@ import {
   EyeOff,
   Loader2,
   RotateCcw,
+  X,
 } from 'lucide-react';
 import type {
   Chapter,
@@ -45,6 +46,16 @@ const CHAPTER_LIST: Array<{ id: Exclude<CramChapterId, 'all'>; num: string; labe
   { id: 'ch17', num: '17', label: '激光与能带' },
 ];
 
+function shortPaperTitle(title: string): string {
+  return title
+    .replace(/^广工\s*/, '')
+    .replace(/《大学物理\s*A\(2\)》\s*/g, '')
+    .replace(/（[^）]*）/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function cleanDisplayText(s: string): string {
   return s.replace(/→/g, '，');
 }
@@ -71,6 +82,8 @@ export function MinimalStudyApp({
   onRecordOptionSelect,
   onSubmitMultiOption,
   onResetQuestionRound,
+  onUpdateSelfNote,
+  onMarkSubjectiveDone,
   themeState,
   onSelectTheme,
   onResetThemeAuto,
@@ -97,22 +110,22 @@ export function MinimalStudyApp({
     forceFreshRedo?: boolean,
   ) => void;
   onResetQuestionRound: (dedupeKey: string) => void;
+  onUpdateSelfNote: (dedupeKey: string, note: string) => void;
+  onMarkSubjectiveDone: (dedupeKey: string) => void;
   themeState: EffectiveThemeResult;
   onSelectTheme: (theme: ThemeMode) => void;
   onResetThemeAuto: () => void;
   onOpenPdf?: (target: PdfOpenTarget) => void;
   initialTab?: 'formulas' | 'practice';
 }) {
-  // Primary mode: 'study' (Two-Column Focus Spread showing Formula + Visual + Question + Solution at first glance)
-  // Secondary overlay view: 'formulas' (Clean per-chapter all-formulas + live visuals sheet)
   const [viewMode, setViewMode] = useState<'study' | 'formulas'>('study');
   const [formulaCh, setFormulaCh] = useState<Exclude<CramChapterId, 'all'>>('ch11');
 
-  // Active deck scope ("paper:29" default = 2026 Official Mock A)
+  // Default deck: 2026 Fall Official Mock Exam A (Paper 29)
   const [scope, setScope] = useState<string>('paper:29');
   const [curIndex, setCurIndex] = useState(0);
-  // Solution is VISIBLE BY DEFAULT so first glance immediately delivers Formula + Visual + Question + Solution
-  const [hideSolution, setHideSolution] = useState(false);
+  // Per-question manual solution reveal (unanswered questions stay hidden so the user can solve first)
+  const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [pickerOpen, setPickerOpen] = useState(false);
   const [capturing, setCapturing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -122,10 +135,9 @@ export function MinimalStudyApp({
 
   const showToast = (msg: string) => {
     setToast(msg);
-    window.setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 2400);
+    window.setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 2600);
   };
 
-  // Close jump popover on outside click or Escape
   useEffect(() => {
     if (!pickerOpen) return;
     const onDoc = (e: MouseEvent) => {
@@ -144,7 +156,6 @@ export function MinimalStudyApp({
     };
   }, [pickerOpen]);
 
-  // Grouped papers for compact jump selector
   const groupedPapers = useMemo(() => {
     const papers = dataset?.papers ?? [];
     const official = papers.filter((p) => p.id === 29 || p.id === 30 || p.id <= 4);
@@ -182,13 +193,12 @@ export function MinimalStudyApp({
     [currentQ],
   );
 
-  // Scope label for minimal top bar
   const scopeLabel = useMemo(() => {
     if (!dataset) return '加载题库';
     if (scope.startsWith('paper:')) {
       const pid = Number(scope.slice(6));
       const p = dataset.papers.find((x) => x.id === pid);
-      if (p) return p.title.replace(/^2026秋\s*/, '2026 ');
+      if (p) return shortPaperTitle(p.title);
     }
     if (scope.startsWith('chapter:')) {
       const cid = scope.slice(8);
@@ -199,7 +209,28 @@ export function MinimalStudyApp({
     return '全部题目';
   }, [dataset, scope, chapters]);
 
-  // Keyboard arrow navigation in study mode
+  const currentSel = currentQ ? practiceState.selectedOptions[currentQ.dedupeKey] ?? [] : [];
+  const currentSubmitted = currentQ ? Boolean(practiceState.submittedKeys[currentQ.dedupeKey]) : false;
+  const currentNote = currentQ ? practiceState.selfNotes[currentQ.dedupeKey] ?? '' : '';
+  const isMulti = currentQ
+    ? currentQ.type === '多选题' || (currentQ.answerKeys?.length ?? 0) > 1
+    : false;
+  const isSubjective = currentQ ? currentQ.options.length === 0 : false;
+
+  // Solution stays hidden until the user submits an answer or explicitly clicks "查看解答"
+  const showSolutionNow = currentQ
+    ? Boolean(revealedMap[currentQ.dedupeKey] || (!isSubjective && currentSubmitted))
+    : false;
+
+  const isCurrentCorrect = Boolean(
+    currentQ &&
+      !isSubjective &&
+      currentSubmitted &&
+      currentQ.answerKeys?.length &&
+      isExactMatch(currentSel, currentQ.answerKeys),
+  );
+
+  // Keyboard shortcuts in study mode: Left/Right to switch questions, A-E / 1-5 to pick options
   useEffect(() => {
     if (viewMode !== 'study' || activeQuestions.length === 0) return;
     const onKey = (e: KeyboardEvent) => {
@@ -213,21 +244,40 @@ export function MinimalStudyApp({
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         setCurIndex((i) => Math.max(0, i - 1));
-      } else if (e.key === 'ArrowRight') {
+        return;
+      }
+      if (e.key === 'ArrowRight') {
         e.preventDefault();
         setCurIndex((i) => Math.min(activeQuestions.length - 1, i + 1));
+        return;
+      }
+      if (!currentQ || currentQ.options.length === 0 || currentSubmitted) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const keyUpper = e.key.toUpperCase();
+      let idx = -1;
+      if (keyUpper >= 'A' && keyUpper <= 'E') idx = keyUpper.charCodeAt(0) - 65;
+      else if (e.key >= '1' && e.key <= '5') idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < currentQ.options.length) {
+        e.preventDefault();
+        onRecordOptionSelect(
+          currentQ.dedupeKey,
+          currentQ.options[idx].key,
+          isMulti,
+          true,
+          currentQ.answerKeys,
+          1,
+        );
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [viewMode, activeQuestions.length]);
+  }, [viewMode, activeQuestions.length, currentQ, currentSubmitted, isMulti, onRecordOptionSelect]);
 
   const handleChangeScope = (nextScope: string) => {
     setScope(nextScope);
     setCurIndex(0);
   };
 
-  // Jump from a formula in "全部公式" directly to a matching question in the two-column spread
   const handleJumpFormula = (formulaId: string, chapterId: string) => {
     if (!dataset) {
       setViewMode('study');
@@ -247,23 +297,30 @@ export function MinimalStudyApp({
     setCapturing(true);
     try {
       const sel = practiceState.selectedOptions[currentQ.dedupeKey] ?? [];
-      const submitted = Boolean(practiceState.submittedKeys[currentQ.dedupeKey]);
-      let answerSummary = '未作答';
+      const draft = (practiceState.selfNotes[currentQ.dedupeKey] ?? '').trim();
+      let answerSummary = '我的作答：未作答';
       let answerTone: CaptureAnswerTone = 'neutral';
-      if (currentQ.options.length > 0 && sel.length > 0) {
-        answerSummary = sel.join('、');
-        if (submitted && currentQ.answerKeys?.length) {
-          answerTone = isExactMatch(sel, currentQ.answerKeys) ? 'correct' : 'wrong';
+      if (currentQ.options.length > 0) {
+        if (sel.length > 0) {
+          answerSummary = `我的作答：${sel.join('、')}`;
+          answerTone = 'selected';
         }
+      } else if (draft) {
+        answerSummary = '我的作答：已填写作答内容';
+        answerTone = 'selected';
       }
       const res = await captureQuestionToClipboard({
         sourceEl: cardRef.current,
         answerSummary,
         answerTone,
-        footerRightText: `${scopeLabel}  第 ${currentQ.num} 题`,
+        footerRightText: `${scopeLabel}  第 ${currentQ.num} 题  不含解析`,
         filename: `${currentQ.id}.png`,
       });
-      showToast(res.status === 'copied' ? '题目与作答截图已复制到剪贴板' : '已下载题目与作答 PNG');
+      showToast(
+        res.status === 'copied'
+          ? '已复制题目、选项与我的作答截图到剪贴板'
+          : '已下载题目与我的作答 PNG 截图',
+      );
     } catch {
       showToast('截图生成失败，请重试');
     } finally {
@@ -276,22 +333,16 @@ export function MinimalStudyApp({
     [formulaCh],
   );
 
-  const currentSel = currentQ ? practiceState.selectedOptions[currentQ.dedupeKey] ?? [] : [];
-  const currentSubmitted = currentQ ? Boolean(practiceState.submittedKeys[currentQ.dedupeKey]) : false;
-  const isMulti = currentQ
-    ? currentQ.type === '多选题' || (currentQ.answerKeys?.length ?? 0) > 1
-    : false;
   const compactOptions = Boolean(
     currentQ &&
       currentQ.options.length >= 2 &&
       currentQ.options.length <= 4 &&
       currentQ.options.every((o) => plainOptionLen(o.text) <= 36),
   );
-  const showSolutionNow = !hideSolution || currentSubmitted;
 
   return (
     <div className="min-shell">
-      {/* Ultra-thin 44px single-line top bar: zero branding bloat, zero pill strips */}
+      {/* Ultra-thin 44px single-line top bar */}
       <header className="min-bar">
         <div className="min-bar__inner">
           <div className="min-bar__left">
@@ -363,12 +414,19 @@ export function MinimalStudyApp({
                         {activeQuestions.map((q, idx) => {
                           const sel = practiceState.selectedOptions[q.dedupeKey] ?? [];
                           const sub = Boolean(practiceState.submittedKeys[q.dedupeKey]);
+                          const doneSubj = Boolean(
+                            q.options.length === 0 &&
+                              (practiceState.doneKeys[q.dedupeKey] ||
+                                (practiceState.selfNotes[q.dedupeKey] ?? '').trim().length > 0),
+                          );
                           let cls = 'min-picker__cell num';
                           if (idx === safeIndex) cls += ' min-picker__cell--cur';
                           else if (sub && q.answerKeys?.length) {
                             cls += isExactMatch(sel, q.answerKeys)
                               ? ' min-picker__cell--ok'
                               : ' min-picker__cell--bad';
+                          } else if (doneSubj) {
+                            cls += ' min-picker__cell--ok';
                           }
                           return (
                             <button
@@ -439,23 +497,24 @@ export function MinimalStudyApp({
                 setViewMode((v) => (v === 'study' ? 'formulas' : 'study'));
               }}
             >
-              {viewMode === 'study' ? '全部公式' : '返回题目'}
+              {viewMode === 'study' ? '全部公式' : '返回做题'}
             </button>
 
             {viewMode === 'study' && (
               <button
                 type="button"
-                className="min-ghost-icon"
+                className="min-ghost-btn"
                 disabled={!currentQ || capturing}
-                aria-label="截图复制当前题目与作答"
-                title="截图复制当前题目与作答"
+                aria-label="截图复制当前题目、选项与我的作答"
+                title="把当前题目、选项与我的作答截图复制到剪贴板，不含解析"
                 onClick={() => void handleCaptureCurrent()}
               >
                 {capturing ? (
-                  <Loader2 size={15} className="spin" aria-hidden="true" />
+                  <Loader2 size={14} className="spin" aria-hidden="true" />
                 ) : (
-                  <Camera size={15} aria-hidden="true" />
+                  <Camera size={14} aria-hidden="true" />
                 )}
+                <span>截图</span>
               </button>
             )}
 
@@ -467,6 +526,14 @@ export function MinimalStudyApp({
             />
           </div>
         </div>
+        {viewMode === 'study' && activeQuestions.length > 0 && (
+          <div className="min-bar__progress" aria-hidden="true">
+            <span
+              className="min-bar__progress-fill"
+              style={{ width: `${((safeIndex + 1) / activeQuestions.length) * 100}%` }}
+            />
+          </div>
+        )}
       </header>
 
       {/* ================= PRIMARY VIEW: TWO-COLUMN FOCUS SPREAD ================= */}
@@ -511,8 +578,8 @@ export function MinimalStudyApp({
                 />
               </section>
 
-              {/* PART 2 (RIGHT): QUESTION CONTENT + CLICKABLE OPTIONS + STEP-BY-STEP SOLUTION */}
-              <section className="min-pane min-pane--question" aria-label="题目内容与详细解答">
+              {/* PART 2 (RIGHT): QUESTION CONTENT + INTERACTIVE ANSWERING + SOLUTION AFTER SUBMIT */}
+              <section className="min-pane min-pane--question" aria-label="题目作答与详细解答">
                 <div className="min-pane__head">
                   <div className="min-pane__head-left">
                     <span className="min-pane__label">题目与详解</span>
@@ -520,11 +587,18 @@ export function MinimalStudyApp({
                     <span className="min-pane__type">{currentQ.type}</span>
                   </div>
                   <div className="min-pane__head-right">
-                    {currentSubmitted && (
+                    {(currentSubmitted || (isSubjective && currentNote.trim().length > 0)) && (
                       <button
                         type="button"
                         className="min-inline-toggle"
-                        onClick={() => onResetQuestionRound(currentQ.dedupeKey)}
+                        onClick={() => {
+                          if (isSubjective) {
+                            onUpdateSelfNote(currentQ.dedupeKey, '');
+                          } else {
+                            onResetQuestionRound(currentQ.dedupeKey);
+                          }
+                          setRevealedMap((prev) => ({ ...prev, [currentQ.dedupeKey]: false }));
+                        }}
                       >
                         <RotateCcw size={13} aria-hidden="true" />
                         <span>重做</span>
@@ -533,25 +607,30 @@ export function MinimalStudyApp({
                     <button
                       type="button"
                       className="min-inline-toggle"
-                      aria-pressed={hideSolution}
-                      onClick={() => setHideSolution((v) => !v)}
+                      aria-expanded={showSolutionNow}
+                      onClick={() =>
+                        setRevealedMap((prev) => ({
+                          ...prev,
+                          [currentQ.dedupeKey]: !showSolutionNow,
+                        }))
+                      }
                     >
-                      {hideSolution ? (
+                      {showSolutionNow ? (
                         <>
-                          <Eye size={13} aria-hidden="true" />
-                          <span>显示解答</span>
+                          <EyeOff size={13} aria-hidden="true" />
+                          <span>收起解答</span>
                         </>
                       ) : (
                         <>
-                          <EyeOff size={13} aria-hidden="true" />
-                          <span>隐去解答</span>
+                          <Eye size={13} aria-hidden="true" />
+                          <span>查看解答</span>
                         </>
                       )}
                     </button>
                   </div>
                 </div>
 
-                {/* Capturable area: stem + original diagram + options only */}
+                {/* Capturable zone: Stem + Original Diagram + Options / Written Answer (NO solution, NO unpicked answer key leak) */}
                 <div className="min-q-capture" ref={cardRef}>
                   <div className="min-stem">
                     <RichExamContent markdown={currentQ.stemMarkdown} />
@@ -559,6 +638,7 @@ export function MinimalStudyApp({
 
                   <DiagramRenderer type={currentQ.diagramType} />
 
+                  {/* Objective MCQ options: clean before answering, highlight user pick & grading after submit */}
                   {currentQ.options.length > 0 && (
                     <div
                       className={compactOptions ? 'min-opts min-opts--grid' : 'min-opts'}
@@ -568,21 +648,21 @@ export function MinimalStudyApp({
                       {currentQ.options.map((opt) => {
                         const picked = currentSel.includes(opt.key);
                         const isAns = Boolean(currentQ.answerKeys?.includes(opt.key));
-                        const revealAns = showSolutionNow && isAns;
                         let cls = 'min-opt';
                         if (currentSubmitted) {
-                          if (isAns) cls += ' min-opt--correct';
-                          else if (picked) cls += ' min-opt--wrong';
+                          if (picked && isAns) cls += ' min-opt--correct';
+                          else if (picked && !isAns) cls += ' min-opt--wrong';
+                          else if (!picked && isAns) cls += ' min-opt--reveal-key';
                         } else if (picked) {
                           cls += ' min-opt--picked';
-                        } else if (revealAns) {
-                          cls += ' min-opt--hint';
                         }
                         return (
                           <button
                             key={opt.key}
                             type="button"
                             className={cls}
+                            data-user-picked={picked ? 'true' : undefined}
+                            aria-pressed={picked}
                             onClick={() => {
                               if (currentSubmitted) return;
                               onRecordOptionSelect(
@@ -599,30 +679,96 @@ export function MinimalStudyApp({
                             <span className="min-opt__text">
                               <RichInline text={opt.text} />
                             </span>
-                            {(currentSubmitted || showSolutionNow) && isAns && (
-                              <Check size={15} className="min-opt__mark" aria-hidden="true" />
+                            {picked && (
+                              <span className="min-opt__mine capture-only-inline">我的选择</span>
+                            )}
+                            {currentSubmitted && isAns && (
+                              <Check
+                                size={15}
+                                className="min-opt__mark"
+                                data-capture-ignore="true"
+                                aria-hidden="true"
+                              />
+                            )}
+                            {currentSubmitted && picked && !isAns && (
+                              <X
+                                size={15}
+                                className="min-opt__mark-bad"
+                                data-capture-ignore="true"
+                                aria-hidden="true"
+                              />
                             )}
                           </button>
                         );
                       })}
                     </div>
                   )}
+
+                  {/* Subjective / Fill-in / Calculation answer input (automatically converted to full-height read-only block in screenshots) */}
+                  {isSubjective && (
+                    <div className="min-draft-wrap">
+                      <label className="min-draft-label" data-capture-ignore="true" htmlFor={`min-draft-${currentQ.id}`}>
+                        我的作答
+                      </label>
+                      <textarea
+                        id={`min-draft-${currentQ.id}`}
+                        className="min-draft"
+                        rows={4}
+                        placeholder="写下你的解题公式、推导步骤或最终结果，截图时会连同题目完整保存"
+                        value={currentNote}
+                        onChange={(e) => onUpdateSelfNote(currentQ.dedupeKey, e.target.value)}
+                      />
+                    </div>
+                  )}
                 </div>
 
-                {isMulti && !currentSubmitted && currentSel.length > 0 && (
-                  <div className="min-multi-bar">
+                {/* Action bar right beneath answering area */}
+                <div className="min-answer-bar" data-capture-ignore="true">
+                  {isMulti && !currentSubmitted && (
                     <button
                       type="button"
                       className="min-submit-btn"
+                      disabled={currentSel.length === 0}
                       onClick={() =>
                         onSubmitMultiOption(currentQ.dedupeKey, currentQ.answerKeys, 1)
                       }
                     >
-                      确认多选答案
+                      提交答案
                     </button>
-                  </div>
-                )}
+                  )}
 
+                  {isSubjective && !showSolutionNow && (
+                    <div className="min-subj-actions">
+                      <button
+                        type="button"
+                        className="min-submit-btn"
+                        onClick={() => {
+                          onMarkSubjectiveDone(currentQ.dedupeKey);
+                          setRevealedMap((prev) => ({ ...prev, [currentQ.dedupeKey]: true }));
+                        }}
+                      >
+                        {currentNote.trim().length > 0 ? '提交作答并核对解答' : '查看解答'}
+                      </button>
+                      {currentNote.trim().length > 0 && (
+                        <span className="min-answer-hint">已保存草稿，点右上角截图可连同作答一并复制</span>
+                      )}
+                    </div>
+                  )}
+
+                  {!isSubjective && currentSubmitted && (
+                    <span className={isCurrentCorrect ? 'min-grade min-grade--ok' : 'min-grade min-grade--bad'}>
+                      {isCurrentCorrect
+                        ? `回答正确，你选了 ${currentSel.join('')}`
+                        : `你选了 ${currentSel.join('')}，参考答案为 ${currentQ.answerKeys?.join('') ?? ''}`}
+                    </span>
+                  )}
+
+                  {!isSubjective && !currentSubmitted && !showSolutionNow && !isMulti && (
+                    <span className="min-answer-hint">直接点击选项作答，作答后自动展开详解</span>
+                  )}
+                </div>
+
+                {/* Detailed Solution: revealed after answering or clicking "查看解答" */}
                 {showSolutionNow && (
                   <div className="min-sol" aria-label="详细解答">
                     <div className="min-sol__head">
@@ -683,7 +829,7 @@ export function MinimalStudyApp({
                       className="min-inline-toggle"
                       onClick={() => handleJumpFormula(f.id, f.chapterId)}
                     >
-                      <span>看对应题目</span>
+                      <span>去做同类题</span>
                       <ChevronRight size={13} aria-hidden="true" />
                     </button>
                   </div>
