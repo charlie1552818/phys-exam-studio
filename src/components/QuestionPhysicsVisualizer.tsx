@@ -49,12 +49,14 @@ export function QuestionPhysicsVisualizer({
   chapterId,
   defaultOpen = true,
   showDerivationFlow = false,
+  variant = 'card',
 }: {
   question?: MockQuestion;
   formulaId?: string;
   chapterId?: string;
   defaultOpen?: boolean;
   showDerivationFlow?: boolean;
+  variant?: 'card' | 'focus';
 }) {
   const [open, setOpen] = useState(defaultOpen);
 
@@ -70,6 +72,24 @@ export function QuestionPhysicsVisualizer({
     spec.kind.startsWith('ch15_') ||
     spec.kind.startsWith('ch16_') ||
     spec.kind.startsWith('ch17_');
+
+  if (variant === 'focus') {
+    return (
+      <div
+        className="qvis-focus"
+        data-capture-ignore="true"
+        aria-label={`物理可视化：${spec.title}`}
+      >
+        <div
+          className="qvis-focus__canvas"
+          key={`${question?.id ?? formulaId ?? spec.kind}-${spec.subMode}`}
+        >
+          {isModern ? renderModernVisual(spec) : renderEmVisual(spec)}
+        </div>
+        {showDerivationFlow && <FormulaDerivationFlow spec={spec} />}
+      </div>
+    );
+  }
 
   return (
     <section

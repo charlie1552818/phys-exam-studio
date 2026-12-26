@@ -81,7 +81,7 @@ export function AppearanceMenu({
           <div className="appearance-popover__group">
             <div className="appearance-popover__heading">
               <Minimize2 size={13} aria-hidden="true" />
-              <span>极简双段外观（默认）</span>
+              <span>极简聚焦外观</span>
             </div>
             {MINIMAL_THEMES.map((t) => {
               const m = THEME_META[t];

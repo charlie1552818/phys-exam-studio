@@ -250,6 +250,34 @@ function Ch11GaussVisual({ spec }: { spec: QuestionVisualSpec }) {
       <div className="qvis-dual">
         <svg viewBox="0 0 320 180" className="qvis-svg" role="img" aria-label="同心高斯面剖面图">
           <rect x="0" y="0" width="320" height="180" fill="var(--vis-bg)" />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+            const rad = (deg * Math.PI) / 180;
+            const rStart = mode === 'shell' ? 42 : 12;
+            const rEnd = 74;
+            return (
+              <line
+                key={deg}
+                x1={160 + Math.cos(rad) * rStart}
+                y1={88 + Math.sin(rad) * rStart}
+                x2={160 + Math.cos(rad) * rEnd}
+                y2={88 + Math.sin(rad) * rEnd}
+                stroke="var(--vis-blue)"
+                strokeWidth="1.15"
+                opacity="0.38"
+              />
+            );
+          })}
+          {mode === 'shell' && (
+            <circle
+              cx="160"
+              cy="88"
+              r="68"
+              fill="none"
+              stroke="var(--vis-muted)"
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
+            />
+          )}
           <circle
             cx="160"
             cy="88"
@@ -264,14 +292,14 @@ function Ch11GaussVisual({ spec }: { spec: QuestionVisualSpec }) {
             r={Math.min(76, Math.max(8, rr * 42))}
             fill="none"
             stroke="var(--vis-crimson)"
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeDasharray="5 3"
           />
           <circle cx="160" cy="88" r="2.8" fill="var(--vis-ink)" />
-          <line x1="160" y1="88" x2="202" y2="88" stroke="var(--vis-blue)" strokeWidth="1.4" />
+          <line x1="160" y1="88" x2="202" y2="88" stroke="var(--vis-blue)" strokeWidth="1.5" />
           <text x="176" y="83" fontSize="11" fontFamily={MATH} fontStyle="italic" fill="var(--vis-blue)">R</text>
-          <text x="16" y="24" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)">红虚线：高斯面 r</text>
-          <text x="16" y="166" fontSize="11" fontFamily={FONT} fill="var(--vis-ink-2)">
+          <text x="16" y="24" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="600">红虚线：高斯面 r</text>
+          <text x="160" y="168" textAnchor="middle" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">
             {rr < 1 ? '当前在带电体内部 r < R，只计入高斯面内电量' : '当前在外部 r ≥ R，等效总电量集中于中心'}
           </text>
         </svg>
