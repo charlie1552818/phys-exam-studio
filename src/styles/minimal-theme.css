@@ -642,9 +642,11 @@ body {
 
 .min-formula-hero__eq {
   font-size: 1.12rem;
-  line-height: 1.65;
+  line-height: 1.75;
+  padding-block: 4px;
   color: var(--color-math-ink);
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .min-formula-hero__scene {
@@ -895,11 +897,12 @@ body {
 
 .min-f-row__eq {
   border-left: 3px solid var(--min-accent);
-  padding: 4px 0 4px 12px;
+  padding: 6px 0 6px 12px;
   font-size: 1.08rem;
-  line-height: 1.65;
+  line-height: 1.75;
   color: var(--color-math-ink);
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .min-f-row__scene {
@@ -1130,12 +1133,13 @@ body {
 .qvis-flow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
   gap: 5px;
 }
 
 .qvis-flow__unit {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 3px;
   min-width: 0;
 }
@@ -1149,6 +1153,7 @@ body {
   border-radius: 0;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   gap: 3px;
 }
 
@@ -1159,15 +1164,16 @@ body {
 }
 
 .qvis-flow__text {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--vis-ink);
-  line-height: 1.4;
+  line-height: 1.45;
   overflow-wrap: break-word;
 }
 
 .qvis-flow__arrow {
   width: 14px;
   height: 12px;
+  align-self: center;
   color: var(--vis-muted);
   flex-shrink: 0;
 }

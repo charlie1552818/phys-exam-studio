@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phys-exam-studio-v12';
+const CACHE_NAME = 'phys-exam-studio-v13';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './favicon.svg?v=3'];
 
 self.addEventListener('install', (event) => {

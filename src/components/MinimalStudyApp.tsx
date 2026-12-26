@@ -690,7 +690,9 @@ export function MinimalStudyApp({
                   <div className="min-f-row__eq">
                     <RichInline text={f.formula} />
                   </div>
-                  <p className="min-f-row__scene">{cleanDisplayText(f.condition)}</p>
+                  <p className="min-f-row__scene">
+                    <RichInline text={cleanDisplayText(f.condition)} />
+                  </p>
                 </div>
                 <div className="min-f-row__vis">
                   <QuestionPhysicsVisualizer

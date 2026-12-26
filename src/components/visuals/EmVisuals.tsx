@@ -167,8 +167,8 @@ function Ch11CoulombVisual({ spec }: { spec: QuestionVisualSpec }) {
           )}
           <line x1={curX} y1="26" x2={curX} y2="150" stroke="var(--vis-crimson)" strokeWidth="1.2" strokeDasharray="3 2" />
           <polyline points={polyPoints(xs, ys)} fill="none" stroke="var(--vis-blue)" strokeWidth="2.4" />
-          <text x="44" y="32" fontSize="11" fontFamily={FONT} fill="var(--vis-blue)" fontWeight="600">
-            {mode === 'ring' ? '圆环轴线 E(x) 先增后减' : mode === 'disk' ? '圆盘轴线 E(x) 单调下降' : mode === 'dipole' ? '偶极子 E ∝ 1/r³' : '直导线 E ∝ 1/r'}
+          <text x="302" y="28" textAnchor="end" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)" fontWeight="600">
+            {mode === 'ring' ? '圆环轴线 E(x) 递增后递减' : mode === 'disk' ? '圆盘轴线 E(x) 单调下降' : mode === 'dipole' ? '偶极子 E ∝ 1/r³' : '直导线 E ∝ 1/r'}
           </text>
           <text x="292" y="166" fontSize="11" fontFamily={MATH} fontStyle="italic" fill="var(--vis-ink)">x/R</text>
         </svg>
@@ -485,9 +485,9 @@ function Ch12ConductorVisual({ spec }: { spec: QuestionVisualSpec }) {
             <>
               <circle cx="150" cy="88" r="60" fill="var(--vis-surface-2)" stroke="var(--vis-ink)" strokeWidth="2" />
               <circle cx="150" cy="88" r="40" fill="var(--vis-bg)" stroke="var(--vis-blue)" strokeWidth="2" />
-              <circle cx="136" cy="82" r="5" fill="var(--vis-crimson)" />
-              <text x="122" y="72" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="700">+q</text>
-              <text x="160" y="88" fontSize="10.5" fontFamily={FONT} fill="var(--vis-blue)">内表 -q</text>
+              <circle cx="142" cy="80" r="5" fill="var(--vis-crimson)" />
+              <text x="150" y="84" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="700">+q</text>
+              <text x="150" y="112" textAnchor="middle" fontSize="10" fontFamily={FONT} fill="var(--vis-blue)">内表 -q</text>
               <text x="218" y="64" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)">外表 Q+q</text>
               <text x="218" y="86" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">壳体内 E = 0</text>
               <text x="24" y="166" fontSize="10.5" fontFamily={FONT} fill="var(--vis-ink-2)">偏心时内表电荷不均，各电荷元到球心距离均为内半径 a</text>
