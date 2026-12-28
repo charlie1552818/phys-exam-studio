@@ -33,8 +33,42 @@ import {
 import { AppearanceMenu } from './AppearanceMenu';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { QuestionPhysicsVisualizer } from './QuestionPhysicsVisualizer';
+import { FormulaQuantityAtlas } from './formulaAtlas/FormulaQuantityAtlas';
+import { resolveFormulaAtlasKind } from './formulaAtlas/formulaQuantityData';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { ToastNotice } from './UiPrimitives';
+
+const MINIMAL_PROGRESS_KEY = 'phys-exam-studio-minimal-progress-v1';
+
+interface MinimalProgressCache {
+  scope: string;
+  curIndex: number;
+  composeSeed: number;
+  viewMode: 'study' | 'formulas';
+  formulaCh: Exclude<CramChapterId, 'all'>;
+  scopeIndexMap: Record<string, number>;
+  revealedMap: Record<string, boolean>;
+  updatedAt: number;
+}
+
+function loadMinimalProgressCache(): Partial<MinimalProgressCache> {
+  try {
+    const raw = window.localStorage.getItem(MINIMAL_PROGRESS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as Partial<MinimalProgressCache>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveMinimalProgressCache(snapshot: MinimalProgressCache): void {
+  try {
+    window.localStorage.setItem(MINIMAL_PROGRESS_KEY, JSON.stringify(snapshot));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 type PdfOpenTarget = Extract<ContextDrawerTarget, { kind: 'pdf' }>;
 
@@ -120,18 +154,45 @@ export function MinimalStudyApp({
   onOpenPdf?: (target: PdfOpenTarget) => void;
   initialTab?: 'formulas' | 'practice';
 }) {
-  const [viewMode, setViewMode] = useState<'study' | 'formulas'>('study');
-  const [formulaCh, setFormulaCh] = useState<Exclude<CramChapterId, 'all'>>('ch11');
+  const [cachedInit] = useState<Partial<MinimalProgressCache>>(() => loadMinimalProgressCache());
+  const [viewMode, setViewMode] = useState<'study' | 'formulas'>(() =>
+    cachedInit.viewMode === 'formulas' ? 'formulas' : 'study',
+  );
+  const [formulaCh, setFormulaCh] = useState<Exclude<CramChapterId, 'all'>>(() =>
+    cachedInit.formulaCh && CHAPTER_LIST.some((c) => c.id === cachedInit.formulaCh)
+      ? cachedInit.formulaCh
+      : 'ch11',
+  );
 
-  // Default deck: 2026 Fall Official Mock Exam A (Paper 29)
-  const [scope, setScope] = useState<string>('paper:29');
-  const [composeSeed, setComposeSeed] = useState<number>(() => Math.floor(Date.now() % 899999) + 100000);
-  const [curIndex, setCurIndex] = useState(0);
+  // Restore last active paper/chapter/composed exam & question index from local cache
+  const [scope, setScope] = useState<string>(() =>
+    typeof cachedInit.scope === 'string' && cachedInit.scope.length > 0
+      ? cachedInit.scope
+      : 'paper:29',
+  );
+  const [composeSeed, setComposeSeed] = useState<number>(() =>
+    typeof cachedInit.composeSeed === 'number' && Number.isFinite(cachedInit.composeSeed)
+      ? cachedInit.composeSeed
+      : Math.floor(Date.now() % 899999) + 100000,
+  );
+  const [curIndex, setCurIndex] = useState<number>(() =>
+    typeof cachedInit.curIndex === 'number' && cachedInit.curIndex >= 0 ? cachedInit.curIndex : 0,
+  );
+  const [scopeIndexMap, setScopeIndexMap] = useState<Record<string, number>>(() =>
+    cachedInit.scopeIndexMap && typeof cachedInit.scopeIndexMap === 'object'
+      ? cachedInit.scopeIndexMap
+      : {},
+  );
   // Per-question manual solution reveal (unanswered questions stay hidden so the user can solve first)
-  const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
+  const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>(() =>
+    cachedInit.revealedMap && typeof cachedInit.revealedMap === 'object'
+      ? cachedInit.revealedMap
+      : {},
+  );
   const [pickerOpen, setPickerOpen] = useState(false);
   const [capturing, setCapturing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const resumeNotifiedRef = useRef(false);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
   const pickerRef = useRef<HTMLDivElement | null>(null);
@@ -140,6 +201,21 @@ export function MinimalStudyApp({
     setToast(msg);
     window.setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 2600);
   };
+
+  // Persist current deck, exact question index, composed exam seed & revealed states on every change
+  useEffect(() => {
+    const nextMap = { ...scopeIndexMap, [scope]: curIndex };
+    saveMinimalProgressCache({
+      scope,
+      curIndex,
+      composeSeed,
+      viewMode,
+      formulaCh,
+      scopeIndexMap: nextMap,
+      revealedMap,
+      updatedAt: Date.now(),
+    });
+  }, [scope, curIndex, composeSeed, viewMode, formulaCh, scopeIndexMap, revealedMap]);
 
   useEffect(() => {
     if (!pickerOpen) return;
@@ -286,9 +362,20 @@ export function MinimalStudyApp({
     return () => window.removeEventListener('keydown', onKey);
   }, [viewMode, activeQuestions.length, currentQ, currentSubmitted, isMulti, onRecordOptionSelect]);
 
+  useEffect(() => {
+    if (resumeNotifiedRef.current || !dataset || activeQuestions.length === 0) return;
+    if ((cachedInit.curIndex ?? 0) > 0 || (cachedInit.scope && cachedInit.scope !== 'paper:29')) {
+      resumeNotifiedRef.current = true;
+      showToast(`已从缓存续接上次进度：${scopeLabel} 第 ${safeIndex + 1} 题`);
+    } else {
+      resumeNotifiedRef.current = true;
+    }
+  }, [dataset, activeQuestions.length, cachedInit.curIndex, cachedInit.scope, scopeLabel, safeIndex]);
+
   const handleChangeScope = (nextScope: string) => {
+    setScopeIndexMap((prev) => ({ ...prev, [scope]: curIndex }));
     setScope(nextScope);
-    setCurIndex(0);
+    setCurIndex(scopeIndexMap[nextScope] ?? 0);
   };
 
   const handleJumpFormula = (formulaId: string, chapterId: string) => {
@@ -584,6 +671,13 @@ export function MinimalStudyApp({
                   <p className="min-formula-hero__scene">{currentSpec.scenario}</p>
                 </div>
 
+                <FormulaQuantityAtlas
+                  kind={resolveFormulaAtlasKind(
+                    currentSpec.kind,
+                    `${currentQ.stemMarkdown} ${currentSpec.title}`,
+                  )}
+                />
+
                 <QuestionPhysicsVisualizer
                   question={currentQ}
                   variant="focus"
@@ -853,6 +947,13 @@ export function MinimalStudyApp({
                   <p className="min-f-row__scene">
                     <RichInline text={cleanDisplayText(f.condition)} />
                   </p>
+                  <FormulaQuantityAtlas
+                    kind={resolveFormulaAtlasKind(
+                      getFormulaVisualSpec(f.id, f.chapterId).kind,
+                      `${f.name} ${f.condition}`,
+                    )}
+                    compact
+                  />
                 </div>
                 <div className="min-f-row__vis">
                   <QuestionPhysicsVisualizer

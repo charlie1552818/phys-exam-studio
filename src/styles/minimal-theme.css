@@ -1647,3 +1647,183 @@ body {
     animation: none;
   }
 }
+
+/* =====================================================================
+ * Formula Physical-Quantity Diagram & Color-Matched Symbol Legend
+ * ===================================================================== */
+.fqa-block {
+  border: 1px solid var(--vis-border);
+  background: var(--vis-bg);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fqa-block--compact {
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+.fqa-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fqa-head__title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--vis-ink);
+}
+
+.fqa-formula {
+  padding: 6px 10px;
+  border-left: 3px solid var(--vis-blue);
+  background: var(--vis-surface-2);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.fqa-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fqa-diagram {
+  width: 100%;
+  height: auto;
+  max-height: 196px;
+  background: var(--min-surface, var(--vis-img-bg));
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+  display: block;
+}
+
+.fqa-block--compact .fqa-diagram {
+  max-height: 168px;
+}
+
+.fqa-caption {
+  font-size: 0.78rem;
+  color: var(--vis-ink-2);
+  line-height: 1.45;
+}
+
+.fqa-legend {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fqa-block--compact .fqa-legend {
+  gap: 6px;
+}
+
+.fqa-item {
+  margin: 0;
+  padding: 6px 8px;
+  background: var(--vis-surface-2);
+  border-left: 3px solid var(--vis-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.fqa-item--a { border-left-color: var(--vis-amber); }
+.fqa-item--b { border-left-color: var(--vis-blue); }
+.fqa-item--c { border-left-color: var(--vis-crimson); }
+.fqa-item--d { border-left-color: var(--vis-green); }
+.fqa-item--ink { border-left-color: var(--vis-ink); }
+
+.fqa-item__sym {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vis-ink);
+}
+
+.fqa-swatch {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  display: inline-block;
+  align-self: center;
+}
+
+.fqa-swatch--a { background: var(--vis-amber); }
+.fqa-swatch--b { background: var(--vis-blue); }
+.fqa-swatch--c { background: var(--vis-crimson); }
+.fqa-swatch--d { background: var(--vis-green); }
+.fqa-swatch--ink { background: var(--vis-ink); }
+
+.fqa-item__name {
+  font-weight: 600;
+  color: var(--vis-ink);
+}
+
+.fqa-item__unit {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--vis-ink-2);
+}
+
+.fqa-item__desc {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--vis-ink-2);
+}
+
+/* SVG semantic token classes */
+.fqa-stroke-ink { stroke: var(--vis-ink); }
+.fqa-stroke-muted { stroke: var(--vis-muted); }
+.fqa-stroke-rule { stroke: var(--vis-border); }
+.fqa-stroke-a { stroke: var(--vis-amber); }
+.fqa-stroke-b { stroke: var(--vis-blue); }
+.fqa-stroke-c { stroke: var(--vis-crimson); }
+.fqa-stroke-d { stroke: var(--vis-green); }
+
+.fqa-fill-ink { fill: var(--vis-ink); }
+.fqa-fill-muted { fill: var(--vis-muted); }
+.fqa-fill-paper { fill: var(--min-surface, var(--vis-img-bg)); }
+.fqa-fill-a { fill: var(--vis-amber); }
+.fqa-fill-b { fill: var(--vis-blue); }
+.fqa-fill-c { fill: var(--vis-crimson); }
+.fqa-fill-d { fill: var(--vis-green); }
+
+.fqa-tint-a { fill: var(--vis-amber-soft); }
+.fqa-tint-b { fill: var(--vis-blue-soft); }
+.fqa-tint-c { fill: var(--vis-crimson-soft); }
+.fqa-tint-d { fill: var(--vis-green-soft); }
+
+.fqa-diagram text {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.fqa-txt-ink { fill: var(--vis-ink); }
+.fqa-txt-muted { fill: var(--vis-ink-2); font-weight: 500; }
+.fqa-txt-paper { fill: var(--min-surface, var(--vis-img-bg)); }
+.fqa-txt-a { fill: var(--vis-amber); }
+.fqa-txt-b { fill: var(--vis-blue); }
+.fqa-txt-c { fill: var(--vis-crimson); }
+.fqa-txt-d { fill: var(--vis-green); }
+
+@media (max-width: 680px) {
+  .fqa-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

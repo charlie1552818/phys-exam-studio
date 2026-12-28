@@ -421,6 +421,29 @@ interface MockExamBankProps {
   onJumpToReaderSearch: (query: string) => void;
 }
 
+const BANK_SESSION_KEY = 'phys-exam-studio-bank-session-v1';
+
+interface BankSessionCache {
+  bankTab?: BankTab;
+  selectedPaperId?: number;
+  curIndex?: number;
+  composePreset?: PhysExamPreset;
+  composeSeed?: number;
+  selectedTopic?: PhysMcqTopicId;
+  updatedAt?: number;
+}
+
+function loadBankSessionCache(): BankSessionCache {
+  try {
+    const raw = window.localStorage.getItem(BANK_SESSION_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as BankSessionCache) : {};
+  } catch {
+    return {};
+  }
+}
+
 export function MockExamBank({
   dataset,
   loading,
@@ -461,13 +484,20 @@ export function MockExamBank({
   onJumpToDeepProblem,
   onJumpToReaderSearch,
 }: MockExamBankProps) {
-  const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'paper');
-  const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 29);
+  const [savedBankSession] = useState<BankSessionCache>(() => loadBankSessionCache());
+  const [bankTab, setBankTab] = useState<BankTab>(
+    initialTab ?? savedBankSession.bankTab ?? 'paper',
+  );
+  const [selectedPaperId, setSelectedPaperId] = useState<number>(
+    initialPaperId ?? savedBankSession.selectedPaperId ?? resumeState.paperId ?? 29,
+  );
   const [paperShelfOpen, setPaperShelfOpen] = useState<boolean>(true);
   const [paperShelfCat, setPaperShelfCat] = useState<'all' | PaperGroupId>('all');
   const [quizRuleMode, setQuizRuleMode] = useState<QuizRuleMode>('instant');
   const [onlyObjective, setOnlyObjective] = useState<boolean>(false);
-  const [curIndex, setCurIndex] = useState<number>(initialQuestionIdx ?? 0);
+  const [curIndex, setCurIndex] = useState<number>(
+    initialQuestionIdx ?? savedBankSession.curIndex ?? (resumeState.paperId ? resumeState.questionIdx ?? 0 : 0),
+  );
   const [showAnswerMap, setShowAnswerMap] = useState<Record<string, boolean>>({});
   const [showDashboard, setShowDashboard] = useState<boolean>(
     () => practiceState.paperSubmissions.length > 0,
@@ -485,14 +515,20 @@ export function MockExamBank({
   const [revealedHistoryKeys, setRevealedHistoryKeys] = useState<Record<string, boolean>>({});
 
   // Feature 2: GDUT 100-point standard final exam composer state (defaults to 2026 official review outline)
-  const [composePreset, setComposePreset] = useState<PhysExamPreset>('syllabus');
+  const [composePreset, setComposePreset] = useState<PhysExamPreset>(
+    savedBankSession.composePreset ?? 'syllabus',
+  );
   const [composeSeed, setComposeSeed] = useState<number>(() =>
-    Math.floor(Date.now() % 899999) + 100000,
+    typeof savedBankSession.composeSeed === 'number' && Number.isFinite(savedBankSession.composeSeed)
+      ? savedBankSession.composeSeed
+      : Math.floor(Date.now() % 899999) + 100000,
   );
   const [composedScores, setComposedScores] = useState<Record<string, number>>({});
 
   // Feature 4: Physics 12 micro-topics pure MCQ sprint state
-  const [selectedTopic, setSelectedTopic] = useState<PhysMcqTopicId>('all');
+  const [selectedTopic, setSelectedTopic] = useState<PhysMcqTopicId>(
+    savedBankSession.selectedTopic ?? 'all',
+  );
   const [topicIncludeMulti, setTopicIncludeMulti] = useState<boolean>(false);
   const [topicShuffleIds, setTopicShuffleIds] = useState<string[] | null>(null);
 
@@ -1112,8 +1148,22 @@ export function MockExamBank({
     onQuizFocusChange(bankTab !== 'browse' && displaySlots.length > 0);
   }, [bankTab, displaySlots.length, onQuizFocusChange]);
 
-  // Track resume progress on paper mode
+  // Track resume progress on paper mode & persist active bank session across reloads
   useEffect(() => {
+    try {
+      const payload: BankSessionCache = {
+        bankTab,
+        selectedPaperId,
+        curIndex: safeIndex,
+        composePreset,
+        composeSeed,
+        selectedTopic,
+        updatedAt: Date.now(),
+      };
+      window.localStorage.setItem(BANK_SESSION_KEY, JSON.stringify(payload));
+    } catch {
+      // ignore storage errors
+    }
     if (bankTab === 'paper' && activeDeckInfo.deckId > 0 && activeDeckInfo.title) {
       onTrackQuizProgress(
         activeDeckInfo.deckId,
@@ -1121,7 +1171,18 @@ export function MockExamBank({
         Math.min(safeIndex, Math.max(0, baseQuestions.length - 1)),
       );
     }
-  }, [bankTab, activeDeckInfo.deckId, activeDeckInfo.title, safeIndex, baseQuestions.length, onTrackQuizProgress]);
+  }, [
+    bankTab,
+    selectedPaperId,
+    composePreset,
+    composeSeed,
+    selectedTopic,
+    activeDeckInfo.deckId,
+    activeDeckInfo.title,
+    safeIndex,
+    baseQuestions.length,
+    onTrackQuizProgress,
+  ]);
 
   // Countdown tick for 整卷模考 mode
   useEffect(() => {

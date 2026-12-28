@@ -7,6 +7,8 @@ import {
   type QuestionVisualSpec,
 } from '../utils/questionVisualMatcher';
 import { RichInline } from './RichExamContent';
+import { FormulaQuantityAtlas } from './formulaAtlas/FormulaQuantityAtlas';
+import { resolveFormulaAtlasKind } from './formulaAtlas/formulaQuantityData';
 import { renderEmVisual } from './visuals/EmVisuals';
 import { renderModernVisual } from './visuals/ModernVisuals';
 
@@ -120,6 +122,13 @@ export function QuestionPhysicsVisualizer({
 
       {open && (
         <>
+          <FormulaQuantityAtlas
+            kind={resolveFormulaAtlasKind(
+              spec.kind,
+              `${question?.stemMarkdown ?? ''} ${spec.title}`,
+            )}
+            compact
+          />
           <div className="qvis-canvas-wrap" key={`${question?.id ?? formulaId ?? spec.kind}-${spec.subMode}`}>
             {isModern ? renderModernVisual(spec) : renderEmVisual(spec)}
           </div>
