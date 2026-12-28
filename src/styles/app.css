@@ -156,12 +156,21 @@
 }
 
 @media (max-width: 1360px) {
-  .topbar-search-btn .kbd-hint {
+  .topbar-search-btn {
+    padding: 0 10px;
+    gap: 0;
+  }
+  .topbar-search-btn .kbd-hint,
+  .topbar-search-btn__label {
     display: none;
   }
   .primary-tab {
-    padding: 0 8px;
+    padding: 0 7px;
+    gap: 4px;
     font-size: var(--text-13);
+  }
+  .brand__name {
+    font-size: var(--text-15);
   }
 }
 
