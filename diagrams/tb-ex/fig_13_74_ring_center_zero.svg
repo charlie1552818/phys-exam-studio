@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" width="320" height="230">
+  <rect width="320" height="230" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1c2331"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1d5fa7"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83227"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b6778"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a96a8" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="hatchBlue" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#5c8ec9" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <style>
+    .ink { stroke: #1c2331; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .wire { stroke: #1c2331; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .thin { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-linecap: round; }
+    .dash { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .field { stroke: #1d5fa7; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+    .curr { stroke: #b83227; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+    .txt { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 18px; fill: #1c2331; }
+    .math { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; fill: #1c2331; }
+    .mathB { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #1d5fa7; }
+    .mathR { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #b83227; }
+    .cn { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #2c3545; }
+    .sub { font-size: 12px; font-style: normal; }
+  </style>
+
+
+  <circle cx="160" cy="96" r="58" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="160" cy="96" r="3" fill="#1c2331"/>
+  <text x="166" y="92" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">O</text>
+  <!-- Radial leads at A (bottom-left) and B (bottom-right) going to distant power supply -->
+  <line x1="160" y1="96" x2="112" y2="128" stroke="#5b6778" fill="none" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="160" y1="96" x2="208" y2="128" stroke="#5b6778" fill="none" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="112" y1="128" x2="68" y2="158" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="68" y1="158" x2="68" y2="196" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="208" y1="128" x2="252" y2="158" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="252" y1="158" x2="252" y2="196" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom wire with battery symbol -->
+  <line x1="68" y1="196" x2="150" y2="196" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="170" y1="196" x2="252" y2="196" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="150" y1="184" x2="150" y2="208" stroke-width="2.2" stroke="#1c2331" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="170" y1="176" x2="170" y2="216" stroke-width="3.2" stroke="#1c2331" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Current arrows -->
+  <line x1="242" y1="151" x2="220" y2="136" stroke="#b83227" fill="none" stroke-width="2.3" stroke-linecap="round"/><polygon points="220.0,136.0 229.6,137.9 225.3,144.2" fill="#b83227"/>
+  <line x1="98" y1="138" x2="78" y2="151" stroke="#b83227" fill="none" stroke-width="2.3" stroke-linecap="round"/><polygon points="78.0,151.0 83.5,142.9 87.6,149.3" fill="#b83227"/>
+  <text x="98" y="122" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">A</text>
+  <text x="210" y="122" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">B</text>
+  <text x="242" y="138" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" font-weight="700" fill="#b83227">I</text>
+  <text x="160" y="224" text-anchor="middle" font-size="13" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" fill="#2c3545">远处电源</text>
+
+</svg>

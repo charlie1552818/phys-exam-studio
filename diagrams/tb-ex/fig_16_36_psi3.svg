@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 225" width="380" height="225">
+  <rect width="380" height="225" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1c2331"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1d5fa7"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83227"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b6778"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a96a8" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="hatchBlue" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#5c8ec9" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <style>
+    .ink { stroke: #1c2331; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .wire { stroke: #1c2331; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .thin { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-linecap: round; }
+    .dash { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .field { stroke: #1d5fa7; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+    .curr { stroke: #b83227; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+    .txt { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 18px; fill: #1c2331; }
+    .math { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; fill: #1c2331; }
+    .mathB { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #1d5fa7; }
+    .mathR { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #b83227; }
+    .cn { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #2c3545; }
+    .sub { font-size: 12px; font-style: normal; }
+  </style>
+
+
+  <!-- Axes -->
+  <line x1="56" y1="205" x2="56" y2="20" stroke="#1c2331" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polygon points="56.0,20.0 59.8,29.0 52.2,29.0" fill="#1c2331"/>
+  <line x1="36" y1="118" x2="352" y2="118" stroke="#1c2331" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polygon points="352.0,118.0 343.0,121.8 343.0,114.2" fill="#1c2331"/>
+  <line x1="326" y1="36" x2="326" y2="200" stroke="#5b6778" fill="none" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="20" y="34" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">ψ(x)</text>
+  <text x="348" y="138" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">x</text>
+  <path d="M 56.0,118.0 L 57.5,114.5 L 59.0,111.1 L 60.5,107.7 L 62.0,104.3 L 63.5,100.9 L 65.0,97.6 L 66.5,94.3 L 68.0,91.2 L 69.5,88.0 L 71.0,85.0 L 72.5,82.1 L 74.0,79.2 L 75.5,76.5 L 77.0,73.8 L 78.5,71.3 L 80.0,69.0 L 81.5,66.7 L 83.0,64.6 L 84.5,62.6 L 86.0,60.8 L 87.5,59.2 L 89.0,57.7 L 90.5,56.4 L 92.0,55.2 L 93.5,54.2 L 95.0,53.4 L 96.5,52.8 L 98.0,52.4 L 99.5,52.1 L 101.0,52.0 L 102.5,52.1 L 104.0,52.4 L 105.5,52.8 L 107.0,53.4 L 108.5,54.2 L 110.0,55.2 L 111.5,56.4 L 113.0,57.7 L 114.5,59.2 L 116.0,60.8 L 117.5,62.6 L 119.0,64.6 L 120.5,66.7 L 122.0,69.0 L 123.5,71.3 L 125.0,73.8 L 126.5,76.5 L 128.0,79.2 L 129.5,82.1 L 131.0,85.0 L 132.5,88.0 L 134.0,91.2 L 135.5,94.3 L 137.0,97.6 L 138.5,100.9 L 140.0,104.3 L 141.5,107.7 L 143.0,111.1 L 144.5,114.5 L 146.0,118.0 L 147.5,121.5 L 149.0,124.9 L 150.5,128.3 L 152.0,131.7 L 153.5,135.1 L 155.0,138.4 L 156.5,141.7 L 158.0,144.8 L 159.5,148.0 L 161.0,151.0 L 162.5,153.9 L 164.0,156.8 L 165.5,159.5 L 167.0,162.2 L 168.5,164.7 L 170.0,167.0 L 171.5,169.3 L 173.0,171.4 L 174.5,173.4 L 176.0,175.2 L 177.5,176.8 L 179.0,178.3 L 180.5,179.6 L 182.0,180.8 L 183.5,181.8 L 185.0,182.6 L 186.5,183.2 L 188.0,183.6 L 189.5,183.9 L 191.0,184.0 L 192.5,183.9 L 194.0,183.6 L 195.5,183.2 L 197.0,182.6 L 198.5,181.8 L 200.0,180.8 L 201.5,179.6 L 203.0,178.3 L 204.5,176.8 L 206.0,175.2 L 207.5,173.4 L 209.0,171.4 L 210.5,169.3 L 212.0,167.0 L 213.5,164.7 L 215.0,162.2 L 216.5,159.5 L 218.0,156.8 L 219.5,153.9 L 221.0,151.0 L 222.5,148.0 L 224.0,144.8 L 225.5,141.7 L 227.0,138.4 L 228.5,135.1 L 230.0,131.7 L 231.5,128.3 L 233.0,124.9 L 234.5,121.5 L 236.0,118.0 L 237.5,114.5 L 239.0,111.1 L 240.5,107.7 L 242.0,104.3 L 243.5,100.9 L 245.0,97.6 L 246.5,94.3 L 248.0,91.2 L 249.5,88.0 L 251.0,85.0 L 252.5,82.1 L 254.0,79.2 L 255.5,76.5 L 257.0,73.8 L 258.5,71.3 L 260.0,69.0 L 261.5,66.7 L 263.0,64.6 L 264.5,62.6 L 266.0,60.8 L 267.5,59.2 L 269.0,57.7 L 270.5,56.4 L 272.0,55.2 L 273.5,54.2 L 275.0,53.4 L 276.5,52.8 L 278.0,52.4 L 279.5,52.1 L 281.0,52.0 L 282.5,52.1 L 284.0,52.4 L 285.5,52.8 L 287.0,53.4 L 288.5,54.2 L 290.0,55.2 L 291.5,56.4 L 293.0,57.7 L 294.5,59.2 L 296.0,60.8 L 297.5,62.6 L 299.0,64.6 L 300.5,66.7 L 302.0,69.0 L 303.5,71.3 L 305.0,73.8 L 306.5,76.5 L 308.0,79.2 L 309.5,82.1 L 311.0,85.0 L 312.5,88.0 L 314.0,91.2 L 315.5,94.3 L 317.0,97.6 L 318.5,100.9 L 320.0,104.3 L 321.5,107.7 L 323.0,111.1 L 324.5,114.5 L 326.0,118.0" fill="none" stroke="#1d5fa7" stroke-width="2.6"/>
+  <!-- Nodes 0, a/3, 2a/3, a -->
+  <circle cx="56" cy="118" r="3" fill="#1c2331"/>
+  <circle cx="146" cy="118" r="3.5" fill="#b83227"/>
+  <circle cx="236" cy="118" r="3.5" fill="#b83227"/>
+  <circle cx="326" cy="118" r="3.5" fill="#b83227"/>
+  <text x="42" y="136" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" fill="#1c2331">O</text>
+  <text x="146" y="142" text-anchor="middle" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" fill="#1c2331">a/3</text>
+  <text x="236" y="106" text-anchor="middle" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" fill="#1c2331">2a/3</text>
+  <text x="336" y="138" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" fill="#1c2331">a</text>
+
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 210" width="380" height="210">
+  <rect width="380" height="210" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1c2331"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1d5fa7"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83227"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b6778"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a96a8" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="hatchBlue" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#5c8ec9" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <style>
+    .ink { stroke: #1c2331; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .wire { stroke: #1c2331; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .thin { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-linecap: round; }
+    .dash { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .field { stroke: #1d5fa7; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+    .curr { stroke: #b83227; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+    .txt { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 18px; fill: #1c2331; }
+    .math { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; fill: #1c2331; }
+    .mathB { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #1d5fa7; }
+    .mathR { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #b83227; }
+    .cn { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #2c3545; }
+    .sub { font-size: 12px; font-style: normal; }
+  </style>
+
+
+  <!-- Rightward uniform B -->
+  <line x1="230" y1="54" x2="345" y2="54" stroke="#1d5fa7" fill="none" stroke-width="1.9" stroke-linecap="round"/><polygon points="345.0,54.0 336.0,57.8 336.0,50.2" fill="#1d5fa7"/>
+  <line x1="230" y1="106" x2="345" y2="106" stroke="#1d5fa7" fill="none" stroke-width="1.9" stroke-linecap="round"/><polygon points="345.0,106.0 336.0,109.8 336.0,102.2" fill="#1d5fa7"/>
+  <line x1="230" y1="158" x2="345" y2="158" stroke="#1d5fa7" fill="none" stroke-width="1.9" stroke-linecap="round"/><polygon points="345.0,158.0 336.0,161.8 336.0,154.2" fill="#1d5fa7"/>
+  <text x="330" y="44" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" font-weight="700" fill="#1d5fa7">B</text>
+  <!-- Right triangle abc: a=(86, 158), b=(86, 56) (ab=L=102), ac = sqrt(3)*L = 176 -> c=(262, 158), bc=2L -->
+  <polygon points="86,158 86,56 262,158" fill="#ffffff" fill-opacity="0.7" stroke="#1c2331" stroke-width="2.5"/>
+  <!-- Right angle mark at a -->
+  <polyline points="86,144 100,144 100,158" stroke="#5b6778" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Rotation axis along ac -->
+  <line x1="48" y1="158" x2="305" y2="158" stroke="#5b6778" fill="none" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <path d="M 62 142 A 8 18 0 1 0 62 174" marker-end="url(#arrR)" stroke="#b83227" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+  <text x="36" y="146" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" font-weight="700" fill="#b83227">ω</text>
+  <text x="72" y="176" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">a</text>
+  <text x="78" y="46" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">b</text>
+  <text x="266" y="178" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">c</text>
+  <text x="68" y="112" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">L</text>
+  <text x="180" y="96" font-family="Times New Roman, Georgia, serif" font-size="19" font-style="italic" fill="#1c2331">2L</text>
+
+</svg>
