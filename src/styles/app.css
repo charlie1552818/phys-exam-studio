@@ -53,7 +53,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
 
 .brand {
@@ -95,8 +95,8 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 0 12px;
+  gap: 6px;
+  padding: 0 9px;
   border: 0;
   background: transparent;
   color: var(--color-text-2);
@@ -153,6 +153,16 @@
 .topbar-search-btn:hover {
   border-color: var(--color-border-strong);
   color: var(--color-text);
+}
+
+@media (max-width: 1360px) {
+  .topbar-search-btn .kbd-hint {
+    display: none;
+  }
+  .primary-tab {
+    padding: 0 8px;
+    font-size: var(--text-13);
+  }
 }
 
 .kbd-hint {

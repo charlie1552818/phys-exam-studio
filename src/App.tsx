@@ -412,6 +412,16 @@ export default function App() {
 
   const handleSelectTheme = useCallback(
     (nextTheme: ThemeMode) => {
+      try {
+        const curParams = new URLSearchParams(window.location.search);
+        if (curParams.has('ui')) {
+          curParams.delete('ui');
+          const qs = curParams.toString();
+          window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+        }
+      } catch {
+        // ignore URL error
+      }
       const next = setThemeManually(nextTheme);
       applyThemeTransition(next, `已切换外观：${THEME_META[next.theme].label}`);
     },
@@ -419,6 +429,16 @@ export default function App() {
   );
 
   const handleResetThemeAuto = useCallback(() => {
+    try {
+      const curParams = new URLSearchParams(window.location.search);
+      if (curParams.has('ui')) {
+        curParams.delete('ui');
+        const qs = curParams.toString();
+        window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+      }
+    } catch {
+      // ignore URL error
+    }
     const next = resetThemeToAuto();
     applyThemeTransition(next, `已恢复按北京时间自动切换：${THEME_META[next.theme].label}`);
   }, [applyThemeTransition]);
@@ -461,10 +481,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [theme]);
 
-  // Sync URL query params (strictly preserved format)
+  // Sync URL query params (strictly preserved format, keeping ?ui=classic|minimal intact)
   useEffect(() => {
+    const curParams = new URLSearchParams(window.location.search);
+    const curUi = curParams.get('ui');
     const params = new URLSearchParams();
     params.set('view', activeView);
+    if (curUi === 'classic' || curUi === 'minimal') params.set('ui', curUi);
     if (selectedChapter !== 'all') params.set('chapter', selectedChapter);
     if (activeView === 'knowledge' && selectedCardId) params.set('card', selectedCardId);
     if (activeView === 'problems' && selectedProblemId) {

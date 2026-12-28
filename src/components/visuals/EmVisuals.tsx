@@ -1250,22 +1250,22 @@ function Ch13HallVisual({ spec }: { spec: QuestionVisualSpec }) {
           <text x="12" y="82" fontSize="11" fontFamily={FONT} fill="var(--vis-crimson)" fontWeight="700">I 向右</text>
           {/* Magnetic field B into the page (-z, ⊗) matching upward F_B = q(v_d x B) */}
           <text x="160" y="24" textAnchor="middle" fontSize="11" fontFamily={FONT} fill="var(--vis-blue)" fontWeight="700">磁场 B 垂直纸面向里 ⊗</text>
-          {[88, 130, 172, 212].map((x) => (
+          {[104, 144, 184, 222].map((x) => (
             <g key={x}>
               <circle cx={x} cy="93" r="6.5" fill="none" stroke="var(--vis-blue)" strokeWidth="1.2" opacity="0.78" />
               <text x={x} y="97" textAnchor="middle" fontSize="10" fontFamily={FONT} fill="var(--vis-blue)" fontWeight="700">×</text>
             </g>
           ))}
-          {/* Upward Lorentz force arrow */}
-          <ArrowLine x1={70} y1={108} x2={70} y2={78} stroke="var(--vis-green)" strokeWidth={2} headSize={6} />
-          <text x="75" y="96" fontSize="9.5" fontFamily={FONT} fill="var(--vis-green)" fontWeight="700">F_B</text>
+          {/* Upward Lorentz force arrow placed clearly to the left of B symbols */}
+          <ArrowLine x1={67} y1={108} x2={67} y2={78} stroke="var(--vis-green)" strokeWidth={2} headSize={6} />
+          <text x="72" y="96" fontSize="9.5" fontFamily={FONT} fill="var(--vis-green)" fontWeight="700">F_B</text>
           {/* Thickness d along magnetic field direction */}
           <line x1="244" y1="132" x2="270" y2="114" stroke="var(--vis-amber)" strokeWidth="1.6" />
           <text x="268" y="132" fontSize="11" fontFamily={MATH} fontStyle="italic" fill="var(--vis-amber)" fontWeight="700">d</text>
-          {[96, 138, 180, 216].map((x) => (
+          {[104, 144, 184, 222].map((x) => (
             <g key={x}>
-              <text x={x} y="72" fontSize="13" fontFamily={FONT} fill={topSign === '+' ? 'var(--vis-crimson)' : 'var(--vis-blue)'} fontWeight="800">{topSign}</text>
-              <text x={x} y="122" fontSize="13" fontFamily={FONT} fill={botSign === '+' ? 'var(--vis-crimson)' : 'var(--vis-blue)'} fontWeight="800">{botSign}</text>
+              <text x={x} y="72" textAnchor="middle" fontSize="13" fontFamily={FONT} fill={topSign === '+' ? 'var(--vis-crimson)' : 'var(--vis-blue)'} fontWeight="800">{topSign}</text>
+              <text x={x} y="122" textAnchor="middle" fontSize="13" fontFamily={FONT} fill={botSign === '+' ? 'var(--vis-crimson)' : 'var(--vis-blue)'} fontWeight="800">{botSign}</text>
             </g>
           ))}
           <text x="160" y="164" textAnchor="middle" fontSize="10.2" fontFamily={FONT} fill="var(--vis-ink-2)">
