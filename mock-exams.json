@@ -2394,7 +2394,7 @@
       "score": "3分",
       "stemMarkdown": "将一正电荷从无限远处移到一个不带电的导体附近，则导体内的电场强度 __________，导体的电势将 __________。（填“增大”，“不变”或“减小”）",
       "options": [],
-      "answerMarkdown": "**参考答案**：不变；增大\n\n**解析**：达到静电平衡后，导体内部电场强度始终处处为 $0$，故**不变**。移近正电荷后，正电荷在导体所在区域激发正电势，而导体本身净电荷为 $0$（感应电荷近负远正），由电势叠加原理，导体电势由 $0$ 变为正值，即**增大**。",
+      "answerMarkdown": "**参考答案**：不变；增大\n\n**解析**：将外部正电荷从无限远处移近一个原本不带电的孤立导体时，导体中的自由电子在外部正电荷电场作用下发生静电感应重新分布，近端出现负感应电荷，远端出现等量正感应电荷，直至整个导体达到新的静电平衡状态。\n1. 导体内部电场强度：处于静电平衡状态的导体内部，感应电荷激发的附加电场与外部正电荷激发的电场大小相等、方向相反，叠加后导体内部任意一点的合电场强度始终恒等于零，因此导体内的电场强度保持**不变**。\n2. 导体的电势：移近外部正电荷前，无限远零势点参考下不带电导体的电势为零。移近正电荷后，由于导体整体为等势体，考察导体内某点电势，外部正电荷在该处激发正电势，而导体表面分布的近负远正感应电荷总体上满足正电荷距外部正电荷更远，依据电势单调性与叠加原理，整个导体的电势变为正值，因此导体的电势**增大**。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -2450,7 +2450,7 @@
       "score": "3分",
       "stemMarkdown": "半径为 $R$ 的金属球与地连接，在与球心 $O$ 相距为 $d = 2R$ 处有一电量为 $+q$ 的点电荷。设地的电势为零，则球上的感应电量 $q'$ 为 __________。\n\n![2024 A卷第13题图](diagrams/exam2024/a_q13_grounded_sphere.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$-\\dfrac{q}{2}$\n\n**解析**：金属球接地故球上各点（包括球心 $O$）电势均为 $U_O = 0$。金属球表面感应电荷 $q'$ 到球心距离处处为 $R$，故其在球心处产生的电势为 $\\dfrac{q'}{4\\pi\\varepsilon_0 R}$；外部点电荷 $+q$ 在球心电势为 $\\dfrac{q}{4\\pi\\varepsilon_0 d}$。由叠加原理 $\\dfrac{q'}{4\\pi\\varepsilon_0 R} + \\dfrac{q}{4\\pi\\varepsilon_0 d} = 0 \\Rightarrow q' = -\\dfrac{R}{d}q = -\\dfrac{q}{2}$。",
+      "answerMarkdown": "**参考答案**：$-\\dfrac{q}{2}$\n\n**解析**：半径为 $R$ 的金属球与大地相连，且题设大地的电势为零。当金属球达到静电平衡时，整个金属球为等势体，球面上以及球内任意一点的电势均等于零，特别是球心 $O$ 处的总电势满足 $U_O = 0$。\n外部点电荷 $+q$ 距球心 $O$ 的距离为 $d = 2R$，它在球心 $O$ 处激发的电势为 $U_1 = \\dfrac{q}{4\\pi\\varepsilon_0 d}$。\n设金属球外表面感应电荷总量为 $q'$。尽管受外部点电荷影响，球面上的感应电荷面密度分布并不均匀，球面上任意电荷微元 $\\mathrm{d}q'$ 到球心 $O$ 的距离均严格等于球半径 $R$。由电势标量叠加原理，全部感应电荷在球心 $O$ 处激发的电势为：\n$$U_2 = \\int \\frac{\\mathrm{d}q'}{4\\pi\\varepsilon_0 R} = \\frac{q'}{4\\pi\\varepsilon_0 R}$$\n由总电势为零的条件 $U_O = U_1 + U_2 = 0$ 列出方程：\n$$\\frac{q'}{4\\pi\\varepsilon_0 R} + \\frac{q}{4\\pi\\varepsilon_0 d} = 0$$\n消去公共因子 $\\dfrac{1}{4\\pi\\varepsilon_0}$ 并代入 $d = 2R$，解得球上的感应电量为 $q' = -\\dfrac{R}{d}q = -\\dfrac{q}{2}$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -2506,7 +2506,7 @@
       "score": "3分",
       "stemMarkdown": "将一个通过电流为 $I$ 的闭合回路置于均匀磁场中，回路所围面积的法线方向与磁场方向的夹角为 $\\alpha$，若均匀磁场通过此回路的磁通量为 $\\Phi$，则回路所受力矩的大小为 __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$I\\Phi\\tan\\alpha$\n\n**解析**：闭合载流回路所受磁力矩大小为 $M = ISB\\sin\\alpha$；又穿过回路的磁通量 $\\Phi = BS\\cos\\alpha \\Rightarrow BS = \\dfrac{\\Phi}{\\cos\\alpha}$，代入得 $M = I\\cdot\\dfrac{\\Phi}{\\cos\\alpha}\\cdot\\sin\\alpha = I\\Phi\\tan\\alpha$。",
+      "answerMarkdown": "**参考答案**：$I\\Phi\\tan\\alpha$\n\n**解析**：设闭合平面载流回路所围面积为 $S$，通过的稳恒电流为 $I$，回路面积法线方向与均匀磁感应强度 $\\vec{B}$ 的夹角为 $\\alpha$。\n第一步写出回路所受磁力矩的大小。载流回路的磁矩大小为 $p_m = IS$，方向沿面积法线方向，根据磁力矩矢量公式 $\\vec{M} = \\vec{p}_m \\times \\vec{B}$，回路所受磁力矩大小为：\n$$M = p_m B \\sin\\alpha = ISB\\sin\\alpha$$\n第二步利用题给磁通量消去未知量 $BS$。穿过该平面回路的均匀磁场磁通量满足 $\\Phi = \\vec{B}\\cdot\\vec{S} = BS\\cos\\alpha$，从中解出乘积 $BS = \\dfrac{\\Phi}{\\cos\\alpha}$。\n第三步将 $BS = \\dfrac{\\Phi}{\\cos\\alpha}$ 代入磁力矩表达式：\n$$M = I\\cdot\\frac{\\Phi}{\\cos\\alpha}\\cdot\\sin\\alpha = I\\Phi\\tan\\alpha$$\n量纲检验显示 $I\\Phi$ 的单位为 $\\mathrm{A\\cdot Wb} = \\mathrm{J} = \\mathrm{N\\cdot m}$，与力矩单位一致。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -2562,7 +2562,7 @@
       "score": "3分",
       "stemMarkdown": "长度为 $L$ 的导体棒 $ab$ 在均匀磁场中，绕过 $c$ 点并与棒垂直的轴以角速度 $\\omega$ 匀速转动，$|ac| = L/3$，如图所示，则 $U_c - U_a =$ __________，$U_c - U_b =$ __________。\n\n![2024 A卷第15题图](diagrams/exam2024/a_q15_rotating_rod.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$-\\dfrac{1}{18}B\\omega L^2$；$-\\dfrac{2}{9}B\\omega L^2$\n\n**解析**：由图示 $\\vec{B}$ 竖直向上、棒绕 $OO'$ 俯视逆时针旋转（$\\vec{\\omega}$ 亦竖直向上，与 $\\vec{B}$ 同向）。对距转轴 $c$ 为 $\\vec{r}$ 的微元，非静电洛伦兹场 $\\vec{v}\\times\\vec{B} = (\\vec{\\omega}\\times\\vec{r})\\times\\vec{B} = +\\omega B\\vec{r}$，沿杆**从转轴 $c$ 分别指向两端 $a$ 和 $b$**，故 $a, b$ 两端电势均高于转轴 $c$！分段积分：$|ac| = L/3 \\Rightarrow U_c - U_a = -\\dfrac{1}{2}B\\omega(L/3)^2 = -\\dfrac{1}{18}B\\omega L^2$；$|cb| = 2L/3 \\Rightarrow U_c - U_b = -\\dfrac{1}{2}B\\omega(2L/3)^2 = -\\dfrac{2}{9}B\\omega L^2$。",
+      "answerMarkdown": "**参考答案**：$-\\dfrac{1}{18}B\\omega L^2$；$-\\dfrac{2}{9}B\\omega L^2$\n\n**解析**：观察题图可知，均匀磁场 $\\vec{B}$ 方向竖直向上，导体棒 $ab$ 绕过 $c$ 点的竖直轴 $OO'$ 俯视逆时针匀速转动，依据右手螺旋定则，角速度矢量 $\\vec{\\omega}$ 同样竖直向上，与 $\\vec{B}$ 同向。\n在导体棒上取距转轴 $c$ 的位置矢量为 $\\vec{r}$ 的微元，其线速度为 $\\vec{v} = \\vec{\\omega}\\times\\vec{r}$，单位正电荷受到的非静电洛伦兹场强为 $\\vec{E}_K = \\vec{v}\\times\\vec{B} = (\\vec{\\omega}\\times\\vec{r})\\times\\vec{B}$。在 $cb$ 段与 $ca$ 段分别作叉乘检验，可见 $\\vec{E}_K$ 始终沿导体棒从转轴 $c$ 分别向外指向两端 $a$ 和 $b$，大小为 $\\omega B r$。正电荷被推向 $a$、$b$ 两端，因此 $a$ 端与 $b$ 端的电势均高于转轴 $c$ 点，$U_c - U_a$ 与 $U_c - U_b$ 均为负值。\n沿两段导体分别积分计算电势差：\n1. 对于长度为 $|ac| = L/3$ 的 $ca$ 段：\n$$U_c - U_a = -\\int_0^{L/3} B\\omega r\\,\\mathrm{d}r = -\\frac{1}{2}B\\omega\\left(\\frac{L}{3}\\right)^2 = -\\frac{1}{18}B\\omega L^2$$\n2. 对于长度为 $|cb| = 2L/3$ 的 $cb$ 段：\n$$U_c - U_b = -\\int_0^{2L/3} B\\omega r\\,\\mathrm{d}r = -\\frac{1}{2}B\\omega\\left(\\frac{2L}{3}\\right)^2 = -\\frac{2}{9}B\\omega L^2$$",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -2618,7 +2618,7 @@
       "score": "3分",
       "stemMarkdown": "一粒子静止质量为 $m_0$，当把它从静止加速到 $v = 0.8c$ 时，需要对该粒子作的功为 __________ $m_0c^2$。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\dfrac{2}{3}$（约 $0.667$）\n\n**解析**：外力做功等于粒子相对论动能的增量：$W = E_k = (\\gamma - 1)m_0c^2$。当 $v = 0.8c$ 时，洛伦兹因子 $\\gamma = \\dfrac{1}{\\sqrt{1 - 0.8^2}} = \\dfrac{1}{0.6} = \\dfrac{5}{3}$，故 $W = \\left(\\dfrac{5}{3} - 1\\right)m_0c^2 = \\dfrac{2}{3}m_0c^2$。",
+      "answerMarkdown": "**参考答案**：$\\dfrac{2}{3}$\n\n**解析**：粒子速率达到 $v = 0.8c$，已接近真空光速，必须按照狭义相对论动能定理计算外力做功。外力对静止粒子加速所做的功等于粒子相对论动能的增量：\n$$W = E_k - 0 = (m - m_0)c^2 = (\\gamma - 1)m_0 c^2$$\n其中洛伦兹因子 $\\gamma = \\dfrac{1}{\\sqrt{1 - v^2/c^2}}$。将 $v/c = 0.8$ 代入，计算平方根得 $\\sqrt{1 - 0.8^2} = \\sqrt{1 - 0.64} = \\sqrt{0.36} = 0.6$，由此算出洛伦兹因子 $\\gamma = \\dfrac{1}{0.6} = \\dfrac{5}{3}$。\n代入动能定理公式得到外力所做的功：\n$$W = \\left(\\frac{5}{3} - 1\\right)m_0 c^2 = \\frac{2}{3}m_0 c^2 \\approx 0.667\\,m_0 c^2$$\n可见该值明显大于经典动能公式给出的 $\\dfrac{1}{2}m_0(0.8c)^2 = 0.32\\,m_0 c^2$，题空已给出单位 $m_0 c^2$，因此填答 $\\dfrac{2}{3}$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -2723,7 +2723,7 @@
       "score": "3分",
       "stemMarkdown": "静质量为 $m_0$ 的电子（电子的电量为 $e$），经电势差为 $U_{12}$ 的静电场加速后，若不考虑相对论效应，电子的德布罗意波长为 $\\lambda =$ __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\dfrac{h}{\\sqrt{2m_0 e U_{12}}}$\n\n**解析**：非相对论近似下电子动能 $E_k = \\dfrac{p^2}{2m_0} = eU_{12}$，故动量 $p = \\sqrt{2m_0 e U_{12}}$，由德布罗意关系 $\\lambda = \\dfrac{h}{p} = \\dfrac{h}{\\sqrt{2m_0 e U_{12}}}$。",
+      "answerMarkdown": "**参考答案**：$\\dfrac{h}{\\sqrt{2m_0 e U_{12}}}$\n\n**解析**：静质量为 $m_0$、电荷量大小为 $e$ 的电子从静止开始经电势差为 $U_{12}$ 的静电场加速后，电场力对电子做的功 $eU_{12}$ 全部转化为电子的动能。\n题干明确说明计入非相对论近似，此时电子动能 $E_k$ 与动量大小 $p$ 满足经典关系 $E_k = \\dfrac{p^2}{2m_0} = eU_{12}$。\n由该式整理出电子动量平方 $p^2 = 2m_0 e U_{12}$，开平方得到加速后电子的动量大小为 $p = \\sqrt{2m_0 e U_{12}}$。\n依据德布罗意物质波关系 $\\lambda = \\dfrac{h}{p}$，将动量表达式代入即得电子的德布罗意波长为：\n$$\\lambda = \\frac{h}{\\sqrt{2m_0 e U_{12}}}$$\n量纲检验中，$m_0 e U_{12}$ 的单位为 $\\mathrm{kg\\cdot J} = \\mathrm{kg^2\\cdot m^2/s^2}$，开方后为动量单位 $\\mathrm{kg\\cdot m/s}$，用普朗克常量 $h$ 相除恰好得到长度单位 $\\mathrm{m}$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -2772,7 +2772,7 @@
       "score": "3分",
       "stemMarkdown": "图为氢原子的一些能级跃迁图（$E_1$ 不是基态）。被激发的氢原子跃迁到低能级时可发出波长为 $\\lambda_1, \\lambda_2, \\lambda_3$ 的辐射，其波长满足关系为 __________。\n\n![2024 A卷第19题图](diagrams/exam2024/a_q19_h_levels.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\dfrac{1}{\\lambda_3} = \\dfrac{1}{\\lambda_1} + \\dfrac{1}{\\lambda_2}$（或 $\\lambda_3 = \\dfrac{\\lambda_1\\lambda_2}{\\lambda_1 + \\lambda_2}$）\n\n**解析**：由图示能级差关系 $(E_3 - E_1) = (E_3 - E_2) + (E_2 - E_1)$，结合玻尔频率条件 $\\Delta E = \\dfrac{hc}{\\lambda}$，得 $\\dfrac{hc}{\\lambda_3} = \\dfrac{hc}{\\lambda_2} + \\dfrac{hc}{\\lambda_1}$，约去 $hc$ 即得 $\\dfrac{1}{\\lambda_3} = \\dfrac{1}{\\lambda_1} + \\dfrac{1}{\\lambda_2}$。",
+      "answerMarkdown": "**参考答案**：$\\dfrac{1}{\\lambda_3} = \\dfrac{1}{\\lambda_1} + \\dfrac{1}{\\lambda_2}$\n\n**解析**：观察题图中的三条氢原子能级由低到高依次为 $E_1$、$E_2$、$E_3$，三条向下跃迁箭头分别对应：波长 $\\lambda_1$ 对应 $E_2$ 到 $E_1$ 的跃迁，波长 $\\lambda_2$ 对应 $E_3$ 到 $E_2$ 的跃迁，波长 $\\lambda_3$ 对应 $E_3$ 直接到 $E_1$ 的跃迁。\n依据玻尔频率条件，原子在两定态能级间跃迁辐射出的光子能量等于两能级之差，即 $E_{\\text{高}} - E_{\\text{低}} = h\\nu = \\dfrac{hc}{\\lambda}$。分别写出三次跃迁的能量方程：\n$$E_2 - E_1 = \\frac{hc}{\\lambda_1}, \\qquad E_3 - E_2 = \\frac{hc}{\\lambda_2}, \\qquad E_3 - E_1 = \\frac{hc}{\\lambda_3}$$\n由能量守恒恒等式 $E_3 - E_1 = (E_3 - E_2) + (E_2 - E_1)$，代入上述三式可得：\n$$\\frac{hc}{\\lambda_3} = \\frac{hc}{\\lambda_2} + \\frac{hc}{\\lambda_1}$$\n等式两边同时约去非零常数 $hc$，即得三个波长满足的里兹组合关系 $\\dfrac{1}{\\lambda_3} = \\dfrac{1}{\\lambda_1} + \\dfrac{1}{\\lambda_2}$，等价写作 $\\lambda_3 = \\dfrac{\\lambda_1 \\lambda_2}{\\lambda_1 + \\lambda_2}$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -2884,7 +2884,7 @@
       "score": "10分",
       "stemMarkdown": "半径为 $R$、带电量为 $Q$ 的导体球，球外有一厚度为 $d$ 的同心均匀电介质球壳，介质的相对介电常数为 $\\varepsilon_r$，如图所示，求电场强度分布及 $O$ 点的电势。\n\n![2024 A卷第21题图](diagrams/exam2024/a_q21_dielectric_shell.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$E(r) = \\begin{cases} 0, & r < R \\\\ \\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}, & R < r < R+d \\\\ \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}, & r > R+d \\end{cases}$；$U_O = \\dfrac{Q}{4\\pi\\varepsilon_0}\\left[\\dfrac{1}{\\varepsilon_r}\\left(\\dfrac{1}{R} - \\dfrac{1}{R+d}\\right) + \\dfrac{1}{R+d}\\right]$\n\n**解析**：**第一步（有介质高斯定理求 $\\vec{D}$ 与 $\\vec{E}$）**：由球对称性取半径为 $r$ 的同心球面为高斯面，$\\oint \\vec{D}\\cdot\\mathrm{d}\\vec{S} = 4\\pi r^2 D = \\sum q_0$。\n- 当 $r < R$（导体球内）：静电平衡 $\\vec{E} = 0$；\n- 当 $R < r < R+d$（电介质壳内）：$\\sum q_0 = Q \\Rightarrow D = \\dfrac{Q}{4\\pi r^2}$，故 $E = \\dfrac{D}{\\varepsilon_0\\varepsilon_r} = \\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}$（沿径向向外）；\n- 当 $r > R+d$（真空区）：$D = \\dfrac{Q}{4\\pi r^2}$，故 $E = \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}$（沿径向向外）。\n\n**第二步（分段积分求球心 $O$ 点电势，设无穷远为零势点）**：\n$$U_O = \\int_0^\\infty \\vec{E}\\cdot\\mathrm{d}\\vec{r} = \\int_0^R 0\\,\\mathrm{d}r + \\int_R^{R+d} \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}\\,\\mathrm{d}r + \\int_{R+d}^\\infty \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\,\\mathrm{d}r = \\frac{Q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\varepsilon_r}\\left(\\frac{1}{R} - \\frac{1}{R+d}\\right) + \\frac{1}{R+d}\\right]。$$",
+      "answerMarkdown": "**参考答案**：$E(r) = \\begin{cases} 0, & r < R \\\\ \\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}, & R < r < R+d \\\\ \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}, & r > R+d \\end{cases}$；$U_O = \\dfrac{Q}{4\\pi\\varepsilon_0}\\left[\\dfrac{1}{\\varepsilon_r}\\left(\\dfrac{1}{R} - \\dfrac{1}{R+d}\\right) + \\dfrac{1}{R+d}\\right]$\n\n**解析**：**第一步，利用有电介质的高斯定理求解电位移矢量 $\\vec{D}$ 与电场强度 $\\vec{E}$**：\n导体球及同心均匀电介质球壳均呈严格球对称分布，电位移矢量 $\\vec{D}$ 与场强 $\\vec{E}$ 均沿径向，大小仅取决于距球心 $O$ 的距离 $r$。作半径为 $r$ 的同心高斯球面，由有介质的高斯定理 $\\displaystyle\\oint_S \\vec{D}\\cdot\\mathrm{d}\\vec{S} = 4\\pi r^2 D = \\sum q_0$ 分区域求解：\n1. 当 $r < R$ 时，高斯面位于导体球内部。处于静电平衡状态的导体内部处处场强为零，因此 $\\vec{E} = \\vec{0}$。\n2. 当 $R < r < R + d$ 时，高斯面位于电介质球壳内部，包围的自由电荷总量为 $\\sum q_0 = Q$，解得电位移矢量大小 $D = \\dfrac{Q}{4\\pi r^2}$。结合各向同性均匀电介质关系 $E = \\dfrac{D}{\\varepsilon_0\\varepsilon_r}$，得到场强大小 $E = \\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}$，方向沿径向向外。\n3. 当 $r > R + d$ 时，高斯面位于球壳外真空区，包围自由电荷仍为 $Q$，解得 $D = \\dfrac{Q}{4\\pi r^2}$，从而真空区场强大小 $E = \\dfrac{D}{\\varepsilon_0} = \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}$，方向沿径向向外。\n\n**第二步，取无穷远处为电势零点，分段积分求球心 $O$ 点的电势**：\n$$U_O = \\int_0^\\infty \\vec{E}\\cdot\\mathrm{d}\\vec{r} = \\int_0^R 0\\,\\mathrm{d}r + \\int_R^{R+d} \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}\\,\\mathrm{d}r + \\int_{R+d}^\\infty \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\,\\mathrm{d}r$$\n依次算出两段定积分并整理合并：\n$$U_O = \\frac{Q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\varepsilon_r}\\left(\\frac{1}{R} - \\frac{1}{R+d}\\right) + \\frac{1}{R+d}\\right]$$",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -3172,7 +3172,7 @@
           "text": "$\\dfrac{q}{4\\pi\\varepsilon_0}$"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：以 $q$ 为中心构造边长为 $a$ 的正方体高斯面，由对称性每个正方形面分得总通量 $q/\\varepsilon_0$ 的 $1/6$，即 $\\Phi_e = \\dfrac{q}{6\\varepsilon_0}$。选 **B**。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：直接对正方形平面积分计算点电荷的电通量较为繁琐，适合运用对称补全法结合高斯定理求解。\n以点电荷 $q$ 为几何中心，构造一个棱长为 $a$ 的正立方体作为封闭高斯面。由于点电荷 $q$ 恰好位于题给边长为 $a$ 的正方形中垂线上、距离正方形中心 $O$ 为 $a/2$ 处，该正方形平面正好充当这个正立方体的六个全等正方形表面之一。\n依据真空中的静电场高斯定理，穿过整个正立方体闭合曲面的总电通量为 $\\Phi_{\\text{总}} = \\dfrac{q}{\\varepsilon_0}$。由正立方体的高度对称性，穿过六个全等面的电通量完全相等，因此穿过题给正方形平面的电通量为总通量的六分之一：\n$$\\Phi_e = \\frac{1}{6}\\Phi_{\\text{总}} = \\frac{q}{6\\varepsilon_0}$$\n核对干扰选项：选项 A 误除以 $3$；选项 C 与选项 D 错误引入了圆周率 $\\pi$；只有选项 B 符合高斯定理与立方体对称性，因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -3324,7 +3324,7 @@
           "text": "$\\sigma_1 = -\\sigma,\\; \\sigma_2 = 0$"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：设导体板 $B$ 原不带电（未接地），则电荷守恒 $\\sigma_1 + \\sigma_2 = 0$；导体内部静电平衡场强为 $0$：$\\dfrac{\\sigma}{2\\varepsilon_0} + \\dfrac{\\sigma_1}{2\\varepsilon_0} - \\dfrac{\\sigma_2}{2\\varepsilon_0} = 0 \\Rightarrow \\sigma_2 - \\sigma_1 = \\sigma$。联立解得 $\\sigma_1 = -\\dfrac{\\sigma}{2},\\; \\sigma_2 = +\\dfrac{\\sigma}{2}$。选 **B**。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：无限大导体平板 $B$ 原来处于电中性且未与大地相连，因此在静电感应前后其左右两个表面感应电荷面密度 $\\sigma_1$ 与 $\\sigma_2$ 满足电荷守恒关系：\n$$\\sigma_1 + \\sigma_2 = 0$$\n依据高斯定理，单个无限大均匀带电平面在其两侧激发大小恒为 $\\dfrac{|\\sigma|}{2\\varepsilon_0}$ 的匀强电场。取水平向右为正方向，考察导体平板 $B$ 内部任意一点：左方带电平面 $A$ 和平板 $B$ 左侧表面 $\\sigma_1$ 均位于该点左侧，场强贡献分别为 $+\\dfrac{\\sigma}{2\\varepsilon_0}$ 与 $+\\dfrac{\\sigma_1}{2\\varepsilon_0}$；平板 $B$ 右侧表面 $\\sigma_2$ 位于该点右侧，场强贡献为 $-\\dfrac{\\sigma_2}{2\\varepsilon_0}$。\n导体内部处于静电平衡，合电场强度严格等于零，由此列出平衡方程：\n$$\\frac{\\sigma}{2\\varepsilon_0} + \\frac{\\sigma_1}{2\\varepsilon_0} - \\frac{\\sigma_2}{2\\varepsilon_0} = 0$$\n整理得 $\\sigma_2 - \\sigma_1 = \\sigma$。将其与电荷守恒式 $\\sigma_1 + \\sigma_2 = 0$ 联立求解，得 $\\sigma_1 = -\\dfrac{\\sigma}{2}$、$\\sigma_2 = +\\dfrac{\\sigma}{2}$。\n逐项排除其余选项：选项 A 漏掉了导体板两侧面共同抵消外场的因子 $1/2$；选项 C 违背电荷守恒；选项 D 对应导体板 $B$ 接地且总场强方程系数有误的情形。因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -3552,7 +3552,7 @@
           "text": "$\\dfrac{4}{5}c$"
         }
       ],
-      "answerMarkdown": "**参考答案**：D\n\n**解析**：由长度收缩公式 $l = l_0\\sqrt{1 - v^2/c^2}$，代入 $l_0 = 5$ 光年、$l = 3$ 光年，得 $\\sqrt{1 - v^2/c^2} = \\dfrac{3}{5} \\Rightarrow \\dfrac{v}{c} = \\dfrac{4}{5}$。选 **D**。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：地球与目标星球彼此相对静止，在地球参考系中测得的两者间距 $l_0 = 5$ 光年为固有长度。当宇航员乘坐火箭以速率 $v$ 沿连线方向相对地球匀速飞行时，在火箭参考系中地球与星球以速率 $v$ 反向运动，两者的间距发生相对论长度收缩：\n$$l = l_0\\sqrt{1 - \\frac{v^2}{c^2}}$$\n将固有长度 $l_0 = 5$ 光年与收缩后的目标距离 $l = 3$ 光年代入公式，得到收缩因子：\n$$\\sqrt{1 - \\frac{v^2}{c^2}} = \\frac{l}{l_0} = \\frac{3}{5}$$\n等式两边平方得 $1 - \\dfrac{v^2}{c^2} = \\dfrac{9}{25}$，整理出 $\\dfrac{v^2}{c^2} = \\dfrac{16}{25}$，开平方解得火箭相对地球的速率 $v = \\dfrac{4}{5}c$。\n排查干扰选项：选项 C 是将比值 $l/l_0 = 3/5$ 直接误作速率比 $v/c$ 的典型错误；选项 A 与选项 B 均不满足勾股关系。因此选 **D**。",
       "answerKeys": [
         "D"
       ],
@@ -3628,7 +3628,7 @@
           "text": "$0.1$"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：相对论动能 $E_k = (m - m_0)c^2 = \\Delta m\\,c^2$，而静能 $E_0 = m_0 c^2$，故 $\\dfrac{\\Delta m}{m_0} = \\dfrac{E_k}{E_0} = \\dfrac{0.25}{0.511} \\approx 0.49 \\approx 0.5$。选 **B**。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：根据爱因斯坦相对论质能关系，运动电子的总能量为 $E = mc^2$，静止能量为 $E_0 = m_0 c^2$。电子具有的相对论动能等于总能量与静止能量之差，直接对应于相对论质量的增量 $\\Delta m = m - m_0$：\n$$E_k = (m - m_0)c^2 = \\Delta m\\,c^2$$\n将动能表达式与静止能量表达式两边相除，消去公共因子 $c^2$，即可直接用能量之比表示质量增量与静质量之比：\n$$\\frac{\\Delta m}{m_0} = \\frac{\\Delta m\\,c^2}{m_0 c^2} = \\frac{E_k}{E_0}$$\n代入题给数值 $E_k = 0.25\\,\\mathrm{MeV}$ 与 $E_0 = 0.511\\,\\mathrm{MeV}$，计算得：\n$$\\frac{\\Delta m}{m_0} = \\frac{0.25}{0.511} \\approx 0.489 \\approx 0.5$$\n其余选项 A、C、D 分别为 $0.9$、$0.2$、$0.1$，均与计算值相差甚远，因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -3704,7 +3704,7 @@
           "text": "$\\dfrac{h}{\\lambda_0} = mv + \\dfrac{h}{\\lambda},\\; \\dfrac{hc}{\\lambda_0} = \\dfrac{1}{2}mv^2 + \\dfrac{hc}{\\lambda}$"
         }
       ],
-      "answerMarkdown": "**参考答案**：A\n\n**解析**：反射光子沿原入射反方向运动，故动量带负号：$\\dfrac{h}{\\lambda_0} = mv - \\dfrac{h}{\\lambda}$；碰撞前后总能量守恒：$\\dfrac{hc}{\\lambda_0} + m_0 c^2 = mc^2 + \\dfrac{hc}{\\lambda} \\Rightarrow \\dfrac{hc}{\\lambda_0} = (m - m_0)c^2 + \\dfrac{hc}{\\lambda}$（必须使用相对论动能！）。选 **A**。",
+      "answerMarkdown": "**参考答案**：A\n\n**解析**：设入射光子的传播方向为动量正方向。碰撞前入射光子能量为 $\\dfrac{hc}{\\lambda_0}$、动量为 $+\\dfrac{h}{\\lambda_0}$，起始静止的电子静止能量为 $m_0 c^2$、动量为 $0$。\n碰撞后，散射光子沿入射反方向 $180^\\circ$ 反射回去，其能量为 $\\dfrac{hc}{\\lambda}$，沿正方向的动量分量为负值 $-\\dfrac{h}{\\lambda}$；反冲电子沿正方向以速度 $v$ 运动，其相对论动质量为 $m$，动量为 $+mv$，总能量为 $mc^2$。\n1. 列出沿入射方向的动量守恒方程：$\\dfrac{h}{\\lambda_0} = mv - \\dfrac{h}{\\lambda}$。\n2. 列出碰撞前后相对论总能量守恒方程：$\\dfrac{hc}{\\lambda_0} + m_0 c^2 = mc^2 + \\dfrac{hc}{\\lambda}$。将 $m_0 c^2$ 移至等式右侧，得到 $\\dfrac{hc}{\\lambda_0} = (m - m_0)c^2 + \\dfrac{hc}{\\lambda}$。\n逐项排查干扰选项：选项 B 把电子动量误写作 $mc$ 且能量式漏减静能 $m_0 c^2$；选项 C 错把反向光子动量符号写正且把电子动能误写成静能；选项 D 动量符号错误且套用了经典动能 $\\dfrac{1}{2}mv^2$。只有选项 A 两式完全准确，因此选 **A**。",
       "answerKeys": [
         "A"
       ],
@@ -3842,7 +3842,7 @@
           "text": "抗电磁干扰能力强"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：全息照相记录物光波与参考光波干涉形成的振幅与相位信息，核心依赖光源极高的**相干性（时间相干与空间相干性好）**。选 **B**。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：激光全息照相与普通照相在成像原理上有本质区别。普通照相仅记录物体反射光波的振幅平方即光强分布，丢失了相位信息；全息照相则需要将同一激光束分为物光与参考光两束，使两束光在全息干板上叠加形成稳定精细的干涉条纹，从而同时记录物光波的振幅与相位信息，并在后续再现时通过衍射重建出完整三维立体像。\n要使大光程差下的物光与参考光形成稳定清晰的干涉图样，光源必须具备极长的时间相干长度与极佳的空间相干性，因此全息照相核心利用的是激光**相干性好**的特性。\n逐项区分其余选项：选项 A 亮度高主要用于激光加工与切割；选项 C 方向性好主要用于激光测距与准直；选项 D 与干涉成像机理无关。因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -3957,7 +3957,7 @@
       "score": "3分",
       "stemMarkdown": "将一负电荷从无限远处移到一个不带电的导体附近，则导体内的电场强度 __________，导体的电势将 __________。（填“增大”，“不变”或“减小”）",
       "options": [],
-      "answerMarkdown": "**参考答案**：不变；减小\n\n**解析**：静电平衡导体内部场强恒为 $0$（**不变**）；移近负电荷后，导体所在处外电势为负，故等势导体电势由 $0$ 变为负值，即**减小**。",
+      "answerMarkdown": "**参考答案**：不变；减小\n\n**解析**：将外部负电荷从无限远处移近一个原本不带电的孤立导体时，导体中的自由电子受到负电荷排斥而向远离外电荷的一端移动，在导体近端感应出正电荷、远端感应出等量负电荷，迅速建立新的静电平衡状态。\n1. 导体内部电场强度：在静电平衡条件下，感应电荷在导体内部激发的附加电场与外部负电荷的电场精确抵消，导体内部各处合电场强度始终保持为零，因此导体内的电场强度**不变**。\n2. 导体的电势：以无穷远处为电势零点，移近负电荷前孤立不带电导体的电势为零；移近负电荷后，外部负电荷在导体所在区域产生负电势，整个等势导体上的电势随之由零降为负值，因此导体的电势**减小**。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4069,7 +4069,7 @@
       "score": "3分",
       "stemMarkdown": "一无限长直圆筒沿圆周方向上的面电流密度（单位垂直长度上流过的电流）为 $j$，如图所示，则圆筒内部的磁感应强度的大小为 $B =$ __________。\n\n![2024 B卷第14题图](diagrams/exam2024/b_q14_cylinder_sheet.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\mu_0 j$\n\n**解析**：该圆筒等效于无限长密绕螺线管，单位长度的安匝数 $nI = j$，由安培环路定理（圆筒外 $B = 0$，内均匀沿轴向）直接得 $B = \\mu_0 j$。",
+      "answerMarkdown": "**参考答案**：$\\mu_0 j$\n\n**解析**：题中无限长直圆筒沿圆周方向流动的均匀面电流密度为 $j$，其物理含义是沿圆筒轴向每单位长度内流过的总电流等于 $j$，在结构与磁场分布上完全等效于每单位长度安匝数满足 $nI = j$ 的无限长单层密绕直螺线管。\n根据对称性，无限长轴对称环向面电流激发的磁场完全沿圆筒轴线方向，筒内磁场大小均匀分布，筒外磁场严格为零。\n取一平行于轴线的矩形安培闭合环路，其中一条长为 $l$ 的边位于圆筒内部沿磁场方向，对边位于圆筒外部磁场为零处，两条径向短边与磁场垂直。该矩形环路包围的总电流为 $\\sum I_{\\text{内}} = j l$。由真空中的安培环路定理 $\\displaystyle\\oint_L \\vec{B}\\cdot\\mathrm{d}\\vec{l} = \\mu_0 \\sum I_{\\text{内}}$ 列出方程：\n$$Bl = \\mu_0 j l$$\n两边约去环路长度 $l$，解得圆筒内部的磁感应强度大小为 $B = \\mu_0 j$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -4125,7 +4125,7 @@
       "score": "3分",
       "stemMarkdown": "一半径为 $R$ 的单匝线圈，通电流 $I$，若将该导线弯成匝数 $N = 2$ 的平面圆线圈，导线长度不变，并通以同样的电流，则线圈的磁矩是原来的 __________ 倍。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\dfrac{1}{2}$\n\n**解析**：导线总长 $2\\pi R = N\\cdot 2\\pi r \\Rightarrow r = R/N = R/2$。线圈磁矩 $m = NIS = N I \\pi (R/N)^2 = \\dfrac{I\\pi R^2}{N} = \\dfrac{m_0}{N} = \\dfrac{1}{2}m_0$（注意：圆心磁感应强度变为 $N^2 = 4$ 倍，而磁矩变为 $1/N = 1/2$ 倍！）。",
+      "answerMarkdown": "**参考答案**：$\\dfrac{1}{2}$\n\n**解析**：单匝圆线圈原半径为 $R$，通入稳恒电流 $I$，其所围面积 $S_0 = \\pi R^2$，原来的磁矩大小为 $m_0 = I S_0 = I\\pi R^2$。\n将同一根导线改弯成匝数为 $N = 2$ 的平面密绕圆线圈时，导线总长度保持不变。设新线圈的半径为 $r$，由总长度守恒关系列出等式：\n$$N \\cdot 2\\pi r = 2\\pi R$$\n解得新线圈半径缩小为 $r = \\dfrac{R}{N} = \\dfrac{R}{2}$，相应单匝面积缩小为 $S = \\pi r^2 = \\dfrac{\\pi R^2}{N^2} = \\dfrac{S_0}{4}$。\n通以相同电流 $I$ 时，新线圈的总磁矩大小为：\n$$m = N I S = N I \\cdot \\frac{\\pi R^2}{N^2} = \\frac{I\\pi R^2}{N} = \\frac{m_0}{N} = \\frac{1}{2}m_0$$\n由此可见，新线圈的磁矩是原来的 $\\dfrac{1}{2}$ 倍。注意区分圆心磁场变化：圆心磁感应强度 $B = \\dfrac{\\mu_0 N I}{2r} = N^2 B_0$ 变为原来的 $4$ 倍，而磁矩按 $1/N$ 规律减半。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4237,7 +4237,7 @@
       "score": "3分",
       "stemMarkdown": "真空中两长直密绕螺线管 $1$ 和 $2$，长度相同，单层密绕匝数相同，直径之比 $d_1/d_2 = 1/4$。当它们通以相同电流时，两螺线管储存的磁能之比为 __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$1 : 16$（或 $\\dfrac{1}{16}$）\n\n**解析**：长直螺线管自感 $L = \\mu_0 n^2 V = \\mu_0 n^2 l \\cdot \\dfrac{\\pi d^2}{4} \\propto d^2$。通以相同电流 $I$ 时，磁能 $W = \\dfrac{1}{2}LI^2 \\propto d^2$，故 $\\dfrac{W_1}{W_2} = \\left(\\dfrac{d_1}{d_2}\\right)^2 = \\left(\\dfrac{1}{4}\\right)^2 = \\dfrac{1}{16}$。",
+      "answerMarkdown": "**参考答案**：$1:16$\n\n**解析**：长直密绕螺线管的自感系数公式为 $L = \\mu_0 n^2 V$，其中 $n = \\dfrac{N}{l}$ 为单位长度匝数，$V = S l = \\dfrac{\\pi d^2}{4} l$ 为螺线管内部体积，$d$ 为螺线管直径。\n将 $n$ 与 $V$ 的表达式代入自感公式，化简可得：\n$$L = \\mu_0 \\frac{N^2}{l^2} \\cdot \\frac{\\pi d^2}{4} l = \\frac{\\mu_0 \\pi N^2}{4 l} d^2$$\n题中两长直螺线管的长度 $l$ 与单层密绕总匝数 $N$ 均相同，因此自感系数 $L$ 与直径的平方 $d^2$ 成正比。当两者通以相同的稳恒电流 $I$ 时，螺线管储存的磁场能量满足 $W_m = \\dfrac{1}{2}LI^2$，从而同样正比于 $d^2$。\n代入直径之比 $\\dfrac{d_1}{d_2} = \\dfrac{1}{4}$，计算得两螺线管储存磁能之比为：\n$$\\frac{W_1}{W_2} = \\frac{L_1}{L_2} = \\left(\\frac{d_1}{d_2}\\right)^2 = \\left(\\frac{1}{4}\\right)^2 = \\frac{1}{16}$$\n写作比例形式即为 $1:16$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4413,7 +4413,7 @@
       "score": "3分",
       "stemMarkdown": "$n = 3$ 的主壳层内有 __________ 个支壳层，可容纳的电子数为 __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$3$；$18$\n\n**解析**：主量子数 $n = 3$ 时，角量子数 $l$ 可取 $0, 1, 2$（即 $3s, 3p, 3d$ 共 $3$ 个支壳层）；由泡利不相容原理，该主壳层最多可容纳电子数为 $2n^2 = 2 \\times 3^2 = 18$。",
+      "answerMarkdown": "**参考答案**：$3$；$18$\n\n**解析**：在原子量子力学中，描述核外电子运动状态需要四个量子数：主量子数 $n$、角量子数 $l$、磁量子数 $m_l$ 以及自旋磁量子数 $m_s$。\n1. 支壳层数目：对于给定的主量子数 $n = 3$，角量子数 $l$ 的允许取值为从 $0$ 到 $n - 1$ 的整数，即 $l = 0, 1, 2$，依次对应 $3\\mathrm{s}$、$3\\mathrm{p}$、$3\\mathrm{d}$ 共 $3$ 个支壳层。\n2. 最大容纳电子数：对每个角量子数 $l$，磁量子数 $m_l$ 可取 $-l, \\dots, 0, \\dots, +l$ 共 $2l + 1$ 个轨道状态；依据泡利不相容原理，每个轨道状态最多容纳自旋取向相反即 $m_s = +\\dfrac{1}{2}$ 与 $m_s = -\\dfrac{1}{2}$ 的 $2$ 个电子。将三个支壳层的容量相加：$2(2\\times 0 + 1) + 2(2\\times 1 + 1) + 2(2\\times 2 + 1) = 2 + 6 + 10 = 18$，直接应用主壳层容量公式 $2n^2 = 2 \\times 3^2 = 18$ 亦可得到相同结果。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4648,7 +4648,7 @@
       "score": "5分",
       "stemMarkdown": "表述狭义相对论的基本假设及在不同惯性系对空间测量结果的影响。",
       "options": [],
-      "answerMarkdown": "**参考答案**：狭义相对性原理 + 光速不变原理；沿运动方向长度收缩 $l = l_0\\sqrt{1-v^2/c^2}$，垂直方向不变\n\n**解析**：（同 A 卷第 24 题，为广工大物 A2 高频必背简答！）\n1. **两条基本假设**：狭义相对性原理（物理定律在一切惯性系中形式相同）与真空光速不变原理（真空光速 $c$ 与光源及观测者运动无关）；\n2. **空间测量影响（长度收缩）**：沿相对运动方向测得的运动物体长度小于固有长度 $l = l_0\\sqrt{1 - v^2/c^2}$，垂直于运动方向的尺度不变。",
+      "answerMarkdown": "**参考答案**：狭义相对性原理与光速不变原理；沿相对运动方向发生长度收缩 $l = l_0\\sqrt{1 - v^2/c^2}$，垂直于运动方向的空间尺度保持不变\n\n**解析**：**1. 狭义相对论的两条基本假设**：\n- **狭义相对性原理**：所有物理基本规律在一切惯性参考系中都具有完全相同的数学形式，一切惯性参考系彼此等价。\n- **真空光速不变原理**：在所有惯性参考系中，光在真空中的传播速率恒等于同一常量 $c$，该数值与光源的运动状态、观察者的运动状态以及光的传播方向均保持独立。\n\n**2. 不同惯性系对空间测量结果的影响**：\n- 物体相对自身静止的参考系中测得的长度称为**固有长度**，记为 $l_0$，它在一切惯性参考系中数值最大。\n- 在相对物体以恒定速率 $v$ 沿物体长度方向运动的惯性系中，于同一时刻测量物体两端坐标所得的长度发生收缩，满足长度收缩公式：\n$$l = l_0\\sqrt{1 - \\frac{v^2}{c^2}} = \\frac{l_0}{\\gamma} < l_0$$\n- **方向特征**：长度收缩只出现在平行于相对运动速度的方向上，垂直于相对运动方向的空间长度在不同惯性系中保持完全相等。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -4705,7 +4705,7 @@
       "score": "5分",
       "stemMarkdown": "陈述什么是光电效应以及爱因斯坦对光电效应的量子解释。",
       "options": [],
-      "answerMarkdown": "**参考答案**：金属受光照射逸出光电子；光子能量 $h\\nu$ 满足 $h\\nu = \\frac{1}{2}mv_m^2 + A = eU_a + A$\n\n**解析**：（同 A 卷第 25 题，为广工大物 A2 高频必背简答！）光以能量子 $h\\nu$ 形式传播，电子一次吸收一个光子，遵循 $h\\nu = \\frac{1}{2}mv_m^2 + A = eU_a + A$，圆满解释红限频率 $\\nu_0 = A/h$、遏止电压仅由频率决定、饱和电流正比于光强及瞬时性四大实验规律。",
+      "answerMarkdown": "**参考答案**：金属表面受光照射逸出光电子的现象；爱因斯坦光量子假说与光电效应方程 $h\\nu = \\dfrac{1}{2}mv_m^2 + A = eU_a + A$\n\n**解析**：**1. 光电效应的定义**：当一定频率的光照射到金属表面时，金属中的电子吸收光能并克服表面束缚而从金属表面逸出的现象称为光电效应，逸出的电子称为光电子。\n\n**2. 爱因斯坦对光电效应的量子解释**：\n- 爱因斯坦提出光量子假说：频率为 $\\nu$ 的光束由能量为 $\\varepsilon = h\\nu$ 的离散光量子组成，每个光子在真空中均以光速 $c$ 运动。\n- 金属表面附近的一个电子一次性吸收单个光子的全部能量 $h\\nu$，其中一部分用于克服金属表面的逸出功 $A$，剩余部分转化为逸出光电子的最大初动能，满足爱因斯坦光电效应方程：\n$$h\\nu = \\frac{1}{2}mv_m^2 + A = eU_a + A$$\n- 该方程完整阐明了光电效应的四条核心实验规律：第一，只有入射光频率大于或等于截止频率 $\\nu_0 = A/h$ 时才能激发光电子；第二，遏止电压 $U_a = (h\\nu - A)/e$ 仅随入射光频率线性升高，与入射光强度独立；第三，在光频率一定且高于红限的条件下，入射光强决定单位时间入射光子数，从而饱和光电流与光强成正比；第四，电子吸收单个光子的能量交换瞬间完成，光电效应几乎即时发生。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -4755,7 +4755,7 @@
       "score": "3分",
       "stemMarkdown": "【2022 广工大物 B(2)】在均匀磁场中，有两个都是单匝的平面线圈，其面积 $S_1 = 2S_2$，通有电流 $I_1 = 2I_2$，它们所受的最大磁力矩之比 $M_1 / M_2$ 等于 __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$4$（即 $4:1$）\n\n**解析**：单匝平面载流线圈在均匀磁场中所受最大磁力矩 $M_{\\max} = ISB$，故 $\\dfrac{M_1}{M_2} = \\dfrac{I_1 S_1}{I_2 S_2} = 2 \\times 2 = 4$。",
+      "answerMarkdown": "**参考答案**：$4$\n\n**解析**：单匝平面载流线圈在均匀磁场中具有磁矩 $p_m = IS$，其方向由电流流向按右手螺旋定则确定。当线圈法线方向与磁感应强度 $\\vec{B}$ 夹角为 $\\theta$ 时，线圈所受磁力矩大小为 $M = p_m B\\sin\\theta = ISB\\sin\\theta$。当线圈平面与磁场方向平行、即 $\\theta = 90^\\circ$ 且 $\\sin\\theta = 1$ 时，磁力矩取得最大值 $M_{\\max} = ISB$。两个单匝线圈置于同一均匀磁场 $B$ 中，最大磁力矩之比为\n$$\\frac{M_1}{M_2} = \\frac{I_1 S_1 B}{I_2 S_2 B} = \\frac{I_1}{I_2} \\cdot \\frac{S_1}{S_2} = 2 \\times 2 = 4$$\n因此两线圈所受最大磁力矩之比等于 $4$，写作比例形式为 $4:1$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4811,7 +4811,7 @@
       "score": "3分",
       "stemMarkdown": "【2022 广工大物 B(2)】一平行板电容器始终与电源连接，若用绝缘手柄将电容器两极板间距拉大，则极板上的电量 $Q$ __________，电场强度的大小 $E$ __________，极板间电场能量 $W$ __________。（填增大、减小、不变）",
       "options": [],
-      "answerMarkdown": "**参考答案**：减小；减小；减小\n\n**解析**：始终接电源则 $U$ 不变；拉大间距 $d\\uparrow \\Rightarrow C = \\varepsilon_0 S/d\\downarrow \\Rightarrow Q=CU\\downarrow,\\; E=U/d\\downarrow,\\; W=\\frac{1}{2}CU^2\\downarrow$。",
+      "answerMarkdown": "**参考答案**：减小；减小；减小\n\n**解析**：平行板电容器始终与恒定直流电源相连，两极板间的电势差 $U$ 始终保持恒定。当用绝缘手柄将两极板间距 $d$ 拉大时，依次分析三个物理量的变化规律：\n1. 空气平行板电容器的电容满足 $C = \\dfrac{\\varepsilon_0 S}{d}$，极板正对面积 $S$ 保持不变而间距 $d$ 增大，因此电容 $C$ 减小。\n2. 由电容定义式 $Q = CU$ 可知，在电压 $U$ 恒定而电容 $C$ 减小的条件下，极板所带自由电荷量 $Q$ 随之减小，部分电荷经外电路回流至电源。\n3. 匀强电场中板间电场强度满足 $E = \\dfrac{U}{d}$，电压 $U$ 恒定而间距 $d$ 增大，因此板间电场强度 $E$ 减小。\n4. 电容器储存的静电场能量满足 $W = \\dfrac{1}{2}CU^2$，由于 $U$ 恒定且 $C$ 减小，极板间储存的电场能量 $W$ 相应减小。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4923,7 +4923,7 @@
       "score": "3分",
       "stemMarkdown": "【2022 广工大物 B(2)】用细导线均匀密绕成长为 $L$、半径为 $a\\,(L \\gg a)$、总匝数为 $N$ 的螺线管，管内充满相对磁导率为 $\\mu_r$ 的均匀磁介质，若线圈中载有稳恒电流 $I$，则管中任意一点的磁感应强度 $B$ 为 __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\dfrac{\\mu_0 \\mu_r N I}{L}$\n\n**解析**：长直密绕螺线管单位长度匝数 $n = N/L$，充满均匀磁介质 $\\mu_r$ 后，管内均匀磁场为 $B = \\mu_0 \\mu_r n I = \\dfrac{\\mu_0 \\mu_r N I}{L}$。",
+      "answerMarkdown": "**参考答案**：$\\dfrac{\\mu_0 \\mu_r N I}{L}$\n\n**解析**：螺线管满足长度远大于半径的条件 $L \\gg a$，可视为无限长密绕直螺线管，管内磁场沿轴线方向均匀分布，管外磁场趋近于零。该螺线管单位长度的线圈匝数为 $n = \\dfrac{N}{L}$。在管内作一与轴线平行的矩形闭合环路，由磁介质中的安培环路定理 $\\displaystyle\\oint_L \\vec{H}\\cdot\\mathrm{d}\\vec{l} = \\sum I_0$ 可得管内磁场强度大小为 $H = nI = \\dfrac{NI}{L}$。由于管内充满相对磁导率为 $\\mu_r$ 的各向同性均匀磁介质，依据磁介质的构成关系 $B = \\mu_0 \\mu_r H$，代入 $H$ 的表达式即可得出管内任意一点的磁感应强度大小为\n$$B = \\mu_0 \\mu_r n I = \\frac{\\mu_0 \\mu_r N I}{L}$$\n其方向沿螺线管轴线，按电流绕向由右手螺旋定则确定。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -5035,7 +5035,7 @@
       "score": "3分",
       "stemMarkdown": "【2022 广工大物 B(2)】真空中有一电量为 $Q$ 的点电荷，在与它相距为 $r$ 的 $B$ 点处有一试验电荷 $q$，现使试验电荷 $q$ 从 $B$ 点沿以 $Q$ 为圆心的半圆弧轨道运动到 $A$ 点，则电场力做功为 $W =$ __________。\n\n![2022 秋大物 B(2) 填空第 6 题图](diagrams/exam2022/q06_charge_arc.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$0$\n\n**解析**：$A, B$ 两点到点电荷 $Q$ 距离均为 $r$，位于同一等势面上（$U_A = U_B$），由静电场保守性 $W_{BA} = q(U_B - U_A) = 0$。",
+      "answerMarkdown": "**参考答案**：$0$\n\n**解析**：真空中静止点电荷 $Q$ 激发的静电场呈球对称分布，取无穷远处为电势零点时，距点电荷 $Q$ 为 $r'$ 处的电势为 $U(r') = \\dfrac{Q}{4\\pi\\varepsilon_0 r'}$，因此以 $Q$ 为球心、半径为 $r$ 的球面为同一等势面。题中 $B$ 点与 $A$ 点到点电荷 $Q$ 的距离均为 $r$，两点电势完全相等，即 $U_A = U_B = \\dfrac{Q}{4\\pi\\varepsilon_0 r}$。静电场属于保守力场，电场力对试验电荷 $q$ 所做的功只取决于起止两点的电势差，与电荷沿半圆弧还是其他任意路径运动完全独立。由此计算得电场力做功为 $W_{BA} = q(U_B - U_A) = 0$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -5091,7 +5091,7 @@
       "score": "3分",
       "stemMarkdown": "【2022 广工大物 B(2)】真空中场强为 $\\vec{E}$ 的均匀电场中，有一半径为 $R$、长为 $L$ 的圆柱面，其轴线与 $\\vec{E}$ 的方向垂直，在通过轴线并垂直 $\\vec{E}$ 的方向将此柱面切去一半，如图，则穿过剩下的半圆柱面（取外法向为正）的电场强度通量为 $\\Phi_e =$ __________。\n\n![2022 秋大物 B(2) 填空第 7 题图](diagrams/exam2022/q07_half_cylinder.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$2RL E$\n\n**解析**：半圆柱面与轴截面矩形组成闭合面且内部无电荷，故穿过凸半圆柱面的电通量等于穿过其垂直投影矩形面积 $S_\\perp = 2RL$ 的通量，即 $\\Phi_e = 2RL E$。",
+      "answerMarkdown": "**参考答案**：$2RLE$\n\n**解析**：将剩下的半圆柱面 $S_1$ 与切割形成的平面矩形轴截面 $S_2$ 拼接，两者共同围成一个完整的封闭曲面 $S = S_1 + S_2$。由于该封闭曲面处于均匀静电场 $\\vec{E}$ 中且内部空间净电荷为零，根据真空中的高斯定理，穿过整个封闭曲面的总电通量为零，即 $\\Phi_{S_1} + \\Phi_{S_2} = 0$。取封闭曲面的外法线方向为正方向：平面轴截面 $S_2$ 的面积为 $S_\\perp = 2RL$，其外法线方向与均匀场强 $\\vec{E}$ 方向相反，因此穿过轴截面 $S_2$ 的电通量为 $\\Phi_{S_2} = -E S_\\perp = -2RLE$。代回高斯定理关系式可得穿过剩余凸半圆柱面 $S_1$ 的电场强度通量为\n$$\\Phi_e = \\Phi_{S_1} = -\\Phi_{S_2} = 2RLE$$\n从几何意义上看，均匀电场中穿过任意开口曲面的电通量，等于场强大小乘以该曲面在垂直于场强方向上的有效投影面积。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -5203,7 +5203,7 @@
       "score": "3分",
       "stemMarkdown": "【2022 广工大物 B(2)】长度为 $L$、电量为 $Q$ 的均匀带电线段发射的电场线的条数（总电通量）为 __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\dfrac{Q}{\\varepsilon_0}$\n\n**解析**：电场线条数在数值上等于穿过包围该带电体的任意闭合曲面的电通量，由高斯定理 $\\Phi_e = \\dfrac{Q}{\\varepsilon_0}$。",
+      "answerMarkdown": "**参考答案**：$\\dfrac{Q}{\\varepsilon_0}$\n\n**解析**：在静电场中，电场线数密度被定义为垂直穿过单位面积的电场线条数等于当地电场强度大小 $E$，因此穿过任意闭合曲面的电场线总条数在数值上严格等于通过该闭合曲面的电场强度通量 $\\Phi_e = \\displaystyle\\oint_S \\vec{E}\\cdot\\mathrm{d}\\vec{S}$。根据真空中的静电场高斯定理，穿过任意包围该均匀带电线段的闭合曲面的总电通量，只由闭合曲面内部包含的净电荷总量 $Q$ 决定，与电荷在几何线段上的分布长度 $L$ 及具体形状保持独立。代入总电荷量 $Q$，直接得出该带电线段向外发射的电场线总条数为 $\\Phi_e = \\dfrac{Q}{\\varepsilon_0}$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -5371,7 +5371,7 @@
       "score": "3分",
       "stemMarkdown": "【2022 广工大物 B(2)】一带正电的粒子，质量为 $m$，电量为 $q$，以速率 $v$ 垂直入射磁感应强度为 $B$ 的均匀磁场，恰好做圆周运动，则此圆周运动的半径以及周期分别为 __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$R = \\dfrac{mv}{qB}$；$T = \\dfrac{2\\pi m}{qB}$\n\n**解析**：洛伦兹力提供向心力 $qvB = m\\dfrac{v^2}{R} \\Rightarrow R = \\dfrac{mv}{qB}$；周期 $T = \\dfrac{2\\pi R}{v} = \\dfrac{2\\pi m}{qB}$（与速率 $v$ 无关，是回旋加速器原理）。",
+      "answerMarkdown": "**参考答案**：$R = \\dfrac{mv}{qB}$；$T = \\dfrac{2\\pi m}{qB}$\n\n**解析**：带正电粒子以速率 $v$ 垂直射入均匀磁场 $\\vec{B}$ 后，所受洛伦兹力大小为 $F = qvB$，方向始终与粒子瞬时速度方向及磁场方向垂直。由于洛伦兹力与速度垂直，它对粒子做功恒为零，粒子速率保持恒定，洛伦兹力充当匀速圆周运动的向心力：\n$$qvB = m\\frac{v^2}{R}$$\n两边约去非零速率 $v$ 后解得圆周轨道半径为 $R = \\dfrac{mv}{qB}$。粒子完成一周匀速圆周运动的路程为圆周长 $2\\pi R$，将其除以恒定速率 $v$，得到回旋周期为\n$$T = \\frac{2\\pi R}{v} = \\frac{2\\pi}{v}\\cdot\\frac{mv}{qB} = \\frac{2\\pi m}{qB}$$\n可见非相对论情形下回旋周期只取决于粒子的荷质比 $q/m$ 和磁感应强度 $B$，与粒子的入射速率 $v$ 和轨道半径 $R$ 均保持独立，这正是回旋加速器的物理依据。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -5427,7 +5427,7 @@
       "score": "3分",
       "stemMarkdown": "【2022 广工大物 B(2)】有一自感系数为 $2.5\\,\\text{H}$ 的电磁线圈接入电路，实验测得线圈所在支路的电流恒定为 $0.8\\,\\text{A}$，则此线圈内部储存的磁场能量为 __________ $\\text{J}$。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$0.8$\n\n**解析**：自感线圈储存的磁能 $W = \\dfrac{1}{2}LI^2 = \\dfrac{1}{2} \\times 2.5 \\times 0.8^2 = 0.8\\,\\text{J}$。",
+      "answerMarkdown": "**参考答案**：$0.8$\n\n**解析**：在直流电流从零建立到稳恒值 $I$ 的过程中，外电源克服自感电动势 $\\varepsilon_L = -L\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$ 所做的功全部转化为线圈内部储存的磁场能量。通过积分 $W_m = \\displaystyle\\int_0^I L i\\,\\mathrm{d}i$ 可得自感线圈储存的磁场能量公式为 $W_m = \\dfrac{1}{2}LI^2$。将题给数据 $L = 2.5\\,\\mathrm{H}$ 与稳恒电流 $I = 0.8\\,\\mathrm{A}$ 代入公式计算：\n$$W_m = \\frac{1}{2} \\times 2.5 \\times 0.8^2\\,\\mathrm{J} = \\frac{1}{2} \\times 2.5 \\times 0.64\\,\\mathrm{J} = 0.8\\,\\mathrm{J}$$\n单位换算满足 $\\mathrm{H\\cdot A^2} = \\mathrm{J}$，最终数值为 $0.8$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -6084,7 +6084,7 @@
       "score": "3分",
       "stemMarkdown": "【第11章 1-2作业 · 第3题】$A$、$B$ 为真空中两个平行的“无限大”均匀带电平面，已知两平面间的电场强度大小为 $E_0$，两平面外侧电场强度大小都为 $E_0/3$，方向如图。则 $A$、$B$ 两平面上的电荷面密度分别为 $\\sigma_A =$ [填空1] $\\varepsilon_0 E_0$，$\\sigma_B =$ [填空2] $\\varepsilon_0 E_0$。（空格处填分数，形如：1/2。注意符号！）\n\n![雨课堂作业原题图示](diagrams/rc-hw/4402817_Q03_stem.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$-2/3$；$4/3$\n\n**解析**：取水平向右为正方向，单个无限大均匀带电平面在右侧产生场强 $+\\frac{\\sigma}{2\\varepsilon_0}$、在左侧产生 $-\\frac{\\sigma}{2\\varepsilon_0}$。由图示场强方向及叠加原理，$A$ 左侧有 $-\\frac{\\sigma_A + \\sigma_B}{2\\varepsilon_0} = -\\frac{E_0}{3}$（$B$ 右侧同理得 $\\frac{\\sigma_A + \\sigma_B}{2\\varepsilon_0} = \\frac{E_0}{3}$），$A$、$B$ 之间有 $\\frac{\\sigma_A - \\sigma_B}{2\\varepsilon_0} = -E_0$。联立解得 $\\sigma_A + \\sigma_B = \\frac{2}{3}\\varepsilon_0 E_0$、$\\sigma_A - \\sigma_B = -2\\varepsilon_0 E_0$，从而 $\\sigma_A = -\\frac{2}{3}\\varepsilon_0 E_0$、$\\sigma_B = \\frac{4}{3}\\varepsilon_0 E_0$；注意切勿漏掉 $A$ 板为负电荷的负号。",
+      "answerMarkdown": "**参考答案**：$-2/3$；$4/3$\n\n**解析**：选取水平向右为电场强度的正方向。根据高斯定理，单个无限大均匀带电平面在空间激发匀强电场，其在平面右侧产生的电场强度分量为 $+\\dfrac{\\sigma}{2\\varepsilon_0}$，在平面左侧产生的电场强度分量为 $-\\dfrac{\\sigma}{2\\varepsilon_0}$。由叠加原理分别写出三个区域的合场强方程：\n1. 在 $A$ 平面左侧区域，两平面激发的场强均取左侧表达式，结合图示向左的场强方向可得 $-\\dfrac{\\sigma_A}{2\\varepsilon_0} - \\dfrac{\\sigma_B}{2\\varepsilon_0} = -\\dfrac{E_0}{3}$，整理得 $\\sigma_A + \\sigma_B = \\dfrac{2}{3}\\varepsilon_0 E_0$。\n2. 在 $B$ 平面右侧区域，两平面激发的场强均取右侧表达式，结合图示向右的场强方向可得 $+\\dfrac{\\sigma_A}{2\\varepsilon_0} + \\dfrac{\\sigma_B}{2\\varepsilon_0} = +\\dfrac{E_0}{3}$，给出完全一致的约束条件 $\\sigma_A + \\sigma_B = \\dfrac{2}{3}\\varepsilon_0 E_0$。\n3. 在 $A$、$B$ 两平面之间区域，$A$ 平面处于观察点左侧而 $B$ 平面处于观察点右侧，结合图示向左的场强方向可得 $+\\dfrac{\\sigma_A}{2\\varepsilon_0} - \\dfrac{\\sigma_B}{2\\varepsilon_0} = -E_0$，整理得 $\\sigma_A - \\sigma_B = -2\\varepsilon_0 E_0$。\n将以上两式相加得 $2\\sigma_A = -\\dfrac{4}{3}\\varepsilon_0 E_0$，解得 $\\sigma_A = -\\dfrac{2}{3}\\varepsilon_0 E_0$；将两式相减得 $2\\sigma_B = \\dfrac{8}{3}\\varepsilon_0 E_0$，解得 $\\sigma_B = \\dfrac{4}{3}\\varepsilon_0 E_0$。填答时务必保留 $A$ 板的负号。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -8809,7 +8809,7 @@
           "text": "$E\\uparrow$，$C\\downarrow$，$U\\downarrow$，$W\\uparrow$"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：与电源断开后极板自由电荷 $Q$ 不变。充入相对介电常量 $\\varepsilon_r > 1$ 的均匀电介质后，电容 $C = \\varepsilon_r C_0$ 增大（$C\\uparrow$）；板间场强 $E = \\frac{Q}{\\varepsilon_0\\varepsilon_r S} = \\frac{E_0}{\\varepsilon_r}$ 减小（$E\\downarrow$）；电压 $U = Ed = \\frac{U_0}{\\varepsilon_r}$ 减小（$U\\downarrow$）；电场能量 $W = \\frac{Q^2}{2C} = \\frac{W_0}{\\varepsilon_r}$ 减小（$W\\downarrow$），选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：空气平行板电容器充电后与电源断开，两极板成为孤立导体，因此极板上的自由电荷量 $Q$ 始终保持不变。设充入电介质前的电容、电压、电场强度和电场能量分别为 $C_0$、$U_0$、$E_0$、$W_0$。当两极板间充满相对介电常量为 $\\varepsilon_r > 1$ 的均匀各向同性电介质后，逐一推导四个物理量的变化：\n1. 电容变为 $C = \\dfrac{\\varepsilon_0 \\varepsilon_r S}{d} = \\varepsilon_r C_0 > C_0$，电容增大。\n2. 两极板间电压变为 $U = \\dfrac{Q}{C} = \\dfrac{Q}{\\varepsilon_r C_0} = \\dfrac{U_0}{\\varepsilon_r} < U_0$，电压减小。\n3. 极板间电场强度变为 $E = \\dfrac{U}{d} = \\dfrac{E_0}{\\varepsilon_r} < E_0$，电场强度减小，其微观原因是电介质极化产生的束缚电荷在板间激发了反向附加电场。\n4. 电容器储存的电场能量变为 $W = \\dfrac{Q^2}{2C} = \\dfrac{W_0}{\\varepsilon_r} < W_0$，电场能量减小，减少的能量转化为吸入电介质过程中电场力做的正功。\n对照四个选项：选项 A 误判了场强、电压与能量的变化趋势；选项 C 误把电压当成增大；选项 D 将四个量的变化方向全部反写；只有选项 B 与上述推导完全一致，因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -11261,7 +11261,7 @@
           "text": "顺磁质 $\\mu_r < 0$，抗磁质 $\\mu_r < 1$，铁磁质 $\\mu_r > 0$。"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：相对磁导率与磁化率的关系为 $\\mu_r = 1 + \\chi_m$。顺磁质磁化率略大于零，故 $\\mu_r > 1$；抗磁质磁化率略小于零（$|\\chi_m| \\ll 1$），故 $0 < \\mu_r < 1$（即 $\\mu_r < 1$）；铁磁质磁化率极大，故 $\\mu_r \\gg 1$。由此可知选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：各向同性磁介质的相对磁导率 $\\mu_r$ 与磁化率 $\\chi_m$ 之间满足定量关系 $\\mu_r = 1 + \\chi_m$。按照磁化机制与磁化率数值特征，三类磁介质的相对磁导率范围如下：\n1. 顺磁质分子具有固有磁矩，在外磁场中沿磁场方向发生微弱顺磁取向，磁化率 $\\chi_m$ 为数量级约 $10^{-5}$ 至 $10^{-3}$ 的微小正数，因此相对磁导率满足 $\\mu_r > 1$。\n2. 抗磁质在外磁场中产生与外场反向的附加感应磁矩，磁化率 $\\chi_m$ 为数量级约 $-10^{-5}$ 的微小负数且 $|\\chi_m| \\ll 1$，因此相对磁导率满足 $0 < \\mu_r < 1$。\n3. 铁磁质内部存在磁畴结构，在较弱外磁场下即可产生极强磁化，因此相对磁导率极大，满足 $\\mu_r \\gg 1$。\n逐项排查干扰选项：选项 A 与选项 D 均错误地写出了负的相对磁导率，抗磁质的 $\\mu_r$ 虽小于 $1$ 但始终为正值；选项 B 将抗磁质的相对磁导率误写为真空数值 $1$。只有选项 C 准确刻画了三类磁介质的取值特征，因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -14310,7 +14310,7 @@
           "text": "$2.5\\ \\mathrm{MeV}$"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：当电子速度 $v = 0.99c$ 时，洛伦兹因子为 $\\gamma = \\frac{1}{\\sqrt{1 - 0.99^2}} = \\frac{1}{\\sqrt{0.0199}} \\approx 7.089$。由相对论动能公式可得 $E_k = (\\gamma - 1)m_0 c^2 = (7.089 - 1) \\times 0.51\\ \\mathrm{MeV} \\approx 3.11\\ \\mathrm{MeV} \\approx 3.1\\ \\mathrm{MeV}$。故选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：当电子以接近光速的速率 $v = 0.99c$ 运动时，必须使用狭义相对论动能公式 $E_k = (\\gamma - 1)m_0 c^2$ 计算，其中洛伦兹因子 $\\gamma = \\dfrac{1}{\\sqrt{1 - v^2/c^2}}$。\n第一步计算平方差与洛伦兹因子：\n$$1 - \\frac{v^2}{c^2} = 1 - 0.99^2 = 1 - 0.9801 = 0.0199$$\n$$\\gamma = \\frac{1}{\\sqrt{0.0199}} \\approx \\frac{1}{0.14107} \\approx 7.089$$\n第二步代入电子静能 $m_0 c^2 = 0.51\\,\\mathrm{MeV}$ 计算相对论动能：\n$$E_k = (7.089 - 1) \\times 0.51\\,\\mathrm{MeV} = 6.089 \\times 0.51\\,\\mathrm{MeV} \\approx 3.105\\,\\mathrm{MeV} \\approx 3.1\\,\\mathrm{MeV}$$\n逐项核对干扰选项：若误把相对论总能量 $\\gamma m_0 c^2 \\approx 3.62\\,\\mathrm{MeV}$ 当作动能，容易误选接近的选项 B；选项 A 与选项 D 均与计算数值偏差较大。只有选项 C 与结果吻合，因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -18148,7 +18148,7 @@
           "text": "远大于真空的磁导率"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：磁介质按相对磁导率 $\\mu_r = \\mu/\\mu_0$ 分类：抗磁质 $\\mu_r$ 略小于 $1$，顺磁质 $\\mu_r$ 略大于 $1$（如 $1 + 10^{-5} \\sim 1 + 10^{-3}$），铁磁质 $\\mu_r \\gg 1$。故顺磁物质的磁导率 $\\mu = \\mu_r \\mu_0$ 比真空磁导率 $\\mu_0$ 略大，选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：磁介质的磁导率 $\\mu$ 与真空磁导率 $\\mu_0$ 满足 $\\mu = \\mu_r \\mu_0 = (1 + \\chi_m)\\mu_0$，其中 $\\chi_m$ 为磁化率。\n顺磁物质分子具有固有磁矩，在外磁场作用下沿外场方向微弱排列，使介质内部总磁场稍有增强。其磁化率 $\\chi_m$ 为很小的正数，通常处于 $10^{-5}$ 到 $10^{-3}$ 量级，因此相对磁导率 $\\mu_r$ 稍大于 $1$，磁导率 $\\mu$ 比真空磁导率 $\\mu_0$ 稍大。\n逐项区分其余选项：选项 A 描述的是抗磁物质 $\\mu_r$ 稍小于 $1$ 的特征；选项 C 描述的是超导体完全抗磁性之类的极端情形，与顺磁质相悖；选项 D 描述的是铁磁物质 $\\mu_r \\gg 1$ 的特征。因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -19504,7 +19504,7 @@
           "text": "既不产生电场，也不产生磁场"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：通常情况下，通以稳恒电流的金属长直导线整体呈电中性（自由电子与正离子电荷密度抵消，忽略微小表面电荷），因此在导线外部空间不产生静电场，而稳恒电流会在周围空间激发稳恒磁场，故选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：金属长直导线在通入稳恒电流时，虽然自由电子沿导线轴线做定向漂移运动，单位体积内自由电子的负电荷量与晶格正离子的正电荷量依然严格相等，整个导线在宏观上保持电中性，净电荷密度为零。\n在常规稳恒直流条件下，导线外部空间净静电荷产生的静电场为零；根据奥斯特实验与毕奥-萨伐尔定律，定向流动的稳恒电流会在导线周围空间激发轴对称分布的稳恒环形磁场，大小为 $B = \\dfrac{\\mu_0 I}{2\\pi r}$。\n逐项分析选项：选项 A 与选项 C 错误地认为外部存在静电场；选项 D 遗漏了电流激发的稳恒磁场；选项 B 准确反映了稳恒载流长直导线周围的场分布特征，因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -21052,7 +21052,7 @@
           "text": "静电场的场线不闭合，而感生电场线是闭合的"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：静电场由静止电荷激发，电场线起于正电荷、止于负电荷，是无旋保守场；感生电场由随时间变化的磁场激发，电场线为闭合曲线，是有旋非保守场。二者来源截然不同，故 C 表述错误，A、B、D 均正确。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：静电场与感生电场在产生源头和场线拓扑性质上存在根本区别，在受力规律上则具有共同形式：\n1. 来源方面，静电场由静止电荷激发，满足高斯定理 $\\displaystyle\\oint_S \\vec{E}\\cdot\\mathrm{d}\\vec{S} = \\dfrac{1}{\\varepsilon_0}\\sum q_{\\text{内}}$；感生电场由随时间变化的磁场激发，满足法拉第定律的涡旋形式 $\\displaystyle\\oint_L \\vec{E}_i\\cdot\\mathrm{d}\\vec{l} = -\\dfrac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$。两者来源截然不同，因此选项 C 说法错误。\n2. 受力规律方面，两种电场对处于其中的电荷 $q$ 均施加电场力 $\\vec{F} = q\\vec{E}$，因此选项 A 说法正确。\n3. 保守性与场线形态方面，静电场环流恒为零，属于无旋保守场，电场线起于正电荷而止于负电荷；感生电场环流一般非零，属于有旋非保守的涡旋场，电场线构成无头无尾的闭合曲线，因此选项 B 与选项 D 说法均正确。\n综上，表述错误的是选项 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -21407,7 +21407,7 @@
           "text": "磁场强度减弱"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：欲产生逆时针感应电流，由右手定则知感应磁场垂直纸面向外。根据楞次定律，这要求穿过线环向里的原磁通量**增加**。由图，磁场区域在左侧、线环右半部在磁场外，故将线环向左平移（进入磁场面积增大）可使向里的磁通量增大，选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：依据右手螺旋定则，圆线环中产生逆时针方向的感应电流时，该感应电流在环内激发的感应磁场方向垂直纸面向外。\n题中原匀强磁场方向垂直指向纸内，与感应磁场方向相反。根据楞次定律，感应电流的磁场总是反抗原磁通量的变化，因此必须使穿过圆线环且垂直指向纸内的原磁通量增大。\n观察题图可知，匀强磁场区域位于左侧，圆线环左半部在磁场内而右半部在磁场外。逐项检验四种操作：\n- 选项 A：线环向右平移会减小环在磁场中的面积，向里磁通量减小，产生顺时针电流，予以排除。\n- 选项 B：线环沿竖直方向向上平移时，环位于磁场内的面积保持不变，磁通量恒定，感应电流为零，予以排除。\n- 选项 C：线环向左平移会使进入磁场区域的面积增大，向里磁通量增大，激发逆时针感应电流，符合题意。\n- 选项 D：磁场强度减弱会导致向里磁通量减小，产生顺时针电流，予以排除。\n因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -22216,7 +22216,7 @@
           "text": "等于；小于；小于"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：X 射线经物质散射后，一方面与内层紧束缚电子作用产生波长不变（等于原波长）的瑞利散射，另一方面与外层弱束缚电子弹性碰撞将部分能量传递给电子，产生波长变长（大于原波长）的散射成分，后者即康普顿散射。故选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：单色 X 射线照射到物质上发生散射时，光子与原子中不同束缚程度的电子相互作用，产生两种波长成分：\n1. 当光子与原子内层紧束缚电子碰撞时，由于电子与整个原子核紧密结合，碰撞等效质量极大，光子几乎保留全部能量，散射光波长等于原入射波长 $\\lambda_0$，对应经典瑞利散射成分。\n2. 当光子与原子外层弱束缚电子发生弹性碰撞时，电子可视为自由电子，光子将一部分能量与动量传递给反冲电子，散射光子能量减小、波长变长，满足康普顿偏移公式 $\\Delta\\lambda = \\lambda - \\lambda_0 = \\dfrac{h}{m_0 c}(1 - \\cos\\varphi) > 0$，即散射波长大于原入射波长，这一波长增大的成分称为康普顿散射。\n对照三个空位依次为“大于”、“等于”、“大于”。选项 A、B、D 均错误地引入了“小于”原波长的成分，违背能量守恒。因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -22472,7 +22472,7 @@
           "text": "地表在中午时分吸收能力比黎明时分强"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：晴朗夏天从黎明到中午，地表温度持续升高，说明地表单位时间内吸收的太阳辐射能大于自身向外发射的热辐射能（A 正确），因此地表并未达到吸收与发射相等的热辐射平衡状态。故结论错误的是 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：热辐射平衡态要求物体单位时间吸收的辐射能严格等于自身向外发射的辐射能，物体温度随之保持恒定。\n在晴朗夏天的黎明至中午时段，太阳高度角不断增大，地表温度持续上升，逐项判断四个选项：\n- 选项 A：地表温度升高说明净吸收辐射能为正，即吸收的辐射能大于发射的辐射能，该结论正确。\n- 选项 B：既然吸收大于发射且温度不断升高，地表处于非平衡升温过程，远未达到热辐射平衡状态，因此选项 B 结论错误。\n- 选项 C：深色柏油路面的表面吸收比远高于白色交通标线，因此吸收能力更强，该结论正确。\n- 选项 D：根据基尔霍夫热辐射定律及辐射吸收特性，温度升高与太阳直射增强使地表在中午时分的太阳辐射吸收功率远大于黎明时分，该结论在课程语境下正确。\n综上，结论错误的是选项 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -22542,7 +22542,7 @@
           "text": "白云"
         }
       ],
-      "answerMarkdown": "**参考答案**：A\n\n**解析**：太阳表面温度约 $5800\\,\\mathrm{K}$，自身发出强烈可见光波段的热辐射而被直接看见（A 对）。月亮依靠反射太阳光，蓝天与白云则依靠大气分子和云滴对太阳光的瑞利散射与米氏散射被观察到，均非自身可见热辐射。",
+      "answerMarkdown": "**参考答案**：A\n\n**解析**：人眼只能感知波长位于约 $380\\,\\mathrm{nm}$ 至 $760\\,\\mathrm{nm}$ 的可见光波段。物体自身通过热辐射发出可见光，需要具备数千开尔文的高温。\n逐项分析四个选项的发光机理：\n- 选项 A：太阳光球层表面温度高达约 $5800\\,\\mathrm{K}$，依据维恩位移定律，其热辐射峰值波长落在可见光绿黄波段，人眼直接接收来自太阳自身的炽热辐射，符合题意。\n- 选项 B：月球表面温度远低于可见发光阈值，自身仅发出不可见红外热辐射，人眼看到的月光完全来自月球表面对太阳光的反射。\n- 选项 C：晴朗蓝天源自大气分子对太阳短波蓝紫光的瑞利散射，属于散射太阳光。\n- 选项 D：白云源自云层中较大水滴和冰晶对太阳各色可见光的米氏散射，同样属于散射太阳光。\n因此属于通过自身热辐射被人眼观察到的物体是选项 **A**。",
       "answerKeys": [
         "A"
       ],
@@ -22608,7 +22608,7 @@
           "text": "等于"
         }
       ],
-      "answerMarkdown": "**参考答案**：B（沿用雨课堂原课件答案）\n\n**解析**：雨课堂授课思路基于黑体辐射能力最强、实际物体发射率 $\\varepsilon < 1$ 的性质，认为达到同等辐射能力时实际温度高于黑体等效温度，因此原课件标定答案为 B。\n\n**严谨物理辨析**：发射率 $\\varepsilon < 1$ 导致估算温度偏低这一结论，严格适用于斯忒潘-玻尔兹曼总辐出度法（由 $M = \\varepsilon\\sigma T^4 = \\sigma T_{\\text{eff}}^4$ 得等效温度 $T_{\\text{eff}} = \\varepsilon^{1/4}T < T$）或单色亮度温度法。若严格按维恩位移定律 $\\lambda_m T = b$ 计算，对于发射率为常数的灰体，单色辐出度整体乘以常数 $\\varepsilon$，峰值波长 $\\lambda_m$ 保持不变，估算温度等于实际温度；对于真实非灰体太阳，由 $\\lambda_m = 490\\,\\mathrm{nm}$ 算得的维恩温度约 $5912\\,\\mathrm{K}$，反而略高于太阳光球有效温度 $5772\\,\\mathrm{K}$。考试作答按课程课件选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：雨课堂授课思路基于黑体辐射能力最强、实际物体发射率 $\\varepsilon < 1$ 的性质，认为达到同等辐射能力时实际温度高于黑体等效温度，因此原课件标定答案为 B。\n\n**严谨物理辨析**：发射率 $\\varepsilon < 1$ 导致估算温度偏低这一结论，严格适用于斯忒潘-玻尔兹曼总辐出度法，即由 $M = \\varepsilon\\sigma T^4 = \\sigma T_{\\text{eff}}^4$ 推得等效温度 $T_{\\text{eff}} = \\varepsilon^{1/4}T < T$，以及单色亮度温度法。若严格按维恩位移定律 $\\lambda_m T = b$ 计算，对于发射率为常数的灰体，单色辐出度整体乘以常数 $\\varepsilon$，峰值波长 $\\lambda_m$ 保持不变，估算温度等于实际温度；对于真实非灰体太阳，由 $\\lambda_m = 490\\,\\mathrm{nm}$ 算得的维恩温度约 $5912\\,\\mathrm{K}$，反而稍高于太阳光球有效温度 $5772\\,\\mathrm{K}$。按课程课件标准答案应选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -22823,7 +22823,7 @@
           "text": "金属的逸出功"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：当入射光频率高于金属截止频率且光频率一定时，入射光强度越大，单位时间内照射到阴极表面的光子数越多，单位时间逸出的光电子数也就越多，从而饱和光电流与入射光强度成正比。故选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：在光电效应实验中，当入射单色光频率高于阴极金属的截止频率 $\\nu_0$ 时，阳极正向电压增大到一定程度后，从阴极逸出的全部光电子均被阳极收集，此时光电流达到极大值即饱和光电流 $I_m$。\n在入射光频率一定的条件下，入射光强越大，单位时间内照射到阴极金属表面的光子数目越多，单位时间内激发逸出的光电子总数随之成正比增加，因此饱和光电流的大小直接取决于入射光的强度。\n逐项排除其余选项：选项 A 入射光波长与选项 D 金属逸出功共同决定光电子的最大初动能与遏止电压；选项 B 光电管两极间电势差在达到饱和区前影响光电流数值，进入饱和区后继续升高电压，饱和光电流保持恒定。因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -23015,7 +23015,7 @@
           "text": "$c/3$"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：由相对论质速关系 $m = \\frac{m_0}{\\sqrt{1 - v^2/c^2}}$，代入 $m = 2m_0$ 得 $\\sqrt{1 - v^2/c^2} = \\frac{1}{2}$。两边平方解得 $\\frac{v^2}{c^2} = \\frac{3}{4}$，故 $v = \\frac{\\sqrt{3}}{2}c$，选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：依据狭义相对论的质速关系，运动粒子的相对论总质量 $m$ 与静止质量 $m_0$ 及运动速率 $v$ 之间满足\n$$m = \\frac{m_0}{\\sqrt{1 - v^2/c^2}}$$\n将题设条件 $m = 2m_0$ 代入上式，两边消去 $m_0$ 并取倒数可得\n$$\\sqrt{1 - \\frac{v^2}{c^2}} = \\frac{1}{2}$$\n两边平方整理得 $1 - \\dfrac{v^2}{c^2} = \\dfrac{1}{4}$，从而 $\\dfrac{v^2}{c^2} = \\dfrac{3}{4}$，取正平方根解得电子运动速率为 $v = \\dfrac{\\sqrt{3}}{2}c$。\n逐项核对干扰选项：选项 A 对应 $m = \\sqrt{2}m_0$；选项 C 错把 $\\sqrt{1 - v^2/c^2} = 1/2$ 直接当成 $v/c = 1/2$；选项 D 数值与方程相悖。因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -23911,7 +23911,7 @@
           "text": "洛伦兹变换将趋于伽利略变换，长度缩短和时间延缓等效应将消失"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：当 $c \\to \\infty$ 时，任意有限速度都满足 $v/c \\to 0$，洛伦兹因子 $\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}} \\to 1$ 且 $\\frac{ux}{c^2} \\to 0$。此时洛伦兹变换退化为经典伽利略变换，同时的相对性、长度收缩与时间延缓等相对论效应全部消失，故选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：狭义相对论中的洛伦兹坐标变换为 $x' = \\gamma(x - ut)$、$t' = \\gamma\\left(t - \\dfrac{ux}{c^2}\\right)$，其中洛伦兹因子 $\\gamma = \\dfrac{1}{\\sqrt{1 - u^2/c^2}}$。\n当光速数值趋于无穷大即 $c \\to \\infty$ 时，对于任意有限相对运动速率 $u$ 和有限坐标 $x$，比值 $\\dfrac{u}{c} \\to 0$ 且 $\\dfrac{ux}{c^2} \\to 0$，由此推得洛伦兹因子 $\\gamma \\to 1$。\n代入变换公式后，空间变换退化为 $x' = x - ut$，时间变换退化为 $t' = t$，即完全恢复为经典力学的伽利略变换。此时长度收缩公式 $l = l_0/\\gamma$ 给出 $l = l_0$，时间延缓公式 $\\Delta t = \\gamma\\Delta\\tau$ 给出 $\\Delta t = \\Delta\\tau$，相对论时空效应全部消失。\n选项 A 与极限结果恰好相反，应予排除；选项 B 准确描述了经典极限，因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -23982,7 +23982,7 @@
           "text": "$\\vec{a}' = \\vec{a}$"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：当 $S'$ 系沿 $x$ 轴正方向以恒速 $u$ 运动时，伽利略变换给出 $x' = x - ut$、$y' = y$、$z' = z$、$t' = t$。对时间求导可得 $v_x' = v_x - u$、$v_y' = v_y$、$\\vec{a}' = \\vec{a}$，因此 $v_y' = v_y - u$ 不正确，选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：惯性系 $S'$ 沿 $x$ 轴正方向以恒定速度 $u$ 相对静止惯性系 $S$ 运动，且在 $t = t' = 0$ 时两坐标系原点重合。根据经典力学的伽利略时空变换，三个空间坐标与时间满足：\n$$x' = x - ut, \\qquad y' = y, \\qquad z' = z, \\qquad t' = t$$\n对上述坐标变换关系关于时间 $t = t'$ 求一阶导数，得到速度变换分量：$v_x' = v_x - u$、$v_y' = v_y$、$v_z' = v_z$。再对时间求二阶导数，由于相对速度 $u$ 为恒定常矢量，其时间导数为零，得到加速度变换 $\\vec{a}' = \\vec{a}$。\n逐项检验选项：选项 A、B、D 均与伽利略变换严格相符；选项 C 将垂直于相对运动方向的 $y$ 轴速度分量错误地减去了沿 $x$ 轴的牵连速度 $u$，与 $y' = y$ 求导结果相矛盾。因此不正确的是选项 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -24124,7 +24124,7 @@
           "text": "三种说法都是正确的"
         }
       ],
-      "answerMarkdown": "**参考答案**：D\n\n**解析**：狭义相对论的两条基本假设为：相对性原理（物理基本规律在所有惯性系中形式相同，即 ① 正确）和真空光速不变原理（真空光速与光源和观察者运动状态、光的频率及传播方向均无关，即 ②、③ 均正确）。因此三种说法全部正确，选 D。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：爱因斯坦狭义相对论建立在两条公理性质的基本假设之上：\n1. 狭义相对性原理指出，所有物理基本规律在一切惯性参考系中都具有相同的数学形式，一切惯性系彼此完全等价，因此说法 ① 正确。\n2. 真空光速不变原理指出，在任意惯性参考系中，真空中的光速恒等于同一常量 $c$，与光源的运动状态、观察者的运动状态、光的频率以及光在真空中的传播方向均保持独立，因此说法 ② 与说法 ③ 均正确。\n选项 A、B、C 各自漏选了一条正确陈述，均应排除；只有选项 D 完整涵盖全部三条正确说法，因此选 **D**。",
       "answerKeys": [
         "D"
       ],
@@ -24325,7 +24325,7 @@
       "score": "10分",
       "stemMarkdown": "**电偶极子中垂线上任一点的电场强度**（`Electrostatic_Field_1.pdf P14`）\n\n一对带等量异号电荷 $+q$、$-q$ 且相距为 $l$ 的点电荷构成电偶极子，电偶极矩为 $\\vec{p}_e = q\\vec{l}$（$\\vec{l}$ 由 $-q$ 指向 $+q$）。计算该电偶极子中垂线上距中心 $O$ 为 $r$ 处任一点 $P$ 的电场强度 $\\vec{E}_P$，并讨论 $r \\gg l$ 时的近似表达式。\n\n![课件例题原页（Electrostatic_Field_1.pdf P14）](diagrams/ppt-ex/Electrostatic_Field_1_p14.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$E_P = \\frac{ql}{4\\pi\\varepsilon_0 \\left(r^2 + \\frac{l^2}{4}\\right)^{3/2}}$；当 $r \\gg l$ 时，$\\vec{E}_P = -\\frac{\\vec{p}_e}{4\\pi\\varepsilon_0 r^3}$（方向与 $\\vec{p}_e$ 相反）\n\n**解析**：**1. 场强叠加与对称分解**：$+q$ 与 $-q$ 到中垂线上 $P$ 点的距离相等，均为 $r_+ = r_- = \\sqrt{r^2 + (l/2)^2}$。二者在 $P$ 点产生的场强大小相等：\n$$E_+ = E_- = \\frac{q}{4\\pi\\varepsilon_0 \\left(r^2 + \\frac{l^2}{4}\\right)}$$\n将 $\\vec{E}_+$ 和 $\\vec{E}_-$ 沿平行于偶极子轴线方向和沿中垂线方向正交分解。由几何对称性，沿中垂线方向的分量大小相等、方向相反，相互抵消；沿平行于偶极子轴线方向的分量同向叠加，且方向由 $+q$ 指向 $-q$（即与 $\\vec{p}_e$ 反向）。\n**2. 合场强计算**：设 $\\vec{E}_+$ 与合场强方向夹角为 $\\theta$，由直角三角形几何关系得 $\\cos\\theta = \\frac{l/2}{\\sqrt{r^2 + l^2/4}}$，故：\n$$E_P = E_+\\cos\\theta + E_-\\cos\\theta = 2E_+\\cos\\theta = \\frac{2q}{4\\pi\\varepsilon_0\\left(r^2 + \\frac{l^2}{4}\\right)} \\cdot \\frac{l/2}{\\sqrt{r^2 + \\frac{l^2}{4}}} = \\frac{ql}{4\\pi\\varepsilon_0\\left(r^2 + \\frac{l^2}{4}\\right)^{3/2}}$$\n**3. 远场近似（$r \\gg l$）**：略去分母中的 $l^2/4$，并代入电偶极矩大小 $p_e = ql$，得：\n$$E_P \\approx \\frac{ql}{4\\pi\\varepsilon_0 r^3} = \\frac{p_e}{4\\pi\\varepsilon_0 r^3}, \\qquad \\vec{E}_P = -\\frac{\\vec{p}_e}{4\\pi\\varepsilon_0 r^3}$$\n**考点提示**：牢记电偶极子远场场强均按 $1/r^3$ 衰减，且**延长线上** $\\vec{E} = +\\frac{2\\vec{p}_e}{4\\pi\\varepsilon_0 r^3}$（与 $\\vec{p}_e$ 同向、系数为 $2$），**中垂线上** $\\vec{E} = -\\frac{\\vec{p}_e}{4\\pi\\varepsilon_0 r^3}$（与 $\\vec{p}_e$ 反向、系数为 $1$）。",
+      "answerMarkdown": "**参考答案**：$E_P = \\dfrac{ql}{4\\pi\\varepsilon_0 \\left(r^2 + \\frac{l^2}{4}\\right)^{3/2}}$；当 $r \\gg l$ 时，$\\vec{E}_P = -\\dfrac{\\vec{p}_e}{4\\pi\\varepsilon_0 r^3}$，方向与 $\\vec{p}_e$ 相反\n\n**解析**：**1. 场强叠加与对称分解**：点电荷 $+q$ 与 $-q$ 到中垂线上 $P$ 点的距离相等，均为 $r_+ = r_- = \\sqrt{r^2 + l^2/4}$。两者在 $P$ 点激发的场强大小相等：\n$$E_+ = E_- = \\frac{q}{4\\pi\\varepsilon_0 \\left(r^2 + \\frac{l^2}{4}\\right)}$$\n将 $\\vec{E}_+$ 和 $\\vec{E}_-$ 沿平行于偶极子轴线方向以及沿中垂线方向正交分解。由几何对称性可知，沿中垂线方向的两个分量大小相等、方向相反，叠加后互相抵消；沿平行于偶极子轴线方向的两个分量同向叠加，且合场强方向由 $+q$ 指向 $-q$，即与电偶极矩 $\\vec{p}_e$ 方向相反。\n**2. 合场强计算**：设 $\\vec{E}_+$ 与合场强方向的夹角为 $\\theta$，由直角三角形几何关系得 $\\cos\\theta = \\dfrac{l/2}{\\sqrt{r^2 + l^2/4}}$，由此算得合场强大小：\n$$E_P = E_+\\cos\\theta + E_-\\cos\\theta = 2E_+\\cos\\theta = \\frac{2q}{4\\pi\\varepsilon_0\\left(r^2 + \\frac{l^2}{4}\\right)} \\cdot \\frac{l/2}{\\sqrt{r^2 + \\frac{l^2}{4}}} = \\frac{ql}{4\\pi\\varepsilon_0\\left(r^2 + \\frac{l^2}{4}\\right)^{3/2}}$$\n**3. 远场近似**：当 $r \\gg l$ 时，分母中 $l^2/4$ 远小于 $r^2$ 而可以舍去，代入电偶极矩大小 $p_e = ql$，得出远场近似表达式：\n$$E_P \\approx \\frac{ql}{4\\pi\\varepsilon_0 r^3} = \\frac{p_e}{4\\pi\\varepsilon_0 r^3}, \\qquad \\vec{E}_P = -\\frac{\\vec{p}_e}{4\\pi\\varepsilon_0 r^3}$$\n**考点提示**：电偶极子远场场强均按 $1/r^3$ 衰减，其中延长线上 $\\vec{E} = +\\dfrac{2\\vec{p}_e}{4\\pi\\varepsilon_0 r^3}$，方向与 $\\vec{p}_e$ 相同且系数为 $2$；中垂线上 $\\vec{E} = -\\dfrac{\\vec{p}_e}{4\\pi\\varepsilon_0 r^3}$，方向与 $\\vec{p}_e$ 相反且系数为 $1$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -26255,7 +26255,7 @@
       "score": "10分",
       "stemMarkdown": "**同轴双螺线管的互感系数、互感电动势及与自感的关系**（`dianciganying2.pdf P13`）\n\n在一长 $l = 1\\ \\mathrm{m}$、横截面积 $S = 10\\ \\mathrm{cm}^2$、密绕 $N_1 = 1000$ 匝线圈的空气芯长直螺线管中部，紧套再绕一个 $N_2 = 20$ 匝的副线圈（忽略边缘效应与漏磁）。求：（1）两线圈的互感系数 $M$；（2）若原螺线管（回路 1）中电流的变化率为 $\\frac{\\mathrm{d}I_1}{\\mathrm{d}t} = 10\\ \\mathrm{A/s}$，副线圈（回路 2）中引起的互感电动势 $\\varepsilon_{21}$；（3）推导互感系数 $M$ 与两线圈各自自感系数 $L_1$、$L_2$ 之间的关系。\n\n![课件例题原页（dianciganying2.pdf P13）](diagrams/ppt-ex/dianciganying2_p13.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：（1）$M = 2.51\\times 10^{-5}\\ \\mathrm{H}$；（2）$\\varepsilon_{21} = -2.51\\times 10^{-4}\\ \\mathrm{V}$；（3）无漏磁时 $M = \\sqrt{L_1 L_2}$（一般存在漏磁时 $M = k\\sqrt{L_1 L_2}$，$0 \\le k \\le 1$）\n\n**解析**：**（1）计算互感系数 $M$**：设原长直螺线管通电流 $I_1$，其内部产生均匀磁场 $B_1 = \\mu_0\\frac{N_1}{l}I_1$。穿过副线圈的全磁通为：\n$$\\Psi_{21} = N_2 B_1 S = \\frac{\\mu_0 N_1 N_2 S}{l}I_1$$\n代入 $\\mu_0 = 4\\pi\\times 10^{-7}\\ \\mathrm{H/m}$、$S = 10\\times 10^{-4}\\ \\mathrm{m}^2$，得互感系数：\n$$M = \\frac{\\Psi_{21}}{I_1} = \\frac{\\mu_0 N_1 N_2 S}{l} = \\frac{4\\pi\\times 10^{-7}\\times 1000\\times 20\\times 10^{-3}}{1} \\approx 2.51\\times 10^{-5}\\ \\mathrm{H}$$\n**（2）计算互感电动势 $\\varepsilon_{21}$**：\n$$\\varepsilon_{21} = -M\\frac{\\mathrm{d}I_1}{\\mathrm{d}t} = -2.51\\times 10^{-5}\\times 10 = -2.51\\times 10^{-4}\\ \\mathrm{V}$$\n**（3）$M$ 与 $L_1, L_2$ 的关系**：若两线圈长度均视为同轴充满长为 $l$ 的同一铁/空芯（无漏磁），它们的自感系数分别为 $L_1 = \\frac{\\mu N_1^2 S}{l}$、$L_2 = \\frac{\\mu N_2^2 S}{l}$，相乘开方立得：\n$$M = \\frac{\\mu N_1 N_2 S}{l} = \\sqrt{L_1 L_2}$$\n**考点提示**：求两线圈互感时有个黄金技巧——**选磁场最容易算的那个线圈通电流**（本题显然给长螺线管通 $I_1$，因为 $B_1$ 均匀，而副线圈短、$B_2$ 极难算），利用互易定理 $M_{21} = M_{12} = M$ 轻松化解！",
+      "answerMarkdown": "**参考答案**：1. $M = 2.51\\times 10^{-5}\\,\\mathrm{H}$；2. $\\varepsilon_{21} = -2.51\\times 10^{-4}\\,\\mathrm{V}$；3. 无漏磁时 $M = \\sqrt{L_1 L_2}$，一般存在漏磁时 $M = k\\sqrt{L_1 L_2}$ 且 $0 \\le k \\le 1$\n\n**解析**：**1. 计算互感系数 $M$**：依据互感互易定理 $M_{21} = M_{12} = M$，选择给磁场分布均匀的长直螺线管通入稳恒电流 $I_1$。管内激发的均匀磁感应强度为 $B_1 = \\mu_0\\dfrac{N_1}{l}I_1$。穿过中部 $N_2$ 匝副线圈的总磁链为：\n$$\\Psi_{21} = N_2 B_1 S = \\frac{\\mu_0 N_1 N_2 S}{l}I_1$$\n代入 $\\mu_0 = 4\\pi\\times 10^{-7}\\,\\mathrm{H/m}$、$N_1 = 1000$、$N_2 = 20$、$S = 10\\times 10^{-4}\\,\\mathrm{m}^2$ 与 $l = 1\\,\\mathrm{m}$，得出互感系数：\n$$M = \\frac{\\Psi_{21}}{I_1} = \\frac{\\mu_0 N_1 N_2 S}{l} = \\frac{4\\pi\\times 10^{-7}\\times 1000\\times 20\\times 10^{-3}}{1} \\approx 2.51\\times 10^{-5}\\,\\mathrm{H}$$\n**2. 计算互感电动势 $\\varepsilon_{21}$**：由法拉第电磁感应定律，将 $\\dfrac{\\mathrm{d}I_1}{\\mathrm{d}t} = 10\\,\\mathrm{A/s}$ 代入互感电动势公式：\n$$\\varepsilon_{21} = -M\\frac{\\mathrm{d}I_1}{\\mathrm{d}t} = -2.51\\times 10^{-5}\\times 10\\,\\mathrm{V} = -2.51\\times 10^{-4}\\,\\mathrm{V}$$\n**3. 推导 $M$ 与 $L_1$、$L_2$ 的关系**：若两线圈紧密耦合且同轴充满长为 $l$、磁导率为 $\\mu$ 的同一介质芯，磁感线完全共用，两者的自感系数分别为 $L_1 = \\dfrac{\\mu N_1^2 S}{l}$ 与 $L_2 = \\dfrac{\\mu N_2^2 S}{l}$。将两式相乘并取算术平方根，即得：\n$$\\sqrt{L_1 L_2} = \\sqrt{\\frac{\\mu N_1^2 S}{l} \\cdot \\frac{\\mu N_2^2 S}{l}} = \\frac{\\mu N_1 N_2 S}{l} = M$$\n**考点提示**：计算两线圈互感时，选择磁场结构简单均匀的线圈通电流再对另一线圈求磁通，利用 $M_{21} = M_{12}$ 可大幅简化积分过程。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -26306,7 +26306,7 @@
       "score": "10分",
       "stemMarkdown": "**无限长直导线与共面矩形线圈的互感系数**（`dianciganying2.pdf P16`）\n\n在磁导率为 $\\mu$ 的均匀无限大磁介质中，有一无限长直导线，与一边长分别为 $b$（垂直于导线）和 $l$（平行于导线）的矩形单匝线圈位于同一平面内，线圈近边距直导线的距离为 $a$。求该长直导线与矩形线圈之间的互感系数 $M$。\n\n![课件例题原页（dianciganying2.pdf P16）](diagrams/ppt-ex/dianciganying2_p16.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$M = \\frac{\\mu l}{2\\pi}\\ln\\frac{a + b}{a}$（真空中将 $\\mu$ 换为 $\\mu_0$）\n\n**解析**：**1. 选择易求磁场的回路通电流**：显然应设无限长直导线通稳恒电流 $I$，则磁介质中距导线 $r$ 处的磁感应强度为：\n$$B = \\frac{\\mu I}{2\\pi r}$$\n**2. 积分求通过矩形线圈的磁通量 $\\Phi$**：在距导线 $r$ 处取平行于导线的细长面元 $\\mathrm{d}S = l\\,\\mathrm{d}r$，磁场垂直穿过线圈平面，故：\n$$\\Phi = \\int_S \\vec{B}\\cdot\\mathrm{d}\\vec{S} = \\int_a^{a+b} \\frac{\\mu I}{2\\pi r}\\,l\\,\\mathrm{d}r = \\frac{\\mu I l}{2\\pi}\\ln\\frac{a + b}{a}$$\n**3. 求互感系数 $M$**：\n$$M = \\frac{\\Phi}{I} = \\frac{\\mu l}{2\\pi}\\ln\\frac{a + b}{a}$$\n（注：原课件推导公式中按真空特例写成了 $\\mu_0$，在一般均匀磁介质中应为 $\\mu = \\mu_0\\mu_r$。）\n**考点提示**：若矩形线圈改为 $N$ 匝密绕线圈，全磁通乘以 $N$，互感系数变为 $M = \\frac{\\mu N l}{2\\pi}\\ln\\frac{a+b}{a}$。若改为计算“通有电流 $I_2$ 的矩形线圈在直导线回路中产生的磁通”，借助 $M_{12} = M_{21}$ 直接写 $\\Phi_{12} = M I_2$ 即可！",
+      "answerMarkdown": "**参考答案**：$M = \\dfrac{\\mu l}{2\\pi}\\ln\\dfrac{a + b}{a}$，真空中将 $\\mu$ 替换为 $\\mu_0$\n\n**解析**：**1. 选取通电回路**：直接求解矩形线圈激发的空间磁场较为复杂，而无限长直导线的磁场具有简单轴对称分布。利用互感互易定理 $M_{12} = M_{21} = M$，令无限长直导线通入稳恒电流 $I$。由磁介质中的安培环路定理，在磁导率为 $\\mu$ 的均匀无限大磁介质中，距导线为 $r$ 处的磁感应强度大小为：\n$$B = \\frac{\\mu I}{2\\pi r}$$\n**2. 积分求通过矩形线圈的磁通量 $\\Phi$**：磁场垂直穿过共面矩形线圈，在距直导线为 $r$ 处取平行于导线、宽度为 $\\mathrm{d}r$、长度为 $l$ 的细长面元 $\\mathrm{d}S = l\\,\\mathrm{d}r$，对 $r$ 从近边 $a$ 积分到远边 $a + b$：\n$$\\Phi = \\int_S \\vec{B}\\cdot\\mathrm{d}\\vec{S} = \\int_a^{a+b} \\frac{\\mu I}{2\\pi r}\\,l\\,\\mathrm{d}r = \\frac{\\mu I l}{2\\pi}\\ln\\frac{a + b}{a}$$\n**3. 计算互感系数 $M$**：根据互感定义式，将磁通量除以通电电流 $I$，得出：\n$$M = \\frac{\\Phi}{I} = \\frac{\\mu l}{2\\pi}\\ln\\frac{a + b}{a}$$\n注意在一般均匀磁介质中系数应取 $\\mu = \\mu_0 \\mu_r$，真空情形对应特例 $\\mu = \\mu_0$。若矩形线圈为 $N$ 匝密绕，总磁链乘以 $N$，互感系数相应变为 $M = \\dfrac{\\mu N l}{2\\pi}\\ln\\dfrac{a + b}{a}$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -26867,7 +26867,7 @@
       "score": "10分",
       "stemMarkdown": "**沿正方形对角线高速运动观察者测得的图形面积**（`xiangduilun3.pdf P21`）\n\n在 $S$ 系中有一静止的正方形薄片，面积为 $S_0 = 100\\ \\mathrm{cm}^2$。若惯性系 $S'$ 以 $u = 0.8c$ 的速度沿该正方形的一条对角线方向匀速运动，求 $S'$ 系中观察者测得的该图形的形状与面积 $S'$。\n\n![课件例题原页（xiangduilun3.pdf P21）](diagrams/ppt-ex/xiangduilun3_p21.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：图形变为菱形，面积 $S' = 60\\ \\mathrm{cm}^2$\n\n**解析**：**1. 建立坐标与分解对角线**：设正方形边长为 $a$（$a^2 = 100\\ \\mathrm{cm}^2$），取沿运动方向的一条对角线为 $+x$ 轴，另一条垂直对角线为 $+y$ 轴。正方形边长在两轴上的投影大小（即半对角线长）分别为：\n$$a_x = \\frac{\\sqrt{2}}{2}a, \\qquad a_y = \\frac{\\sqrt{2}}{2}a$$\n$S$ 系中面积可写为两条对角线乘积的一半：$S_0 = \\frac{1}{2}(2a_x)(2a_y) = 2a_x a_y = a^2 = 100\\ \\mathrm{cm}^2$。\n**2. 分别变换两条相互垂直的对角线**：在 $S'$ 系中，沿运动方向（$x$ 轴）的对角线发生长度收缩，而垂直运动方向（$y$ 轴）的对角线不变：\n$$a'_x = a_x\\sqrt{1 - \\frac{u^2}{c^2}} = \\frac{\\sqrt{2}}{2}a\\sqrt{1 - 0.8^2} = 0.6\\times\\frac{\\sqrt{2}}{2}a, \\qquad a'_y = a_y = \\frac{\\sqrt{2}}{2}a$$\n**3. 确定形状与面积**：两对角线仍互相垂直平分但不再等长，故在 $S'$ 系中图形变为**菱形**，其面积为：\n$$S' = 2a'_x a'_y = 0.6 a^2 = 0.6\\times 100 = 60\\ \\mathrm{cm}^2$$\n**考点提示**：事实上，任意平面图形平行于其所在平面以速率 $u$ 运动时，沿运动方向线度均乘以因子 $\\sqrt{1-u^2/c^2}$、垂直方向不变，故**无论运动方向是沿边还是沿对角线，面积一律收缩为 $S' = S_0\\sqrt{1 - u^2/c^2}$**！同理体积一律收缩为 $V' = V_0\\sqrt{1 - u^2/c^2}$。",
+      "answerMarkdown": "**参考答案**：图形变为菱形，面积 $S' = 60\\,\\mathrm{cm}^2$\n\n**解析**：**1. 建立坐标系并表示半对角线**：设正方形薄片在静止系 $S$ 中的边长为 $a$，满足 $a^2 = 100\\,\\mathrm{cm}^2$。取沿 $S'$ 系运动方向的一条对角线所在直线为 $x$ 轴，取与之垂直的另一条对角线所在直线为 $y$ 轴。两条对角线在 $S$ 系中的半长度分别为：\n$$a_x = \\frac{\\sqrt{2}}{2}a, \\qquad a_y = \\frac{\\sqrt{2}}{2}a$$\n静止系中正方形的面积等于两条对角线全长乘积的一半，即 $S_0 = \\dfrac{1}{2}(2a_x)(2a_y) = 2a_x a_y = a^2 = 100\\,\\mathrm{cm}^2$。\n**2. 应用相对论长度收缩公式**：在以速率 $u = 0.8c$ 沿 $x$ 轴运动的 $S'$ 系中，平行于运动方向的 $x$ 轴尺度按收缩因子 $\\sqrt{1 - u^2/c^2}$ 缩短，而垂直于运动方向的 $y$ 轴尺度保持不变：\n$$a'_x = a_x\\sqrt{1 - \\frac{u^2}{c^2}} = \\frac{\\sqrt{2}}{2}a\\sqrt{1 - 0.8^2} = 0.6\\times\\frac{\\sqrt{2}}{2}a, \\qquad a'_y = a_y = \\frac{\\sqrt{2}}{2}a$$\n**3. 判定图形形状并计算面积**：变换后两条对角线依然互相垂直平分，四条边长相等均为 $\\sqrt{a_x'^2 + a_y'^2}$，两条对角线长度变为不等，因此 $S'$ 系中测得的图形为**菱形**，其面积为：\n$$S' = 2a'_x a'_y = 0.6 \\times 2a_x a_y = 0.6 a^2 = 0.6\\times 100\\,\\mathrm{cm}^2 = 60\\,\\mathrm{cm}^2$$\n**考点提示**：任意平面图形平行于其所在平面以速率 $u$ 匀速运动时，沿运动方向的线度整体乘以 $\\sqrt{1 - u^2/c^2}$，垂直方向线度保持恒定，因此不论运动方向沿边还是沿对角线，面积均收缩为 $S' = S_0\\sqrt{1 - u^2/c^2}$；在三维情形中，物体沿运动方向的线度收缩而另外两个垂直维度保持恒定，体积同样收缩为 $V' = V_0\\sqrt{1 - u^2/c^2}$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -27844,7 +27844,7 @@
           "text": "曲面 $S$ 的电场强度通量不变，曲面上各点场强变化"
         }
       ],
-      "answerMarkdown": "**参考答案**：D\n\n**解析**：由高斯定理，闭合曲面 $S$ 的总电通量仅取决于面内净电荷 $Q$，故引入面外电荷 $q$ 后通量不变；但由场强叠加原理，曲面上每一点的电场强度是 $Q$ 和 $q$ 共同激发的，因此各点场强发生变化。选 **D**。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：依据真空中的静电场高斯定理 $\\displaystyle\\oint_S \\vec{E}\\cdot\\mathrm{d}\\vec{S} = \\dfrac{1}{\\varepsilon_0}\\sum q_{\\text{内}}$，穿过闭合曲面 $S$ 的总电场强度通量只取决于曲面内部包围的净电荷总量。\n引入另一点电荷 $q$ 至曲面 $S$ 外部后，曲面内部的净电荷依然只有 $Q$，因此通过曲面 $S$ 的总电通量保持不变。\n另一方面，根据电场强度的叠加原理，高斯曲面 $S$ 上任意一点的总电场强度 $\\vec{E} = \\vec{E}_Q + \\vec{E}_q$ 是曲面内外所有电荷共同激发的矢量和。外部电荷 $q$ 在曲面上各点均激发了非零附加场强 $\\vec{E}_q$，虽然 $\\vec{E}_q$ 穿进与穿出闭合曲面的净通量相互抵消为零，曲面上各点的实际电场强度矢量已经发生改变。\n逐项核对选项：选项 A 遗漏了外部电荷对局部场强的贡献；选项 B 与选项 C 均误判了总电通量的变化情况；只有选项 D 准确表述了通量不变与各点场强变化两个结论，因此选 **D**。",
       "answerKeys": [
         "D"
       ],
@@ -27915,7 +27915,7 @@
           "text": "$x = \\pm \\sqrt{2}R$"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：均匀带电圆环轴线场强 $E(x) = \\dfrac{qx}{4\\pi\\varepsilon_0(R^2 + x^2)^{3/2}}$。令 $\\dfrac{\\mathrm{d}E}{\\mathrm{d}x} = 0$，得 $(R^2 + x^2) - 3x^2 = 0 \\Rightarrow x = \\pm \\dfrac{R}{\\sqrt{2}}$。选 **C**。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：将均匀带正电 $q$、半径为 $R$ 的细圆环微分为无数电荷元 $\\mathrm{d}q$。在轴线上距圆心 $O$ 为 $x$ 处，由对称性可知垂直于轴线的场强分量相互抵消，沿轴线方向的合场强大小为：\n$$E(x) = \\int \\frac{\\mathrm{d}q}{4\\pi\\varepsilon_0(R^2 + x^2)}\\cdot\\frac{x}{\\sqrt{R^2 + x^2}} = \\frac{qx}{4\\pi\\varepsilon_0(R^2 + x^2)^{3/2}}$$\n为了寻找轴线上场强取得极大值的位置，对 $E(x)$ 关于坐标 $x$ 求一阶导数并令其等于零：\n$$\\frac{\\mathrm{d}E}{\\mathrm{d}x} = \\frac{q}{4\\pi\\varepsilon_0}\\cdot\\frac{(R^2 + x^2)^{3/2} - x\\cdot\\frac{3}{2}(R^2 + x^2)^{1/2}\\cdot 2x}{(R^2 + x^2)^3} = \\frac{q(R^2 - 2x^2)}{4\\pi\\varepsilon_0(R^2 + x^2)^{5/2}} = 0$$\n分子为零给出 $R^2 - 2x^2 = 0$，即 $x^2 = \\dfrac{R^2}{2}$，解得 $x = \\pm\\dfrac{R}{\\sqrt{2}}$。\n核对干扰选项：选项 A 对应圆心 $x = 0$，此处场强为零属于极小值；选项 B 与选项 D 分别为漏掉系数 $2$ 或把除号误作乘号的常见错误。因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -28111,7 +28111,7 @@
       "score": "3分",
       "stemMarkdown": "【教材第11章精选】已知某静电场在 $x$ 轴上的电势分布为 $U(x) = 3x^2 - 4x + 5\\,(\\text{SI})$，则 $x = 2\\,\\text{m}$ 处电场强度的 $x$ 分量 $E_x =$ __________ $\\text{V/m}$。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$-8$\n\n**解析**：由 $E_x = -\\dfrac{\\mathrm{d}U}{\\mathrm{d}x} = -(6x - 4)$，代入 $x = 2\\,\\text{m}$ 得 $E_x = -(12 - 4) = -8\\,\\text{V/m}$。",
+      "answerMarkdown": "**参考答案**：$-8$\n\n**解析**：静电场强度与电势之间存在负梯度关系 $\\vec{E} = -\\nabla U$。对于沿 $x$ 轴分布的一维电势函数 $U(x)$，电场强度的 $x$ 分量等于电势对坐标 $x$ 导数的相反数：\n$$E_x = -\\frac{\\mathrm{d}U}{\\mathrm{d}x}$$\n将题给电势表达式 $U(x) = 3x^2 - 4x + 5$ 对 $x$ 求导，得到 $\\dfrac{\\mathrm{d}U}{\\mathrm{d}x} = 6x - 4$，于是电场强度分量的解析表达式为 $E_x(x) = -(6x - 4) = 4 - 6x$。\n代入位置坐标 $x = 2\\,\\mathrm{m}$，计算得出：\n$$E_x(2) = 4 - 6 \\times 2 = -8\\,\\mathrm{V/m}$$\n负号表示该点电场强度方向指向 $x$ 轴负方向，与电势迅速升高的正方向相反，最终数值为 $-8$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -28162,7 +28162,7 @@
       "score": "3分",
       "stemMarkdown": "【教材第11章精选】一半径为 $R$、均匀带电 $Q$ 的实心绝缘球体，取无穷远处为电势零点，则球心 $O$ 处的电势 $U_O =$ __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\dfrac{3Q}{8\\pi\\varepsilon_0 R}$\n\n**解析**：均匀带电球体内 $E = \\dfrac{Qr}{4\\pi\\varepsilon_0 R^3}$、外 $E = \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}$。积分得 $U_O = \\int_0^R \\dfrac{Qr}{4\\pi\\varepsilon_0 R^3}\\,\\mathrm{d}r + \\int_R^\\infty \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}\\,\\mathrm{d}r = \\dfrac{Q}{8\\pi\\varepsilon_0 R} + \\dfrac{Q}{4\\pi\\varepsilon_0 R} = \\dfrac{3Q}{8\\pi\\varepsilon_0 R} = 1.5\\,U(R)$。",
+      "answerMarkdown": "**参考答案**：$\\dfrac{3Q}{8\\pi\\varepsilon_0 R}$\n\n**解析**：该带电绝缘球体具有严格球对称性，第一步利用高斯定理求出空间各处的电场强度分布：\n1. 在球体内部 $r < R$ 处，电荷体密度为 $\\rho = \\dfrac{Q}{\\frac{4}{3}\\pi R^3}$，半径为 $r$ 的同心高斯球面包围的电荷量为 $q_{\\text{内}} = \\rho\\cdot\\dfrac{4}{3}\\pi r^3 = Q\\dfrac{r^3}{R^3}$。由 $4\\pi r^2 E = \\dfrac{q_{\\text{内}}}{\\varepsilon_0}$ 解得内部场强为 $E_{\\text{内}}(r) = \\dfrac{Qr}{4\\pi\\varepsilon_0 R^3}$，方向沿径向向外。\n2. 在球体外部 $r > R$ 处，高斯球面包围全部电荷 $Q$，外部场强等效于集中于球心的点电荷，即 $E_{\\text{外}}(r) = \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}$，方向沿径向向外。\n第二步取无穷远处为电势零点，从球心 $r = 0$ 沿径向分段积分至无穷远求球心电势 $U_O$：\n$$U_O = \\int_0^\\infty \\vec{E}\\cdot\\mathrm{d}\\vec{r} = \\int_0^R \\frac{Qr}{4\\pi\\varepsilon_0 R^3}\\,\\mathrm{d}r + \\int_R^\\infty \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\,\\mathrm{d}r = \\frac{Q}{8\\pi\\varepsilon_0 R} + \\frac{Q}{4\\pi\\varepsilon_0 R} = \\frac{3Q}{8\\pi\\varepsilon_0 R}$$\n可见实心均匀带电绝缘球球心的电势恰好等于球面电势 $U(R) = \\dfrac{Q}{4\\pi\\varepsilon_0 R}$ 的 $1.5$ 倍。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -28264,7 +28264,7 @@
       "score": "10分",
       "stemMarkdown": "【教材第11章经典计算】两无限长同轴均匀带电圆柱面，半径分别为 $R_1$ 和 $R_2\\,(R_1 < R_2)$，单位长度所带电荷分别为 $+\\lambda$ 和 $-\\lambda$。求空间各区域的电场强度分布 $E(r)$ 以及两圆柱面之间的电势差 $U_1 - U_2$。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$r < R_1$ 及 $r > R_2$ 时 $E = 0$；$R_1 < r < R_2$ 时 $E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$；$U_1 - U_2 = \\dfrac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\dfrac{R_2}{R_1}$\n\n**解析**：取长 $l$、半径 $r$ 的同轴圆柱高斯面，$2\\pi r l E = \\sum q_i / \\varepsilon_0$：\n- $r < R_1$：$\\sum q_i = 0 \\Rightarrow E = 0$；\n- $R_1 < r < R_2$：$\\sum q_i = \\lambda l \\Rightarrow E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$（径向向外）；\n- $r > R_2$：$\\sum q_i = (\\lambda - \\lambda)l = 0 \\Rightarrow E = 0$。\n\n两圆柱面间电势差：\n$$U_1 - U_2 = \\int_{R_1}^{R_2} \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\,\\mathrm{d}r = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{R_2}{R_1}。$$",
+      "answerMarkdown": "**参考答案**：当 $r < R_1$ 或 $r > R_2$ 时 $E = 0$；当 $R_1 < r < R_2$ 时 $E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$，方向沿径向向外；两圆柱面间的电势差 $U_1 - U_2 = \\dfrac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\dfrac{R_2}{R_1}$\n\n**解析**：**第一步，由柱对称高斯定理求空间各区域的电场强度分布**：\n因两同轴圆柱面无限长且电荷均匀分布，空间电场具有轴对称性，场强方向沿柱坐标径向，大小仅与距轴线的垂直距离 $r$ 有关。取长度为 $l$、半径为 $r$ 的同轴闭合圆柱面为高斯面，两端底面与场强平行而电通量为零，侧面电通量为 $2\\pi r l E$。依据高斯定理 $2\\pi r l E = \\dfrac{1}{\\varepsilon_0}\\sum q_i$ 分区讨论：\n1. 当 $r < R_1$ 时，高斯面位于内柱面内部，所包围净电荷 $\\sum q_i = 0$，因此 $E = 0$。\n2. 当 $R_1 < r < R_2$ 时，高斯面仅包围内柱面长度为 $l$ 的电荷 $\\sum q_i = +\\lambda l$，代入解得 $E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}$，方向垂直于轴线沿径向向外。\n3. 当 $r > R_2$ 时，高斯面同时包围内外两柱面的等量异号电荷 $\\sum q_i = (\\lambda - \\lambda)l = 0$，因此 $E = 0$。\n\n**第二步，沿径向积分求两圆柱面之间的电势差 $U_1 - U_2$**：\n取沿径向由内柱面 $R_1$ 指向外柱面 $R_2$ 的积分路径：\n$$U_1 - U_2 = \\int_{R_1}^{R_2} \\vec{E}\\cdot\\mathrm{d}\\vec{r} = \\int_{R_1}^{R_2} \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\,\\mathrm{d}r = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{R_2}{R_1}$$\n由于 $R_2 > R_1$ 且 $\\lambda > 0$，结果满足 $U_1 > U_2$，与场强由内柱面指向外柱面的物理方向一致。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -28315,7 +28315,7 @@
       "score": "10分",
       "stemMarkdown": "【教材第11章经典计算】一电荷体密度分布为 $\\rho(r) = A r$（$A$ 为正常数）的半径为 $R$ 的绝缘球体，求球内外电场强度分布 $E(r)$ 与球心电势 $U_O$（设无穷远处为零势点）。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$E = \\dfrac{Ar^2}{4\\varepsilon_0}\\,(r < R)$，$E = \\dfrac{AR^4}{4\\varepsilon_0 r^2}\\,(r > R)$；$U_O = \\dfrac{AR^3}{3\\varepsilon_0}$\n\n**解析**：由球对称高斯定理 $4\\pi r^2 E = \\dfrac{1}{\\varepsilon_0}\\int_0^r \\rho(r') 4\\pi r'^2\\,\\mathrm{d}r'$：\n- 球内 $r < R$：$q_{\\text{内}} = 4\\pi A\\int_0^r r'^3\\,\\mathrm{d}r' = \\pi A r^4 \\Rightarrow E = \\dfrac{Ar^2}{4\\varepsilon_0}$；\n- 球外 $r > R$：总电荷 $Q = \\pi A R^4 \\Rightarrow E = \\dfrac{AR^4}{4\\varepsilon_0 r^2}$。\n\n球心电势：\n$$U_O = \\int_0^R \\frac{Ar^2}{4\\varepsilon_0}\\,\\mathrm{d}r + \\int_R^\\infty \\frac{AR^4}{4\\varepsilon_0 r^2}\\,\\mathrm{d}r = \\frac{AR^3}{12\\varepsilon_0} + \\frac{AR^3}{4\\varepsilon_0} = \\frac{AR^3}{3\\varepsilon_0}。$$",
+      "answerMarkdown": "**参考答案**：球内 $r < R$ 时 $E = \\dfrac{Ar^2}{4\\varepsilon_0}$，球外 $r > R$ 时 $E = \\dfrac{AR^4}{4\\varepsilon_0 r^2}$，方向均沿径向向外；球心电势 $U_O = \\dfrac{AR^3}{3\\varepsilon_0}$\n\n**解析**：**第一步，由球对称高斯定理求球内外电场强度分布**：\n电荷体密度 $\\rho(r) = Ar$ 仅依赖径向距离 $r$，因此电场严格具有球对称性，沿径向指向球外。取半径为 $r$ 的同心高斯球面，由高斯定理有 $4\\pi r^2 E = \\dfrac{q_{\\text{内}}}{\\varepsilon_0}$。\n1. 在球体内部 $r < R$ 区域，将半径 $r$ 以内的球体划分为厚 $\\mathrm{d}r'$ 的同心薄球壳，体积元为 $4\\pi r'^2\\,\\mathrm{d}r'$，积分求高斯面包围的电荷量：\n$$q_{\\text{内}} = \\int_0^r \\rho(r')\\,4\\pi r'^2\\,\\mathrm{d}r' = 4\\pi A\\int_0^r r'^3\\,\\mathrm{d}r' = \\pi A r^4$$\n代入高斯定理得球内场强 $E(r) = \\dfrac{\\pi A r^4}{4\\pi\\varepsilon_0 r^2} = \\dfrac{Ar^2}{4\\varepsilon_0}$。\n2. 在球体外部 $r > R$ 区域，高斯面包围整个球体的总电荷 $Q = \\pi A R^4$，代入高斯定理得球外场强 $E(r) = \\dfrac{\\pi A R^4}{4\\pi\\varepsilon_0 r^2} = \\dfrac{AR^4}{4\\varepsilon_0 r^2}$。\n核对 $r = R$ 处内外场强均为 $\\dfrac{AR^2}{4\\varepsilon_0}$，场强在球面处连续。\n\n**第二步，分段积分求球心电势 $U_O$**：\n设无穷远处为电势零点，从球心 $r = 0$ 沿径向积分至无穷远：\n$$U_O = \\int_0^R \\frac{Ar^2}{4\\varepsilon_0}\\,\\mathrm{d}r + \\int_R^\\infty \\frac{AR^4}{4\\varepsilon_0 r^2}\\,\\mathrm{d}r = \\frac{AR^3}{12\\varepsilon_0} + \\frac{AR^3}{4\\varepsilon_0} = \\frac{AR^3}{3\\varepsilon_0}$$",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -28694,7 +28694,7 @@
       "score": "3分",
       "stemMarkdown": "【教材第12章精选】一孤立金属球的半径为 $R$，置于相对介电常数为 $\\varepsilon_r$ 的无限大均匀电介质中，则该孤立导体球的电容 $C =$ __________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$4\\pi\\varepsilon_0\\varepsilon_r R$\n\n**解析**：设金属球带自由电荷 $Q$，由有介质高斯定理得外场 $E = \\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}$，电势 $U = \\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_r R}$，故电容 $C = \\dfrac{Q}{U} = 4\\pi\\varepsilon_0\\varepsilon_r R$。",
+      "answerMarkdown": "**参考答案**：$4\\pi\\varepsilon_0\\varepsilon_r R$\n\n**解析**：孤立导体的电容定义为导体所带自由电荷量 $Q$ 与其相对无穷远零势点的电势 $U$ 之比，即 $C = \\dfrac{Q}{U}$。\n假设该孤立金属球带有自由电荷 $Q$，由于周围充满无限大各向同性均匀电介质，系统保持严格球对称。在球外 $r > R$ 处作半径为 $r$ 的同心高斯球面，依据有电介质时的高斯定理 $\\displaystyle\\oint_S \\vec{D}\\cdot\\mathrm{d}\\vec{S} = \\sum q_0$，可得电位移矢量大小为 $D = \\dfrac{Q}{4\\pi r^2}$。\n再由介质关系 $E = \\dfrac{D}{\\varepsilon_0\\varepsilon_r}$ 得到球外电场强度 $E(r) = \\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}$。从球面 $r = R$ 沿径向积分至无穷远，求得金属球的电势为：\n$$U = \\int_R^\\infty \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}\\,\\mathrm{d}r = \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r R}$$\n代入电容定义式即得该孤立金属球的电容为 $C = \\dfrac{Q}{U} = 4\\pi\\varepsilon_0\\varepsilon_r R$，数值为真空中孤立导体球电容的 $\\varepsilon_r$ 倍。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -28796,7 +28796,7 @@
       "score": "3分",
       "stemMarkdown": "【教材第12章精选】两个电容分别为 $C_1 = 2\\,\\mu\\text{F}$ 和 $C_2 = 4\\,\\mu\\text{F}$ 的电容器，串联后等效电容为 __________ $\\mu\\text{F}$；并联后等效电容为 __________ $\\mu\\text{F}$。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\dfrac{4}{3}$（约 $1.33$）；$6$\n\n**解析**：串联：$C_{\\text{串}} = \\dfrac{C_1 C_2}{C_1 + C_2} = \\dfrac{2\\times 4}{2+4} = \\dfrac{4}{3}\\,\\mu\\text{F}$；并联：$C_{\\text{并}} = C_1 + C_2 = 6\\,\\mu\\text{F}$。",
+      "answerMarkdown": "**参考答案**：$\\dfrac{4}{3}$；$6$\n\n**解析**：电容器串联与并联的等效电容公式分别依据电荷守恒与电势相等推导得出：\n1. 串联连接时，两电容器极板所带电荷量相等均为 $Q$，总电压等于各自电压之和 $U = U_1 + U_2 = \\dfrac{Q}{C_1} + \\dfrac{Q}{C_2}$，由此推得等效电容满足倒数相加关系 $\\dfrac{1}{C_{\\text{串}}} = \\dfrac{1}{C_1} + \\dfrac{1}{C_2}$。代入 $C_1 = 2\\,\\mu\\mathrm{F}$ 与 $C_2 = 4\\,\\mu\\mathrm{F}$ 计算：\n$$C_{\\text{串}} = \\frac{C_1 C_2}{C_1 + C_2} = \\frac{2 \\times 4}{2 + 4}\\,\\mu\\mathrm{F} = \\frac{8}{6}\\,\\mu\\mathrm{F} = \\frac{4}{3}\\,\\mu\\mathrm{F} \\approx 1.33\\,\\mu\\mathrm{F}$$\n2. 并联连接时，两电容器两端电压相等均为 $U$，总电荷量等于各自电荷量之和 $Q = Q_1 + Q_2 = (C_1 + C_2)U$，因此等效电容等于两者直接相加：\n$$C_{\\text{并}} = C_1 + C_2 = 2 + 4 = 6\\,\\mu\\mathrm{F}$$\n结果满足串联等效电容小于任一分电容、并联等效电容大于任一分电容的基本规律。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -33950,7 +33950,7 @@
           "text": "$0.1$"
         }
       ],
-      "answerMarkdown": "**参考答案**：B（$0.5$）\n\n**解析**：根据质能关系，电子动能 $E_k = (m - m_0)c^2 = \\Delta m\\,c^2$，静能 $E_0 = m_0 c^2$。两式相除得 $\\dfrac{\\Delta m}{m_0} = \\dfrac{E_k}{E_0} = \\dfrac{0.25}{0.51} \\approx 0.49 \\approx 0.5$，故选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：依据狭义相对论质能关系，运动电子的总能量为 $E = mc^2$，静止能量为 $E_0 = m_0 c^2$。电子具有的相对论动能等于总能量减去静止能量，直接对应运动质量的增量 $\\Delta m = m - m_0$：\n$$E_k = (m - m_0)c^2 = \\Delta m\\,c^2$$\n将相对论动能表达式与静止能量表达式两边相除，消去光速平方 $c^2$，可得增加的质量与静质量之比严格等于动能与静能之比：\n$$\\frac{\\Delta m}{m_0} = \\frac{E_k}{E_0} = \\frac{0.25\\,\\mathrm{MeV}}{0.51\\,\\mathrm{MeV}} \\approx 0.490 \\approx 0.5$$\n对照四个选项，选项 A 的 $0.9$、选项 C 的 $0.2$ 与选项 D 的 $0.1$ 均明显偏离计算值，只有选项 B 最接近结果，因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -34146,7 +34146,7 @@
       "score": "3分",
       "stemMarkdown": "**【习题 15-11】** 已知 $\\mu$ 介子的固有寿命为 $2.1 \\times 10^{-6}\\,\\mathrm{s}$，如果 $\\mu$ 介子相对于地球的速度为 $v = 0.8c$，则在地球坐标系中测得 $\\mu$ 介子的寿命为________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$3.5 \\times 10^{-6}\\,\\mathrm{s}$\n\n**解析**：由时间延缓公式 $\\tau = \\dfrac{\\tau_0}{\\sqrt{1 - v^2/c^2}}$，代入固有寿命 $\\tau_0 = 2.1 \\times 10^{-6}\\,\\mathrm{s}$ 和 $\\sqrt{1 - 0.8^2} = 0.6$，得地球坐标系中测得的寿命 $\\tau = \\dfrac{2.1 \\times 10^{-6}}{0.6} = 3.5 \\times 10^{-6}\\,\\mathrm{s}$。",
+      "answerMarkdown": "**参考答案**：$3.5 \\times 10^{-6}\\,\\mathrm{s}$\n\n**解析**：$\\mu$ 介子从产生到衰变两个事件在介子自身的静止参考系中发生于同一空间位置，因此介子静止系中测得的固有寿命 $\\tau_0 = 2.1 \\times 10^{-6}\\,\\mathrm{s}$ 为原时。\n在地球坐标系中，$\\mu$ 介子以高速 $v = 0.8c$ 运动，产生与衰变发生在两个不同地点，根据狭义相对论的时间延缓公式，地球系测得的运动寿命 $\\tau$ 总是长于原时 $\\tau_0$：\n$$\\tau = \\frac{\\tau_0}{\\sqrt{1 - v^2/c^2}}$$\n第一步计算相对论因子 $\\sqrt{1 - v^2/c^2} = \\sqrt{1 - 0.8^2} = \\sqrt{0.36} = 0.6$。\n第二步代入固有寿命求地球系测得寿命：\n$$\\tau = \\frac{2.1 \\times 10^{-6}\\,\\mathrm{s}}{0.6} = 3.5 \\times 10^{-6}\\,\\mathrm{s}$$\n结果满足 $\\tau > \\tau_0$，这也解释了高层大气产生的高速 $\\mu$ 介子能够穿越厚大气层到达地面的实验事实。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -34661,7 +34661,7 @@
       "score": "10分",
       "stemMarkdown": "**【习题 15-21】** 电子的静质量 $m_0 = 9.11 \\times 10^{-31}\\,\\mathrm{kg}$，要把电子的速率从 $0.6c$ 加速到 $0.8c$，必须对它做多少功？",
       "options": [],
-      "answerMarkdown": "**参考答案**：$W = 3.42 \\times 10^{-14}\\,\\mathrm{J}$（约 $0.214\\,\\mathrm{MeV}$）\n\n**解析**：由相对论动能定理，外力做功 $W = E_{k2} - E_{k1} = (\\gamma_2 - \\gamma_1)m_0 c^2$。其中 $\\gamma_1 = \\dfrac{1}{\\sqrt{1 - 0.6^2}} = \\dfrac{5}{4}$，$\\gamma_2 = \\dfrac{1}{\\sqrt{1 - 0.8^2}} = \\dfrac{5}{3}$，故 $\\gamma_2 - \\gamma_1 = \\dfrac{5}{12}$。代入数据得 $W = \\dfrac{5}{12} \\times 9.11 \\times 10^{-31} \\times (3.0 \\times 10^8)^2 \\approx 3.42 \\times 10^{-14}\\,\\mathrm{J} \\approx 0.214\\,\\mathrm{MeV}$。",
+      "answerMarkdown": "**参考答案**：$W = 3.42 \\times 10^{-14}\\,\\mathrm{J}$，换算为电子伏特约 $0.214\\,\\mathrm{MeV}$\n\n**解析**：电子初速率 $v_1 = 0.6c$ 与末速率 $v_2 = 0.8c$ 均与光速可比，必须应用狭义相对论动能定理计算外力做功。外力对电子所做的功等于电子相对论动能的增量，亦等于相对论总能量的增量：\n$$W = E_{k2} - E_{k1} = (\\gamma_2 - \\gamma_1)m_0 c^2$$\n第一步分别求出初态和末态的洛伦兹因子：\n$$\\gamma_1 = \\frac{1}{\\sqrt{1 - 0.6^2}} = \\frac{1}{0.8} = \\frac{5}{4}, \\qquad \\gamma_2 = \\frac{1}{\\sqrt{1 - 0.8^2}} = \\frac{1}{0.6} = \\frac{5}{3}$$\n两者之差为 $\\gamma_2 - \\gamma_1 = \\dfrac{5}{3} - \\dfrac{5}{4} = \\dfrac{5}{12}$。\n第二步代入电子静质量 $m_0 = 9.11 \\times 10^{-31}\\,\\mathrm{kg}$ 与真空光速 $c = 3.0 \\times 10^8\\,\\mathrm{m/s}$：\n$$W = \\frac{5}{12} \\times 9.11 \\times 10^{-31} \\times (3.0 \\times 10^8)^2\\,\\mathrm{J} \\approx 3.42 \\times 10^{-14}\\,\\mathrm{J}$$\n除以 $1\\,\\mathrm{MeV} = 1.60 \\times 10^{-13}\\,\\mathrm{J}$，换算得 $W \\approx 0.214\\,\\mathrm{MeV}$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -35513,7 +35513,7 @@
           "text": "$\\dfrac{1}{2a}$"
         }
       ],
-      "answerMarkdown": "**参考答案**：D（$\\dfrac{1}{2a}$）\n\n**解析**：粒子出现的概率密度为 $w(x) = |\\psi(x)|^2 = \\dfrac{1}{a}\\cos^2\\dfrac{3\\pi x}{2a}$。将 $x = -\\dfrac{5}{6}a$ 代入，得 $\\dfrac{3\\pi x}{2a} = -\\dfrac{5\\pi}{4}$，而 $\\cos\\left(-\\dfrac{5\\pi}{4}\\right) = -\\dfrac{\\sqrt{2}}{2}$，故 $w = \\dfrac{1}{a}\\left(-\\dfrac{\\sqrt{2}}{2}\\right)^2 = \\dfrac{1}{2a}$，故选 D。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：根据玻恩对波函数的统计诠释，一维定态波函数 $\\psi(x)$ 的模平方 $w(x) = |\\psi(x)|^2$ 代表微观粒子在位置 $x$ 处单位长度内出现的概率密度。\n题给波函数在区间 $-a \\leqslant x \\leqslant a$ 内为实函数 $\\psi(x) = \\dfrac{1}{\\sqrt{a}}\\cos\\dfrac{3\\pi x}{2a}$，因此概率密度表达式为：\n$$w(x) = |\\psi(x)|^2 = \\frac{1}{a}\\cos^2\\frac{3\\pi x}{2a}$$\n第一步将位置坐标 $x = -\\dfrac{5}{6}a$ 代入三角函数宗量：$\\dfrac{3\\pi}{2a}\\cdot\\left(-\\dfrac{5}{6}a\\right) = -\\dfrac{5\\pi}{4}$。\n第二步计算余弦值并平方：$\\cos\\left(-\\dfrac{5\\pi}{4}\\right) = \\cos\\dfrac{5\\pi}{4} = -\\dfrac{\\sqrt{2}}{2}$，平方后得 $\\cos^2\\left(-\\dfrac{5\\pi}{4}\\right) = \\dfrac{1}{2}$。\n第三步代入概率密度式得 $w\\left(-\\dfrac{5}{6}a\\right) = \\dfrac{1}{a}\\times\\dfrac{1}{2} = \\dfrac{1}{2a}$。\n逐项排查干扰选项：选项 A 与选项 B 忘记对波函数取平方，量纲为 $a^{-1/2}$，偏离了概率密度的量纲 $a^{-1}$；选项 C 漏乘了余弦平方因子 $1/2$。因此选 **D**。",
       "answerKeys": [
         "D"
       ],
@@ -36185,7 +36185,7 @@
       "score": "3分",
       "stemMarkdown": "**【习题 16-22】** 图 16-39 所示为氢原子的能级跃迁图（$E_1$ 不是基态），被激发的氢原子跃迁到低能级时可发出波长为 $\\lambda_1, \\lambda_2, \\lambda_3$ 的辐射，其频率 $\\nu_1, \\nu_2, \\nu_3$ 满足关系式________；三个波长 $\\lambda_1, \\lambda_2, \\lambda_3$ 满足关系式________。\n\n![图 16-39 习题 16-22 图](diagrams/tb-ex/fig_16_39_three_levels.svg)\n\n> 图示说明：三条水平能级 $E_3 > E_2 > E_1$，向下跃迁箭头 $\\lambda_1$ 对应 $E_3 \\to E_1$，$\\lambda_2$ 对应 $E_3 \\to E_2$，$\\lambda_3$ 对应 $E_2 \\to E_1$。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$\\nu_1 = \\nu_2 + \\nu_3$；$\\dfrac{1}{\\lambda_1} = \\dfrac{1}{\\lambda_2} + \\dfrac{1}{\\lambda_3}$（或 $\\lambda_1 = \\dfrac{\\lambda_2\\lambda_3}{\\lambda_2 + \\lambda_3}$）\n\n**解析**：由图 16-39 及玻尔频率条件：$h\\nu_1 = E_3 - E_1$，$h\\nu_2 = E_3 - E_2$，$h\\nu_3 = E_2 - E_1$。显然 $E_3 - E_1 = (E_3 - E_2) + (E_2 - E_1)$，故 $\\nu_1 = \\nu_2 + \\nu_3$；再代入 $\\nu = \\dfrac{c}{\\lambda}$ 即得 $\\dfrac{1}{\\lambda_1} = \\dfrac{1}{\\lambda_2} + \\dfrac{1}{\\lambda_3}$。",
+      "answerMarkdown": "**参考答案**：$\\nu_1 = \\nu_2 + \\nu_3$；$\\dfrac{1}{\\lambda_1} = \\dfrac{1}{\\lambda_2} + \\dfrac{1}{\\lambda_3}$\n\n**解析**：根据图 16-39 给出的三条能级关系 $E_3 > E_2 > E_1$，三次向下跃迁分别对应：波长 $\\lambda_1$ 与频率 $\\nu_1$ 对应 $E_3$ 跃迁至 $E_1$；波长 $\\lambda_2$ 与频率 $\\nu_2$ 对应 $E_3$ 跃迁至 $E_2$；波长 $\\lambda_3$ 与频率 $\\nu_3$ 对应 $E_2$ 跃迁至 $E_1$。\n第一步依据玻尔频率条件写出三次跃迁辐射光子的能量关系：\n$$h\\nu_1 = E_3 - E_1, \\qquad h\\nu_2 = E_3 - E_2, \\qquad h\\nu_3 = E_2 - E_1$$\n第二步将后两式相加，由于能级差满足恒等式 $E_3 - E_1 = (E_3 - E_2) + (E_2 - E_1)$，得到 $h\\nu_1 = h\\nu_2 + h\\nu_3$，约去普朗克常量 $h$ 即得频率关系式 $\\nu_1 = \\nu_2 + \\nu_3$。\n第三步利用真空中光速、波长与频率的关系 $\\nu = \\dfrac{c}{\\lambda}$ 代入频率等式，约去真空光速 $c$ 即得波长倒数关系式 $\\dfrac{1}{\\lambda_1} = \\dfrac{1}{\\lambda_2} + \\dfrac{1}{\\lambda_3}$，等价写作 $\\lambda_1 = \\dfrac{\\lambda_2\\lambda_3}{\\lambda_2 + \\lambda_3}$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -36287,7 +36287,7 @@
       "score": "3分",
       "stemMarkdown": "**【习题 16-24】** 波长 $\\lambda = 500\\,\\mathrm{nm}$ 的光沿 $x$ 轴正方向传播，若光的波长的不确定量 $\\Delta\\lambda = 10^{-4}\\,\\mathrm{nm}$，则利用不确定关系 $\\Delta x\\,\\Delta p_x \\geqslant \\hbar$，可得光子的 $x$ 坐标的不确定量至少为________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$0.398\\,\\mathrm{m}$（约 $39.8\\,\\mathrm{cm}$）\n\n**解析**：光子动量 $p_x = \\dfrac{h}{\\lambda}$，对其取微分量值得 $\\Delta p_x = \\dfrac{h}{\\lambda^2}\\Delta\\lambda$。代入不确定关系 $\\Delta x\\,\\Delta p_x \\geqslant \\hbar = \\dfrac{h}{2\\pi}$，得 $\\Delta x_{\\min} = \\dfrac{\\lambda^2}{2\\pi\\Delta\\lambda} = \\dfrac{(500 \\times 10^{-9})^2}{2\\pi \\times 10^{-4} \\times 10^{-9}} \\approx 0.398\\,\\mathrm{m}$。",
+      "answerMarkdown": "**参考答案**：$0.398\\,\\mathrm{m}$\n\n**解析**：沿 $x$ 轴正方向传播的光子具有动量 $p_x = \\dfrac{h}{\\lambda}$。当波长存在微小不确定量 $\\Delta\\lambda \\ll \\lambda$ 时，对 $p_x(\\lambda) = h\\lambda^{-1}$ 取微分并取绝对值，求得光子动量分量的不确定量大小为：\n$$\\Delta p_x = \\left|\\frac{\\mathrm{d}p_x}{\\mathrm{d}\\lambda}\\right|\\Delta\\lambda = \\frac{h}{\\lambda^2}\\Delta\\lambda$$\n将其代入题干指定的不确定关系 $\\Delta x\\cdot\\Delta p_x \\geqslant \\hbar = \\dfrac{h}{2\\pi}$，等式两边消去普朗克常量 $h$，解出光子 $x$ 坐标不确定量的下限表达式：\n$$\\Delta x \\geqslant \\frac{\\hbar}{\\Delta p_x} = \\frac{h/(2\\pi)}{(h/\\lambda^2)\\Delta\\lambda} = \\frac{\\lambda^2}{2\\pi\\Delta\\lambda}$$\n将 $\\lambda = 500\\,\\mathrm{nm} = 5.00\\times 10^{-7}\\,\\mathrm{m}$ 与 $\\Delta\\lambda = 10^{-4}\\,\\mathrm{nm} = 1.0\\times 10^{-13}\\,\\mathrm{m}$ 代入计算：\n$$\\Delta x_{\\min} = \\frac{(5.00 \\times 10^{-7})^2}{2\\pi \\times 1.0 \\times 10^{-13}}\\,\\mathrm{m} = \\frac{2.50}{2\\pi}\\,\\mathrm{m} \\approx 0.398\\,\\mathrm{m}$$\n换算为厘米约为 $39.8\\,\\mathrm{cm}$，该值代表该单色光波列的空间相干长度量级。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -36397,7 +36397,7 @@
       "score": "3分",
       "stemMarkdown": "**【习题 16-26】** 已知坐标算符 $\\hat{\\boldsymbol{r}} = x\\boldsymbol{i} + y\\boldsymbol{j} + z\\boldsymbol{k}$，动量算符 $\\hat{\\boldsymbol{p}} = -\\mathrm{i}\\hbar\\nabla = -\\mathrm{i}\\hbar\\left(\\dfrac{\\partial}{\\partial x}\\boldsymbol{i} + \\dfrac{\\partial}{\\partial y}\\boldsymbol{j} + \\dfrac{\\partial}{\\partial z}\\boldsymbol{k}\\right)$，则角动量算符 $\\hat{\\boldsymbol{L}} = \\hat{\\boldsymbol{r}} \\times \\hat{\\boldsymbol{p}}$ 在直角坐标系的三个分量 $\\hat{L}_x =$ ________，$\\hat{L}_y =$ ________，$\\hat{L}_z =$ ________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$-\\mathrm{i}\\hbar\\left(y\\dfrac{\\partial}{\\partial z} - z\\dfrac{\\partial}{\\partial y}\\right)$；$-\\mathrm{i}\\hbar\\left(z\\dfrac{\\partial}{\\partial x} - x\\dfrac{\\partial}{\\partial z}\\right)$；$-\\mathrm{i}\\hbar\\left(x\\dfrac{\\partial}{\\partial y} - y\\dfrac{\\partial}{\\partial x}\\right)$\n\n**解析**：由角动量算符定义 $\\hat{\\boldsymbol{L}} = \\hat{\\boldsymbol{r}} \\times \\hat{\\boldsymbol{p}}$ 按行列式展开，$\\hat{L}_x = y\\hat{p}_z - z\\hat{p}_y = -\\mathrm{i}\\hbar\\left(y\\dfrac{\\partial}{\\partial z} - z\\dfrac{\\partial}{\\partial y}\\right)$，将坐标 $(x, y, z)$ 循环轮换即得 $\\hat{L}_y$ 和 $\\hat{L}_z$。",
+      "answerMarkdown": "**参考答案**：$-\\mathrm{i}\\hbar\\left(y\\dfrac{\\partial}{\\partial z} - z\\dfrac{\\partial}{\\partial y}\\right)$；$-\\mathrm{i}\\hbar\\left(z\\dfrac{\\partial}{\\partial x} - x\\dfrac{\\partial}{\\partial z}\\right)$；$-\\mathrm{i}\\hbar\\left(x\\dfrac{\\partial}{\\partial y} - y\\dfrac{\\partial}{\\partial x}\\right)$\n\n**解析**：量子力学中轨道角动量算符由经典角动量定义 $\\boldsymbol{L} = \\boldsymbol{r}\\times\\boldsymbol{p}$ 经算符化得到，即 $\\hat{\\boldsymbol{L}} = \\hat{\\boldsymbol{r}}\\times\\hat{\\boldsymbol{p}}$。在直角坐标系下，位置算符分量为 $x, y, z$，动量算符分量为 $\\hat{p}_x = -\\mathrm{i}\\hbar\\dfrac{\\partial}{\\partial x}$、$\\hat{p}_y = -\\mathrm{i}\\hbar\\dfrac{\\partial}{\\partial y}$、$\\hat{p}_z = -\\mathrm{i}\\hbar\\dfrac{\\partial}{\\partial z}$。\n将叉乘按三阶行列式展开：\n$$\\hat{\\boldsymbol{L}} = \\begin{vmatrix} \\boldsymbol{i} & \\boldsymbol{j} & \\boldsymbol{k} \\\\ x & y & z \\\\ \\hat{p}_x & \\hat{p}_y & \\hat{p}_z \\end{vmatrix}$$\n逐一读取三个坐标轴方向的分量并代入动量微分算符：\n1. $x$ 分量：$\\hat{L}_x = y\\hat{p}_z - z\\hat{p}_y = -\\mathrm{i}\\hbar\\left(y\\dfrac{\\partial}{\\partial z} - z\\dfrac{\\partial}{\\partial y}\\right)$。\n2. $y$ 分量：$\\hat{L}_y = z\\hat{p}_x - x\\hat{p}_z = -\\mathrm{i}\\hbar\\left(z\\dfrac{\\partial}{\\partial x} - x\\dfrac{\\partial}{\\partial z}\\right)$。\n3. $z$ 分量：$\\hat{L}_z = x\\hat{p}_y - y\\hat{p}_x = -\\mathrm{i}\\hbar\\left(x\\dfrac{\\partial}{\\partial y} - y\\dfrac{\\partial}{\\partial x}\\right)$。\n由于 $x$ 与 $\\hat{p}_y$ 等不同坐标轴上的坐标与动量算符相互对易，这三个角动量分量算符均为厄米算符。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -36514,7 +36514,7 @@
       "score": "3分",
       "stemMarkdown": "**【习题 16-28】** 根据量子力学理论，氢原子中电子的角动量在外磁场方向上的投影为 $L_z = m_l\\hbar$，当角动量量子数 $l = 2$ 时，$L_z$ 的可能取值为________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$0, \\pm\\hbar, \\pm 2\\hbar$（即 $-2\\hbar, -\\hbar, 0, \\hbar, 2\\hbar$）\n\n**解析**：磁量子数 $m_l$ 的允许取值为 $0, \\pm 1, \\dots, \\pm l$。当 $l = 2$ 时，$m_l = -2, -1, 0, 1, 2$，代入 $L_z = m_l\\hbar$ 即得上述 $5$ 个分立取值。",
+      "answerMarkdown": "**参考答案**：$-2\\hbar, -\\hbar, 0, \\hbar, 2\\hbar$\n\n**解析**：在量子力学中，氢原子电子轨道角动量的大小满足 $L = \\sqrt{l(l + 1)}\\hbar$，其在外磁场方向即 $z$ 轴上的投影满足空间量子化规律 $L_z = m_l\\hbar$。\n对于给定的角动量量子数 $l$，磁量子数 $m_l$ 只能取绝对值不大于 $l$ 的全部整数，即 $m_l = 0, \\pm 1, \\pm 2, \\dots, \\pm l$，总计包含 $2l + 1$ 个分立取值。\n将题给数值 $l = 2$ 代入上述取值规则，磁量子数 $m_l$ 共有 $2\\times 2 + 1 = 5$ 个允许整数值，分别是 $-2, -1, 0, +1, +2$。\n将这 $5$ 个取值逐一代入投影公式 $L_z = m_l\\hbar$，即可得出角动量投影 $L_z$ 的全部可能取值为 $-2\\hbar, -\\hbar, 0, \\hbar, 2\\hbar$，可简记为 $0, \\pm\\hbar, \\pm 2\\hbar$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -36573,7 +36573,7 @@
       "score": "3分",
       "stemMarkdown": "**【习题 16-29】** 在 $\\psi(3, 2, 1)$ 态中，测量力学量 $L^2$ 有确定值为________，测量力学量 $L_z$ 有确定值为________。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$6\\hbar^2$；$\\hbar$\n\n**解析**：波函数 $\\psi(n, l, m_l) = \\psi(3, 2, 1)$ 中 $n = 3, l = 2, m_l = 1$。它是 $\\hat{L}^2$ 和 $\\hat{L}_z$ 的共同本征态，对应的本征值分别为 $L^2 = l(l + 1)\\hbar^2 = 2 \\times 3\\hbar^2 = 6\\hbar^2$ 和 $L_z = m_l\\hbar = \\hbar$。",
+      "answerMarkdown": "**参考答案**：$6\\hbar^2$；$\\hbar$\n\n**解析**：氢原子定态波函数标准记号为 $\\psi(n, l, m_l)$，其中三个数字依次代表主量子数 $n$、角量子数 $l$ 以及磁量子数 $m_l$。对照题给状态 $\\psi(3, 2, 1)$ 可直接读出：$n = 3$，$l = 2$，$m_l = 1$。\n氢原子定态波函数 $\\psi(n, l, m_l)$ 是哈密顿算符 $\\hat{H}$、轨道角动量平方算符 $\\hat{L}^2$ 以及轨道角动量 $z$ 分量算符 $\\hat{L}_z$ 三者的共同本征态，因此在该状态下测量力学量 $L^2$ 与 $L_z$ 均能获得唯一确定的本征值：\n1. 轨道角动量平方的本征值公式为 $L^2 = l(l + 1)\\hbar^2$，代入 $l = 2$ 得 $L^2 = 2 \\times (2 + 1)\\hbar^2 = 6\\hbar^2$。\n2. 轨道角动量 $z$ 分量的本征值公式为 $L_z = m_l\\hbar$，代入 $m_l = 1$ 得 $L_z = 1 \\times \\hbar = \\hbar$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -36632,7 +36632,7 @@
       "score": "10分",
       "stemMarkdown": "**【习题 16-30】** 估算天体表面温度的方法之一是将天体看成黑体，测量它的辐射峰值波长 $\\lambda_m$，利用维恩位移律便可估算其表面的温度。如果测得北极星和天狼星的 $\\lambda_m$ 分别为 $0.35\\,\\mu\\mathrm{m}$ 和 $0.29\\,\\mu\\mathrm{m}$，试估算它们的表面温度。",
       "options": [],
-      "answerMarkdown": "**参考答案**：北极星表面温度约 $8.28 \\times 10^3\\,\\mathrm{K}$，天狼星表面温度约 $1.00 \\times 10^4\\,\\mathrm{K}$\n\n**解析**：由维恩位移定律 $\\lambda_m T = b = 2.898 \\times 10^{-3}\\,\\mathrm{m\\cdot K}$，得北极星表面温度 $T_1 = \\dfrac{2.898 \\times 10^{-3}}{0.35 \\times 10^{-6}} \\approx 8.28 \\times 10^3\\,\\mathrm{K}$；天狼星表面温度 $T_2 = \\dfrac{2.898 \\times 10^{-3}}{0.29 \\times 10^{-6}} \\approx 9.99 \\times 10^3\\,\\mathrm{K} \\approx 1.00 \\times 10^4\\,\\mathrm{K}$。",
+      "answerMarkdown": "**参考答案**：北极星表面温度约 $8.28 \\times 10^3\\,\\mathrm{K}$，天狼星表面温度约 $1.00 \\times 10^4\\,\\mathrm{K}$\n\n**解析**：将恒星近似视为绝对黑体，其热辐射单色辐出度极大值对应的峰值波长 $\\lambda_m$ 与表面热力学温度 $T$ 之间遵循维恩位移定律：\n$$\\lambda_m T = b$$\n其中维恩常量取标准数值 $b = 2.898 \\times 10^{-3}\\,\\mathrm{m\\cdot K}$。解题时将微米单位统一换算为国际单位米，$1\\,\\mu\\mathrm{m} = 10^{-6}\\,\\mathrm{m}$。\n1. 计算北极星表面温度：已知 $\\lambda_{m1} = 0.35\\,\\mu\\mathrm{m} = 0.35 \\times 10^{-6}\\,\\mathrm{m}$，代入 $T_1 = \\dfrac{b}{\\lambda_{m1}}$ 得：\n$$T_1 = \\frac{2.898 \\times 10^{-3}\\,\\mathrm{m\\cdot K}}{0.35 \\times 10^{-6}\\,\\mathrm{m}} = 8.28 \\times 10^3\\,\\mathrm{K}$$\n2. 计算天狼星表面温度：已知 $\\lambda_{m2} = 0.29\\,\\mu\\mathrm{m} = 0.29 \\times 10^{-6}\\,\\mathrm{m}$，代入 $T_2 = \\dfrac{b}{\\lambda_{m2}}$ 得：\n$$T_2 = \\frac{2.898 \\times 10^{-3}\\,\\mathrm{m\\cdot K}}{0.29 \\times 10^{-6}\\,\\mathrm{m}} \\approx 9.993 \\times 10^3\\,\\mathrm{K} \\approx 1.00 \\times 10^4\\,\\mathrm{K}$$\n可见峰值波长越短，恒星表面温度越高，天狼星表面温度明显高于北极星。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -37420,7 +37420,7 @@
       "score": "10分",
       "stemMarkdown": "**【习题 16-46】** 如图 16-41 所示，一粒子被限制在相距 $l$ 的两个不可穿透的壁之间运动，若取左壁上一点为坐标系的原点，$x$ 轴正方向向右，则描述该粒子状态的波函数可以写成 $\\psi(x) = cx(l - x)$，式中 $c$ 为待定常数。求在 $\\left(0, \\dfrac{l}{3}\\right)$ 区间发现该粒子的概率。\n\n![图 16-41 习题 16-46 图](diagrams/tb-ex/fig_16_41_inf_well_l.svg)\n\n> 图示说明：两道相距为 $l$ 的竖直不可穿透势壁，左壁处取为原点 $O$，$x$ 轴水平向右穿过右壁。",
       "options": [],
-      "answerMarkdown": "**参考答案**：$P = \\dfrac{17}{81} \\approx 0.210$（$21.0\\%$）\n\n**解析**：先由归一化条件确定常数 $c$：$|c|^2\\int_0^l x^2(l - x)^2\\,\\mathrm{d}x = |c|^2\\int_0^l (l^2 x^2 - 2lx^3 + x^4)\\,\\mathrm{d}x = |c|^2 l^5\\left(\\dfrac{1}{3} - \\dfrac{1}{2} + \\dfrac{1}{5}\\right) = \\dfrac{|c|^2 l^5}{30} = 1$，故 $|c|^2 = \\dfrac{30}{l^5}$。由此得 $\\left(0, \\dfrac{l}{3}\\right)$ 区间内的概率 $P = \\dfrac{30}{l^5}\\int_0^{l/3}(l^2 x^2 - 2lx^3 + x^4)\\,\\mathrm{d}x = 30\\left[\\dfrac{1}{3}\\left(\\dfrac{1}{3}\\right)^3 - \\dfrac{1}{2}\\left(\\dfrac{1}{3}\\right)^4 + \\dfrac{1}{5}\\left(\\dfrac{1}{3}\\right)^5\\right] = \\dfrac{17}{81} \\approx 0.210$。",
+      "answerMarkdown": "**参考答案**：$P = \\dfrac{17}{81} \\approx 0.210$\n\n**解析**：粒子被严格限制在 $0 < x < l$ 的一维无限深势阱内部，势阱外部波函数为零。求解局部区间概率分为归一化与区间积分两步。\n**第一步，利用波函数归一化条件确定常数 $|c|^2$**：粒子在全空间 $[0, l]$ 出现的总概率等于 $1$，即 $\\displaystyle\\int_0^l |\\psi(x)|^2\\,\\mathrm{d}x = 1$。将 $\\psi(x) = cx(l - x)$ 代入并展开多项式：\n$$|c|^2 \\int_0^l x^2(l - x)^2\\,\\mathrm{d}x = |c|^2 \\int_0^l (l^2 x^2 - 2lx^3 + x^4)\\,\\mathrm{d}x = |c|^2\\left[\\frac{l^2 x^3}{3} - \\frac{l x^4}{2} + \\frac{x^5}{5}\\right]_0^l = |c|^2 l^5\\left(\\frac{1}{3} - \\frac{1}{2} + \\frac{1}{5}\\right) = \\frac{|c|^2 l^5}{30} = 1$$\n由此解得归一化系数平方为 $|c|^2 = \\dfrac{30}{l^5}$。\n\n**第二步，对概率密度在区间 $(0, l/3)$ 上定积分求发现概率 $P$**：\n$$P = \\int_0^{l/3} |\\psi(x)|^2\\,\\mathrm{d}x = \\frac{30}{l^5}\\left[\\frac{l^2 x^3}{3} - \\frac{l x^4}{2} + \\frac{x^5}{5}\\right]_0^{l/3} = 30\\left[\\frac{1}{3}\\left(\\frac{1}{3}\\right)^3 - \\frac{1}{2}\\left(\\frac{1}{3}\\right)^4 + \\frac{1}{5}\\left(\\frac{1}{3}\\right)^5\\right]$$\n将括号内通分计算：$30\\left(\\dfrac{1}{81} - \\dfrac{1}{162} + \\dfrac{1}{1215}\\right) = \\dfrac{10}{27} - \\dfrac{5}{27} + \\dfrac{2}{81} = \\dfrac{15}{81} + \\dfrac{2}{81} = \\dfrac{17}{81} \\approx 0.210$，约占 $21.0\\%$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -37574,7 +37574,7 @@
       "score": "10分",
       "stemMarkdown": "**【习题 16-49】** 证明以下对易式：\n(1) $[\\hat{L}_x, x] = 0$；\n(2) $[\\hat{L}_y, y] = 0$；\n(3) $[\\hat{L}_x, z] = -\\mathrm{i}\\hbar y$。",
       "options": [],
-      "answerMarkdown": "**参考答案**：利用 $\\hat{L}_x = -\\mathrm{i}\\hbar\\left(y\\dfrac{\\partial}{\\partial z} - z\\dfrac{\\partial}{\\partial y}\\right)$、$\\hat{L}_y = -\\mathrm{i}\\hbar\\left(z\\dfrac{\\partial}{\\partial x} - x\\dfrac{\\partial}{\\partial z}\\right)$ 作用于任意波函数 $\\psi(x, y, z)$ 展开即可逐一证得\n\n**解析**：任取波函数 $\\psi(x, y, z)$：(1) $\\hat{L}_x = -\\mathrm{i}\\hbar\\left(y\\dfrac{\\partial}{\\partial z} - z\\dfrac{\\partial}{\\partial y}\\right)$ 不含 $x$ 亦不含 $\\dfrac{\\partial}{\\partial x}$，故 $[\\hat{L}_x, x]\\psi = \\hat{L}_x(x\\psi) - x\\hat{L}_x\\psi = x\\hat{L}_x\\psi - x\\hat{L}_x\\psi = 0$，即 $[\\hat{L}_x, x] = 0$；(2) 同理，$\\hat{L}_y = -\\mathrm{i}\\hbar\\left(z\\dfrac{\\partial}{\\partial x} - x\\dfrac{\\partial}{\\partial z}\\right)$ 不含 $y$ 与 $\\dfrac{\\partial}{\\partial y}$，故 $[\\hat{L}_y, y] = 0$；(3) $[\\hat{L}_x, z]\\psi = -\\mathrm{i}\\hbar\\left[y\\dfrac{\\partial(z\\psi)}{\\partial z} - z\\dfrac{\\partial(z\\psi)}{\\partial y}\\right] + \\mathrm{i}\\hbar z\\left(y\\dfrac{\\partial\\psi}{\\partial z} - z\\dfrac{\\partial\\psi}{\\partial y}\\right) = -\\mathrm{i}\\hbar y\\psi$，故 $[\\hat{L}_x, z] = -\\mathrm{i}\\hbar y$（亦可用基本对易式 $[\\hat{p}_z, z] = -\\mathrm{i}\\hbar$ 直接得 $[y\\hat{p}_z - z\\hat{p}_y, z] = y[\\hat{p}_z, z] = -\\mathrm{i}\\hbar y$）。",
+      "answerMarkdown": "**参考答案**：将 $\\hat{L}_x = -\\mathrm{i}\\hbar\\left(y\\dfrac{\\partial}{\\partial z} - z\\dfrac{\\partial}{\\partial y}\\right)$ 与 $\\hat{L}_y = -\\mathrm{i}\\hbar\\left(z\\dfrac{\\partial}{\\partial x} - x\\dfrac{\\partial}{\\partial z}\\right)$ 按对易子定义作用于任意可微波函数 $\\psi(x, y, z)$ 展开即可逐项得证\n\n**解析**：引入任意光滑测试波函数 $\\psi(x, y, z)$，按照算符对易子定义 $[\\hat{A}, \\hat{B}]\\psi = \\hat{A}(\\hat{B}\\psi) - \\hat{B}(\\hat{A}\\psi)$ 逐一展开运算：\n1. **证明 $[\\hat{L}_x, x] = 0$**：算符 $\\hat{L}_x = -\\mathrm{i}\\hbar\\left(y\\dfrac{\\partial}{\\partial z} - z\\dfrac{\\partial}{\\partial y}\\right)$ 中只包含关于 $y$ 和 $z$ 的偏导数，变量 $x$ 对于偏导算符 $\\dfrac{\\partial}{\\partial z}$ 与 $\\dfrac{\\partial}{\\partial y}$ 均属于常数因子，可直接提出算符之外：\n$$[\\hat{L}_x, x]\\psi = \\hat{L}_x(x\\psi) - x\\hat{L}_x\\psi = x\\hat{L}_x\\psi - x\\hat{L}_x\\psi = 0$$\n由测试函数 $\\psi$ 的任意性证得 $[\\hat{L}_x, x] = 0$。\n2. **证明 $[\\hat{L}_y, y] = 0$**：算符 $\\hat{L}_y = -\\mathrm{i}\\hbar\\left(z\\dfrac{\\partial}{\\partial x} - x\\dfrac{\\partial}{\\partial z}\\right)$ 中只包含关于 $x$ 和 $z$ 的偏导数，变量 $y$ 同样可以自由穿过偏导算符 $\\dfrac{\\partial}{\\partial x}$ 与 $\\dfrac{\\partial}{\\partial z}$：\n$$[\\hat{L}_y, y]\\psi = \\hat{L}_y(y\\psi) - y\\hat{L}_y\\psi = y\\hat{L}_y\\psi - y\\hat{L}_y\\psi = 0$$\n由此证得 $[\\hat{L}_y, y] = 0$。\n3. **证明 $[\\hat{L}_x, z] = -\\mathrm{i}\\hbar y$**：按乘积求导法则展开 $\\dfrac{\\partial(z\\psi)}{\\partial z} = \\psi + z\\dfrac{\\partial\\psi}{\\partial z}$ 而 $\\dfrac{\\partial(z\\psi)}{\\partial y} = z\\dfrac{\\partial\\psi}{\\partial y}$，代入对易子：\n$$[\\hat{L}_x, z]\\psi = -\\mathrm{i}\\hbar\\left[y\\left(\\psi + z\\frac{\\partial\\psi}{\\partial z}\\right) - z\\cdot z\\frac{\\partial\\psi}{\\partial y}\\right] + \\mathrm{i}\\hbar z\\left(y\\frac{\\partial\\psi}{\\partial z} - z\\frac{\\partial\\psi}{\\partial y}\\right) = -\\mathrm{i}\\hbar y\\psi$$\n消去任意测试函数 $\\psi$，即证得 $[\\hat{L}_x, z] = -\\mathrm{i}\\hbar y$。采用正则对易关系 $[\\hat{p}_z, z] = -\\mathrm{i}\\hbar$ 展开 $[y\\hat{p}_z - z\\hat{p}_y, z] = y[\\hat{p}_z, z] = -\\mathrm{i}\\hbar y$ 亦可得到一致结果。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -37708,7 +37708,7 @@
           "text": "既不能提高激光束的方向性也不能提高激光束的单色性"
         }
       ],
-      "answerMarkdown": "**参考答案**：C（可同时提高激光束的方向性和单色性）\n\n**解析**：光学谐振腔不仅通过两反射镜的几何限制抑制偏离腔轴的光、实现“选向”以提高方向性，还通过腔内驻波共振条件压窄输出谱线宽度、实现“选频”以提高单色性与相干性，故选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：光学谐振腔通常由面对面平行放置的两块反射镜构成，在激光器中同时承担选向与选频两项关键物理功能：\n1. 提高方向性：沿谐振腔轴线方向传播的光子会在两反射镜之间反复往返反射，持续触发粒子数反转工作物质的受激辐射并获得放大；偏离腔轴方向传播的光子经过极少数次反射即逸出腔外，失去有效增益，因此输出激光束发散角极小，方向性显著提高。\n2. 提高单色性：光波在谐振腔内往返叠加时，只有波长满足驻波共振条件 $2nL = k\\lambda$ 的特定纵模频率才能发生相长干涉并持续放大，其余频率在多光束干涉中迅速衰减，从而把输出激光的谱线宽度极大压窄，单色性与时间相干性同步提高。\n选项 A、B、D 各自错误地否定了谐振腔的方向性或单色性增益作用，均应排除。因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -37779,7 +37779,7 @@
           "text": "两者都是非相干光"
         }
       ],
-      "answerMarkdown": "**参考答案**：C（前者是非相干光，后者是相干光）\n\n**解析**：自发辐射中各原子发光的时刻、方向、偏振和相位均完全随机，因此产生非相干光；受激辐射产生的光子与外来激励光子具有完全相同的频率、传播方向、偏振态和相位，因此产生高度相干的光，故选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：按照爱因斯坦辐射量子理论，处于高能级的原子向低能级跃迁发光存在自发辐射与受激辐射两种截然不同的物理过程：\n1. 自发辐射：高能级原子在外部电磁场为零的条件下随机自发地向低能级跃迁，各原子发射光子的时刻、传播方向、偏振状态和初相位彼此完全随机且相互独立，大量原子自发辐射叠加后无法保持恒定相位差，因此发出的是非相干光。\n2. 受激辐射：高能级原子在外来频率满足 $h\\nu = E_2 - E_1$ 的光子激励下跃迁到低能级，新发射的光子与外来激励光子具有完全相同的频率、传播方向、偏振状态和相位，两者步调严格一致，因此发出的是高度相干的光。\n逐项对照选项：选项 A 将前后次序颠倒；选项 B 与选项 D 把两种辐射性质混为一谈；只有选项 C 准确对应前者非相干、后者相干的物理结论，因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -37921,7 +37921,7 @@
           "text": "抗电磁干扰能力强"
         }
       ],
-      "answerMarkdown": "**参考答案**：B（相干性好）\n\n**解析**：全息照相需通过参考光与物光的干涉在感光片上同时记录光波的振幅和相位信息，并在再现时利用衍射重建三维像，这就要求光源具有极长相干长度和极佳相干性，故选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：全息照相技术由记录与再现两个核心环节组成。在记录环节中，同一束激光被分光器拆分为照射物体的物光束和直接射向感光干板的参考光束，两束光在干板表面发生干涉形成精细干涉条纹，从而同时把物光波的振幅信息与相位信息完整编码保存下来；在再现环节中，用与参考光相同的激光照射全息图，通过衍射重构出与原物一致的三维立体虚像。\n为了使经过不同空间路径的物光与参考光在较大光程差范围内依然形成稳定清晰的干涉条纹，光源必须具备极高的时间相干性与空间相干性，因此全息照相主要依赖激光**相干性好**的特性。\n选项 A 亮度高侧重高能量密度应用，选项 C 方向性好侧重远距离准直测距，选项 D 与光学干涉成像原理无关，均应排除。因此选 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -38134,7 +38134,7 @@
           "text": "禁带中，且接近满带顶"
         }
       ],
-      "answerMarkdown": "**参考答案**：D（禁带中，且接近满带顶）\n\n**解析**：$\\mathrm{p}$ 型半导体掺入三价受主杂质，其形成的受主能级位于禁带中且非常靠近价带（满带）顶部，使满带顶部电子极易热激发跃迁至受主能级，从而在满带中留下大量导电空穴，故选 D。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：$\\mathrm{p}$ 型半导体是在四价本征半导体硅或锗中掺入微量三价元素如硼、铝、镓等受主杂质形成的杂质半导体。\n三价杂质原子取代晶格中四价原子的位置后，与周围四个邻近原子形成共价键时缺少一个价电子，产生一个极易俘获附近价电子的空位。在能带结构图中，这种三价杂质原子引入的局域能级称为受主能级，它位于导带与满带之间的禁带内部，且位置非常接近满带顶部，与满带顶的能量间隔通常仅有约 $0.01\\,\\mathrm{eV}$ 到 $0.05\\,\\mathrm{eV}$。\n在常温热激发下，满带顶部的大量价电子极易越过极小能隙跃迁到受主能级而被束缚，从而在满带顶部留下大量可以自由移动导电的空穴，使空穴成为多数载流子。\n排查其余选项：选项 A 与选项 B 将杂质能级错放在允带内部；选项 C 描述的是 $\\mathrm{n}$ 型半导体施主能级位于禁带中接近导带底的特征。因此选 **D**。",
       "answerKeys": [
         "D"
       ],
@@ -38713,7 +38713,7 @@
           "text": "归一化"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：在势阱外部（$x \\le 0$ 与 $x \\ge a$），因势能 $U = \\infty$ 且波函数必须**有限**，推得阱外 $\\psi(x) = 0$。进而根据波函数在边界 $x = 0$ 处必须满足**连续**条件，有 $\\psi(0^+) = \\psi(0^-) = 0$，代入通解得：\n$$\\psi(0) = C\\sin(k\\cdot 0) + D\\cos(k\\cdot 0) = D = 0$$\n同理，再由 $x = a$ 处的连续条件 $\\psi(a) = C\\sin(ka) = 0$ 得到能量量子化条件 $ka = n\\pi$；最后由归一化条件确定 $C = \\sqrt{2/a}$。选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：波函数在全空间必须满足单值、有限、连续三条标准条件以及归一化条件。在一维无限深势阱问题中，这几条条件分别承担不同步骤的定解任务：\n1. 在势阱外部 $x < 0$ 与 $x > a$ 区域，势能趋于无穷大，依据波函数**有限**条件可推得粒子穿透到阱外的概率为零，即阱外波函数恒满足 $\\psi(x) = 0$。\n2. 依据波函数在势壁位置 $x = 0$ 处必须满足**连续**条件，左极限与右极限应当相等，即 $\\psi(0^+) = \\psi(0^-) = 0$。将阱内通解 $\\psi(x) = C\\sin kx + D\\cos kx$ 代入 $x = 0$ 得：\n$$\\psi(0) = C\\sin 0 + D\\cos 0 = D = 0$$\n由此确定系数 $D = 0$。\n3. 在另一侧势壁 $x = a$ 处再次应用连续条件 $\\psi(a) = C\\sin(ka) = 0$，导出能量量子化条件 $ka = n\\pi$；最后利用归一化条件确定振幅 $C = \\sqrt{2/a}$。\n逐项排除其余选项：选项 A 单值性保证每个位置对应唯一概率密度；选项 B 有限性用于确定阱外波函数为零；选项 D 归一化用于确定系数 $C$。直接决定 $D = 0$ 的是连续条件，因此选 **C**。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -38844,7 +38844,7 @@
       "score": "8分",
       "stemMarkdown": "【16-10 氢原子的能量和角动量量子化 四个量子数(1) · 第1题】卢瑟福 $\\alpha$ 粒子实验证实了 [填空1]；施特恩-格拉赫实验证实了 [填空2]；康普顿散射证实了 [填空3]；戴维逊-革末实验证实了 [填空4]。（各空格位置填相应选项的序号，阿拉伯数字，不带“.”）\n\n1. 光的量子性\n2. 电子的波动性\n3. 原子的核式结构\n4. 原子的自旋磁矩取向量子化",
       "options": [],
-      "answerMarkdown": "**标准答案**：`3; 4; 1; 2`\n\n**逐空解析**：\n1. **卢瑟福 $\\alpha$ 粒子散射实验 $\\Rightarrow$ 3（原子的核式结构）**：绝大多数 $\\alpha$ 粒子几乎沿直线穿过金箔，极少数发生大角度偏转甚至被弹回，证明原子的全部正电荷与几乎全部质量集中在极小的原子核内。\n2. **施特恩-格拉赫实验 $\\Rightarrow$ 4（原子的自旋磁矩取向量子化）**：处于 $\\mathrm{s}$ 态（轨道角动量 $l=0$）的基态银原子束通过非均匀磁场后分裂为对称的两束，直接证实了电子自旋磁矩的空间取向量子化。\n3. **康普顿散射 $\\Rightarrow$ 1（光的量子性）**：X 射线经石墨散射后出现波长变长的成分，其波长偏移 $\\Delta\\lambda = \\frac{h}{m_0 c}(1-\\cos\\varphi)$ 只能用光子具有能量 $h\\nu$ 和动量 $h/\\lambda$ 与电子发生弹性碰撞来解释，直接证实光的粒子性（量子性）。\n4. **戴维逊-革末实验 $\\Rightarrow$ 2（电子的波动性）**：电子束经镍单晶反射后在特定角度出现满足布拉格条件 $2d\\sin\\theta = k\\lambda$ 的衍射极大，直接证实实物粒子电子具有德布罗意波动性。",
+      "answerMarkdown": "**标准答案**：`3; 4; 1; 2`\n\n**逐空解析**：\n1. **卢瑟福 $\\alpha$ 粒子散射实验对应序号 3，即原子的核式结构**：高速 $\\alpha$ 粒子轰击极薄金箔时，绝大多数粒子几乎沿原方向直线穿过，极少数粒子发生大角度偏转甚至近 $180^\\circ$ 弹回，由此证明原子的全部正电荷和几乎全部质量都集中在体积极小的原子核内。\n2. **施特恩-格拉赫实验对应序号 4，即原子的自旋磁矩取向量子化**：处于基态且轨道角动量 $l = 0$ 的银原子束穿过非均匀磁场后，在接收屏上清晰分裂为对称的两条分立条纹，直接证实了电子存在固有自旋，且自旋磁矩在磁场方向的投影只能取两个量子化分立值。\n3. **康普顿散射对应序号 1，即光的量子性**：单色 X 射线经石墨等轻元素散射后出现波长变长的成分，其波长偏移 $\\Delta\\lambda = \\dfrac{h}{m_0 c}(1 - \\cos\\varphi)$ 必须按能量为 $h\\nu$、动量为 $h/\\lambda$ 的光子与自由电子发生弹性碰撞才能导出，直接证实了光的粒子性与量子性。\n4. **戴维逊-革末实验对应序号 2，即电子的波动性**：低能单色电子束射向镍单晶表面后，在特定散射角方向观测到满足布拉格公式 $2d\\sin\\theta = k\\lambda$ 的强烈衍射极大峰，直接证实了实物粒子电子具有德布罗意波动性。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -39639,7 +39639,7 @@
           "text": "归一化"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：势阱外部 $x \\le 0$ 处波函数恒为零，由波函数在 $x = 0$ 处必须**连续**，要求 $\\psi(0) = C\\sin(k\\cdot 0) + D\\cos(k\\cdot 0) = D = 0$。选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：一维无限深势阱在 $0 < x < a$ 区间内势能为零，而在 $x < 0$ 与 $x > a$ 的势阱外部势能趋于无穷大。\n由波函数必须满足**有限**的标准条件可知，粒子在势能无穷大的外部区域出现的概率严格为零，即 $x < 0$ 时 $\\psi(x) = 0$。\n由于波函数在全空间还必须满足**连续**条件，在势壁位置 $x = 0$ 处左右极限必须相等，即 $\\psi(0^+) = \\psi(0^-) = 0$。将阱内通解 $\\psi(x) = C\\sin kx + D\\cos kx$ 代入 $x = 0$ 得到：\n$$\\psi(0) = C\\sin(k\\cdot 0) + D\\cos(k\\cdot 0) = D = 0$$\n由此确定系数 $D = 0$。\n核对其余选项：选项 A 单值条件排除同一坐标多值函数；选项 B 有限条件推出阱外波函数为零；选项 D 归一化条件用于随后确定系数 $C = \\sqrt{2/a}$。直接决定 $D = 0$ 的是连续条件，因此选 **C**。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -39713,7 +39713,7 @@
           "text": "$\\dfrac{1}{\\sqrt{a}}$"
         }
       ],
-      "answerMarkdown": "**参考答案**：A\n\n**解析**：将 $x = \\frac{5a}{6}$ 代入概率密度表达式：\n$$\\left|\\psi\\left(\\frac{5a}{6}\\right)\\right|^2 = \\left|\\frac{1}{\\sqrt{a}}\\cos\\left(\\frac{3\\pi}{2a}\\cdot\\frac{5a}{6}\\right)\\right|^2 = \\frac{1}{a}\\cos^2\\left(\\frac{5\\pi}{4}\\right) = \\frac{1}{a}\\cdot\\frac{1}{2} = \\frac{1}{2a}$$\n选 A。",
+      "answerMarkdown": "**参考答案**：A\n\n**解析**：按照波函数的玻恩统计诠释，一维定态波函数 $\\psi(x)$ 模的平方 $|\\psi(x)|^2$ 给出了粒子在坐标 $x$ 处单位长度内出现的概率密度。\n已知粒子在区间 $-a \\le x \\le a$ 内的归一化波函数为实函数 $\\psi(x) = \\dfrac{1}{\\sqrt{a}}\\cos\\dfrac{3\\pi x}{2a}$，第一步将指定位置 $x = \\dfrac{5a}{6}$ 代入三角函数的角度宗量：\n$$\\frac{3\\pi x}{2a} = \\frac{3\\pi}{2a}\\cdot\\frac{5a}{6} = \\frac{5\\pi}{4}$$\n第二步计算该角度的余弦值并代入概率密度表达式求模平方：\n$$\\left|\\psi\\left(\\frac{5a}{6}\\right)\\right|^2 = \\left|\\frac{1}{\\sqrt{a}}\\cos\\frac{5\\pi}{4}\\right|^2 = \\frac{1}{a}\\left(-\\frac{\\sqrt{2}}{2}\\right)^2 = \\frac{1}{a}\\cdot\\frac{1}{2} = \\frac{1}{2a}$$\n排查干扰选项：选项 B 漏乘了 $\\cos^2(5\\pi/4) = 1/2$；选项 C 与选项 D 忘记对波函数取平方，所得数值只表示波函数幅值，仍须平方才能获得概率密度。因此选 **A**。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -42991,7 +42991,7 @@
           "text": "$-2\\mathrm{i}\\hbar\\hat{x}$"
         }
       ],
-      "answerMarkdown": "**正确答案**：**C**\n\n**解析**：直接展开对易子（或作用在任意试探函数 $f(x)$ 上计算）：\n- **方法一（代数恒等式）**：\n$$[\\hat{x}^2, \\hat{p}_x] = \\hat{x}[\\hat{x}, \\hat{p}_x] + [\\hat{x}, \\hat{p}_x]\\hat{x} = \\hat{x}(\\mathrm{i}\\hbar) + (\\mathrm{i}\\hbar)\\hat{x} = 2\\mathrm{i}\\hbar\\hat{x}$$\n- **方法二（试探函数法）**：\n$$[\\hat{x}^2, \\hat{p}_x]f(x) = -\\mathrm{i}\\hbar\\left(x^2\\frac{\\mathrm{d}f}{\\mathrm{d}x} - \\frac{\\mathrm{d}}{\\mathrm{d}x}(x^2 f)\\right) = -\\mathrm{i}\\hbar(-2x f) = 2\\mathrm{i}\\hbar x f(x)$$\n故 $[\\hat{x}^2, \\hat{p}_x] = 2\\mathrm{i}\\hbar\\hat{x}$。同理可得 $[\\hat{x}, \\hat{p}_x^2] = 2\\mathrm{i}\\hbar\\hat{p}_x$。",
+      "answerMarkdown": "**正确答案**：**C**\n\n**解析**：可以使用对易子代数恒等式或直接作用于任意光滑试探函数 $f(x)$ 两种方法严格推导：\n- **方法一，应用对易子代数恒等式**：令 $\\hat{A} = \\hat{x}$、$\\hat{B} = \\hat{x}$、$\\hat{C} = \\hat{p}_x$，代入题给恒等式 $[\\hat{A}\\hat{B}, \\hat{C}] = \\hat{A}[\\hat{B}, \\hat{C}] + [\\hat{A}, \\hat{C}]\\hat{B}$ 并使用正则对易关系 $[\\hat{x}, \\hat{p}_x] = \\mathrm{i}\\hbar$：\n$$[\\hat{x}^2, \\hat{p}_x] = \\hat{x}[\\hat{x}, \\hat{p}_x] + [\\hat{x}, \\hat{p}_x]\\hat{x} = \\hat{x}(\\mathrm{i}\\hbar) + (\\mathrm{i}\\hbar)\\hat{x} = 2\\mathrm{i}\\hbar\\hat{x}$$\n- **方法二，利用试探函数直接求导**：任取可微函数 $f(x)$，按乘积求导展开：\n$$[\\hat{x}^2, \\hat{p}_x]f(x) = -\\mathrm{i}\\hbar\\left(x^2\\frac{\\mathrm{d}f}{\\mathrm{d}x} - \\frac{\\mathrm{d}}{\\mathrm{d}x}(x^2 f)\\right) = -\\mathrm{i}\\hbar\\left(x^2\\frac{\\mathrm{d}f}{\\mathrm{d}x} - 2xf - x^2\\frac{\\mathrm{d}f}{\\mathrm{d}x}\\right) = 2\\mathrm{i}\\hbar x f(x)$$\n消去任意函数 $f(x)$ 得到 $[\\hat{x}^2, \\hat{p}_x] = 2\\mathrm{i}\\hbar\\hat{x}$。核对干扰选项：选项 A 误把不对易算符当成对易；选项 B 漏掉二次幂求导系数 $2$；选项 D 弄反了正负号。按同样展开步骤可得一般幂次公式 $[\\hat{x}^n, \\hat{p}_x] = n\\mathrm{i}\\hbar\\hat{x}^{n-1}$，因此选 **C**。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -44193,7 +44193,7 @@
       "score": "10分",
       "stemMarkdown": "（1）在粒子加速器中，将原本静止的电子（静能 $m_0 c^2 = 0.511\\;\\text{MeV}$）加速到速率 $v = 0.80c$，求需要施加的等效静电加速电压 $U$ 以及电子的相对论动量（以 $\\text{MeV}/c$ 为单位）；（2）若另一高能电子的能量已被加速至 $E_k = 10.0\\;\\text{MeV}$，求此时它的洛伦兹因子 $\\gamma$ 及速率与光速的差值 $c - v$（提示：极端相对论下 $\\beta = \\sqrt{1 - \\gamma^{-2}} \\approx 1 - \\dfrac{1}{2\\gamma^2}$）。",
       "options": [],
-      "answerMarkdown": "**标准解答**：\n\n**（1）加速至 $v = 0.80c$ 的加速电压与相对论动量**\n\n1. 当 $v = 0.80c$ 时，洛伦兹因子：\n$$\\gamma = \\frac{1}{\\sqrt{1 - 0.80^2}} = \\frac{1}{0.60} = \\frac{5}{3}$$\n2. 电子获得的相对论动能等于静电场做的功 $eU = E_k = (\\gamma - 1)m_0 c^2$：\n$$E_k = \\left(\\frac{5}{3} - 1\\right)\\times 0.511\\;\\text{MeV} = \\frac{2}{3}\\times 0.511\\;\\text{MeV} \\approx 0.341\\;\\text{MeV}$$\n故所需加速电压为：\n$$U = \\frac{E_k}{e} \\approx 3.41\\times 10^5\\;\\text{V} = 341\\;\\text{kV}$$\n3. 相对论动量：\n$$p = \\gamma m_0 v = \\frac{5}{3} \\times 0.80\\,m_0 c = \\frac{4}{3}\\,m_0 c \\approx \\frac{4}{3}\\times 0.511\\;\\text{MeV}/c \\approx 0.681\\;\\text{MeV}/c$$\n（验证：$E^2 = (pc)^2 + (m_0 c^2)^2 \\Rightarrow \\left(\\frac{5}{3}\\right)^2 = \\left(\\frac{4}{3}\\right)^2 + 1^2$，精确成立。）\n\n**（2）$E_k = 10.0\\;\\text{MeV}$ 高能电子的 $\\gamma$ 与 $c - v$**\n\n1. 总能量 $E = E_k + m_0 c^2 = 10.0 + 0.511 = 10.511\\;\\text{MeV}$，故：\n$$\\gamma = \\frac{E}{m_0 c^2} = \\frac{10.511}{0.511} \\approx 20.57$$\n2. 利用极端相对论展开 $1 - \\beta \\approx \\dfrac{1}{2\\gamma^2}$：\n$$c - v = c(1 - \\beta) \\approx \\frac{c}{2\\gamma^2} = \\frac{3.0\\times 10^8}{2 \\times (20.57)^2}\\;\\text{m/s} \\approx 3.55\\times 10^5\\;\\text{m/s} \\approx 0.00118c$$\n此时电子速率已达 $0.9988c$。",
+      "answerMarkdown": "**标准解答**：\n\n**1. 加速至 $v = 0.80c$ 的等效加速电压与相对论动量**\n\n第一步计算 $v = 0.80c$ 对应的洛伦兹因子：\n$$\\gamma = \\frac{1}{\\sqrt{1 - 0.80^2}} = \\frac{1}{\\sqrt{0.36}} = \\frac{1}{0.60} = \\frac{5}{3}$$\n第二步由静电场加速动能定理，静电场做功 $eU$ 等于电子获得的相对论动能 $E_k = (\\gamma - 1)m_0 c^2$：\n$$E_k = \\left(\\frac{5}{3} - 1\\right)\\times 0.511\\,\\mathrm{MeV} = \\frac{2}{3}\\times 0.511\\,\\mathrm{MeV} \\approx 0.341\\,\\mathrm{MeV}$$\n因此需要施加的等效静电加速电压为：\n$$U = \\frac{E_k}{e} \\approx 3.41\\times 10^5\\,\\mathrm{V} = 341\\,\\mathrm{kV}$$\n第三步计算电子的相对论动量：\n$$p = \\gamma m_0 v = \\frac{5}{3} \\times 0.80\\,m_0 c = \\frac{4}{3}\\,m_0 c \\approx \\frac{4}{3}\\times 0.511\\,\\mathrm{MeV}/c \\approx 0.681\\,\\mathrm{MeV}/c$$\n利用相对论能量动量关系 $E^2 = (pc)^2 + (m_0 c^2)^2$ 检验，有 $\\left(\\dfrac{5}{3}\\right)^2 = \\left(\\dfrac{4}{3}\\right)^2 + 1^2$，等式精确成立。\n\n**2. 动能为 $E_k = 10.0\\,\\mathrm{MeV}$ 高能电子的洛伦兹因子 $\\gamma$ 与速率差值 $c - v$**\n\n第一步计算总能量 $E = E_k + m_0 c^2 = 10.0 + 0.511 = 10.511\\,\\mathrm{MeV}$，由 $E = \\gamma m_0 c^2$ 解出洛伦兹因子：\n$$\\gamma = \\frac{E}{m_0 c^2} = \\frac{10.511}{0.511} \\approx 20.57$$\n第二步利用题给极端相对论展开式 $1 - \\beta \\approx \\dfrac{1}{2\\gamma^2}$，求速率与光速的差值：\n$$c - v = c(1 - \\beta) \\approx \\frac{c}{2\\gamma^2} = \\frac{3.0\\times 10^8}{2 \\times (20.57)^2}\\,\\mathrm{m/s} \\approx 3.55\\times 10^5\\,\\mathrm{m/s} \\approx 0.00118c$$\n此时电子速率已达到 $0.9988c$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -46068,7 +46068,7 @@
           "text": "光子没有动量，无法产生有动量的电子对"
         }
       ],
-      "answerMarkdown": "**正确答案**：**B**\n\n**解析**：反证法（相对论四维动量不变性）：\n- 设孤立真空光子转化为正负电子对。任何具有非零静止质量的两粒子系统都存在**质心参考系**，在该参考系中电子对总动量 $\\vec{p}'_{\\text{总}} = \\vec{0}$，而总能量 $E'_{\\text{总}} \\ge 2m_0 c^2 > 0$；\n- 然而在任意惯性系中，单个光子的能量与动量恒满足 $E'_\\gamma = p'_\\gamma c$，若要求动量守恒 $p'_\\gamma = 0$，则必有 $E'_\\gamma = 0$，与 $E'_{\\text{总}} \\ge 2m_0 c^2$ 严重矛盾！\n- 因此孤立单光子既不能自发产生正负电子对，也不能被自由电子完全吸收；必须有原子核参与吸收反冲动量（同理，静止正负电子湮灭至少产生**两个**反向飞出的 $\\gamma$ 光子！）。",
+      "answerMarkdown": "**正确答案**：**B**\n\n**解析**：采用反证法结合相对论质心参考系进行分析。假设真空中一个孤立的 $\\gamma$ 光子能够自发转化为一对正负电子。\n任何由两个具有非零静止质量 $m_0$ 的粒子组成的系统，都必然存在一个总动量为零的质心惯性参考系。在该质心系中，生成的正负电子对总动量 $\\vec{p}'_{\\text{总}} = \\vec{0}$，而总能量必然满足 $E'_{\\text{总}} \\ge 2m_0 c^2 > 0$。\n然而在任意惯性参考系中，单个光子的能量与动量大小恒满足严格比例关系 $E'_\\gamma = p'_\\gamma c$。若过程遵守动量守恒，则在质心系中入射光子动量必须满足 $p'_\\gamma = 0$，由此立刻推得光子能量 $E'_\\gamma = 0$，这与能量守恒要求的 $E'_\\gamma = E'_{\\text{总}} \\ge 2m_0 c^2$ 产生尖锐矛盾。\n因此孤立单光子在真空中无法同时满足相对论能量守恒与动量守恒，必须借助重原子核之类的第三体吸收多余反冲动量，选项 B 正确。逐项排除其余选项：选项 A 错误，光子能量可以远超 $1.022\\,\\mathrm{MeV}$；选项 C 错误，正负电子总电荷为零，与电中性光子电荷守恒；选项 D 错误，光子具有动量 $p = h/\\lambda$。按相同守恒定律，静止正负电子湮灭时也至少产生两个反向飞出的 $\\gamma$ 光子。因此选 **B**。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -48586,7 +48586,7 @@
           "text": "在感应电场中不能像对静电场那样引入电势的概念"
         }
       ],
-      "answerMarkdown": "**官方答案**：**D**（3 分）\n\n**解析**：变化磁场激发的感生电场环路积分一般不为零，说明感生电场是非保守涡旋场，其电场线为闭合曲线，路径积分与路径有关，因此不能像静电场那样定义单值电势函数，选 **D**。",
+      "answerMarkdown": "**官方答案**：**D**，分值 3 分\n\n**解析**：法拉第电磁感应定律的积分形式 $\\displaystyle\\oint_L \\vec{E}_K \\cdot \\mathrm{d}\\vec{l} = -\\dfrac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$ 表明，只要穿过闭合曲线 $L$ 的磁通量随时间变化，感生电场 $\\vec{E}_K$ 沿闭合回路的环路积分就等于非零值，这与静电场环流恒为零的保守性质存在本质差异。\n由此逐项判断四个选项：\n- 选项 A 错误：环路积分仅给出路径总和，闭合曲线 $L$ 上各点 $\\vec{E}_K$ 的大小与方向可以随空间位置变化。\n- 选项 B 错误：环路积分非零说明感生电场力沿闭合路径做功非零，感生电场属于非保守涡旋场。\n- 选项 C 错误：感生电场属于无源有旋场，其电场线构成无头无尾的闭合曲线。\n- 选项 D 正确：由于感生电场力做功取决于具体路径，单值电势函数仅在静电场等保守场中成立，因此在感应电场中须放弃静电场式的电势定义，该项表述准确。\n因此选 **D**。",
       "answerKeys": [
         "D"
       ],
@@ -48657,7 +48657,7 @@
           "text": "顺磁质 $\\mu_r < 0$，抗磁质 $\\mu_r < 1$，铁磁质 $\\mu_r > 0$"
         }
       ],
-      "answerMarkdown": "**官方答案**：**C**（3 分）\n\n**解析**：三类磁介质的相对磁导率判据为：顺磁质 $\\mu_r > 1$（略大于 1），抗磁质 $0 < \\mu_r < 1$（略小于 1），铁磁质 $\\mu_r \\gg 1$，选 **C**。",
+      "answerMarkdown": "**官方答案**：**C**，分值 3 分\n\n**解析**：磁介质的相对磁导率 $\\mu_r$ 与磁化率 $\\chi_m$ 满足 $\\mu_r = 1 + \\chi_m$，依据磁化机制可将三类常见磁介质明确区分如下：\n1. 顺磁质外加磁场后产生与外场同向的微弱附加磁化，磁化率 $\\chi_m$ 为很小的正数，相对磁导率稍大于 $1$，即 $\\mu_r > 1$。\n2. 抗磁质外加磁场后产生与外场反向的微弱附加磁化，磁化率 $\\chi_m$ 为绝对值远小于 $1$ 的微小负数，相对磁导率满足 $0 < \\mu_r < 1$，即 $\\mu_r < 1$。\n3. 铁磁质内部存在可剧烈转向的磁畴结构，在较弱外场下即产生极强磁化，相对磁导率极大，满足 $\\mu_r \\gg 1$。\n逐项排除其余选项：选项 A 与选项 D 均错误地写出了负值的相对磁导率；选项 B 把抗磁质的相对磁导率错写为真空数值 $1$。只有选项 C 准确概括了三类磁介质的范围，因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -49146,7 +49146,7 @@
           "text": "粒子位置和动量不能同时准确确定"
         }
       ],
-      "answerMarkdown": "**官方答案**：**D**（3 分）\n\n**解析**：海森堡不确定关系表明，微观粒子在同一坐标轴方向上的位置坐标与对应动量分量存在内在统计制约，无法同时具有精确确定值，选 **D**。",
+      "answerMarkdown": "**官方答案**：**D**，分值 3 分\n\n**解析**：海森堡不确定关系式 $\\Delta x \\cdot \\Delta p_x \\ge \\hbar$ 揭示了微观粒子波粒二象性的内在统计制约：沿同一坐标轴 $x$ 方向的位置不确定量 $\\Delta x$ 与对应动量分量的不确定量 $\\Delta p_x$ 的乘积存在不可突破的量子下限。\n当粒子状态使位置坐标越精确即 $\\Delta x$ 趋于零时，对应动量分量的不确定量 $\\Delta p_x$ 必然趋于无穷大；反之当动量越精确即 $\\Delta p_x$ 趋于零时，位置分布必然弥散至整个空间。微观粒子依然可以单独精确确定位置，或者单独精确确定动量，只是在同一状态下位置与对应动量分量存在此消彼长的制约，两者必然保留满足乘积下限 $\\hbar$ 的统计涨落。\n逐项排查选项：选项 A、B、C 均错误地否定了单个物理量独立精确测量的可能性；选项 D 准确表述了“同时准确确定”这一核心限制，因此选 **D**。",
       "answerKeys": [
         "D"
       ],
@@ -49279,7 +49279,7 @@
       "score": "3分",
       "stemMarkdown": "由一根绝缘细线围成的边长为 $l$ 的正方形线框，使它均匀带电，其电荷线密度为 $\\lambda$，则在正方形中心处的电场强度的大小 $E =$ ______________。",
       "options": [],
-      "answerMarkdown": "**官方答案**：$0$（3 分）\n\n**解析**：由对称性，正方形两对相对边上的均匀电荷在中心处产生的电场强度大小相等、方向相反，矢量叠加后合场强大小为 $0$。",
+      "answerMarkdown": "**官方答案**：$0$，分值 3 分\n\n**解析**：该正方形线框四条边长度均为 $l$，且各边上的电荷线密度均为同一常数 $\\lambda$，整个带电体系关于正方形几何中心 $O$ 具有严格的中心对称性。\n在正方形线框上任意选取一小段长度为 $\\mathrm{d}l$ 的电荷微元 $\\mathrm{d}q = \\lambda\\,\\mathrm{d}l$，在线框关于中心 $O$ 对称的另一侧必然存在另一段完全相同、距中心距离相等的电荷微元 $\\mathrm{d}q' = \\lambda\\,\\mathrm{d}l$。根据库仑定律，这两段对称电荷微元在正方形中心 $O$ 处激发的电场强度 $\\mathrm{d}\\vec{E}$ 与 $\\mathrm{d}\\vec{E}'$ 大小严格相等、方向正好相反，矢量相加后恰好相互抵消。\n将整个正方形线框的四条边两两配对叠加，或者直接把左右两对边与上下两对边分别在中心产生的合场强相加，均可得出中心处的总电场强度大小严格为 $0$。",
       "answerKeys": [],
       "hasMermaid": false,
       "hasDiagram": false,
@@ -49331,7 +49331,7 @@
       "score": "3分",
       "stemMarkdown": "一半径为 $R$ 的均匀带电导体球壳，带电荷为 $Q$。球壳内、外均为真空。设无限远处为电势零点，则壳内各点电势 $U =$ ______________。",
       "options": [],
-      "answerMarkdown": "**官方答案**：$\\dfrac{Q}{4\\pi\\varepsilon_0 R}$（3 分）\n\n**解析**：均匀带电导体球壳内部场强处处为零，整个壳内为等势区，其电势等于球壳表面的电势 $U = \\dfrac{Q}{4\\pi\\varepsilon_0 R}$。",
+      "answerMarkdown": "**官方答案**：$\\dfrac{Q}{4\\pi\\varepsilon_0 R}$，分值 3 分\n\n**解析**：半径为 $R$ 的导体球壳均匀带有电荷 $Q$，球壳内外均为真空。依据球对称性与高斯定理，在球壳外部 $r > R$ 区域，电场强度分布与全部电荷集中于球心的点电荷完全相同，大小为 $E(r) = \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}$。\n取无穷远处为电势零点，从球壳外表面 $r = R$ 沿径向积分至无穷远，求得球壳表面电势：\n$$U(R) = \\int_R^\\infty \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\,\\mathrm{d}r = \\frac{Q}{4\\pi\\varepsilon_0 R}$$\n在球壳内部 $r < R$ 区域，同心高斯球面所包围的净电荷为零，因此壳内处处电场强度 $\\vec{E} = \\vec{0}$。由于无场区任意两点间电势差为零，整个球壳内部构成等势区，壳内各点的电势均严格等于球壳表面的电势 $U = \\dfrac{Q}{4\\pi\\varepsilon_0 R}$。",
       "answerKeys": [],
       "hasMermaid": false,
       "hasDiagram": false,
@@ -49487,7 +49487,7 @@
       "score": "3分",
       "stemMarkdown": "有一根质量为 $m$，长为 $l$ 的直导线，放在磁感强度为 $\\vec{B}$ 的均匀磁场中，$\\vec{B}$ 的方向在水平面内，导线中电流方向如图所示，当导线所受磁力与重力平衡时，导线中电流 $I =$ ______________。\n\n![2026官方模拟B卷第15题图](diagrams/mock26b-q15.png)",
       "options": [],
-      "answerMarkdown": "**官方答案**：$\\dfrac{mg}{lB}$（3 分）\n\n**解析**：由左手定则，向右电流在垂直纸面向里的水平磁场中所受安培力竖直向上，大小 $F = IlB$。与重力平衡时 $IlB = mg$，解得 $I = \\dfrac{mg}{lB}$。",
+      "answerMarkdown": "**官方答案**：$\\dfrac{mg}{lB}$，分值 3 分\n\n**解析**：观察题图可知，水平面内的均匀磁感应强度 $\\vec{B}$ 垂直纸面向里，长为 $l$ 的水平直导线中电流 $I$ 水平向右流动，导线与磁场方向相互垂直。\n根据安培力矢量公式 $\\vec{F} = I\\vec{l}\\times\\vec{B}$ 并结合左手定则判定，该直导线所受磁场安培力方向竖直向上，大小等于 $F = IlB$。\n质量为 $m$ 的直导线所受重力方向竖直向下，大小为 $G = mg$。当磁场力与重力恰好平衡时，两力大小相等、方向相反，由此列出平衡方程：\n$$IlB = mg$$\n解得导线中需要通入的稳恒电流大小为 $I = \\dfrac{mg}{lB}$。量纲检验中，分子单位为 $\\mathrm{N}$，分母单位为 $\\mathrm{m\\cdot T} = \\mathrm{N/A}$，两者相除正好得到电流单位 $\\mathrm{A}$。",
       "answerKeys": [],
       "hasMermaid": false,
       "hasDiagram": true,
@@ -52181,7 +52181,7 @@
           "text": "自感电动势的方向取决于自身回路中的电流是增大还是减小。"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：在国际单位制中，自感系数 $L$ 的单位是亨利，符号为 $\\mathrm{H}$；法拉 $\\mathrm{F}$ 是电容的单位。选项 A、C、D 均符合自感现象的定义与楞次定律，故错误的是 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：依据自感现象的基本定义、楞次定律以及国际单位制逐项判断四个说法：\n- 选项 A 正确：当一个闭合回路自身的电流发生变化时，该电流激发并穿过回路自身的磁通量随之改变，从而在回路本身产生感应电动势，这就是实际电路中广泛存在的自感现象。\n- 选项 B 错误：在国际单位制中，自感系数 $L$ 的标准单位是亨利，符号为 $\\mathrm{H}$，满足 $1\\,\\mathrm{H} = 1\\,\\mathrm{Wb/A}$；而法拉 $\\mathrm{F}$ 是电容器电容 $C$ 的国际单位，两者概念完全不同。\n- 选项 C 正确：由楞次定律与自感电动势公式 $\\varepsilon_L = -L\\dfrac{\\mathrm{d}I}{\\mathrm{d}t}$ 中的负号可知，自感电动势总是反抗回路自身电流的增大或减小。\n- 选项 D 正确：当自身电流增大时自感电动势与原电流方向相反，当自身电流减小时自感电动势与原电流方向相同，因此其方向取决于电流增减趋势。\n综上，说法错误的是选项 **B**。",
       "answerKeys": [
         "B"
       ],
@@ -52457,7 +52457,7 @@
       "score": "10分",
       "stemMarkdown": "如图所示，一组金属导轨放在磁感应强度为 $\\vec{B}$ 的均匀磁场中，导轨上架着一根质量为 $m$、导轨间长度为 $l$ 且可沿导轨无摩擦滑动的金属细杆，导轨和金属杆的电阻忽略不计，导轨左端连接一个电阻 $R$，构成闭合回路。$t = 0$ 时，给金属杆一个向右的初速度（大小为 $v_0$），使其在导轨上滑动起来，求：\n\n1）当金属杆的瞬时速率为 $v$ 时，回路中的电动势大小和电流大小；\n\n2）金属杆在运动过程中受到的磁场力的大小和方向；\n\n3）金属杆的速率 $v$ 与时间的函数关系。\n\n![](diagrams/ext-exams/p32_q38.png)",
       "options": [],
-      "answerMarkdown": "**参考答案**：\n\n1）回路中的电动势大小为 $\\varepsilon = v B l$，电流大小为 $I = \\dfrac{v B l}{R}$；\n\n2）金属杆受到的磁场力大小为 $f = \\dfrac{v B^2 l^2}{R}$，方向水平向左；\n\n3）金属杆速率随时间变化的函数关系为 $v(t) = v_0 \\exp\\!\\left(-\\dfrac{B^2 l^2}{m R} t\\right)$。\n\n**解析**：\n\n1）图中均匀磁场 $\\vec{B}$ 垂直纸面向里，金属杆以瞬时速率 $v$ 水平向右切割磁感线，$\\vec{v} \\perp \\vec{B}$ 且 $\\vec{v} \\times \\vec{B}$ 沿杆竖直向上。回路中的动生电动势大小为\n$$\\varepsilon = \\left|\\int_l (\\vec{v} \\times \\vec{B})\\cdot\\mathrm{d}\\vec{l}\\right| = \\int_l v B\\,\\mathrm{d}l = v B l$$\n由于导轨与金属杆电阻可忽略，回路总电阻为 $R$，由欧姆定律得瞬时感应电流大小为\n$$I = \\frac{\\varepsilon}{R} = \\frac{v B l}{R}$$\n电流沿回路逆时针流动，在金属杆内竖直向上。\n\n2）通有向上电流 $I$ 的金属杆在垂直纸面向里的匀强磁场中受到安培力作用，由左手定则或矢量叉乘 $I\\,\\mathrm{d}\\vec{l} \\times \\vec{B}$ 可知，磁场力方向水平向左，阻碍金属杆向右运动。其大小为\n$$f = \\left|\\int_l I\\,\\mathrm{d}\\vec{l} \\times \\vec{B}\\right| = \\int_l I B\\,\\mathrm{d}l = I B l = \\frac{v B^2 l^2}{R}$$\n\n3）取水平向右为正方向，金属杆在水平方向仅受向左的安培力，由牛顿第二定律列出微分方程：\n$$m \\frac{\\mathrm{d}v}{\\mathrm{d}t} = -f = -\\frac{B^2 l^2}{R} v$$\n分离变量并在初始条件 $t = 0$ 时 $v = v_0$ 下两边积分：\n$$\\int_{v_0}^{v} \\frac{\\mathrm{d}v}{v} = -\\int_0^t \\frac{B^2 l^2}{m R}\\,\\mathrm{d}t$$\n可得\n$$\\ln\\frac{v}{v_0} = -\\frac{B^2 l^2}{m R} t$$\n解得金属杆的速率随时间变化的关系为\n$$v(t) = v_0 \\exp\\!\\left(-\\frac{B^2 l^2}{m R} t\\right)$$",
+      "answerMarkdown": "**参考答案**：\n\n1. 回路中的电动势大小为 $\\varepsilon = v B l$，电流大小为 $I = \\dfrac{v B l}{R}$；\n\n2. 金属杆受到的磁场力大小为 $f = \\dfrac{v B^2 l^2}{R}$，方向水平向左；\n\n3. 金属杆速率随时间变化的函数关系为 $v(t) = v_0 \\exp\\!\\left(-\\dfrac{B^2 l^2}{m R} t\\right)$。\n\n**解析**：\n\n1. 图中均匀磁场 $\\vec{B}$ 垂直纸面向里，金属杆以瞬时速率 $v$ 水平向右切割磁感线，$\\vec{v} \\perp \\vec{B}$ 且非静电场强 $\\vec{v} \\times \\vec{B}$ 沿杆竖直向上。回路中的动生电动势大小为\n$$\\varepsilon = \\left|\\int_l (\\vec{v} \\times \\vec{B})\\cdot\\mathrm{d}\\vec{l}\\right| = \\int_l v B\\,\\mathrm{d}l = v B l$$\n由于导轨与金属杆的电阻可以不计，回路总电阻等于定值电阻 $R$，由闭合电路欧姆定律得瞬时感应电流大小为\n$$I = \\frac{\\varepsilon}{R} = \\frac{v B l}{R}$$\n感应电流沿闭合回路逆时针流动，在滑动金属杆内竖直向上。\n\n2. 通有向上电流 $I$ 的金属杆处于垂直纸面向里的匀强磁场中，由左手定则与矢量叉乘 $I\\,\\mathrm{d}\\vec{l} \\times \\vec{B}$ 判定，磁场安培力方向水平向左，阻碍金属杆向右滑动。安培力大小为\n$$f = \\left|\\int_l I\\,\\mathrm{d}\\vec{l} \\times \\vec{B}\\right| = \\int_l I B\\,\\mathrm{d}l = I B l = \\frac{v B^2 l^2}{R}$$\n\n3. 取水平向右为正方向，金属杆在水平方向只受向左的安培力作用，由牛顿第二定律列出微分方程：\n$$m \\frac{\\mathrm{d}v}{\\mathrm{d}t} = -f = -\\frac{B^2 l^2}{R} v$$\n分离变量并在初始条件 $t = 0$ 时 $v = v_0$ 下两边定积分：\n$$\\int_{v_0}^{v} \\frac{\\mathrm{d}v}{v} = -\\int_0^t \\frac{B^2 l^2}{m R}\\,\\mathrm{d}t$$\n积分后整理得 $\\ln\\dfrac{v}{v_0} = -\\dfrac{B^2 l^2}{m R} t$，两边取指数即得金属杆速率随时间按指数规律衰减的解析式：\n$$v(t) = v_0 \\exp\\!\\left(-\\frac{B^2 l^2}{m R} t\\right)$$",
       "answerKeys": [],
       "hasMermaid": false,
       "hasDiagram": true,
@@ -53244,7 +53244,7 @@
           "text": "顺磁质 $\\mu_r > 0$，抗磁质 $\\mu_r < 0$，铁磁质 $\\mu_r > 1$"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：真空的相对磁导率为 $1$。顺磁质磁化后略微增强原磁场，满足 $\\mu_r > 1$（略大于 $1$）；抗磁质磁化后略微削弱原磁场，满足 $0 < \\mu_r < 1$（略小于 $1$）；铁磁质磁化后强烈增强磁场，满足 $\\mu_r \\gg 1$。选 **C**。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：真空的相对磁导率定义为 $\\mu_r = 1$，磁介质的相对磁导率与磁化率之间满足 $\\mu_r = 1 + \\chi_m$。按照磁化响应特征分类：\n1. 顺磁质在外磁场中产生与外场同向的微弱磁化，$\\chi_m$ 为微小正数，因此相对磁导率稍大于 $1$，满足 $\\mu_r > 1$。\n2. 抗磁质在外磁场中产生与外场反向的微弱磁化，$\\chi_m$ 为绝对值极小的负数，因此相对磁导率处于 $0 < \\mu_r < 1$ 区间，满足 $\\mu_r < 1$。\n3. 铁磁质因内部磁畴转向而强烈增强磁场，相对磁导率可达数千乃至数万，满足 $\\mu_r \\gg 1$。\n逐项排除其余选项：选项 A 与选项 D 均错误地将抗磁质写成负的相对磁导率；选项 B 把抗磁质误写为真空的 $\\mu_r = 1$。只有选项 C 准确描述三类磁介质特性，因此选 **C**。",
       "answerKeys": [
         "C"
       ],
@@ -54996,7 +54996,7 @@
       "answerKeys": [
         "B"
       ],
-      "answerMarkdown": "**官方答案**：B\n\n**解析**：电容器充电后与电源断开，极板上的自由电荷量 $Q$ 保持恒定。充入相对介电常量为 $\\varepsilon_r > 1$ 的均匀电介质后，逐项对比四个物理量：\n\n1. 电容 $C = \\frac{\\varepsilon_0 \\varepsilon_r S}{d} = \\varepsilon_r C_0 > C_0$，即 $C\\uparrow$。\n\n2. 电压 $U = \\frac{Q}{C} = \\frac{U_0}{\\varepsilon_r} < U_0$，即 $U\\downarrow$。\n\n3. 电场强度 $E = \\frac{U}{d} = \\frac{E_0}{\\varepsilon_r} < E_0$，即 $E\\downarrow$。\n\n4. 电场能量 $W = \\frac{Q^2}{2C} = \\frac{W_0}{\\varepsilon_r} < W_0$，即 $W\\downarrow$，减少的能量转化为吸入电介质过程中电场力所做的正功。\n\n综上所述为 $E\\downarrow$、$C\\uparrow$、$U\\downarrow$、$W\\downarrow$，因此选 B。",
+      "answerMarkdown": "**官方答案**：B\n\n**解析**：空气平行板电容器充电后与电源断开，两极板对外绝缘，极板上的自由电荷量 $Q$ 保持恒定。设充入介质前的电容、电压、电场强度和电场能量分别为 $C_0$、$U_0$、$E_0$、$W_0$。在两极板间充满相对介电常量为 $\\varepsilon_r > 1$ 的均匀各向同性电介质后，逐项对比四个物理量：\n1. 电容变为 $C = \\dfrac{\\varepsilon_0 \\varepsilon_r S}{d} = \\varepsilon_r C_0 > C_0$，即电容增大。\n2. 两极板间电压变为 $U = \\dfrac{Q}{C} = \\dfrac{U_0}{\\varepsilon_r} < U_0$，即电压减小。\n3. 极板间电场强度变为 $E = \\dfrac{U}{d} = \\dfrac{E_0}{\\varepsilon_r} < E_0$，即电场强度减小。\n4. 电容器储存的电场能量变为 $W = \\dfrac{Q^2}{2C} = \\dfrac{W_0}{\\varepsilon_r} < W_0$，即电场能量减小，减少的能量转化为吸入电介质过程中电场力做的正功。\n对照四个选项，只有选项 B 对应的电场强度减小、电容增大、电压减小、电场能量减小完全正确；选项 A、C、D 均至少弄反了两个量的变化方向，因此选 **B**。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -55977,7 +55977,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**官方答案**：A\n\n**解析**：把两个载流圆环看作磁矩分别为 $\\vec{p}_{mA}$ 和 $\\vec{p}_{mB}$ 的载流线圈。在初始正交位置上，$A$ 环在 $B$ 环处产生沿轴线方向的磁场，该磁场对 $B$ 环施加磁力矩 $\\vec{M}_B = \\vec{p}_{mB}\\times\\vec{B}_A$，驱使 $B$ 环转动以使其磁矩趋向与 $\\vec{B}_A$ 同向；同理，$B$ 环产生的磁场也对 $A$ 环施加磁力矩，使 $A$ 环发生转动。随着两线圈向平面平行且电流同向的姿态转去，两同向平行载流圆环之间产生相互吸引的安培力，促使两者相互靠近。最终两线圈转动并平动至电流同方向且紧靠在一起的稳定平衡状态，因此选 A。",
+      "answerMarkdown": "**官方答案**：A\n\n**解析**：将两个半径相同的载流圆环 $A$、$B$ 看作磁矩分别为 $\\vec{p}_{mA}$ 和 $\\vec{p}_{mB}$ 的刚性载流线圈。在初始相互垂直的位置上，按磁场相互作用与力矩方向分析两者运动：\n1. 转动趋势：圆环 $A$ 在圆环 $B$ 所在区域激发沿 $A$ 环轴线方向的磁场 $\\vec{B}_A$，该磁场对 $B$ 环施加磁力矩 $\\vec{M}_B = \\vec{p}_{mB} \\times \\vec{B}_A$，驱动 $B$ 环转动以使 $\\vec{p}_{mB}$ 趋于与 $\\vec{B}_A$ 同向。按相互作用对称性，圆环 $B$ 在 $A$ 环处激发的磁场 $\\vec{B}_B$ 同样对 $A$ 环施加磁力矩 $\\vec{M}_A = \\vec{p}_{mA} \\times \\vec{B}_B$，驱动 $A$ 环转动以使其磁矩趋向与 $\\vec{B}_B$ 同向。\n2. 平动趋势：随着两圆环向平面平行且电流同向的方位转动，两同向载流圆环处于彼此的非均匀磁场中，同向平行电流之间产生相互吸引的安培力，促使两圆环相互平动靠近，直至两线圈电流同方向并紧靠在一起达到磁势能最低的稳定平衡态。\n排查干扰选项：选项 B 漏掉了 $A$ 环所受的反作用磁力矩；选项 C 错误认为运动趋势不确定；选项 D 遗漏了非均匀磁场引起的相互吸引平动。因此选 **A**。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -56341,7 +56341,7 @@
       "answerKeys": [
         "D"
       ],
-      "answerMarkdown": "**官方答案**：D\n\n**解析**：以电流 $I$ 的正方向作为自感电动势 $\\varepsilon$ 的正方向，自感电动势满足\n$$\\varepsilon = -L\\frac{\\mathrm{d}I}{\\mathrm{d}t}$$\n根据图 (a) 中的三角波电流曲线分段求导：\n1. 在第一段区间 $0 < t < \\frac{T}{4}$ 内，$I$ 随时间线性增大，斜率 $\\frac{\\mathrm{d}I}{\\mathrm{d}t} = k > 0$ 为正常数，故 $\\varepsilon = -Lk < 0$，为恒定负值。\n2. 在第二段区间 $\\frac{T}{4} < t < \\frac{3T}{4}$ 内，$I$ 随时间线性减小，斜率 $\\frac{\\mathrm{d}I}{\\mathrm{d}t} = -k < 0$ 为负常数，故 $\\varepsilon = +Lk > 0$，为恒定正值。\n3. 后续周期内同理交替呈现负、正方波。\n对照图 (b) 中的四个波形，图 (C) 起始为正方波，图 (D) 起始为负方波并与各拐点时刻严格对应，因此选 D。",
+      "answerMarkdown": "**官方答案**：D\n\n**解析**：题目指定以电流 $I$ 的正流向作为自感电动势 $\\varepsilon$ 的正方向，由法拉第电磁感应定律，自感电动势与电流变化率满足严格负比例关系：\n$$\\varepsilon = -L\\frac{\\mathrm{d}I}{\\mathrm{d}t}$$\n根据图 a 中的周期性三角波电流曲线分段求时间导数：\n1. 在时间区间 $0 < t < \\dfrac{T}{4}$ 内，电流 $I$ 从零开始随时间线性上升，斜率 $\\dfrac{\\mathrm{d}I}{\\mathrm{d}t} = k > 0$ 为正常数，代入得 $\\varepsilon = -Lk < 0$，表现为一段恒定负值水平线段。\n2. 在时间区间 $\\dfrac{T}{4} < t < \\dfrac{3T}{4}$ 内，电流 $I$ 从正峰值线性下降至负峰值，斜率 $\\dfrac{\\mathrm{d}I}{\\mathrm{d}t} = -k < 0$ 为负常数，代入得 $\\varepsilon = +Lk > 0$，表现为一段恒定正值水平线段。\n3. 在时间区间 $\\dfrac{3T}{4} < t < T$ 及后续周期内，斜率再次变为 $+k$ 与 $-k$ 周期交替，自感电动势对应呈现负、正交替的周期性方波。\n逐项对照图 b 四个波形：图 A 与图 B 呈现斜线或锯齿形态，偏离了常数斜率求导得到的水平方波特征；图 C 起始为正方波，遗漏了公式中的负号；只有图 D 起始为负方波并与各拐点时刻精确吻合，因此选 **D**。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -56682,7 +56682,7 @@
       "stemMarkdown": "图示为三种不同的磁介质的 $B\\text{--}H$ 关系曲线，其中虚线表示的是 $B = \\mu_0 H$ 的关系。说明 $a$、$b$、$c$ 各代表哪一类磁介质的 $B\\text{--}H$ 关系曲线：\n$a$ 代表______的 $B\\text{--}H$ 关系曲线；\n$b$ 代表______的 $B\\text{--}H$ 关系曲线；\n$c$ 代表______的 $B\\text{--}H$ 关系曲线。\n\n![清华大物磁学第26题图](diagrams/tsinghua/p35_q26.png)",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**官方答案**：铁磁质；顺磁质；抗磁质\n\n**解析**：由 $B = \\mu_0 \\mu_r H$ 可知，$B\\text{--}H$ 曲线的割线斜率等于 $\\mu_0 \\mu_r$，而虚线对应真空情况 $\\mu_r = 1$：\n- 曲线 $a$ 远高于虚线，且随 $H$ 增大斜率逐渐变小并趋于饱和，呈显著非线性特征，代表**铁磁质**。\n- 曲线 $b$ 为过原点的直线，位于虚线略上方，表明 $\\mu_r$ 为略大于 $1$ 的常数，代表**顺磁质**。\n- 曲线 $c$ 为过原点的直线，位于虚线下方，表明 $\\mu_r$ 为小于 $1$ 的常数，代表**抗磁质**。",
+      "answerMarkdown": "**官方答案**：铁磁质；顺磁质；抗磁质\n\n**解析**：对于磁介质，磁感应强度 $B$ 与磁场强度 $H$ 之间满足关系 $B = \\mu_0 \\mu_r H$，因此在 $B\\text{--}H$ 坐标平面中，曲线上某点与原点连线的割线斜率等于 $\\mu_0 \\mu_r$。图中虚线代表真空情形 $B = \\mu_0 H$，对应相对磁导率 $\\mu_r = 1$。\n将三条实线与真空虚线逐一对比：\n1. 曲线 $a$ 远远位于真空虚线上方，表明其相对磁导率满足 $\\mu_r \\gg 1$，并且随着磁场强度 $H$ 增大，曲线斜率逐渐变缓并趋向磁饱和，呈现出显著非线性磁化特征，因此 $a$ 代表**铁磁质**。\n2. 曲线 $b$ 为过原点的直线，位于真空虚线的稍上方，表明其相对磁导率 $\\mu_r$ 为稍大于 $1$ 的恒定常数，因此 $b$ 代表**顺磁质**。\n3. 曲线 $c$ 为过原点的直线，位于真空虚线的稍下方，表明其相对磁导率 $\\mu_r$ 为处于 $0 < \\mu_r < 1$ 区间的恒定常数，因此 $c$ 代表**抗磁质**。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -56890,7 +56890,7 @@
       "stemMarkdown": "有一闭合回路由半径为 $a$ 和 $b$ 的两个同心共面半圆连接而成，如图。其上均匀分布线密度为 $\\lambda$ 的电荷，当回路以匀角速度 $\\omega$ 绕过 $O$ 点垂直于回路平面的轴转动时，求圆心 $O$ 点处的磁感强度的大小。\n\n![清华大物磁学第34题图](diagrams/tsinghua/p35_q34.png)",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**官方答案**：$B = \\dfrac{\\mu_0\\lambda\\omega}{2\\pi}\\left(\\pi + \\ln\\dfrac{b}{a}\\right)$\n\n**解析**：该旋转带电闭合回路由半径为 $b$ 的大半圆弧、半径为 $a$ 的小半圆弧以及沿直径分布的两段长度为 $b - a$ 的直线段构成。各部分绕同轴以相同方向旋转，在圆心 $O$ 处激发的磁场方向一致，大小直接相加，即 $B = B_1 + B_2 + B_3$。\n1. 半径为 $b$ 的大半圆弧所带电荷为 $q_1 = \\pi b\\lambda$，每旋转一周耗时 $T = \\frac{2\\pi}{\\omega}$，等效圆电流为\n$$I_1 = \\frac{q_1}{T} = \\frac{\\pi b\\lambda}{2\\pi/\\omega} = \\frac{1}{2}\\lambda\\omega b$$\n它在圆心 $O$ 处产生的磁感强度大小为\n$$B_1 = \\frac{\\mu_0 I_1}{2b} = \\frac{\\mu_0\\lambda\\omega}{4}$$\n2. 同理，半径为 $a$ 的小半圆弧等效圆电流为 $I_2 = \\frac{1}{2}\\lambda\\omega a$，在圆心 $O$ 处产生的磁感强度大小为\n$$B_2 = \\frac{\\mu_0 I_2}{2a} = \\frac{\\mu_0\\lambda\\omega}{4}$$\n3. 对于沿直径两侧的两段直线段，在距 $O$ 点为 $r$ 处各取长 $\\mathrm{d}r$ 的电荷元，两处电荷元合计电荷 $\\mathrm{d}q = 2\\lambda\\,\\mathrm{d}r$，旋转形成的等效圆电流为\n$$\\mathrm{d}I_3 = \\frac{\\mathrm{d}q}{T} = \\frac{2\\lambda\\,\\mathrm{d}r}{2\\pi/\\omega} = \\frac{\\lambda\\omega}{\\pi}\\,\\mathrm{d}r$$\n它在 $O$ 点产生的磁感强度微元为 $\\mathrm{d}B_3 = \\frac{\\mu_0\\,\\mathrm{d}I_3}{2r} = \\frac{\\mu_0\\lambda\\omega}{2\\pi}\\frac{\\mathrm{d}r}{r}$，沿 $r \\in [a, b]$ 积分得\n$$B_3 = \\int_a^b \\frac{\\mu_0\\lambda\\omega}{2\\pi}\\frac{\\mathrm{d}r}{r} = \\frac{\\mu_0\\lambda\\omega}{2\\pi}\\ln\\frac{b}{a}$$\n三部分相加得圆心 $O$ 处的总磁感强度大小为\n$$B = B_1 + B_2 + B_3 = \\frac{\\mu_0\\lambda\\omega}{2} + \\frac{\\mu_0\\lambda\\omega}{2\\pi}\\ln\\frac{b}{a} = \\frac{\\mu_0\\lambda\\omega}{2\\pi}\\left(\\pi + \\ln\\frac{b}{a}\\right)$$",
+      "answerMarkdown": "**官方答案**：$B = \\dfrac{\\mu_0\\lambda\\omega}{2\\pi}\\left(\\pi + \\ln\\dfrac{b}{a}\\right)$\n\n**解析**：该匀速旋转的带电闭合回路由三部分组成：半径为 $b$ 的大半圆弧、半径为 $a$ 的小半圆弧，以及沿直径两侧分布的两段长度为 $b - a$ 的直线段。各部分电荷绕过 $O$ 点的同一转轴以相同方向旋转，根据右手螺旋定则，它们在圆心 $O$ 处激发的磁感应强度方向完全一致，合磁感应强度大小等于三部分大小之和 $B = B_1 + B_2 + B_3$。\n1. **大半圆弧的贡献 $B_1$**：半径为 $b$ 的大半圆弧所带电荷量为 $q_1 = \\pi b\\lambda$，旋转一周的周期为 $T = \\dfrac{2\\pi}{\\omega}$，等效稳恒圆电流为 $I_1 = \\dfrac{q_1}{T} = \\dfrac{\\pi b\\lambda}{2\\pi/\\omega} = \\dfrac{1}{2}\\lambda\\omega b$。由圆电流中心磁场公式得：\n$$B_1 = \\frac{\\mu_0 I_1}{2b} = \\frac{\\mu_0\\lambda\\omega}{4}$$\n2. **小半圆弧的贡献 $B_2$**：半径为 $a$ 的小半圆弧所带电荷量为 $q_2 = \\pi a\\lambda$，旋转周期仍为 $T = \\dfrac{2\\pi}{\\omega}$，等效稳恒圆电流为 $I_2 = \\dfrac{q_2}{T} = \\dfrac{1}{2}\\lambda\\omega a$。由圆电流中心磁场公式得：\n$$B_2 = \\frac{\\mu_0 I_2}{2a} = \\frac{\\mu_0\\lambda\\omega}{4}$$\n3. **两段直线段的贡献 $B_3$**：在沿直径两侧距 $O$ 点为 $r$ 处各取微元长度 $\\mathrm{d}r$，两处电荷元合并总电量为 $\\mathrm{d}q = 2\\lambda\\,\\mathrm{d}r$，随回路旋转形成半径为 $r$ 的等效圆电流 $\\mathrm{d}I_3 = \\dfrac{\\mathrm{d}q}{T} = \\dfrac{2\\lambda\\,\\mathrm{d}r}{2\\pi/\\omega} = \\dfrac{\\lambda\\omega}{\\pi}\\,\\mathrm{d}r$。它在 $O$ 点激发的磁感应强度微元为 $\\mathrm{d}B_3 = \\dfrac{\\mu_0\\,\\mathrm{d}I_3}{2r} = \\dfrac{\\mu_0\\lambda\\omega}{2\\pi}\\dfrac{\\mathrm{d}r}{r}$，沿径向从 $r = a$ 积分至 $r = b$ 得：\n$$B_3 = \\int_a^b \\frac{\\mu_0\\lambda\\omega}{2\\pi}\\frac{\\mathrm{d}r}{r} = \\frac{\\mu_0\\lambda\\omega}{2\\pi}\\ln\\frac{b}{a}$$\n将三部分同向叠加，求得圆心 $O$ 处的总磁感应强度大小为：\n$$B = B_1 + B_2 + B_3 = \\frac{\\mu_0\\lambda\\omega}{2} + \\frac{\\mu_0\\lambda\\omega}{2\\pi}\\ln\\frac{b}{a} = \\frac{\\mu_0\\lambda\\omega}{2\\pi}\\left(\\pi + \\ln\\frac{b}{a}\\right)$$",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -57934,7 +57934,7 @@
       "stemMarkdown": "以速度 $v$ 相对于地球作匀速直线运动的恒星所发射的光子，其相对于地球的速度的大小为 ______。",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**官方答案**：$c$\n\n**解析**：根据狭义相对论的光速不变原理，在真空中光的传播速率在任何惯性参考系中均为常量 $c$，其数值独立于光源的运动速度 $v$。因此该恒星发射的光子相对于地球的速度大小仍为 $c$。",
+      "answerMarkdown": "**官方答案**：$c$\n\n**解析**：狭义相对论的两条基本假设之一是真空光速不变原理：在所有惯性参考系中，光在真空中的传播速率恒等于同一常量 $c$，该数值与光源相对观察者的运动状态以及光的传播方向均保持独立。\n题中恒星以匀速 $v$ 相对地球运动，地球与恒星各自近似构成惯性参考系。采用相对论速度合成公式亦可直接定量验证：设光子在恒星参考系中的速率为 $u' = c$，则地球参考系测得的光子速率为：\n$$u = \\frac{u' + v}{1 + u'v/c^2} = \\frac{c + v}{1 + cv/c^2} = \\frac{c + v}{(c + v)/c} = c$$\n可见不论恒星靠近还是远离地球运动，其发射的光子相对于地球的速度大小恒等于 $c$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -59546,7 +59546,7 @@
       "stemMarkdown": "如果电子被限制在边界 $x$ 与 $x + \\Delta x$ 之间，$\\Delta x = 0.5\\,\\text{\\AA}$，则电子动量 $x$ 分量的不确定量近似地为 ______ $\\mathrm{kg\\cdot m/s}$。",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**官方答案**：$1.33 \\times 10^{-23}$\n\n**解析**：题库中在作数量级估算时采用粗略形式的不确定关系 $\\Delta x \\cdot \\Delta p_x \\approx h$。代入 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$ 与 $\\Delta x = 0.5\\,\\text{\\AA} = 0.5 \\times 10^{-10}\\,\\mathrm{m}$，可得：\n\n$$\\Delta p_x \\approx \\frac{h}{\\Delta x} = \\frac{6.63 \\times 10^{-34}}{0.5 \\times 10^{-10}}\\,\\mathrm{kg\\cdot m/s} = 1.326 \\times 10^{-23}\\,\\mathrm{kg\\cdot m/s} \\approx 1.33 \\times 10^{-23}\\,\\mathrm{kg\\cdot m/s}$$\n\n如果按严格均方根下限 $\\Delta x \\cdot \\Delta p_x \\ge \\frac{\\hbar}{2}$ 计算，下限值为 $1.05 \\times 10^{-24}\\,\\mathrm{kg\\cdot m/s}$；二者同属数量级估算，题库标准答案对应 $\\Delta p_x \\approx h/\\Delta x$。",
+      "answerMarkdown": "**官方答案**：$1.33 \\times 10^{-23}$\n\n**解析**：题库在作物理量数量级估算时，采用海森堡不确定关系的近似形式 $\\Delta x \\cdot \\Delta p_x \\approx h$。第一步将埃单位换算为国际单位米：$\\Delta x = 0.5\\,\\text{\\AA} = 0.5 \\times 10^{-10}\\,\\mathrm{m}$，并取普朗克常量 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$。\n第二步将两数代入计算电子动量 $x$ 分量的不确定量：\n$$\\Delta p_x \\approx \\frac{h}{\\Delta x} = \\frac{6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}}{0.5 \\times 10^{-10}\\,\\mathrm{m}} = 1.326 \\times 10^{-23}\\,\\mathrm{kg\\cdot m/s} \\approx 1.33 \\times 10^{-23}\\,\\mathrm{kg\\cdot m/s}$$\n若改用严格均方根下限不等式 $\\Delta x \\cdot \\Delta p_x \\ge \\dfrac{\\hbar}{2}$ 计算，所得下限为 $1.05 \\times 10^{-24}\\,\\mathrm{kg\\cdot m/s}$；两者在物理估算中属相邻量级，题库标准填答结果对应采用 $\\Delta p_x \\approx h/\\Delta x$ 算得的 $1.33 \\times 10^{-23}$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -61599,7 +61599,7 @@
       "score": "10分",
       "stemMarkdown": "一个细玻璃棒被弯成半径为 $R$ 的半圆形，沿其上半部分均匀分布有电荷 $+Q$，沿其下半部分均匀分布有电荷 $-Q$，如图所示。试求圆心 $O$ 处的电场强度。\n\n![](diagrams/ext-exams/p38_q49.png)",
       "options": [],
-      "answerMarkdown": "**参考答案**：大小 $E = \\dfrac{Q}{\\pi^2\\varepsilon_0 R^2}$，方向沿 $y$ 轴负向\n\n**解析**：以圆心 $O$ 为原点建立图示平面直角坐标系，半圆位于左半平面，对应极角 $\\theta \\in \\left[\\dfrac{\\pi}{2}, \\dfrac{3\\pi}{2}\\right]$。上、下两段 $1/4$ 圆弧的长度均为 $\\dfrac{\\pi R}{2}$，电荷线密度分别为 $\\lambda_+ = +\\dfrac{2Q}{\\pi R}$ 与 $\\lambda_- = -\\dfrac{2Q}{\\pi R}$。\n\n在上半圆弧极角 $\\theta \\in \\left[\\dfrac{\\pi}{2}, \\pi\\right]$ 处取弧元 $\\mathrm{d}l = R\\,\\mathrm{d}\\theta$，电荷元 $\\mathrm{d}q = \\lambda_+ R\\,\\mathrm{d}\\theta = \\dfrac{2Q}{\\pi}\\mathrm{d}\\theta$。它在圆心 $O$ 处产生的场强大小为 $\\mathrm{d}E = \\dfrac{\\mathrm{d}q}{4\\pi\\varepsilon_0 R^2} = \\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}\\mathrm{d}\\theta$，方向从弧元指向圆心，沿 $(-\\cos\\theta, -\\sin\\theta)$ 方向。分别积分得上半圆弧产生的场强分量：\n$$E_{1x} = \\int_{\\pi/2}^{\\pi} \\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}(-\\cos\\theta)\\,\\mathrm{d}\\theta = \\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}[-\\sin\\theta]_{\\pi/2}^{\\pi} = \\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}$$\n$$E_{1y} = \\int_{\\pi/2}^{\\pi} \\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}(-\\sin\\theta)\\,\\mathrm{d}\\theta = \\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}[\\cos\\theta]_{\\pi/2}^{\\pi} = -\\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}$$\n\n同理，下半圆弧带负电 $-Q$，与上半圆弧关于 $x$ 轴对称且电荷异号，因此在圆心处产生的场强分量满足 $E_{2x} = -E_{1x} = -\\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}$，$E_{2y} = E_{1y} = -\\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}$。叠加得总场强分量：\n$$E_x = E_{1x} + E_{2x} = 0, \\qquad E_y = E_{1y} + E_{2y} = -\\dfrac{Q}{\\pi^2\\varepsilon_0 R^2}$$\n故圆心 $O$ 处电场强度大小为 $\\dfrac{Q}{\\pi^2\\varepsilon_0 R^2}$，方向沿 $y$ 轴负向。",
+      "answerMarkdown": "**参考答案**：大小 $E = \\dfrac{Q}{\\pi^2\\varepsilon_0 R^2}$，方向沿 $y$ 轴负向\n\n**解析**：以半圆圆心 $O$ 为原点建立图示平面直角坐标系，半圆玻璃棒位于左半平面，对应极角区间为 $\\theta \\in \\left[\\dfrac{\\pi}{2}, \\dfrac{3\\pi}{2}\\right]$。上半段与下半段各占四分之一圆周，弧长均为 $\\dfrac{\\pi R}{2}$，因此上半圆弧电荷线密度为 $\\lambda_+ = +\\dfrac{2Q}{\\pi R}$，下半圆弧电荷线密度为 $\\lambda_- = -\\dfrac{2Q}{\\pi R}$。\n\n**1. 计算上半圆弧在圆心 $O$ 处激发的场强分量**：\n在极角 $\\theta \\in \\left[\\dfrac{\\pi}{2}, \\pi\\right]$ 处取弧元 $\\mathrm{d}l = R\\,\\mathrm{d}\\theta$，电荷元 $\\mathrm{d}q_+ = \\lambda_+ R\\,\\mathrm{d}\\theta = \\dfrac{2Q}{\\pi}\\mathrm{d}\\theta$。它在 $O$ 点激发的场强大小为 $\\mathrm{d}E_1 = \\dfrac{\\mathrm{d}q_+}{4\\pi\\varepsilon_0 R^2} = \\dfrac{Q}{2\\pi^2\\varepsilon_0 R^2}\\mathrm{d}\\theta$，方向从弧元指向圆心，单位方向矢量为 $(-\\cos\\theta, -\\sin\\theta)$。分别对两分量积分：\n$$E_{1x} = \\int_{\\pi/2}^{\\pi} \\frac{Q}{2\\pi^2\\varepsilon_0 R^2}(-\\cos\\theta)\\,\\mathrm{d}\\theta = \\frac{Q}{2\\pi^2\\varepsilon_0 R^2}[-\\sin\\theta]_{\\pi/2}^{\\pi} = +\\frac{Q}{2\\pi^2\\varepsilon_0 R^2}$$\n$$E_{1y} = \\int_{\\pi/2}^{\\pi} \\frac{Q}{2\\pi^2\\varepsilon_0 R^2}(-\\sin\\theta)\\,\\mathrm{d}\\theta = \\frac{Q}{2\\pi^2\\varepsilon_0 R^2}[\\cos\\theta]_{\\pi/2}^{\\pi} = -\\frac{Q}{2\\pi^2\\varepsilon_0 R^2}$$\n\n**2. 计算下半圆弧在圆心 $O$ 处激发的场强分量**：\n在极角 $\\theta \\in \\left[\\pi, \\dfrac{3\\pi}{2}\\right]$ 处取电荷元 $\\mathrm{d}q_- = -\\dfrac{2Q}{\\pi}\\mathrm{d}\\theta$。因带负电，场强方向由圆心指向该弧元，单位方向矢量为 $(+\\cos\\theta, +\\sin\\theta)$。分别对两分量积分：\n$$E_{2x} = \\int_{\\pi}^{3\\pi/2} \\frac{Q}{2\\pi^2\\varepsilon_0 R^2}\\cos\\theta\\,\\mathrm{d}\\theta = \\frac{Q}{2\\pi^2\\varepsilon_0 R^2}[\\sin\\theta]_{\\pi}^{3\\pi/2} = -\\frac{Q}{2\\pi^2\\varepsilon_0 R^2}$$\n$$E_{2y} = \\int_{\\pi}^{3\\pi/2} \\frac{Q}{2\\pi^2\\varepsilon_0 R^2}\\sin\\theta\\,\\mathrm{d}\\theta = \\frac{Q}{2\\pi^2\\varepsilon_0 R^2}[-\\cos\\theta]_{\\pi}^{3\\pi/2} = -\\frac{Q}{2\\pi^2\\varepsilon_0 R^2}$$\n\n**3. 矢量叠加求合场强**：\n$$E_x = E_{1x} + E_{2x} = 0, \\qquad E_y = E_{1y} + E_{2y} = -\\frac{Q}{\\pi^2\\varepsilon_0 R^2}$$\n故圆心 $O$ 处总电场强度大小为 $\\dfrac{Q}{\\pi^2\\varepsilon_0 R^2}$，方向沿 $y$ 轴负向。",
       "answerKeys": [],
       "hasMermaid": false,
       "hasDiagram": true,
