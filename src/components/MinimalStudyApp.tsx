@@ -33,7 +33,7 @@ import {
 import { AppearanceMenu } from './AppearanceMenu';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { QuestionPhysicsVisualizer } from './QuestionPhysicsVisualizer';
-import { FormulaQuantityAtlas } from './formulaAtlas/FormulaQuantityAtlas';
+import { PhysLabStudio } from './physLab/PhysLabStudio';
 import { resolveFormulaAtlasKind } from './formulaAtlas/formulaQuantityData';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { ToastNotice } from './UiPrimitives';
@@ -474,7 +474,7 @@ export function MinimalStudyApp({
                       >
                         <optgroup label="按 2026 复习要点组卷">
                           <option value="compose:syllabus">
-                            2026 复习要点 100 分组卷（静25/磁19/感19/近现37 · 25题）
+                            2026 复习要点 100 分标准组卷：静电场 25 分、稳恒磁场 19 分、电磁感应 19 分、近现代物理 37 分，共 25 题
                           </option>
                         </optgroup>
                         {paperGroups.map((group) => (
@@ -671,7 +671,7 @@ export function MinimalStudyApp({
                   <p className="min-formula-hero__scene">{currentSpec.scenario}</p>
                 </div>
 
-                <FormulaQuantityAtlas
+                <PhysLabStudio
                   kind={resolveFormulaAtlasKind(
                     currentSpec.kind,
                     `${currentQ.stemMarkdown} ${currentSpec.title}`,
@@ -947,20 +947,15 @@ export function MinimalStudyApp({
                   <p className="min-f-row__scene">
                     <RichInline text={cleanDisplayText(f.condition)} />
                   </p>
-                  <FormulaQuantityAtlas
+                </div>
+                <div className="min-f-row__vis">
+                  <PhysLabStudio
                     kind={resolveFormulaAtlasKind(
                       getFormulaVisualSpec(f.id, f.chapterId).kind,
                       `${f.name} ${f.condition}`,
                     )}
                     compact
-                  />
-                </div>
-                <div className="min-f-row__vis">
-                  <QuestionPhysicsVisualizer
-                    formulaId={f.id}
-                    chapterId={f.chapterId}
-                    variant="focus"
-                    defaultOpen
+                    bypassPredictionGate
                   />
                 </div>
               </article>

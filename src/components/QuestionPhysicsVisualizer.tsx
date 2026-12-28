@@ -7,20 +7,18 @@ import {
   type QuestionVisualSpec,
 } from '../utils/questionVisualMatcher';
 import { RichInline } from './RichExamContent';
-import { FormulaQuantityAtlas } from './formulaAtlas/FormulaQuantityAtlas';
+import { PhysLabStudio } from './physLab/PhysLabStudio';
 import { resolveFormulaAtlasKind } from './formulaAtlas/formulaQuantityData';
-import { renderEmVisual } from './visuals/EmVisuals';
-import { renderModernVisual } from './visuals/ModernVisuals';
 
 /**
- * Crisp right-angle derivation flow box (no rounded corners, short noun labels, orthogonal arrows).
+ * Crisp right-angle derivation flow box (no rounded corners, complete physical labels, orthogonal arrows).
  */
 function FormulaDerivationFlow({ spec }: { spec: QuestionVisualSpec }) {
   const steps = [
-    { tag: '已知对象', text: spec.flow.given },
-    { tag: '物理模型', text: spec.flow.model },
-    { tag: '核心方程', text: spec.flow.equation },
-    { tag: '结果核对', text: spec.flow.check },
+    { tag: '已知物理对象', text: spec.flow.given },
+    { tag: '核心物理模型', text: spec.flow.model },
+    { tag: '主控解析方程', text: spec.flow.equation },
+    { tag: '物理结果核对', text: spec.flow.check },
   ];
 
   return (
@@ -70,25 +68,21 @@ export function QuestionPhysicsVisualizer({
 
   if (!spec) return null;
 
-  const isModern =
-    spec.kind.startsWith('ch15_') ||
-    spec.kind.startsWith('ch16_') ||
-    spec.kind.startsWith('ch17_');
+  const atlasKind = resolveFormulaAtlasKind(
+    spec.kind,
+    `${question?.stemMarkdown ?? ''} ${spec.title}`,
+  );
 
+  // In Minimal focus spread, PhysLabStudio sits immediately above; focus variant supplies the crisp 4-step derivation bar.
   if (variant === 'focus') {
+    if (!showDerivationFlow) return null;
     return (
       <div
         className="qvis-focus"
         data-capture-ignore="true"
-        aria-label={`物理可视化：${spec.title}`}
+        aria-label={`公式推演步骤：${spec.title}`}
       >
-        <div
-          className="qvis-focus__canvas"
-          key={`${question?.id ?? formulaId ?? spec.kind}-${spec.subMode}`}
-        >
-          {isModern ? renderModernVisual(spec) : renderEmVisual(spec)}
-        </div>
-        {showDerivationFlow && <FormulaDerivationFlow spec={spec} />}
+        <FormulaDerivationFlow spec={spec} />
       </div>
     );
   }
@@ -97,7 +91,7 @@ export function QuestionPhysicsVisualizer({
     <section
       className="qvis-card"
       data-capture-ignore="true"
-      aria-label={`物理可视化：${spec.title}`}
+      aria-label={`交互物理实验台：${spec.title}`}
     >
       <div className="qvis-head">
         <div className="qvis-head__left">
@@ -111,7 +105,7 @@ export function QuestionPhysicsVisualizer({
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          <span>{open ? '收起图解' : '展开图解'}</span>
+          <span>{open ? '收起交互实验台' : '展开交互实验台'}</span>
           <ChevronDown
             size={14}
             aria-hidden="true"
@@ -122,16 +116,7 @@ export function QuestionPhysicsVisualizer({
 
       {open && (
         <>
-          <FormulaQuantityAtlas
-            kind={resolveFormulaAtlasKind(
-              spec.kind,
-              `${question?.stemMarkdown ?? ''} ${spec.title}`,
-            )}
-            compact
-          />
-          <div className="qvis-canvas-wrap" key={`${question?.id ?? formulaId ?? spec.kind}-${spec.subMode}`}>
-            {isModern ? renderModernVisual(spec) : renderEmVisual(spec)}
-          </div>
+          <PhysLabStudio kind={atlasKind} showFormulaHeader compact />
           {showDerivationFlow && (
             <div className="qvis-derivation">
               <div className="qvis-derivation__formula">

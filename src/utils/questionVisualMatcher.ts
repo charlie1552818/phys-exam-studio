@@ -83,10 +83,10 @@ const VISUAL_RULES: VisualRule[] = [
     plotLabel: '空腔匀强场 / 顶角通量占比',
     coreFormula: '$\\vec{E}_{\\text{腔}} = \\dfrac{\\rho \\vec{a}}{3\\varepsilon_0}$；顶角通量 $\\Phi = \\dfrac{q}{24\\varepsilon_0}$',
     defaultFlow: {
-      given: '非完整对称电荷',
-      model: '补全整体再减负电荷',
-      equation: '$\\vec{E}=\\vec{E}_{\\text{整}}+\\vec{E}_{\\text{负}}$',
-      check: '空腔内场强与位置无关',
+      given: '具有空腔或顶角缺口的对称电荷分布',
+      model: '补全完整带电体后叠加等值异号补偿电荷',
+      equation: '$\\vec{E}=\\vec{E}_{\\text{完整}}+\\vec{E}_{\\text{补偿}}$',
+      check: '偏心球腔内部合场强处处均匀且平行于球心连线',
     },
   },
   {
@@ -159,10 +159,10 @@ const VISUAL_RULES: VisualRule[] = [
     plotLabel: '介质介入前后 C、Q、U、E、W 柱状对比',
     coreFormula: '$\\displaystyle\\oint_S \\vec{D}\\cdot\\mathrm{d}\\vec{S} = \\sum q_0$；$W_e = \\dfrac{Q^2}{2C} = \\dfrac{1}{2}CU^2$',
     defaultFlow: {
-      given: '介质分布与电源状态',
-      model: '判不变量：定 Q 或定 U',
-      equation: '$D\\to E=D/(\\varepsilon_0\\varepsilon_r)\\to U$',
-      check: '核对能量增减方向',
+      given: '介质分布情况与电源通断条件',
+      model: '判别保持自由电荷 $Q$ 恒定或极板电压 $U$ 恒定',
+      equation: '$\\vec{D} = \\varepsilon_0\\varepsilon_r\\vec{E},\\; U = \\int \\vec{E}\\cdot\\mathrm{d}\\vec{l}$',
+      check: '核对插入介质后电场能量的增减方向',
     },
   },
   {
@@ -216,10 +216,10 @@ const VISUAL_RULES: VisualRule[] = [
     plotLabel: '半径 R(v) 与周期 T(v) 关系图',
     coreFormula: '$R = \\dfrac{mv_\\perp}{|q|B}$；$T = \\dfrac{2\\pi m}{|q|B}$；$h = v_\\parallel T$',
     defaultFlow: {
-      given: '电荷 q、初速 v 与磁场 B',
-      model: '洛伦兹力提供向心力',
-      equation: '$qvB = mv^2/R$',
-      check: '周期与速率大小无关',
+      given: '带电粒子电荷量、初速度与匀强磁场',
+      model: '洛伦兹力提供垂直平面的向心力',
+      equation: '$|q|v_\\perp B = m v_\\perp^2 / R$',
+      check: '回旋周期仅由荷质比与磁场决定，保持与速率独立',
     },
   },
   {
@@ -253,10 +253,10 @@ const VISUAL_RULES: VisualRule[] = [
     plotLabel: '圆柱/电缆径向磁感应强度 B(r) 曲线',
     coreFormula: '$\\displaystyle\\oint_L \\vec{B}\\cdot\\mathrm{d}\\vec{l} = \\mu_0\\sum I_{\\text{内}}$；$\\displaystyle\\oint_L \\vec{H}\\cdot\\mathrm{d}\\vec{l} = \\sum I_0$',
     defaultFlow: {
-      given: '多股电流或对称电流体',
-      model: '右手螺旋判环路内电流符号',
+      given: '多股稳恒电流或轴对称载流导体',
+      model: '按右手螺旋规则判定环路包围电流正负号',
       equation: '$B\\cdot 2\\pi r = \\mu_0 I_{\\text{内}}$',
-      check: '环路外电流影响点磁场但不改环流',
+      check: '环路外电流会改变各点磁场，对整圈环流净贡献为零',
     },
   },
   {
@@ -310,10 +310,10 @@ const VISUAL_RULES: VisualRule[] = [
     plotLabel: 'RL 电流暂态曲线 I(t) 与磁能占比',
     coreFormula: '$L=\\mu n^2 V$；$M=\\dfrac{\\Psi_{21}}{I_1}$；$W_m=\\dfrac{1}{2}LI^2$；$w_m=\\dfrac{B^2}{2\\mu}$',
     defaultFlow: {
-      given: '线圈几何尺寸与匝数',
-      model: '磁链定义法或磁能等价法',
-      equation: '$\\varepsilon = -L\\,\\mathrm{d}I/\\mathrm{d}t,\\; M=N_2\\Phi/I_1$',
-      check: '串联顺接加 2M 反接减 2M',
+      given: '线圈几何尺寸、匝数与耦合位置',
+      model: '由磁链定义求自感互感，或由磁场体积分求磁能',
+      equation: '$\\varepsilon = -L\\,\\mathrm{d}I/\\mathrm{d}t,\\; M=N_2\\Phi_{21}/I_1$',
+      check: '两线圈串联顺接等效自感加 $2M$，反接减 $2M$',
     },
   },
   {
@@ -328,10 +328,10 @@ const VISUAL_RULES: VisualRule[] = [
     plotLabel: '感生场强 E_i(r) 柱内线性与柱外反比曲线',
     coreFormula: '$\\displaystyle\\oint_L \\vec{E}_i\\cdot\\mathrm{d}\\vec{l} = -\\dfrac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$；内 $\\dfrac{r}{2}\\left|\\dot{B}\\right|$，外 $\\dfrac{R^2}{2r}\\left|\\dot{B}\\right|$',
     defaultFlow: {
-      given: '轴对称均匀变化磁场',
-      model: '同心圆感生环路积分',
+      given: '轴对称均匀变化的磁场区域',
+      model: '作同心圆感生环路计算磁通变化率',
       equation: '$E_i\\cdot 2\\pi r = S_{\\text{有效}}|\\mathrm{d}B/\\mathrm{d}t|$',
-      check: '涡旋场非保守，不可定义单值电势',
+      check: '涡旋感生电场线闭合且做功与路径有关，区别于静电保守场',
     },
   },
   {
@@ -366,10 +366,10 @@ const VISUAL_RULES: VisualRule[] = [
     plotLabel: '相对论动能 E_k 与经典动能对比曲线',
     coreFormula: '$E=\\gamma m_0 c^2$；$E_k=(\\gamma-1)m_0 c^2$；$E^2=(pc)^2+(m_0 c^2)^2$',
     defaultFlow: {
-      given: '高速粒子速率或动能',
-      model: '计算洛伦兹因子 γ',
+      given: '高速粒子运动速率或动能条件',
+      model: '计算洛伦兹因子 $\\gamma$ 并应用相对论质能关系',
       equation: '$\\gamma=(1-\\beta^2)^{-1/2},\\; W=\\Delta E_k$',
-      check: '高速区禁止套用 1/2 mv²',
+      check: '高速区必须采用相对论动能公式 $(\\gamma - 1)m_0 c^2$',
     },
   },
   {
@@ -478,9 +478,9 @@ const VISUAL_RULES: VisualRule[] = [
     coreFormula: '$\\Delta\\lambda = \\lambda_C(1 - \\cos\\varphi)$；$\\dfrac{h\\nu}{c} = \\dfrac{h\\nu\'}{c}\\cos\\varphi + p\\cos\\theta$',
     defaultFlow: {
       given: '入射波长 λ₀ 与散射角 φ',
-      model: '相对论能量与动量双守恒',
+      model: '相对论能量守恒与动量守恒联立',
       equation: '$\\Delta\\lambda = 2.426(1-\\cos\\varphi)\\,\\mathrm{pm}$',
-      check: '偏移量与物质种类和入射波长无关',
+      check: '波长偏移量仅取决于散射角，保持与散射物质种类和入射波长独立',
     },
   },
   {
@@ -495,10 +495,10 @@ const VISUAL_RULES: VisualRule[] = [
     plotLabel: 'E_k(ν) 线性截距曲线 / 普朗克黑体辐射谱',
     coreFormula: '$h\\nu = E_{k,\\max} + A = eU_a + A$；$M_B=\\sigma T^4$；$\\lambda_m T = b$',
     defaultFlow: {
-      given: '入射波长/频率或黑体温度',
-      model: '爱因斯坦方程或黑体两定律',
+      given: '入射单色光波长频率或黑体绝对温度',
+      model: '联立爱因斯坦光电效应方程或黑体辐射两定律',
       equation: '$hc/\\lambda = E_{k,\\max} + hc/\\lambda_0$',
-      check: '遏止电压只取决于频率与光强无关',
+      check: '遏止电压仅由入射光频率与金属逸出功决定，保持与入射光强独立',
     },
   },
   {

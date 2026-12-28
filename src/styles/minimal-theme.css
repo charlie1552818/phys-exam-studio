@@ -1827,3 +1827,504 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* =====================================================================
+ * Three-Stage Interactive Physics Lab Shell (Three.js + HiDPI Canvas + Plotly)
+ * ===================================================================== */
+.physlab-shell {
+  border: 1px solid var(--vis-border);
+  background: var(--vis-bg);
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.physlab-shell--compact {
+  padding: 12px;
+  gap: 10px;
+}
+
+.physlab-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.physlab-head__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.physlab-head__title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--vis-ink);
+  line-height: 1.3;
+}
+
+.physlab-head__sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--vis-ink-2);
+  line-height: 1.5;
+}
+
+.physlab-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.physlab-engine-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--vis-blue);
+  background: var(--vis-blue-soft);
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+}
+
+.physlab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+  background: var(--min-surface, var(--vis-img-bg));
+  color: var(--vis-ink);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.physlab-btn:hover {
+  background: var(--vis-surface-2);
+  border-color: var(--vis-blue);
+}
+
+.physlab-formula-lead {
+  padding: 8px 12px;
+  border-left: 3px solid var(--vis-crimson);
+  background: var(--vis-surface-2);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.physlab-stage-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.physlab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--vis-surface-2);
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+}
+
+.physlab-toggle-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.physlab-toggle-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.physlab-seg {
+  padding: 4px 10px;
+  min-height: 30px;
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+  background: var(--min-surface, var(--vis-img-bg));
+  color: var(--vis-ink-2);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.physlab-seg--on {
+  background: var(--vis-ink);
+  color: var(--vis-bg);
+  border-color: var(--vis-ink);
+  font-weight: 600;
+}
+
+.physlab-sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 16px;
+}
+
+.physlab-slider-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.physlab-slider-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.physlab-ctrl-label {
+  font-size: 0.78rem;
+  color: var(--vis-ink-2);
+  font-weight: 500;
+}
+
+.physlab-slider-val {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vis-ink);
+}
+
+.physlab-slider-item input[type='range'] {
+  width: 100%;
+  accent-color: var(--vis-blue);
+  cursor: pointer;
+}
+
+.physlab-dual {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.physlab-dual--compact {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.physlab-viewport {
+  position: relative;
+  min-height: 270px;
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+  background: var(--min-surface, var(--vis-img-bg));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.physlab-viewport--fallback {
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-size: 0.85rem;
+  color: var(--vis-ink-2);
+}
+
+.physlab-3d-canvas,
+.physlab-2d-canvas {
+  width: 100%;
+  height: 256px;
+  display: block;
+}
+
+.physlab-3d-canvas {
+  cursor: grab;
+}
+
+.physlab-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.physlab-3d-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.physlab-3d-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--vis-ink);
+  background: color-mix(in srgb, var(--vis-bg) 88%, transparent);
+  border: 1px solid var(--vis-border);
+  border-left: 3px solid var(--vis-blue);
+  white-space: nowrap;
+}
+
+.physlab-viewport__hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--vis-border);
+  background: var(--vis-surface-2);
+}
+
+.physlab-viewport__hint {
+  font-size: 0.74rem;
+  color: var(--vis-ink-2);
+}
+
+.physlab-viewport__btns {
+  display: flex;
+  gap: 5px;
+}
+
+.physlab-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+  background: var(--min-surface, var(--vis-img-bg));
+  color: var(--vis-ink);
+  cursor: pointer;
+}
+
+.physlab-hud-btn:hover {
+  border-color: var(--vis-blue);
+  color: var(--vis-blue);
+}
+
+.physlab-plotly-wrap {
+  min-height: 270px;
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+  background: var(--min-surface, var(--vis-img-bg));
+  overflow: hidden;
+  display: flex;
+}
+
+.physlab-plotly-host {
+  width: 100%;
+  height: 288px;
+}
+
+.physlab-loading {
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--vis-border);
+  color: var(--vis-ink-2);
+  font-size: 0.84rem;
+}
+
+/* Dual-Coded Live KaTeX Equation Panel */
+.lab-eq-panel {
+  padding: 10px 14px;
+  background: var(--min-surface, var(--vis-img-bg));
+  border: 1px solid var(--vis-border);
+  border-left: 3px solid var(--vis-blue);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-eq-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--vis-ink-2);
+}
+
+.lab-eq-panel__stat {
+  color: var(--vis-green);
+}
+
+.lab-eq-panel__math {
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 0.96rem;
+}
+
+.lab-eq-panel__math .katex-display {
+  margin: 4px 0;
+}
+
+.lab-eq-panel__status {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--vis-ink-2);
+}
+
+/* Stage 1 Prediction Gate Veil */
+.lab-stage__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--vis-bg) 82%, transparent);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.lab-veil-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--min-surface, var(--vis-img-bg));
+  border: 1px solid var(--vis-ink);
+  border-radius: 6px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab-veil-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lab-veil-card__title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--vis-crimson);
+}
+
+.lab-veil-card__prompt {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--vis-ink);
+}
+
+.lab-veil-opts {
+  display: grid;
+  gap: 6px;
+}
+
+.lab-veil-opt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+  background: var(--vis-bg);
+  color: var(--vis-ink);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.lab-veil-opt:hover {
+  border-color: var(--vis-blue);
+  background: var(--vis-blue-soft);
+}
+
+.lab-veil-opt__key {
+  font-weight: 700;
+  color: var(--vis-blue);
+}
+
+.lab-veil-pref {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--vis-ink-2);
+  cursor: pointer;
+}
+
+.physlab-pred-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--vis-ink);
+}
+
+.physlab-pred-feedback--ok {
+  background: var(--vis-green-soft);
+  border-left: 3px solid var(--vis-green);
+}
+
+.physlab-pred-feedback--note {
+  background: var(--vis-amber-soft);
+  border-left: 3px solid var(--vis-amber);
+}
+
+.physlab-legend-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.physlab-legend-head {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--vis-ink);
+}
+
+.physlab-note-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.physlab-note-input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--vis-border);
+  border-radius: 4px;
+  background: var(--min-surface, var(--vis-img-bg));
+  color: var(--vis-ink);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 960px) {
+  .physlab-dual {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
