@@ -20,6 +20,7 @@ import {
   Presentation,
   Printer,
   Search,
+  Target,
   Trash2,
   X,
 } from 'lucide-react';
@@ -27,6 +28,7 @@ import type {
   Chapter,
   ContextDrawerTarget,
   MaterialsManifest,
+  MockExamDataset,
   MockPracticeState,
   UserAnnotationState,
 } from '../types';
@@ -35,6 +37,7 @@ import { RENDERED_CHAPTER_BLUEPRINTS } from '../data/blueprintHtml.generated';
 import { formatRelativeTime } from '../utils/resumeStore';
 import type { ResumeState } from '../utils/resumeStore';
 import { stripMarkdownPlain } from '../utils/markdownPlain';
+import { groupPapersForUi, type PaperGroupId } from '../utils/paperGrouping';
 import { InteractiveMindMapStage } from './InteractiveMindMapStage';
 import { RichInline } from './RichExamContent';
 import { EmptyState, ScrollStrip, SkeletonCards, UsageTipPopover } from './UiPrimitives';
@@ -197,6 +200,8 @@ interface KnowledgeFrameworkProps {
   problemIndex: StudyProblemSummary[];
   userState: UserAnnotationState;
   mockPractice: MockPracticeState;
+  mockDataset: MockExamDataset | null;
+  mockLoading: boolean;
   resumeState: ResumeState;
   dueSrsCount: number;
   inWeChat: boolean;
@@ -213,6 +218,7 @@ interface KnowledgeFrameworkProps {
   onJumpToChapterProblems: (chapterId: string) => void;
   onJumpToChapterQuiz: (chapterId: string) => void;
   onJumpToPaper: (paperId: number, questionIdx?: number) => void;
+  onJumpToComposeExam: () => void;
   onJumpToSrsReview: () => void;
   onJumpToReaderDoc: (docFile: string, isPpt: boolean) => void;
   onOpenPptRef: (docFile: string, slideNum: number) => void;
@@ -225,6 +231,8 @@ export function KnowledgeFramework({
   problemIndex,
   userState,
   mockPractice,
+  mockDataset,
+  mockLoading,
   resumeState,
   dueSrsCount,
   inWeChat,
@@ -241,12 +249,15 @@ export function KnowledgeFramework({
   onJumpToChapterProblems,
   onJumpToChapterQuiz,
   onJumpToPaper,
+  onJumpToComposeExam,
   onJumpToSrsReview,
   onJumpToReaderDoc,
   onOpenPptRef,
   onOpenPdf,
 }: KnowledgeFrameworkProps) {
   const [activeMapId, setActiveMapId] = useState<string>('overview');
+  const [homePaperCat, setHomePaperCat] = useState<'all' | PaperGroupId>('all');
+  const [homePaperQuery, setHomePaperQuery] = useState<string>('');
   const [matCategory, setMatCategory] = useState<string>('all');
   const [matQuery, setMatQuery] = useState<string>('');
   const [showCollectionDetails, setShowCollectionDetails] = useState(false);
@@ -255,6 +266,44 @@ export function KnowledgeFramework({
   const baseUrl = import.meta.env.BASE_URL;
 
   const activeMap = MIND_MAPS.find((m) => m.id === activeMapId) ?? MIND_MAPS[0];
+  const totalPapersCount = mockDataset?.papers.length ?? 38;
+  const totalQuestionsCount = mockDataset?.summary.totalQuestions ?? 1000;
+
+  const homePaperGroups = useMemo(() => {
+    if (!mockDataset) return [];
+    return groupPapersForUi(mockDataset.papers, homePaperQuery);
+  }, [mockDataset, homePaperQuery]);
+
+  const homePaperGroupsAll = useMemo(() => {
+    if (!mockDataset) return [];
+    return groupPapersForUi(mockDataset.papers);
+  }, [mockDataset]);
+
+  const homeVisiblePapers = useMemo(() => {
+    if (homePaperCat === 'all') {
+      return homePaperGroups.flatMap((g) => g.items);
+    }
+    return homePaperGroups.find((g) => g.id === homePaperCat)?.items ?? [];
+  }, [homePaperGroups, homePaperCat]);
+
+  const homePaperProgress = useMemo(() => {
+    const map = new Map<number, { done: number; total: number }>();
+    if (!mockDataset) return map;
+    for (const p of mockDataset.papers) {
+      map.set(p.id, { done: 0, total: p.questionCount });
+    }
+    for (const q of mockDataset.questions) {
+      const done =
+        Boolean(mockPractice.doneKeys[q.dedupeKey]) ||
+        Boolean(mockPractice.submittedKeys[q.dedupeKey]) ||
+        Boolean(mockPractice.selfRatings[q.dedupeKey]);
+      if (done) {
+        const entry = map.get(q.paperId);
+        if (entry) entry.done += 1;
+      }
+    }
+    return map;
+  }, [mockDataset, mockPractice.doneKeys, mockPractice.submittedKeys, mockPractice.selfRatings]);
 
   const categories = useMemo(() => {
     if (!manifest) return [];
@@ -409,13 +458,13 @@ export function KnowledgeFramework({
                 </button>
                 <UsageTipPopover
                   label="功能说明"
-                  summary="该页集成 2026 秋官方期末复习要点、8 张纯矢量思维导图、第 11–17 章考点蓝图、电磁与近代物理速查表与 65 份原始资料（含 24 份主课件 + 12 份雨课堂补录 PPT 共 813 页 + 官方复习要点与模拟 A/B 卷原件）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、30 套 763 题全量刷题与全文检索。"
+                  summary={`该页集成 2026 秋官方期末复习要点、8 张纯矢量思维导图、第 11–17 章考点蓝图、全部 ${totalPapersCount} 套试卷分类直选、按复习要点自动组卷入口与 ${manifest?.totalFiles ?? 67} 份原始资料；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、在线刷题与全文检索。`}
                 />
               </div>
             </div>
             <h1 className="hero-panel__title">导图与资料总览</h1>
             <p className="hero-panel__lead">
-              一站汇聚 2026 秋《大学物理 A(2)》官方期末复习要点与模拟题 A/B 卷、36 份教学与雨课堂补录课件（813 页）、2024–2025 广工真题 A/B 卷、23 次雨课堂课后作业、44 节随堂测验、课件例题、教材习题，以及 4 套全书死角补全与跨章交叉综合卷，合计 30 套 763 题在线刷题。
+              一站汇聚 2026 秋《大学物理 A(2)》官方期末复习要点与模拟题 A/B 卷、36 份教学与雨课堂补录课件（813 页）、广工历年真题、外校期末真题与电学复习卷、清华大学《大学物理》四册题库、23 次雨课堂作业、44 节随堂测验、课件例题与教材习题，共 {totalPapersCount} 套试卷 {totalQuestionsCount} 题在线刷题，支持按每套试卷直选及按 2026 复习要点自动组卷。
             </p>
             <button
               type="button"
@@ -435,7 +484,9 @@ export function KnowledgeFramework({
             </button>
             {showCollectionDetails && (
               <p className="hero-panel__details">
-                <RichInline text="完整收录肖万能老师 2026-12-24 发布的《26秋物理A(2)复习要点》与两套官方模拟题 A/B 卷及评分标准（50 题 18 幅配图，附完整原压缩包下载）；24 份大学物理 A(2) 教学主课件（561 页）+ 12 份 2026 秋雨课堂补录高清课件（252 页），合计 36 份 813 页支持站内 PDF 逐页预览与全文/OCR 检索；题库还覆盖广工 2024–2025 秋 A2 真题 A/B 卷（50 题）、2022 B2 真题、雨课堂 23 次课后作业全 150 题、44 节课堂随堂测验全 139 题、36 份 PPT 课件经典例题、《大学物理学（下）》第 13–17 章全量 159 道课后习题与第 11–12 章精选习题，以及 4 套死角补全与跨章交叉融合卷（113 题），总计 30 套 763 题。" />
+                <RichInline
+                  text={`完整收录肖万能老师 2026-12-24 发布的《26秋物理A(2)复习要点》与两套官方模拟题 A/B 卷及评分标准（附完整原压缩包下载）；24 份大学物理 A(2) 教学主课件（561 页）+ 12 份 2026 秋雨课堂补录高清课件（252 页），合计 36 份 813 页支持站内 PDF 逐页预览与全文/OCR 检索；题库全面覆盖广工 2024–2025 秋 A2 真题 A/B 卷、2022 B2 真题、外校历年工科物理期末真题与下册必刷复习卷、清华大学《大学物理》电学/磁学/相对论/量子力学四册题库、雨课堂 23 次课后作业与 44 节随堂测验、36 份 PPT 课件经典例题、《大学物理学（下）》课后习题，以及 4 套死角补全与跨章交叉融合卷，合计 ${totalPapersCount} 套 ${totalQuestionsCount} 题。`}
+                />
               </p>
             )}
           </div>
@@ -456,8 +507,8 @@ export function KnowledgeFramework({
               <Layers size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">763</span>
-              <span className="kpi-tile__label">全量题库（官方模拟+真题+作业+教材+交叉）</span>
+              <span className="kpi-tile__val num">{totalPapersCount} 套 · {totalQuestionsCount} 题</span>
+              <span className="kpi-tile__label">全量在线套卷（广工/外校/清华/雨课堂/教材）</span>
             </div>
           </div>
           <div className="kpi-tile">
@@ -645,10 +696,10 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Layers size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">30 卷 · 763 题</span>
+            <span className="badge num">{totalPapersCount} 卷 · {totalQuestionsCount} 题</span>
           </div>
           <h3 className="module-card__title">在线刷题</h3>
-          <p className="module-card__desc">2026 官方模拟 A/B 卷、历年真题、雨课堂作业随堂、教材习题与 4 套死角交叉卷</p>
+          <p className="module-card__desc">按每套试卷直选、按 2026 复习要点 100 分组卷、广工真题、外校真题、清华题库与雨课堂全收录</p>
           <span className="module-card__go">
             开始刷题 <ArrowRight size={14} aria-hidden="true" />
           </span>
@@ -732,6 +783,10 @@ export function KnowledgeFramework({
         </div>
 
         <div className="official-outline-card__actions">
+          <button type="button" className="btn btn--primary btn--sm" onClick={onJumpToComposeExam}>
+            <Target size={14} aria-hidden="true" />
+            <span>按 2026 复习要点一键组卷（100 分）</span>
+          </button>
           <button type="button" className="btn btn--primary btn--sm" onClick={() => onJumpToPaper(29)}>
             <Play size={14} aria-hidden="true" />
             <span>在线刷 2026 官方模拟 A 卷（25 题）</span>
@@ -876,6 +931,119 @@ export function KnowledgeFramework({
             ))}
           </div>
         )}
+      </section>
+
+      {/* All Papers Direct Selector on Classic Workbench Homepage */}
+      <section className="fw-section no-print" aria-label="全部试卷套卷直选">
+        <div className="fw-section__head">
+          <div>
+            <h2 className="fw-section__title">全部套卷直选（{totalPapersCount} 套 · {totalQuestionsCount} 题）</h2>
+            <p className="fw-section__sub">
+              直接按分类或关键词选择任意一套试卷进入刷题，或按 2026 秋复习要点生成一套 100 分模拟卷。
+            </p>
+          </div>
+          <div className="btn-group">
+            <button type="button" className="btn btn--primary btn--sm" onClick={onJumpToComposeExam}>
+              <Target size={14} aria-hidden="true" />
+              <span>按复习要点组 100 分卷</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={() => onSwitchView('mockbank')}
+            >
+              <Layers size={14} aria-hidden="true" />
+              <span>进入完整刷题库</span>
+            </button>
+          </div>
+        </div>
+
+        {mockLoading && !mockDataset ? (
+          <SkeletonCards count={4} label="正在加载全部试卷目录…" />
+        ) : mockDataset ? (
+          <div className="paper-shelf paper-shelf--home">
+            <div className="paper-shelf__head">
+              <div className="paper-shelf__cats" role="tablist" aria-label="按来源筛选试卷">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={homePaperCat === 'all'}
+                  className={homePaperCat === 'all' ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                  onClick={() => setHomePaperCat('all')}
+                >
+                  <span>全部套卷</span>
+                  <span className="chip__count num">{mockDataset.papers.length}</span>
+                </button>
+                {homePaperGroupsAll.map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={homePaperCat === g.id}
+                    className={homePaperCat === g.id ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                    onClick={() => setHomePaperCat(g.id)}
+                  >
+                    <span>{g.shortLabel}</span>
+                    <span className="chip__count num">{g.items.length}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="search-field paper-shelf__search">
+                <Search size={14} className="search-field__icon" aria-hidden="true" />
+                <input
+                  type="search"
+                  className="search-field__input"
+                  placeholder="搜索套卷名、题型或编号…"
+                  value={homePaperQuery}
+                  onChange={(e) => setHomePaperQuery(e.target.value)}
+                />
+                {homePaperQuery && (
+                  <button
+                    type="button"
+                    className="icon-btn icon-btn--xs"
+                    aria-label="清空套卷搜索词"
+                    onClick={() => setHomePaperQuery('')}
+                  >
+                    <X size={13} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {homeVisiblePapers.length === 0 ? (
+              <div className="paper-shelf__empty">没有找到匹配的试卷，可清空筛选词或切换分类。</div>
+            ) : (
+              <div className="paper-shelf__grid paper-shelf__grid--home" role="list" aria-label="全部套卷列表">
+                {homeVisiblePapers.map((p) => {
+                  const prog = homePaperProgress.get(p.id) ?? { done: 0, total: p.questionCount };
+                  const round = mockPractice.paperRounds[p.id] ?? 1;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      role="listitem"
+                      className="paper-shelf__card"
+                      onClick={() => onJumpToPaper(p.id)}
+                    >
+                      <div className="paper-shelf__card-top">
+                        <span className="paper-shelf__card-id num">套卷 #{p.id}</span>
+                        <span className="num">
+                          已做 {prog.done}/{prog.total}
+                        </span>
+                      </div>
+                      <div className="paper-shelf__card-title">{p.title}</div>
+                      <div className="paper-shelf__card-meta num">
+                        <span>{p.typeSummary}</span>
+                        <span>第 {round} 轮</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        ) : null}
       </section>
 
       {/* Quick Start Shortcuts + Resource Links */}

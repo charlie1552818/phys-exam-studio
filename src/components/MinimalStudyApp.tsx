@@ -24,6 +24,8 @@ import {
   analyzeQuestionVisual,
   getFormulaVisualSpec,
 } from '../utils/questionVisualMatcher';
+import { composePhysStandardExam } from '../utils/physExamComposer';
+import { groupPapersForUi } from '../utils/paperGrouping';
 import {
   captureQuestionToClipboard,
   type CaptureAnswerTone,
@@ -123,6 +125,7 @@ export function MinimalStudyApp({
 
   // Default deck: 2026 Fall Official Mock Exam A (Paper 29)
   const [scope, setScope] = useState<string>('paper:29');
+  const [composeSeed, setComposeSeed] = useState<number>(() => Math.floor(Date.now() % 899999) + 100000);
   const [curIndex, setCurIndex] = useState(0);
   // Per-question manual solution reveal (unanswered questions stay hidden so the user can solve first)
   const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
@@ -156,17 +159,26 @@ export function MinimalStudyApp({
     };
   }, [pickerOpen]);
 
-  const groupedPapers = useMemo(() => {
-    const papers = dataset?.papers ?? [];
-    const official = papers.filter((p) => p.id === 29 || p.id === 30 || p.id <= 4);
-    const comprehensive = papers.filter((p) => p.id >= 25 && p.id <= 28);
-    const rain = papers.filter((p) => p.id >= 5 && p.id <= 16);
-    const rest = papers.filter((p) => p.id >= 17 && p.id <= 24);
-    return { official, comprehensive, rain, rest };
-  }, [dataset]);
+  const paperGroups = useMemo(
+    () => groupPapersForUi(dataset?.papers ?? []),
+    [dataset],
+  );
+
+  const composedSyllabusPaper = useMemo(() => {
+    if (!dataset || scope !== 'compose:syllabus') return null;
+    return composePhysStandardExam(dataset.questions, {
+      preset: 'syllabus',
+      seed: composeSeed,
+      practiceState,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dataset, scope, composeSeed]);
 
   const activeQuestions = useMemo<MockQuestion[]>(() => {
     if (!dataset) return [];
+    if (scope === 'compose:syllabus' && composedSyllabusPaper) {
+      return composedSyllabusPaper.questions;
+    }
     if (scope.startsWith('paper:')) {
       const pid = Number(scope.slice(6));
       const paper = dataset.papers.find((p) => p.id === pid);
@@ -183,7 +195,7 @@ export function MinimalStudyApp({
       return dataset.questions.filter((q) => q.chapterId === cid);
     }
     return dataset.questions;
-  }, [dataset, scope]);
+  }, [dataset, scope, composedSyllabusPaper]);
 
   const safeIndex = Math.min(Math.max(0, curIndex), Math.max(0, activeQuestions.length - 1));
   const currentQ = activeQuestions[safeIndex] ?? null;
@@ -195,6 +207,7 @@ export function MinimalStudyApp({
 
   const scopeLabel = useMemo(() => {
     if (!dataset) return '加载题库';
+    if (scope === 'compose:syllabus') return '2026 复习要点组卷 100分';
     if (scope.startsWith('paper:')) {
       const pid = Number(scope.slice(6));
       const p = dataset.papers.find((x) => x.id === pid);
@@ -372,13 +385,20 @@ export function MinimalStudyApp({
                         value={scope}
                         onChange={(e) => handleChangeScope(e.target.value)}
                       >
-                        <optgroup label="2026 官方模拟与历年真题">
-                          {groupedPapers.official.map((p) => (
-                            <option key={p.id} value={`paper:${p.id}`}>
-                              {p.title} {p.questionCount}题
-                            </option>
-                          ))}
+                        <optgroup label="按 2026 复习要点组卷">
+                          <option value="compose:syllabus">
+                            2026 复习要点 100 分组卷（静25/磁19/感19/近现37 · 25题）
+                          </option>
                         </optgroup>
+                        {paperGroups.map((group) => (
+                          <optgroup key={group.id} label={group.label}>
+                            {group.items.map((p) => (
+                              <option key={p.id} value={`paper:${p.id}`}>
+                                #{p.id} {p.title} {p.questionCount}题
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
                         <optgroup label="按章节复习">
                           <option value="chapter:all">全库全部 {dataset.questions.length} 题</option>
                           {chapters.map((ch) => (
@@ -387,28 +407,22 @@ export function MinimalStudyApp({
                             </option>
                           ))}
                         </optgroup>
-                        <optgroup label="死角补全与跨章综合卷">
-                          {groupedPapers.comprehensive.map((p) => (
-                            <option key={p.id} value={`paper:${p.id}`}>
-                              {p.title} {p.questionCount}题
-                            </option>
-                          ))}
-                        </optgroup>
-                        <optgroup label="雨课堂作业与随堂测验">
-                          {groupedPapers.rain.map((p) => (
-                            <option key={p.id} value={`paper:${p.id}`}>
-                              {p.title} {p.questionCount}题
-                            </option>
-                          ))}
-                        </optgroup>
-                        <optgroup label="课件例题与教材习题">
-                          {groupedPapers.rest.map((p) => (
-                            <option key={p.id} value={`paper:${p.id}`}>
-                              {p.title} {p.questionCount}题
-                            </option>
-                          ))}
-                        </optgroup>
                       </select>
+
+                      {scope === 'compose:syllabus' && (
+                        <button
+                          type="button"
+                          className="min-inline-toggle"
+                          style={{ marginBottom: 8, width: '100%', justifyContent: 'center' }}
+                          onClick={() => {
+                            setComposeSeed(Math.floor(Date.now() % 899999) + 100000);
+                            setCurIndex(0);
+                          }}
+                        >
+                          <RotateCcw size={13} aria-hidden="true" />
+                          <span>按复习要点重新组一套</span>
+                        </button>
+                      )}
 
                       <div className="min-picker__grid" role="navigation" aria-label="题号列表">
                         {activeQuestions.map((q, idx) => {

@@ -2467,7 +2467,7 @@
       "typeLabel": "毕奥-萨伐尔分段叠加",
       "pptRef": "cichang1.pdf P17",
       "title": "【2024 B卷压轴22题】半无限直导线 + $60^\\circ$ 圆弧组合导线圆心磁场",
-      "stem": "如图所示，$AB, CD$ 为半无限长直导线，$BC$ 为圆心在 $O$、半径为 $R$、圆心角 $60^\\circ$ 的圆弧导线（$AB$ 延长线过 $O$，$CD \\perp OB$）。通以电流 $I$，求圆心 $O$ 处磁感应强度 $\\vec{B}_O$。",
+      "stem": "如图所示，$AB$、$CD$ 为半无限长直导线，$BC$ 为圆心在 $O$、半径为 $R$、圆心角 $60^\\circ$ 的圆弧导线。电流 $I$ 沿 $A$ 经 $B$、$C$ 流向 $D$，其中 $AB$ 的延长线通过 $O$ 点，圆弧 $BC$ 位于 $OB$ 上方并沿顺时针转过 $60^\\circ$，半无限长直导线 $CD$ 垂直于 $OB$ 并向上延伸至无穷远。求圆心 $O$ 处的磁感应强度 $\\vec{B}_O$。\n\n![2024 B卷第22题图](diagrams/exam2024/b_q22_arc_wire_60.webp)",
       "triggers": [
         {
           "stemClause": "AB 延长线过 O 点",
@@ -2542,8 +2542,8 @@
               "quote": "第 13 章 稳恒电流的磁场（大学物理 A 教案）例 1：两根长直导线沿半径方向引到均匀金属圆环上的 $A, B$ 两点并与远方电源相连，求环中心 $O$ 处的磁感应强度。解：两段圆弧并联电压相等，电阻与弧长成正比，故 $\\dfrac{I_1}{I_2} = \\dfrac{R_2}{R_1} = \\dfrac{l_2}{l_1} \\Rightarrow I_1 l_1 = I_2 l_2$，两段圆弧在 $O$ 点产生的磁场大小相等（$B_1 = \\dfrac{\\mu_0 I_1 l_1}{4\\pi R^2} = B_2$）而方向相反，合磁场 $B_O = 0$。"
             }
           ],
-          "teacherWalkthrough": "$O$ 到直线 $CD$ 的垂距 $a = R\\cos 60^\\circ = R/2$；垂足在 $C$ 下方 $R\\sin 60^\\circ$ 处，沿电流向上方向 $C$ 端夹角 $\\theta_1 = 30^\\circ$、无穷远端 $\\theta_2 = 0^\\circ$，故\n$$B_{CD} = \\frac{\\mu_0 I}{4\\pi(R/2)}(\\cos 0^\\circ - \\cos 30^\\circ) = \\frac{\\mu_0 I(2 - \\sqrt{3})}{4\\pi R}\\;(\\otimes)。$$\n两段同向相加得 $B_O = \\dfrac{\\mu_0 I}{4\\pi R}\\left(\\dfrac{\\pi}{3} + 2 - \\sqrt{3}\\right)$（垂直纸面向里）。",
-          "marginNote": "考场防错：直导线有限端未在垂足上时，绝对不能直接套 $\\mu_0 I/(4\\pi a)$，必须算出 $\\cos\\theta_1$！"
+          "teacherWalkthrough": "$O$ 点到直线 $CD$ 的垂直距离 $a = R\\cos 60^\\circ = R/2$，垂足位于 $C$ 点下方 $R\\sin 60^\\circ$ 处。按毕奥-萨伐尔定律统一角度定义，沿电流向上方向，起点 $C$ 处电流元方向与指向场点矢量 $\\overrightarrow{CO}$ 的夹角 $\\theta_1 = 150^\\circ$，无穷远终点 $D$ 处夹角 $\\theta_2 = 180^\\circ$，代入公式得\n$$B_{CD} = \\frac{\\mu_0 I}{4\\pi(R/2)}(\\cos 150^\\circ - \\cos 180^\\circ) = \\frac{\\mu_0 I}{2\\pi R}\\left(-\\frac{\\sqrt{3}}{2} + 1\\right) = \\frac{\\mu_0 I(2 - \\sqrt{3})}{4\\pi R}\\;(\\otimes)。$$\n两段磁场方向均垂直纸面向里，叠加得 $B_O = \\dfrac{\\mu_0 I}{4\\pi R}\\left(\\dfrac{\\pi}{3} + 2 - \\sqrt{3}\\right)$，方向垂直纸面向里。",
+          "marginNote": "直导线起点未落在垂足上时，按电流元指向场点矢量确定 $\\theta_1 = 150^\\circ$、$\\theta_2 = 180^\\circ$，再代入 $\\cos\\theta_1 - \\cos\\theta_2$。"
         }
       ],
       "annotationBundle": [
@@ -2561,7 +2561,7 @@
           "locationLabel": "cichang1.pdf P17",
           "corpusId": "ppt-cichang1-p17",
           "searchPrefix": "第13章 稳恒电流的磁场 大学物理A教案 例1 两根长直导线沿半径方向引到铁环上的A、B两点，并",
-          "note": "考场防错：直导线有限端未在垂足上时，绝对不能直接套 $\\mu_0 I/(4\\pi a)$，必须算出 $\\cos\\theta_1$！"
+          "note": "直导线起点未落在垂足上时，按电流元指向场点矢量确定 $\\theta_1 = 150^\\circ$、$\\theta_2 = 180^\\circ$，再代入 $\\cos\\theta_1 - \\cos\\theta_2$。"
         }
       ],
       "examReadyAnswer": "$B_O = \\dfrac{\\mu_0 I}{4\\pi R}\\left(\\dfrac{\\pi}{3} + 2 - \\sqrt{3}\\right)$，方向垂直纸面向里。",
@@ -2579,7 +2579,7 @@
       "typeLabel": "洛伦兹力与霍尔效应",
       "pptRef": "cichang3.pdf P14",
       "title": "电子穿匀强磁场偏转角与金属条霍尔效应综合解析",
-      "stem": "（1）动量为 $p$ 的电子垂直左边界射入宽 $D$、磁感应强度 $B$ 的匀强磁场，求偏转角 $\\theta$（24A 选 4）；\n（2）截面面积 $S$、载流子浓度 $n$ 的直金属条通向右电流 $I$，置于垂直侧面斜向里的磁场 $B$ 中，判下侧面电荷正负并求载流子洛伦兹力 $F_m$（24B 填 13）。",
+      "stem": "（1）动量为 $p$ 的电子垂直左边界射入宽 $D$、磁感应强度 $B$ 的匀强磁场，求偏转角 $\\theta$（24A 选 4）；\n（2）截面面积 $S$、载流子浓度 $n$ 的直金属条通向右电流 $I$，置于垂直前后侧面向里的均匀磁场 $B$ 中，判断下侧面电荷正负并求载流子所受洛伦兹力大小 $F_m$（24B 填 13）。\n\n![2024 B卷第13题图](diagrams/exam2024/b_q13_hall_bar.webp)",
       "triggers": [
         {
           "stemClause": "动量 p、磁场宽 D",
@@ -2654,7 +2654,7 @@
               "quote": "当载流子受到的电场力与洛伦兹力达到平衡时"
             }
           ],
-          "teacherWalkthrough": "金属载流子为自由电子（$-e$），电流向右故电子向左漂移；$\\vec{v}_d\\times\\vec{B}$ 向上，乘以负号知电子受洛伦兹力向下，**下侧面积累负电荷**。由 $I = nev_d S$ 得 $v_d = \\dfrac{I}{neS}$，故 $F_m = ev_d B = \\dfrac{IB}{nS}$。",
+          "teacherWalkthrough": "金属载流子为自由电子，带电荷 $-e$，电流 $I$ 水平向右则电子漂移速度 $\\vec{v}_d$ 水平向左。磁场 $\\vec{B}$ 垂直前后侧面向里，由右手螺旋定则得 $\\vec{v}_d\\times\\vec{B}$ 竖直向下，乘以负号 $-e$ 后电子所受洛伦兹力 $\\vec{F}_m = (-e)\\vec{v}_d\\times\\vec{B}$ 竖直向上，与 $I\\times B$ 方向一致。自由电子向上偏转并在上侧面积累负电荷，因此**下侧面积累正电荷**。由 $I = nev_d S$ 得 $v_d = \\dfrac{I}{neS}$，单个载流子所受洛伦兹力大小 $F_m = ev_d B = \\dfrac{IB}{nS}$。",
           "marginNote": "切记：金属载流子是带负电的电子，P 型半导体载流子才是带正电的空穴！"
         }
       ],
@@ -2676,7 +2676,7 @@
           "note": "切记：金属载流子是带负电的电子，P 型半导体载流子才是带正电的空穴！"
         }
       ],
-      "examReadyAnswer": "（1）$\\theta = \\arcsin\\dfrac{eBD}{p}$；（2）下侧面积累负电荷，$F_m = \\dfrac{IB}{nS}$。",
+      "examReadyAnswer": "（1）$\\theta = \\arcsin\\dfrac{eBD}{p}$；（2）下侧面积累正电荷，$F_m = \\dfrac{IB}{nS}$。",
       "closingRecap": {
         "oneSentenceCore": "偏转角用 $\\sin\\theta=D/R$，霍尔效应先定载流子电性与漂移方向。",
         "keyConditions": "电子初速度垂直磁场边界。",
@@ -2692,7 +2692,7 @@
       "pptRef": "dianciganying1.pdf P30",
       "diagramType": "em_induction",
       "title": "【2024 A卷压轴23题】圆柱变磁场中等腰梯形线框感生电动势",
-      "stem": "均匀磁场 $\\vec{B}$（垂直纸面向里 $\\times$）被限制在半径 $R = 10\\,\\text{cm}$ 的无限长圆柱内，$\\dfrac{\\mathrm{d}B}{\\mathrm{d}t} = 100\\,\\text{T/s}$ 匀速率增加。已知 $\\theta = \\pi/3$，$|Oa| = |Ob| = 4\\,\\text{cm}$，求等腰梯形导线框 $abcd$ 中感生电动势的大小和方向。",
+      "stem": "如图所示，均匀磁场 $\\vec{B}$ 垂直纸面向里，被限制在圆心为 $O$、半径 $R = 10\\,\\text{cm}$ 的无限长圆柱形空间内，且以 $\\dfrac{\\mathrm{d}B}{\\mathrm{d}t} = 100\\,\\text{T/s}$ 的恒定速率增大。等腰梯形导线框 $abcd$ 位于圆柱横截面内，短底边 $ab$ 在圆柱内部，点 $a$ 在下侧射线、点 $b$ 在上侧射线，满足 $|Oa| = |Ob| = 4\\,\\text{cm}$ 与 $\\theta = \\angle aOb = \\pi/3$；两腰 $ad$、$bc$ 分别沿半径 $Oa$、$Ob$ 延长伸出圆柱外，长底边 $cd$ 完全位于圆柱外。求等腰梯形导线框 $abcd$ 中感生电动势的大小和方向。\n\n![2024 A卷第23题图](diagrams/exam2024/a_q23_trapezoid_emf.webp)",
       "triggers": [
         {
           "stemClause": "圆柱形均匀变化磁场 + 闭合梯形线框",
@@ -2804,7 +2804,7 @@
       "typeLabel": "互感系数与互感电动势",
       "pptRef": "dianciganying2.pdf P13",
       "title": "【2024 B卷压轴23题】长直导线与共面矩形线框的互感系数与互感电动势",
-      "stem": "一无限长直导线通有交变电流 $I = I_0\\sin\\omega t$，与高为 $b$、宽为 $a$、左边距直导线 $r_1$ 的矩形导线框共面。求：（1）互感系数 $M$；（2）导线框中的互感电动势 $\\varepsilon_{21}$；（3）拓展：若直导线穿过框内将宽分为 $b$ 和 $4b$（24A 选 7），互感为多少？",
+      "stem": "一无限长直导线通有交变电流 $I = I_0\\sin\\omega t$，与高为 $b$、宽为 $a$、左边距直导线 $r_1$ 的矩形导线框共面。求：（1）互感系数 $M$；（2）导线框中的互感电动势 $\\varepsilon_{21}$；（3）拓展：若另有一高为 $a$ 的矩形线框，直导线穿过框内将其总宽分为左侧 $b$ 与右侧 $4b$（24A 选 7），互感为多少？",
       "triggers": [
         {
           "stemClause": "无限长直导线 + 共面矩形框",
@@ -3577,7 +3577,7 @@
           "note": "切勿把中央明纹「全宽」错写成半宽 $Dh/(ap)$！"
         }
       ],
-      "examReadyAnswer": "（1）激发至 $n=3$，最多 $3$ 条谱线，赖曼系最长波至少需 $10.2\\,\\text{eV}$；（2）$\\lambda = \\dfrac{h}{\\sqrt{2m_0 e U_{12}}}$，$d = \\dfrac{2Dh}{ap}$。",
+      "examReadyAnswer": "（1）激发至 $n=3$，最多 $3$ 条谱线，赖曼系最长波至少需 $10.2\\,\\text{eV}$；（2）$\\lambda = \\dfrac{h}{\\sqrt{2m_0 e U_{12}}}$，$d = \\dfrac{2Dh}{a\\sqrt{2m_0 e U_{12}}}$（若已知电子动量 $p$ 则写作 $\\dfrac{2Dh}{ap}$）。",
       "closingRecap": {
         "oneSentenceCore": "氢原子记住 $-13.6/n^2\\,\\text{eV}$ 四阶能级，电子衍射串联 $\\lambda=h/p$ 与 $d=2D\\lambda/a$。",
         "keyConditions": "非相对论电子加速、夫琅禾费小角衍射。",
@@ -3767,17 +3767,17 @@
           "title": "第二步：激光产生三要素与谐振腔作用",
           "citations": [
             {
-              "corpusId": "tb-2270",
+              "corpusId": "tb-2129",
               "sourceKind": "word_textbook",
               "docFile": "Univ_Physics_Ch13_17_LaTeX.docx",
-              "paraIndex": 2270,
+              "paraIndex": 2129,
               "chapter": "第17章 激光和固体物理简介",
-              "section": "17.3.3 导体 绝缘体 半导体",
-              "subHeading": "17.3.3 导体 绝缘体 半导体",
-              "page": "P253",
-              "searchPrefix": "当温度接近热力学温度零度时，从能带图上看，半导体和绝缘体本质上没有太大区别，它们都具有填满电子的",
-              "fullText": "导体、绝缘体与半导体的能带区分：在 $T=0\\,\\mathrm{K}$ 时半导体和绝缘体均为满价带加空导带，本质区别在于**半导体的禁带宽度 $\\Delta E_g$ 较窄**（约 $0.1\\sim 1.5\\,\\mathrm{eV}$），常温热激发即可有电子跃迁至导带导电；而绝缘体禁带很宽（$3\\sim 6\\,\\mathrm{eV}$），极难激发导电。",
-              "quote": "所不同的是半导体的禁带宽度 $\\Delta E_g$ 较窄"
+              "section": "17.1.1 激光的原理",
+              "subHeading": "17.1.1 激光的原理",
+              "page": "P242",
+              "searchPrefix": "(2) 谐振腔。对实现了粒子数反转的介质，它发出的辐射既包括受激辐射，也包括自发辐射。只有受激辐",
+              "fullText": "(2) 谐振腔。对实现了粒子数反转的介质，它发出的辐射既包括受激辐射，也包括自发辐射。只有受激辐射产生的光子才能和信号光处于相同的状态，才是激光，而自发辐射不仅白白地消耗掉能级 E_2 上的原子，造成损耗，而且它产生的光子是杂乱的底噪。为保证输出是以受激辐射为主的激光，必须设法使受激辐射增大。由式 (17-2) 可知，要设法使 \\rho(\\nu) 增大，就要对激活介质的长度有一定的要求。实现这一目的的方法是在介质的两端各放一面反射镜，组成一个谐振腔。谐振腔可对光束的方向及频率进行有效的选择，对激光的形成和光束特性有着重要的作用。",
+              "quote": "谐振腔可对光束的方向及频率进行有效的选择，对激光的形成和光束特性有着重要的作用"
             }
           ],
           "teacherWalkthrough": "激光产生三条件：① 激活介质与**粒子数反转**（$N_2 > N_1$，借助亚稳态）；② 泵浦激励源；③ **光学谐振腔**（提供正反馈持续光放大、提高方向性与单色性）。",
@@ -3796,9 +3796,9 @@
         {
           "id": "prob-ch17-1-b2",
           "sourceTag": "教材整理版",
-          "locationLabel": "Univ_Physics_Ch13_17_LaTeX.docx P253",
-          "corpusId": "tb-2270",
-          "searchPrefix": "当温度接近热力学温度零度时，从能带图上看，半导体和绝缘体本质上没有太大区别，它们都具有填满电子的",
+          "locationLabel": "Univ_Physics_Ch13_17_LaTeX.docx P242",
+          "corpusId": "tb-2129",
+          "searchPrefix": "(2) 谐振腔。对实现了粒子数反转的介质，它发出的辐射既包括受激辐射，也包括自发辐射。只有受激辐",
           "note": "热平衡下永远 $N_2 < N_1$，不能产生激光！"
         }
       ],
@@ -3879,17 +3879,17 @@
           "title": "第二步：温度对本征半导体与金属电阻率的相反影响",
           "citations": [
             {
-              "corpusId": "tb-2285",
+              "corpusId": "tb-2278",
               "sourceKind": "word_textbook",
               "docFile": "Univ_Physics_Ch13_17_LaTeX.docx",
-              "paraIndex": 2285,
+              "paraIndex": 2278,
               "chapter": "第17章 激光和固体物理简介",
-              "section": "17.4.2 杂质的影响",
-              "subHeading": "17.4.2 杂质的影响",
-              "page": "P254",
-              "searchPrefix": "在四价的本征半导体硅（\\text{Si}）或锗（\\text{Ge}）中，掺入少量五价元素，如磷（",
-              "fullText": "杂质半导体（$\\mathrm{N}$ 型与 $\\mathrm{P}$ 型）：四价硅/锗中掺入五价元素（$\\mathrm{P}/\\mathrm{As}$，施主杂质）形成 $\\mathrm{N}$ 型半导体，施主能级紧靠导带底下方，**多子为电子**；掺入三价元素（$\\mathrm{B}/\\mathrm{Ga}/\\mathrm{In}$，受主杂质）形成 $\\mathrm{P}$ 型半导体，受主能级紧靠满带顶上方，**多子为空穴**。",
-              "quote": "多出的一个价电子"
+              "section": "17.4.1 电子和空穴",
+              "subHeading": "17.4.1 电子和空穴",
+              "page": "P253",
+              "searchPrefix": "由图 17-15(a) 可知，半导体的满带和导带之间存在一禁带，此禁带的宽度比绝缘体的小得多。热",
+              "fullText": "由图 17-15(a) 可知，半导体的满带和导带之间存在一禁带，此禁带的宽度比绝缘体的小得多。热运动使部分电子从满带跃迁到导带，而在满带中留出一些空位，这些空位的存在，造成了满带中导电的条件，这些在满带中因失去电子而留下的空位称为空穴。在外电场作用下，导带中的少量电子将发生有规则的运动，这种运动代表着负电荷的移动。在满带中，由于电子几乎全部充满能级，只留出少数的空穴，因此当电子在外电场作用下逆着电场方向移动时，电子将跃入相邻的空穴，并在它们原先的位置上留下新的空穴，这些空穴随后又被逆着电场方向运动的电子所占据。由此看来，满带中电子的运动相当于空穴顺着电场方向移动，这与正电荷的移动是完全等效的。",
+              "quote": "热运动使部分电子从满带跃迁到导带，而在满带中留出一些空位"
             }
           ],
           "teacherWalkthrough": "绝对零度时本征半导体价带全满、导带全空，外电场下满带电子无法净加速故不导电。温度升高时，热运动使大量价带电子跨过窄禁带跃入导带，同时在价带留下空穴，载流子浓度指数级增长，故电导率急剧增大（电阻率减小）；而金属自由电子浓度基本不变，升温仅加剧晶格热振动散射，故金属电阻率增大。",
@@ -3908,9 +3908,9 @@
         {
           "id": "prob-ch17-2-b2",
           "sourceTag": "教材整理版",
-          "locationLabel": "Univ_Physics_Ch13_17_LaTeX.docx P254",
-          "corpusId": "tb-2285",
-          "searchPrefix": "在四价的本征半导体硅（\\text{Si}）或锗（\\text{Ge}）中，掺入少量五价元素，如磷（",
+          "locationLabel": "Univ_Physics_Ch13_17_LaTeX.docx P253",
+          "corpusId": "tb-2278",
+          "searchPrefix": "由图 17-15(a) 可知，半导体的满带和导带之间存在一禁带，此禁带的宽度比绝缘体的小得多。热",
           "note": "必考对比：金属升温电阻增大，本征半导体升温电阻减小"
         }
       ],

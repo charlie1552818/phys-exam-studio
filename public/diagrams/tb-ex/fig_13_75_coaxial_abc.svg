@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <rect width="320" height="240" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1c2331"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1d5fa7"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83227"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b6778"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a96a8" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="hatchBlue" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#5c8ec9" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <style>
+    .ink { stroke: #1c2331; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .wire { stroke: #1c2331; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .thin { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-linecap: round; }
+    .dash { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .field { stroke: #1d5fa7; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+    .curr { stroke: #b83227; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+    .txt { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 18px; fill: #1c2331; }
+    .math { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; fill: #1c2331; }
+    .mathB { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #1d5fa7; }
+    .mathR { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #b83227; }
+    .cn { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #2c3545; }
+    .sub { font-size: 12px; font-style: normal; }
+  </style>
+
+
+  <!-- Outer conductor ring b..c -->
+  <circle cx="160" cy="120" r="92" fill="#e4eaf2" stroke="#1c2331" stroke-width="2.1"/>
+  <circle cx="160" cy="120" r="64" fill="#ffffff" stroke="#1c2331" stroke-width="2.1"/>
+  <!-- Inner conductor cylinder 0..a -->
+  <circle cx="160" cy="120" r="30" fill="#d8e7f8" stroke="#1c2331" stroke-width="2.1"/>
+  <circle cx="160" cy="120" r="2.8" fill="#1c2331"/>
+  <!-- Radii a, b, c -->
+  <line x1="160" y1="120" x2="188" y2="112" stroke="#5b6778" fill="none" stroke-width="1.4" stroke-linecap="round"/><polygon points="188.0,112.0 181.7,117.1 179.9,111.0" fill="#5b6778"/>
+  <text x="174" y="109" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" fill="#1c2331">a</text>
+  <line x1="160" y1="120" x2="115" y2="75" stroke="#5b6778" fill="none" stroke-width="1.4" stroke-linecap="round"/><polygon points="115.0,75.0 122.6,78.0 118.0,82.6" fill="#5b6778"/>
+  <text x="128" y="84" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" fill="#1c2331">b</text>
+  <line x1="160" y1="120" x2="225" y2="185" stroke="#5b6778" fill="none" stroke-width="1.4" stroke-linecap="round"/><polygon points="225.0,185.0 217.4,182.0 222.0,177.4" fill="#5b6778"/>
+  <text x="206" y="160" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" fill="#1c2331">c</text>
+  <!-- Current symbols -->
+  <circle cx="160" cy="136" r="6.5" fill="#ffffff" stroke="#b83227" stroke-width="1.6"/><circle cx="160" cy="136" r="2.6" fill="#b83227"/><circle cx="160" cy="42" r="6.5" fill="#ffffff" stroke="#b83227" stroke-width="1.6"/><line x1="155.58" y1="37.58" x2="164.42" y2="46.42" stroke="#b83227" stroke-width="1.5"/><line x1="155.58" y1="46.42" x2="164.42" y2="37.58" stroke="#b83227" stroke-width="1.5"/>
+  <text x="173" y="47" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" font-weight="700" fill="#b83227">I</text>
+  <text x="172" y="141" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" font-weight="700" fill="#b83227">I</text>
+
+</svg>

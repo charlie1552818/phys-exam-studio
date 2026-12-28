@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" width="420" height="230">
+  <rect width="420" height="230" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1c2331"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1d5fa7"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83227"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b6778"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a96a8" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="hatchBlue" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#5c8ec9" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <style>
+    .ink { stroke: #1c2331; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .wire { stroke: #1c2331; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .thin { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-linecap: round; }
+    .dash { stroke: #5b6778; fill: none; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .field { stroke: #1d5fa7; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+    .curr { stroke: #b83227; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+    .txt { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 18px; fill: #1c2331; }
+    .math { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; fill: #1c2331; }
+    .mathB { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #1d5fa7; }
+    .mathR { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size: 19px; font-style: italic; font-weight: 700; fill: #b83227; }
+    .cn { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #2c3545; }
+    .sub { font-size: 12px; font-style: normal; }
+  </style>
+
+
+  <!-- Smooth horizontal insulated rod -->
+  <rect x="28" y="82" width="364" height="14" rx="4" fill="#e5ebf3" stroke="#1c2331" stroke-width="1.6"/>
+  <text x="210" y="32" text-anchor="middle" font-size="13" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" fill="#2c3545">光滑绝缘杆</text>
+  <!-- Metal ring on left -->
+  <path d="M 110 56 A 12 33 0 0 0 110 122" stroke="#b83227" stroke-width="2" fill="none" stroke-dasharray="5,4"/>
+  <path d="M 110 56 A 12 33 0 0 1 110 122" fill="none" stroke="#b83227" stroke-width="3.2"/>
+  <text x="110" y="144" text-anchor="middle" font-size="13" fill="#b83227" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">金属环</text>
+  <!-- Fixed coil on right (x=215..325): right lead goes up to TOP of coil, turns cross FRONT downward left-to-right?
+       Wait: right lead enters top-right (315, 62), goes behind to (302, 62), comes down FRONT from (302,62) to (292,116) -> fingers DOWN across front -> thumb RIGHT! -->
+  <rect x="215" y="64" width="110" height="50" fill="#f7f9fc" stroke="#1c2331" stroke-width="1.5"/>
+  <line x1="226" y1="64" x2="236" y2="114" stroke="#1d5fa7" stroke-width="2.4"/>
+  <line x1="244" y1="64" x2="254" y2="114" stroke="#1d5fa7" stroke-width="2.4"/>
+  <line x1="262" y1="64" x2="272" y2="114" stroke="#1d5fa7" stroke-width="2.4"/>
+  <line x1="280" y1="64" x2="290" y2="114" stroke="#1d5fa7" stroke-width="2.4"/>
+  <line x1="298" y1="64" x2="308" y2="114" stroke="#1d5fa7" stroke-width="2.4"/>
+  <text x="270" y="54" text-anchor="middle" font-size="13" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" fill="#2c3545">固定线圈</text>
+  <!-- Circuit below: right lead from top (315,64) down to battery (+ right), switch S on left -->
+  <polyline points="226,114 226,184 246,184" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Switch S -->
+  <circle cx="246" cy="184" r="2.8" fill="#1c2331"/>
+  <circle cx="272" cy="184" r="2.8" fill="#1c2331"/>
+  <line x1="246" y1="184" x2="269" y2="170" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="258" y="206" text-anchor="middle" font-size="15" font-family="Times New Roman, Georgia, serif" fill="#1c2331">S</text>
+  <line x1="272" y1="184" x2="292" y2="184" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Battery: left short thick (-), right long thin (+) -->
+  <line x1="292" y1="175" x2="292" y2="193" stroke="#1c2331" stroke-width="3.4"/>
+  <line x1="304" y1="168" x2="304" y2="200" stroke="#1c2331" stroke-width="2.0"/>
+  <text x="285" y="170" font-size="14" font-family="Times New Roman, Georgia, serif" fill="#1c2331">−</text>
+  <text x="308" y="170" font-size="14" font-family="Times New Roman, Georgia, serif" fill="#1c2331">+</text>
+  <text x="298" y="218" text-anchor="middle" font-size="16" font-family="Times New Roman, Georgia, serif" font-style="italic" fill="#1c2331">ℰ</text>
+  <polyline points="304,184 342,184 342,64 298,64" stroke="#1c2331" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

@@ -1,6 +1,6 @@
 const DB_NAME = 'phys-exam-studio-cache-v1';
 const STORE_NAME = 'json_datasets';
-const CACHE_VERSION = '2026-12-04-v3';
+const CACHE_VERSION = '2026-12-28-v15';
 
 interface CacheEnvelope<T> {
   key: string;

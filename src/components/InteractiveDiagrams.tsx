@@ -35,6 +35,8 @@ function GaussSymmetryDiagram() {
   const [probe, setProbe] = useState<number>(1.0); // r / R in [0.1, 3.0]
 
   const ptsE: string[] = [];
+  const ptsEInner: string[] = [];
+  const ptsEOuter: string[] = [];
   const ptsU: string[] = [];
   for (let i = 1; i <= 120; i++) {
     const r = (i / 120) * 3.0;
@@ -49,12 +51,22 @@ function GaussSymmetryDiagram() {
       uVal = r < 1 ? 1.5 - 0.5 * r * r : 1 / r;
     } else {
       eVal = r < 1 ? r : 1 / r;
-      uVal = r < 1 ? 1.2 - 0.35 * r * r : Math.max(0.05, 0.85 - 0.55 * Math.log(r));
+      uVal = r < 1 ? 1.125 - 0.275 * r * r : Math.max(0.05, 0.85 - 0.55 * Math.log(r));
     }
     const yE = 172 - Math.min(1.5, eVal) * 86;
     const yU = 172 - Math.min(1.6, uVal) * 80;
     ptsE.push(`${x.toFixed(1)},${yE.toFixed(1)}`);
     ptsU.push(`${x.toFixed(1)},${yU.toFixed(1)}`);
+    if (model === 'shell') {
+      if (r < 1) ptsEInner.push(`${x.toFixed(1)},${yE.toFixed(1)}`);
+      else ptsEOuter.push(`${x.toFixed(1)},${yE.toFixed(1)}`);
+    }
+  }
+  const rEdgeX = 44 + 316 / 3;
+  if (model === 'shell') {
+    ptsEInner.unshift('44.0,172.0');
+    ptsEInner.push(`${rEdgeX.toFixed(1)},172.0`);
+    ptsEOuter.unshift(`${rEdgeX.toFixed(1)},86.0`);
   }
 
   const probeX = 44 + (probe / 3.0) * 316;
@@ -98,7 +110,17 @@ function GaussSymmetryDiagram() {
             <line x1={44 + 316 / 3} y1="24" x2={44 + 316 / 3} y2="172" stroke="#A79F8F" strokeWidth="1" strokeDasharray="4 3" />
             <line x1={probeX} y1="24" x2={probeX} y2="172" stroke="#A83324" strokeWidth="1.3" strokeDasharray="3 3" />
             <polyline points={ptsU.join(' ')} fill="none" stroke="#2B6B46" strokeWidth="1.8" strokeDasharray="5 3" />
-            <polyline points={ptsE.join(' ')} fill="none" stroke="#1E4DB7" strokeWidth="2.4" />
+            {model === 'shell' ? (
+              <>
+                <line x1={rEdgeX} y1="86" x2={rEdgeX} y2="172" stroke="#1E4DB7" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.6" />
+                <polyline points={ptsEInner.join(' ')} fill="none" stroke="#1E4DB7" strokeWidth="2.4" />
+                <polyline points={ptsEOuter.join(' ')} fill="none" stroke="#1E4DB7" strokeWidth="2.4" />
+                <circle cx={rEdgeX} cy="172" r="3.5" fill="#F8F6F1" stroke="#1E4DB7" strokeWidth="1.8" />
+                <circle cx={rEdgeX} cy="86" r="3.5" fill="#1E4DB7" />
+              </>
+            ) : (
+              <polyline points={ptsE.join(' ')} fill="none" stroke="#1E4DB7" strokeWidth="2.4" />
+            )}
             <text x={44 + 316 / 3 - 5} y="188" fontSize="11.5" fontFamily={SVG_MATH} fontStyle="italic" fill="#5D574C">R</text>
             <text x={44 + (2 * 316) / 3 - 8} y="188" fontSize="11.5" fontFamily={SVG_MATH} fill="#5D574C">2<tspan fontStyle="italic">R</tspan></text>
             <text x="364" y="188" fontSize="12" fontFamily={SVG_MATH} fontStyle="italic" fill="#161614">r</text>
@@ -150,7 +172,7 @@ function GaussSymmetryDiagram() {
             />
           </div>
           <div className="diagram-formula-panel__tip">
-            <RichInline text="口诀：先判对称画高斯面，通量只看面内净电量 $\\sum q_i$" />
+            <RichInline text="口诀：判对称画高斯面，通量只看面内净电量 $\sum q_i$" />
           </div>
         </div>
       </div>
@@ -282,7 +304,7 @@ function AmpereMagneticDiagram() {
       </div>
       <div className="diagram-control-bar">
         <span>
-          <RichInline text={`半径探针 $r/a = ${rVal.toFixed(2)}$：`} />
+          <RichInline text={`观测点半径 $r/a = ${rVal.toFixed(2)}$：`} />
         </span>
         <input type="range" min={0.05} max={3.15} step={0.05} value={rVal} onChange={(e) => setRVal(parseFloat(e.target.value))} style={{ width: 150 }} />
         <span style={{ color: '#A83324', fontWeight: 700 }}>
@@ -314,19 +336,19 @@ function AmpereMagneticDiagram() {
         <div className="diagram-formula-panel">
           <div className="diagram-formula-panel__title">同轴电缆四区得分模板</div>
           <div className="diagram-formula-panel__row">
-            <RichInline text="1. $r < a$：$I_{\text{内}} = I\\cdot\\dfrac{r^2}{a^2} \\Rightarrow B = \\dfrac{\\mu_0 Ir}{2\\pi a^2}$" />
+            <RichInline text="1. $r < a$：$I_{\text{内}} = I\cdot\dfrac{r^2}{a^2} \Rightarrow B = \dfrac{\mu_0 Ir}{2\pi a^2}$" />
           </div>
           <div className="diagram-formula-panel__row diagram-formula-panel__row--info">
-            <RichInline text="2. $a < r < b$：$I_{\text{内}} = I \\Rightarrow B = \\dfrac{\\mu_0 I}{2\\pi r}$" />
+            <RichInline text="2. $a < r < b$：$I_{\text{内}} = I \Rightarrow B = \dfrac{\mu_0 I}{2\pi r}$" />
           </div>
           <div className="diagram-formula-panel__row">
-            <RichInline text="3. $b < r < c$：$I_{\text{内}} = I\\cdot\\dfrac{c^2-r^2}{c^2-b^2}$" />
+            <RichInline text="3. $b < r < c$：$I_{\text{内}} = I\cdot\dfrac{c^2-r^2}{c^2-b^2}$" />
           </div>
           <div className="diagram-formula-panel__row diagram-formula-panel__row--accent">
-            <RichInline text="4. $r > c$：$I_{\text{内}} = I - I = 0 \\Rightarrow B = 0$" />
+            <RichInline text="4. $r > c$：$I_{\text{内}} = I - I = 0 \Rightarrow B = 0$" />
           </div>
           <div className="diagram-formula-panel__tip">
-            <RichInline text="切记：安培环路定理 $\\oint \\vec{B}\\cdot\\mathrm{d}\\vec{l} = \\mu_0\\sum I_i$ 仅看穿过回路的净电流！" />
+            <RichInline text="切记：安培环路定理 $\oint \vec{B}\cdot\mathrm{d}\vec{l} = \mu_0\sum I_i$ 仅看穿过回路的净电流！" />
           </div>
         </div>
       </div>
@@ -377,15 +399,25 @@ function EmInductionDiagram() {
                 )}
                 <line x1="54" y1="95" x2="314" y2="95" stroke="#161614" strokeWidth="5" />
                 <circle cx={54 + pivotRatio * 260} cy="95" r="7" fill="#A83324" />
+                <path
+                  d={`M ${(54 + pivotRatio * 260 + 24).toFixed(1)} 95 A 24 24 0 0 0 ${(54 + pivotRatio * 260).toFixed(1)} 71`}
+                  fill="none"
+                  stroke="#1E4DB7"
+                  strokeWidth="1.8"
+                />
+                <polygon
+                  points={`${(54 + pivotRatio * 260 - 2).toFixed(1)},71 ${(54 + pivotRatio * 260 + 6).toFixed(1)},67 ${(54 + pivotRatio * 260 + 5).toFixed(1)},75`}
+                  fill="#1E4DB7"
+                />
                 <text x="46" y="122" fontSize="13" fontFamily={SVG_MATH} fontStyle="italic" fontWeight="700" fill="#161614">a</text>
-                <text x={48 + pivotRatio * 260} y="78" fontSize="12" fontFamily={SVG_FONT} fontWeight="700" fill="#A83324">c (转轴 ω)</text>
+                <text x={60 + pivotRatio * 260} y="66" fontSize="12" fontFamily={SVG_FONT} fontWeight="700" fill="#A83324">c 转轴 ω</text>
                 <text x="310" y="122" fontSize="13" fontFamily={SVG_MATH} fontStyle="italic" fontWeight="700" fill="#161614">b</text>
                 <text x="30" y="38" fontSize="11" fontFamily={SVG_FONT} fill="#5D574C">均匀磁场 B 垂直纸面向里 (×)</text>
               </svg>
             </div>
             <div className="diagram-formula-panel">
               <div className="diagram-formula-panel__title">
-                <RichInline text="分段积分公式 $\\varepsilon = \\dfrac{1}{2}B\\omega l^2$" />
+                <RichInline text="分段积分公式 $\varepsilon = \dfrac{1}{2}B\omega l^2$" />
               </div>
               <div className="diagram-formula-panel__row">
                 <RichInline text={`$ac$ 段：$|U_c - U_a| = ${uca.toFixed(3)}\\,B\\omega L^2$`} />
@@ -397,7 +429,7 @@ function EmInductionDiagram() {
                 <RichInline text={`两端电势差：$|U_a - U_b| = ${Math.abs(uab).toFixed(3)}\\,B\\omega L^2$`} />
               </div>
               <div className="diagram-formula-panel__tip">
-                <RichInline text="电势高低由 $\\vec{v}\\times\\vec{B}$ 指向正极判定，转轴 $c$ 两侧电动势指向相反！" />
+                <RichInline text="电势高低由 $\vec{v}\times\vec{B}$ 指向正极判定，转轴 $c$ 两侧电动势指向相反！" />
               </div>
             </div>
           </div>
@@ -409,10 +441,16 @@ function EmInductionDiagram() {
               <rect x="0" y="0" width="340" height="190" fill="#F8F6F1" />
               <circle cx="170" cy="96" r="56" fill="#E9EFFB" stroke="#1E4DB7" strokeWidth="1.8" />
               <circle cx="170" cy="96" r="32" fill="none" stroke="#A83324" strokeWidth="1.4" strokeDasharray="4 3" />
+              <polygon points="164,64 173,60 173,68" fill="#A83324" />
+              <polygon points="176,128 167,124 167,132" fill="#A83324" />
               <circle cx="170" cy="96" r="76" fill="none" stroke="#2B6B46" strokeWidth="1.4" strokeDasharray="4 3" />
+              <polygon points="164,20 173,16 173,24" fill="#2B6B46" />
+              <polygon points="176,172 167,168 167,176" fill="#2B6B46" />
+              <polygon points="246,90 242,99 250,99" fill="#2B6B46" />
+              <polygon points="94,102 90,93 98,93" fill="#2B6B46" />
               <text x="136" y="100" fontSize="12.5" fontFamily={SVG_FONT} fontWeight="700" fill="#1E4DB7">⊗ dB/dt &gt; 0</text>
-              <text x="134" y="18" fontSize="11" fontFamily={SVG_FONT} fill="#2B6B46" fontWeight="600">逆时针涡旋电场 Ei</text>
-              <text x="232" y="100" fontSize="12" fontFamily={SVG_MATH} fontStyle="italic" fill="#1E4DB7">R</text>
+              <text x="186" y="18" fontSize="11" fontFamily={SVG_FONT} fill="#2B6B46" fontWeight="600">逆时针涡旋电场 Ei</text>
+              <text x="230" y="110" fontSize="12" fontFamily={SVG_MATH} fontStyle="italic" fill="#1E4DB7">R</text>
             </svg>
           </div>
           <div className="diagram-formula-panel">
@@ -420,16 +458,16 @@ function EmInductionDiagram() {
               <RichInline text="圆柱区变化磁场感生电场 $E_i(r)$" />
             </div>
             <div className="diagram-formula-panel__row diagram-formula-panel__row--accent">
-              <RichInline text="圆柱内（$r < R$）：$E_i = \\dfrac{r}{2}\\left|\\dfrac{\\mathrm{d}B}{\\mathrm{d}t}\\right| \\propto r$" />
+              <RichInline text="圆柱内（$r < R$）：$E_i = \dfrac{r}{2}\left|\dfrac{\mathrm{d}B}{\mathrm{d}t}\right| \propto r$" />
             </div>
             <div className="diagram-formula-panel__row diagram-formula-panel__row--info">
-              <RichInline text="圆柱外（$r > R$）：$E_i = \\dfrac{R^2}{2r}\\left|\\dfrac{\\mathrm{d}B}{\\mathrm{d}t}\\right| \\propto \\dfrac{1}{r}$" />
+              <RichInline text="圆柱外（$r > R$）：$E_i = \dfrac{R^2}{2r}\left|\dfrac{\mathrm{d}B}{\mathrm{d}t}\right| \propto \dfrac{1}{r}$" />
             </div>
             <div className="diagram-formula-panel__row">
-              <RichInline text="2024 A 卷第 23 题闭合回路：$\\varepsilon = \\left|\\dfrac{\\mathrm{d}\\Phi}{\\mathrm{d}t}\\right| = (S_{\\text{扇形}} - S_{\\triangle Oab})\\dfrac{\\mathrm{d}B}{\\mathrm{d}t}$" />
+              <RichInline text="2024 A 卷第 23 题闭合回路：$\varepsilon = \left|\dfrac{\mathrm{d}\Phi}{\mathrm{d}t}\right| = (S_{\text{扇形}} - S_{\triangle Oab})\dfrac{\mathrm{d}B}{\mathrm{d}t}$" />
             </div>
             <div className="diagram-formula-panel__tip">
-              <RichInline text="感生电场 $\\oint \\vec{E}_i\\cdot\\mathrm{d}\\vec{l} \\neq 0$，为非保守涡旋场，不能定义电势！" />
+              <RichInline text="感生电场 $\oint \vec{E}_i\cdot\mathrm{d}\vec{l} \neq 0$，为非保守涡旋场，无法定义单值电势！" />
             </div>
           </div>
         </div>
@@ -444,19 +482,26 @@ function MaxwellEmWaveDiagram() {
 
   const ptsE: string[] = [];
   const ptsB: string[] = [];
+  const stems: Array<{ x0: number; ey: number; bx: number; by: number; s: number }> = [];
   for (let i = 0; i <= 100; i++) {
-    const x = 36 + i * 3.1;
+    const x = 48 + i * 3.0;
     const rad = (i / 100) * Math.PI * 4 - (phase * Math.PI) / 180;
     const s = Math.sin(rad);
-    ptsE.push(`${x.toFixed(1)},${(100 - s * 56).toFixed(1)}`);
-    ptsB.push(`${(x + s * 18).toFixed(1)},${(100 + s * 28).toFixed(1)}`);
+    const ey = 100 - s * 54;
+    const bx = x - s * 16;
+    const by = 100 + s * 26;
+    ptsE.push(`${x.toFixed(1)},${ey.toFixed(1)}`);
+    ptsB.push(`${bx.toFixed(1)},${by.toFixed(1)}`);
+    if (i % 6 === 0 && Math.abs(s) > 0.16) {
+      stems.push({ x0: x, ey, bx, by, s });
+    }
   }
 
   return (
     <figure className="diagram-card">
       <div className="diagram-card__head">
         <span>
-          <RichInline text="交互图解 · 平面电磁波横波结构（$\\vec{E} \\perp \\vec{B} \\perp \\vec{u}$，同相传播）" />
+          <RichInline text="交互图解 · 平面电磁波横波结构（$\vec{E} \perp \vec{B} \perp \vec{u}$，同相传播）" />
         </span>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
           <span>相位推进：</span>
@@ -470,30 +515,44 @@ function MaxwellEmWaveDiagram() {
         <div className="diagram-split__plot">
           <svg viewBox="0 0 385 198" className="diagram-svg" role="img" aria-label="平面电磁波横波相位图">
             <rect x="0" y="0" width="385" height="198" fill="#F8F6F1" />
-            <line x1="28" y1="100" x2="364" y2="100" stroke="#161614" strokeWidth="1.2" />
+            {/* Right-handed 3D axes: E up, u right, B out-down-left */}
+            <line x1="48" y1="100" x2="366" y2="100" stroke="#161614" strokeWidth="1.3" />
+            <polygon points="370,100 362,96 362,104" fill="#161614" />
+            <line x1="48" y1="100" x2="48" y2="30" stroke="#1E4DB7" strokeWidth="1.4" />
+            <polygon points="48,26 44,34 52,34" fill="#1E4DB7" />
+            <line x1="48" y1="100" x2="22" y2="142" stroke="#2B6B46" strokeWidth="1.4" />
+            <polygon points="20,146 21,137 28,141" fill="#2B6B46" />
+            <text x="54" y="34" fontSize="11" fontFamily={SVG_MATH} fontStyle="italic" fontWeight="700" fill="#1E4DB7">E</text>
+            <text x="14" y="156" fontSize="11" fontFamily={SVG_MATH} fontStyle="italic" fontWeight="700" fill="#2B6B46">B</text>
+            {stems.map((st, idx) => (
+              <g key={idx}>
+                <line x1={st.x0} y1="100" x2={st.x0} y2={st.ey} stroke="#1E4DB7" strokeWidth="1.15" opacity="0.65" />
+                <line x1={st.x0} y1="100" x2={st.bx} y2={st.by} stroke="#2B6B46" strokeWidth="1.15" opacity="0.65" />
+              </g>
+            ))}
             <polyline points={ptsB.join(' ')} fill="none" stroke="#2B6B46" strokeWidth="2.0" strokeDasharray="4 2" />
             <polyline points={ptsE.join(' ')} fill="none" stroke="#1E4DB7" strokeWidth="2.4" />
-            <text x="36" y="30" fontSize="11" fontFamily={SVG_FONT} fill="#1E4DB7" fontWeight="700">E 矢量（竖直偏振）</text>
-            <text x="36" y="46" fontSize="11" fontFamily={SVG_FONT} fill="#2B6B46" fontWeight="700">B 矢量（水平垂直于 E）</text>
-            <text x="336" y="118" fontSize="11.5" fontFamily={SVG_FONT} fill="#161614">传播 u</text>
+            <text x="74" y="26" fontSize="11" fontFamily={SVG_FONT} fill="#1E4DB7" fontWeight="700">E 矢量（竖直偏振）</text>
+            <text x="208" y="26" fontSize="11" fontFamily={SVG_FONT} fill="#2B6B46" fontWeight="700">B 矢量（垂直纸面向外）</text>
+            <text x="342" y="118" fontSize="11.5" fontFamily={SVG_FONT} fill="#161614">传播 u</text>
           </svg>
         </div>
         <div className="diagram-formula-panel">
           <div className="diagram-formula-panel__title">平面电磁波五大必考性质</div>
           <div className="diagram-formula-panel__row">
-            <RichInline text="1. 横波：$\\vec{E}\\perp\\vec{B}\\perp\\vec{u}$，且 $\\vec{E}\\times\\vec{H}$ 与 $\\vec{u}$ 同向" />
+            <RichInline text="1. 横波：$\vec{E}\perp\vec{B}\perp\vec{u}$，且 $\vec{E}\times\vec{H}$ 与 $\vec{u}$ 同向" />
           </div>
           <div className="diagram-formula-panel__row">
-            <RichInline text="2. 同相：$\\vec{E}$ 与 $\\vec{B}$ 同时达峰、同时过零" />
+            <RichInline text="2. 同相：$\vec{E}$ 与 $\vec{B}$ 同时达峰、同时过零" />
           </div>
           <div className="diagram-formula-panel__row diagram-formula-panel__row--info">
-            <RichInline text="3. 振幅比：$\\dfrac{E}{B} = u = \\dfrac{1}{\\sqrt{\\varepsilon\\mu}}$（真空为 $c$）" />
+            <RichInline text="3. 振幅比：$\dfrac{E}{B} = u = \dfrac{1}{\sqrt{\varepsilon\mu}}$（真空为 $c$）" />
           </div>
           <div className="diagram-formula-panel__row">
-            <RichInline text="4. 能量均分：$w_e = w_m = \\dfrac{1}{2}\\varepsilon E^2 = \\dfrac{B^2}{2\\mu}$" />
+            <RichInline text="4. 能量均分：$w_e = w_m = \dfrac{1}{2}\varepsilon E^2 = \dfrac{B^2}{2\mu}$" />
           </div>
           <div className="diagram-formula-panel__row diagram-formula-panel__row--accent">
-            <RichInline text="5. 坡印廷矢量：$\\vec{S} = \\vec{E}\\times\\vec{H}$（能流密度）" />
+            <RichInline text="5. 坡印廷矢量：$\vec{S} = \vec{E}\times\vec{H}$（能流密度）" />
           </div>
         </div>
       </div>
@@ -523,17 +582,17 @@ function RelativityLorentzDiagram() {
     <figure className="diagram-card">
       <div className="diagram-card__head">
         <span>
-          <RichInline text="交互图解 · 狭义相对论洛伦兹因子 $\\gamma$、时钟延缓、尺缩与质能计算器" />
+          <RichInline text="交互图解 · 狭义相对论洛伦兹因子 $\gamma$、时钟延缓、尺缩与质能计算器" />
         </span>
         <div className="mock-pager">
           <button type="button" className="btn btn--sm btn--quiet" onClick={() => setBeta(0.6)}>
-            <RichInline text="$0.6c\\;(\\gamma=\\frac{5}{4})$" />
+            <RichInline text="$0.6c\;(\gamma=\frac{5}{4})$" />
           </button>
           <button type="button" className="btn btn--sm btn--quiet" onClick={() => setBeta(0.8)}>
-            <RichInline text="$0.8c\\;(\\gamma=\\frac{5}{3})$" />
+            <RichInline text="$0.8c\;(\gamma=\frac{5}{3})$" />
           </button>
           <button type="button" className="btn btn--sm btn--quiet" onClick={() => setBeta(0.866)}>
-            <RichInline text="$\\frac{\\sqrt{3}}{2}c\\;(\\gamma=2)$" />
+            <RichInline text="$\frac{\sqrt{3}}{2}c\;(\gamma=2)$" />
           </button>
         </div>
       </div>
@@ -575,7 +634,7 @@ function RelativityLorentzDiagram() {
             <RichInline text={`加速做功：$W = E_k = ${ekRatio.toFixed(3)}\\,m_0c^2$`} />
           </div>
           <div className="diagram-formula-panel__tip">
-            <RichInline text="2024 A 卷填 16：$v=0.8c \\Rightarrow W=(\\frac{5}{3}-1)m_0c^2=\\frac{2}{3}m_0c^2$" />
+            <RichInline text="2024 A 卷填 16：$v=0.8c \Rightarrow W=(\frac{5}{3}-1)m_0c^2=\frac{2}{3}m_0c^2$" />
           </div>
         </div>
       </div>
@@ -603,7 +662,7 @@ function PhotoelectricComptonDiagram() {
     <figure className="diagram-card">
       <div className="diagram-card__head">
         <span>
-          <RichInline text="交互图解 · 康普顿散射 $\\Delta\\lambda(\\varphi)$ 与爱因斯坦光电效应方程" />
+          <RichInline text="交互图解 · 康普顿散射 $\Delta\lambda(\varphi)$ 与爱因斯坦光电效应方程" />
         </span>
         <div className="mock-pager">
           <button type="button" className={`btn btn--sm ${mode === 'compton' ? 'btn--primary' : 'btn--quiet'}`} onClick={() => setMode('compton')}>康普顿散射</button>
@@ -637,16 +696,16 @@ function PhotoelectricComptonDiagram() {
             <div className="diagram-formula-panel">
               <div className="diagram-formula-panel__title">康普顿散射核心结论</div>
               <div className="diagram-formula-panel__row diagram-formula-panel__row--info">
-                <RichInline text="$\\Delta\\lambda = \\lambda - \\lambda_0 = \\lambda_C(1 - \\cos\\varphi)$" />
+                <RichInline text="$\Delta\lambda = \lambda - \lambda_0 = \lambda_C(1 - \cos\varphi)$" />
               </div>
               <div className="diagram-formula-panel__row">
-                <RichInline text="$\\lambda_C = \\dfrac{h}{m_0c} \\approx 2.426\\times 10^{-12}\\,\\mathrm{m} = 2.426\\,\\mathrm{pm}$" />
+                <RichInline text="$\lambda_C = \dfrac{h}{m_0c} \approx 2.426\times 10^{-12}\,\mathrm{m} = 2.426\,\mathrm{pm}$" />
               </div>
               <div className="diagram-formula-panel__row">
-                <RichInline text="$\\varphi = 90^\\circ \\to \\Delta\\lambda = \\lambda_C$；$\\varphi = 180^\\circ \\to \\Delta\\lambda = 2\\lambda_C$" />
+                <RichInline text="$\varphi = 90^\circ \to \Delta\lambda = \lambda_C$；$\varphi = 180^\circ \to \Delta\lambda = 2\lambda_C$" />
               </div>
               <div className="diagram-formula-panel__tip">
-                <RichInline text="$\\Delta\\lambda$ 仅与散射角 $\\varphi$ 有关，与入射光波长及散射物质种类均无关！" />
+                <RichInline text="$\Delta\lambda$ 仅与散射角 $\varphi$ 有关，与入射光波长及散射物质种类均无关！" />
               </div>
             </div>
           </div>
@@ -658,7 +717,8 @@ function PhotoelectricComptonDiagram() {
               <rect x="0" y="0" width="385" height="196" fill="#F8F6F1" />
               <line x1="44" y1="138" x2="364" y2="138" stroke="#161614" strokeWidth="1.2" />
               <line x1="76" y1="22" x2="76" y2="182" stroke="#161614" strokeWidth="1.2" />
-              <line x1="76" y1="176" x2="340" y2="32" stroke="#1E4DB7" strokeWidth="2.4" />
+              <line x1="76" y1="176.5" x2="146" y2="138" stroke="#A79F8F" strokeWidth="1.6" strokeDasharray="5 3" />
+              <line x1="146" y1="138" x2="346" y2="28" stroke="#1E4DB7" strokeWidth="2.4" />
               <circle cx="146" cy="138" r="4.5" fill="#A83324" />
               <text x="136" y="156" fontSize="11.5" fontFamily={SVG_FONT} fontWeight="700" fill="#A83324">ν₀ = A / h</text>
               <text x="82" y="178" fontSize="11.5" fontFamily={SVG_MATH} fill="#5D574C">-A</text>
@@ -668,19 +728,19 @@ function PhotoelectricComptonDiagram() {
           <div className="diagram-formula-panel">
             <div className="diagram-formula-panel__title">2024 A/B 卷简答第 2 题要点</div>
             <div className="diagram-formula-panel__row diagram-formula-panel__row--info">
-              <RichInline text="$h\\nu = \\dfrac{1}{2}mv_m^2 + A = eU_a + A$" />
+              <RichInline text="$h\nu = \dfrac{1}{2}mv_m^2 + A = eU_a + A$" />
             </div>
             <div className="diagram-formula-panel__row">
-              <RichInline text="1. 红限 $\\nu_0 = \\dfrac{A}{h}$：$\\nu < \\nu_0$ 无论光多强均不逸出" />
+              <RichInline text="1. 红限 $\nu_0 = \dfrac{A}{h}$：$\nu < \nu_0$ 无论光多强均不逸出" />
             </div>
             <div className="diagram-formula-panel__row">
-              <RichInline text="2. 遏止电压 $U_a$ 仅随频率 $\\nu$ 线性增大，与光强无关" />
+              <RichInline text="2. 遏止电压 $U_a$ 仅随频率 $\nu$ 线性增大，与光强无关" />
             </div>
             <div className="diagram-formula-panel__row">
-              <RichInline text="3. 饱和电流 $I_m \\propto$ 光强（单位时间光子数）" />
+              <RichInline text="3. 饱和电流 $I_m \propto$ 光强（单位时间光子数）" />
             </div>
             <div className="diagram-formula-panel__tip">
-              <RichInline text="4. 瞬时性：电子一次吸收单个光子能量 $h\\nu$，无需能量积累" />
+              <RichInline text="4. 瞬时性：电子一次吸收单个光子能量 $h\nu$，无需能量积累" />
             </div>
           </div>
         </div>
@@ -709,7 +769,7 @@ function HydrogenQuantumDiagram() {
     <figure className="diagram-card">
       <div className="diagram-card__head">
         <span>
-          <RichInline text="交互图解 · 一维无限深势阱波函数 $\\psi_n(x)$ 与氢原子能级跃迁" />
+          <RichInline text="交互图解 · 一维无限深势阱波函数 $\psi_n(x)$ 与氢原子能级跃迁" />
         </span>
         <div className="mock-pager">
           <button type="button" className={`btn btn--sm ${tab === 'well' ? 'btn--primary' : 'btn--quiet'}`} onClick={() => setTab('well')}>一维无限深势阱</button>
@@ -738,27 +798,29 @@ function HydrogenQuantumDiagram() {
                 <line x1="48" y1="24" x2="48" y2="174" stroke="#161614" strokeWidth="2.4" />
                 <line x1="328" y1="24" x2="328" y2="174" stroke="#161614" strokeWidth="2.4" />
                 <line x1="44" y1="170" x2="332" y2="170" stroke="#161614" strokeWidth="1.2" />
+                <line x1="48" y1="102" x2="328" y2="102" stroke="#CFC8BA" strokeWidth="1" strokeDasharray="3 3" />
                 <polyline points={ptsPsi.join(' ')} fill="none" stroke="#A79F8F" strokeWidth="1.5" strokeDasharray="4 3" />
                 <polyline points={ptsProb.join(' ')} fill="none" stroke="#1E4DB7" strokeWidth="2.4" />
                 <text x="44" y="188" fontSize="11.5" fontFamily={SVG_MATH} fill="#161614">0</text>
                 <text x="180" y="188" fontSize="11.5" fontFamily={SVG_MATH} fontStyle="italic" fill="#5D574C">a/2</text>
                 <text x="324" y="188" fontSize="11.5" fontFamily={SVG_MATH} fontStyle="italic" fill="#161614">a</text>
                 <text x="58" y="34" fontSize="11" fontFamily={SVG_FONT} fill="#1E4DB7" fontWeight="700">实线：概率密度 |ψn(x)|²</text>
+                <text x="206" y="34" fontSize="11" fontFamily={SVG_FONT} fill="#5D574C">灰虚线：波函数 ψn(x)</text>
               </svg>
             </div>
             <div className="diagram-formula-panel">
               <div className="diagram-formula-panel__title">势阱高频考题速记</div>
               <div className="diagram-formula-panel__row diagram-formula-panel__row--info">
-                <RichInline text="能量量子化：$E_n = \\dfrac{n^2h^2}{8ma^2}$，$\\psi_n(x)=\\sqrt{\\dfrac{2}{a}}\\sin\\dfrac{n\\pi x}{a}$" />
+                <RichInline text="能量量子化：$E_n = \dfrac{n^2h^2}{8ma^2}$，$\psi_n(x)=\sqrt{\dfrac{2}{a}}\sin\dfrac{n\pi x}{a}$" />
               </div>
               <div className="diagram-formula-panel__row">
-                <RichInline text="最大概率位置：$n=1$ 在 $\\frac{a}{2}$；$n=2$ 在 $\\frac{a}{4}, \\frac{3a}{4}$" />
+                <RichInline text="最大概率位置：$n=1$ 在 $\frac{a}{2}$；$n=2$ 在 $\frac{a}{4}, \frac{3a}{4}$" />
               </div>
               <div className="diagram-formula-panel__row diagram-formula-panel__row--accent">
-                <RichInline text="经典积分（$n=1$）：$P\\left(\\frac{a}{4}\\sim\\frac{3a}{4}\\right) = \\dfrac{1}{2}+\\dfrac{1}{\\pi} \\approx 81.8\\%$" />
+                <RichInline text="经典积分（$n=1$）：$P\left(\frac{a}{4}\sim\frac{3a}{4}\right) = \dfrac{1}{2}+\dfrac{1}{\pi} \approx 81.8\%$" />
               </div>
               <div className="diagram-formula-panel__tip">
-                <RichInline text="归一化条件：$\\displaystyle\\int_0^a |\\psi_n(x)|^2\\,\\mathrm{d}x = 1$" />
+                <RichInline text="归一化条件：$\displaystyle\int_0^a |\psi_n(x)|^2\,\mathrm{d}x = 1$" />
               </div>
             </div>
           </div>
@@ -770,35 +832,39 @@ function HydrogenQuantumDiagram() {
               <rect x="0" y="0" width="380" height="198" fill="#F8F6F1" />
               {[
                 { n: 1, e: '-13.60 eV', y: 168 },
-                { n: 2, e: '-3.40 eV', y: 98 },
-                { n: 3, e: '-1.51 eV', y: 66 },
-                { n: 4, e: '-0.85 eV', y: 46 },
-                { n: 0, e: '0 eV (电离)', y: 24 },
+                { n: 2, e: '-3.40 eV', y: 78 },
+                { n: 3, e: '-1.51 eV', y: 54 },
+                { n: 4, e: '-0.85 eV', y: 39 },
+                { n: 0, e: '0 eV 电离', y: 24 },
               ].map((lv) => (
                 <g key={lv.n}>
                   <line x1="56" y1={lv.y} x2="356" y2={lv.y} stroke={lv.n === 0 ? '#A79F8F' : '#161614'} strokeWidth={lv.n === 0 ? 1 : 1.5} strokeDasharray={lv.n === 0 ? '4 3' : undefined} />
                   <text x="16" y={lv.y + 4} fontSize="10.8" fontFamily={SVG_MATH} fill="#5D574C">{lv.n ? `n=${lv.n}` : 'n=∞'}</text>
-                  <text x="278" y={lv.y - 4} fontSize="10.2" fontFamily={SVG_FONT} fill="#373632">{lv.e}</text>
+                  <text x="278" y={lv.y - 3} fontSize="10.2" fontFamily={SVG_FONT} fill="#373632">{lv.e}</text>
                 </g>
               ))}
-              <line x1="108" y1="98" x2="108" y2="165" stroke="#A83324" strokeWidth="2.2" />
-              <line x1="138" y1="66" x2="138" y2="165" stroke="#A83324" strokeWidth="2.2" />
-              <text x="90" y="185" fontSize="10.8" fontFamily={SVG_FONT} fontWeight="700" fill="#A83324">赖曼系 (紫外)</text>
-              <line x1="196" y1="66" x2="196" y2="95" stroke="#1E4DB7" strokeWidth="2.2" />
-              <line x1="224" y1="46" x2="224" y2="95" stroke="#1E4DB7" strokeWidth="2.2" />
-              <text x="176" y="114" fontSize="10.8" fontFamily={SVG_FONT} fontWeight="700" fill="#1E4DB7">巴耳末系 (可见光)</text>
+              <line x1="108" y1="78" x2="108" y2="160" stroke="#A83324" strokeWidth="2.2" />
+              <polygon points="108,167 103,159 113,159" fill="#A83324" />
+              <line x1="138" y1="54" x2="138" y2="160" stroke="#A83324" strokeWidth="2.2" />
+              <polygon points="138,167 133,159 143,159" fill="#A83324" />
+              <text x="86" y="185" fontSize="10.8" fontFamily={SVG_FONT} fontWeight="700" fill="#A83324">赖曼系 紫外</text>
+              <line x1="196" y1="54" x2="196" y2="71" stroke="#1E4DB7" strokeWidth="2.2" />
+              <polygon points="196,77 192,70 200,70" fill="#1E4DB7" />
+              <line x1="224" y1="39" x2="224" y2="71" stroke="#1E4DB7" strokeWidth="2.2" />
+              <polygon points="224,77 220,70 228,70" fill="#1E4DB7" />
+              <text x="176" y="96" fontSize="10.8" fontFamily={SVG_FONT} fontWeight="700" fill="#1E4DB7">巴耳末系 可见光</text>
             </svg>
           </div>
           <div className="diagram-formula-panel">
             <div className="diagram-formula-panel__title">玻尔理论必考换算</div>
             <div className="diagram-formula-panel__row diagram-formula-panel__row--info">
-              <RichInline text="$E_n = -\\dfrac{13.6}{n^2}\\,\\mathrm{eV}$；$r_n = n^2 r_1$" />
+              <RichInline text="$E_n = -\dfrac{13.6}{n^2}\,\mathrm{eV}$；$r_n = n^2 r_1$" />
             </div>
             <div className="diagram-formula-panel__row diagram-formula-panel__row--accent">
-              <RichInline text="赖曼系最长波：$2 \\to 1$，$\\Delta E = 10.2\\,\\mathrm{eV}$" />
+              <RichInline text="赖曼系最长波：$2 \to 1$，$\Delta E = 10.2\,\mathrm{eV}$" />
             </div>
             <div className="diagram-formula-panel__row">
-              <RichInline text="波长关系：$\\dfrac{1}{\\lambda_3} = \\dfrac{1}{\\lambda_1} + \\dfrac{1}{\\lambda_2}$" />
+              <RichInline text="波长关系：$\dfrac{1}{\lambda_3} = \dfrac{1}{\lambda_1} + \dfrac{1}{\lambda_2}$" />
             </div>
             <div className="diagram-formula-panel__row">
               <RichInline text="激发至 $n=3$ 最多发 $C_3^2 = 3$ 条谱线" />

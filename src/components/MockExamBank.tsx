@@ -70,6 +70,7 @@ import {
 import {
   PHYS_EXAM_PRESETS,
   composePhysStandardExam,
+  evaluateSyllabusMatch,
   exportComposedExamMarkdown,
   getComposedScoreSteps,
   type ComposedQuestionSlot,
@@ -88,6 +89,7 @@ import {
   type ReinforceEntry,
 } from '../utils/mcqReinforcementEngine';
 import { buildAiTutorPrompt, extractSmartPhysicsKeyword } from '../utils/promptCopy';
+import { groupPapersForUi, type PaperGroupId } from '../utils/paperGrouping';
 import {
   captureQuestionToClipboard,
   type CaptureAnswerTone,
@@ -460,7 +462,9 @@ export function MockExamBank({
   onJumpToReaderSearch,
 }: MockExamBankProps) {
   const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'paper');
-  const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
+  const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 29);
+  const [paperShelfOpen, setPaperShelfOpen] = useState<boolean>(true);
+  const [paperShelfCat, setPaperShelfCat] = useState<'all' | PaperGroupId>('all');
   const [quizRuleMode, setQuizRuleMode] = useState<QuizRuleMode>('instant');
   const [onlyObjective, setOnlyObjective] = useState<boolean>(false);
   const [curIndex, setCurIndex] = useState<number>(initialQuestionIdx ?? 0);
@@ -480,8 +484,8 @@ export function MockExamBank({
   const [retryNonceMap, setRetryNonceMap] = useState<Record<string, number>>({});
   const [revealedHistoryKeys, setRevealedHistoryKeys] = useState<Record<string, boolean>>({});
 
-  // Feature 2: GDUT 100-point standard final exam composer state
-  const [composePreset, setComposePreset] = useState<PhysExamPreset>('balanced');
+  // Feature 2: GDUT 100-point standard final exam composer state (defaults to 2026 official review outline)
+  const [composePreset, setComposePreset] = useState<PhysExamPreset>('syllabus');
   const [composeSeed, setComposeSeed] = useState<number>(() =>
     Math.floor(Date.now() % 899999) + 100000,
   );
@@ -521,6 +525,7 @@ export function MockExamBank({
       : ['ch11', 'ch12', 'ch13', 'ch14', 'ch15', 'ch16', 'ch17'],
   );
   const [customOnlyObj, setCustomOnlyObj] = useState<boolean>(true);
+  const [customOnlySyllabus, setCustomOnlySyllabus] = useState<boolean>(true);
   const [customCount, setCustomCount] = useState<number>(20);
   const [customShuffle, setCustomShuffle] = useState<boolean>(true);
   const [customSessionIds, setCustomSessionIds] = useState<string[]>([]);
@@ -963,18 +968,53 @@ export function MockExamBank({
       ? composedSlotMap.get(currentQ.dedupeKey) ?? null
       : null;
 
+  // Grouped paper directory + per-paper live progress for Full-UI paper selector shelf
+  const paperGroupsAll = useMemo(
+    () => groupPapersForUi(dataset?.papers ?? []),
+    [dataset],
+  );
+
+  const paperProgressById = useMemo(() => {
+    const map = new Map<number, { done: number; total: number }>();
+    if (!dataset) return map;
+    for (const p of dataset.papers) {
+      let done = 0;
+      for (const qid of p.questionIds) {
+        const q = qById.get(qid);
+        if (!q) continue;
+        const dk = q.dedupeKey;
+        if (
+          practiceState.doneKeys[dk] ||
+          practiceState.submittedKeys[dk] ||
+          Boolean(practiceState.selfRatings[dk]) ||
+          (practiceState.selfNotes[dk]?.trim().length ?? 0) > 0
+        ) {
+          done += 1;
+        }
+      }
+      map.set(p.id, { done, total: p.questionIds.length });
+    }
+    return map;
+  }, [dataset, qById, practiceState]);
+
+  const orderedPapersForNav = useMemo(
+    () => paperGroupsAll.flatMap((g) => g.items),
+    [paperGroupsAll],
+  );
+
   // Prev / next paper navigation helper for 「按套卷刷题」
   const paperNavInfo = useMemo(() => {
     if (!dataset || bankTab !== 'paper') {
       return { prevPaper: null as MockPaper | null, nextPaper: null as MockPaper | null };
     }
-    const idx = dataset.papers.findIndex((p) => p.id === selectedPaperId);
+    const list = orderedPapersForNav.length > 0 ? orderedPapersForNav : dataset.papers;
+    const idx = list.findIndex((p) => p.id === selectedPaperId);
     const safePaperIdx = idx >= 0 ? idx : 0;
     return {
-      prevPaper: safePaperIdx > 0 ? dataset.papers[safePaperIdx - 1] : null,
-      nextPaper: safePaperIdx < dataset.papers.length - 1 ? dataset.papers[safePaperIdx + 1] : null,
+      prevPaper: safePaperIdx > 0 ? list[safePaperIdx - 1] : null,
+      nextPaper: safePaperIdx < list.length - 1 ? list[safePaperIdx + 1] : null,
     };
-  }, [dataset, bankTab, selectedPaperId]);
+  }, [dataset, bankTab, selectedPaperId, orderedPapersForNav]);
 
   // Live 100-point score summary when in GDUT composed exam mode
   const composedScoreSummary = useMemo(() => {
@@ -1914,6 +1954,10 @@ export function MockExamBank({
     if (customOnlyObj) {
       pool = pool.filter((q) => Boolean(q.answerKeys && q.answerKeys.length > 0));
     }
+    if (customOnlySyllabus) {
+      const aligned = pool.filter((q) => evaluateSyllabusMatch(q).inOutline);
+      if (aligned.length > 0) pool = aligned;
+    }
     if (customShuffle) {
       pool = shuffleArray(pool);
     }
@@ -1923,7 +1967,7 @@ export function MockExamBank({
       customChapters.length === chapters.length
         ? '全书随机'
         : customChapters.map((c) => c.toUpperCase()).join('+');
-    const title = `自由组卷（${chTag} · ${picked.length}题）`;
+    const title = `${customOnlySyllabus ? '复习要点组卷' : '自由组卷'}（${chTag} · ${picked.length}题）`;
 
     onStartNewRound(nextSid, picked.map((q) => q.dedupeKey));
     setCustomSessionId(nextSid);
@@ -3005,16 +3049,97 @@ export function MockExamBank({
               <ArrowRight size={14} aria-hidden="true" />
             </button>
           </div>
-          <ToggleSwitch
-            id="only-objective-switch"
-            checked={onlyObjective}
-            onChange={(next) => {
-              setOnlyObjective(next);
-              setCurIndex(0);
-            }}
-            label="仅看可自动判分客观题"
-          />
+          <div className="btn-group">
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              aria-expanded={paperShelfOpen}
+              onClick={() => setPaperShelfOpen((v) => !v)}
+            >
+              <List size={14} aria-hidden="true" />
+              <span>{paperShelfOpen ? `收起全部 ${dataset.papers.length} 套试卷` : `展开全部 ${dataset.papers.length} 套试卷`}</span>
+            </button>
+            <ToggleSwitch
+              id="only-objective-switch"
+              checked={onlyObjective}
+              onChange={(next) => {
+                setOnlyObjective(next);
+                setCurIndex(0);
+              }}
+              label="仅看可自动判分客观题"
+            />
+          </div>
         </div>
+      )}
+
+      {/* Mode A+: Visible Per-Paper Directory Shelf in Classic Full Workbench */}
+      {bankTab === 'paper' && paperShelfOpen && (
+        <section className="paper-shelf" aria-label="全部套卷分类直选目录">
+          <div className="paper-shelf__head">
+            <div className="paper-shelf__cats" role="tablist" aria-label="按来源筛选试卷">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={paperShelfCat === 'all'}
+                className={paperShelfCat === 'all' ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                onClick={() => setPaperShelfCat('all')}
+              >
+                <span>全部套卷</span>
+                <span className="chip__count num">{dataset.papers.length}</span>
+              </button>
+              {paperGroupsAll.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={paperShelfCat === g.id}
+                  className={paperShelfCat === g.id ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                  onClick={() => setPaperShelfCat(g.id)}
+                >
+                  <span>{g.shortLabel}</span>
+                  <span className="chip__count num">{g.items.length}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="paper-shelf__grid" role="list" aria-label="套卷直选卡片">
+            {(paperShelfCat === 'all'
+              ? orderedPapersForNav
+              : paperGroupsAll.find((g) => g.id === paperShelfCat)?.items ?? []
+            ).map((p) => {
+              const active = p.id === selectedPaperId;
+              const prog = paperProgressById.get(p.id) ?? { done: 0, total: p.questionCount };
+              const round = practiceState.paperRounds[p.id] ?? 1;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="listitem"
+                  aria-current={active ? 'true' : undefined}
+                  className={active ? 'paper-shelf__card paper-shelf__card--active' : 'paper-shelf__card'}
+                  onClick={() => {
+                    setSelectedPaperId(p.id);
+                    setCurIndex(0);
+                    setLastSubmission(null);
+                  }}
+                >
+                  <div className="paper-shelf__card-top">
+                    <span className="paper-shelf__card-id num">套卷 #{p.id}</span>
+                    <span className="num">
+                      已做 {prog.done}/{prog.total}
+                    </span>
+                  </div>
+                  <div className="paper-shelf__card-title">{p.title}</div>
+                  <div className="paper-shelf__card-meta num">
+                    <span>{p.typeSummary}</span>
+                    <span>第 {round} 轮</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
       )}
 
       {/* Mode Compose: GDUT 100-Point Standard Final Exam Composer */}
@@ -3022,7 +3147,7 @@ export function MockExamBank({
         <section className="compose-banner" aria-label="广工大物A2百分制标准组卷">
           <div className="compose-banner__top">
             <div className="compose-banner__meta">
-              <span className="badge badge--ink">广工 100 分真题蓝图</span>
+              <span className="badge badge--ink">2026 秋复习要点蓝图</span>
               <span className="compose-banner__rule num">
                 10 单选×3分（30分）＋ 10 填空×3分（30分）＋ 3 计算×10分（30分）＋ 2 简答×5分（10分）＝ 100 分
               </span>
@@ -3052,6 +3177,28 @@ export function MockExamBank({
                 <span>导出 Markdown 试卷</span>
               </button>
             </div>
+          </div>
+
+          <div className="compose-syllabus-bar num" aria-label="四大模块分值对照">
+            {composedPaper.moduleBreakdown.map((m) => (
+              <span
+                key={m.id}
+                className={
+                  m.points === m.targetPoints
+                    ? 'compose-syllabus-pill compose-syllabus-pill--ok'
+                    : 'compose-syllabus-pill'
+                }
+                title={`2026 复习要点要求：${m.label} ${m.formulaLabel}`}
+              >
+                <strong>{m.label}</strong>
+                <span>
+                  {m.points}/{m.targetPoints} 分（3分×{m.smallCount}＋大题×{m.bigCount}）
+                </span>
+              </span>
+            ))}
+            <span className="compose-syllabus-pill compose-syllabus-pill--accent">
+              复习要点命中 {composedPaper.syllabusAlignedCount}/{composedPaper.slots.length} 题
+            </span>
           </div>
 
           <div className="compose-banner__presets">
@@ -3175,10 +3322,27 @@ export function MockExamBank({
         <section className="surface-card custom-gen-card" aria-label="自由组卷设置">
           <div className="content-section__head">
             <h3>自定义章节与题量冲刺卷</h3>
-            <button type="button" className="btn btn--primary btn--sm" onClick={handleGenerateCustomQuiz}>
-              <Shuffle size={14} aria-hidden="true" />
-              <span>生成新一轮冲刺卷</span>
-            </button>
+            <div className="btn-group">
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                onClick={() => {
+                  setComposePreset('syllabus');
+                  setComposeSeed((s) => s + 23);
+                  setBankTab('compose');
+                  setCurIndex(0);
+                  setLastSubmission(null);
+                  setShowAnswerMap({});
+                }}
+              >
+                <Target size={14} aria-hidden="true" />
+                <span>按 2026 复习要点组 100 分卷</span>
+              </button>
+              <button type="button" className="btn btn--primary btn--sm" onClick={handleGenerateCustomQuiz}>
+                <Shuffle size={14} aria-hidden="true" />
+                <span>生成新一轮冲刺卷</span>
+              </button>
+            </div>
           </div>
 
           <ScrollStrip role="group" ariaLabel="选择抽题章节" className="custom-gen-card__chips">
@@ -3215,6 +3379,11 @@ export function MockExamBank({
           </ScrollStrip>
 
           <div className="custom-quiz-controls">
+            <ToggleSwitch
+              checked={customOnlySyllabus}
+              onChange={setCustomOnlySyllabus}
+              label="仅抽 2026 复习要点必考考点"
+            />
             <ToggleSwitch
               checked={customOnlyObj}
               onChange={setCustomOnlyObj}
@@ -3511,6 +3680,11 @@ export function MockExamBank({
                           ? `${currentComposedSlot.slotLabel} · ${currentComposedSlot.points}分`
                           : currentQ.score}
                       </span>
+                      {currentComposedSlot && (
+                        <span className="badge badge--accent">
+                          复习要点 · {currentComposedSlot.syllabusPoint}
+                        </span>
+                      )}
                       {currentQ.sourceLabel && <span className="badge">{currentQ.sourceLabel}</span>}
                       {formatSrsStatus(srsState[currentQ.dedupeKey]) && (
                         <span className="badge badge--warning num" data-capture-ignore="true">

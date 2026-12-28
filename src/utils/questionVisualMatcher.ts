@@ -75,7 +75,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch11_cavity_flux',
     chapters: ['ch11'],
     patterns: [
-      [/偏心.*腔|挖去|割补|空腔.*球|立方体.*顶角|正方体.*顶角|顶角.*电通量|缺口.*圆环|缺口/i, 12],
+      [/偏心.*腔|挖去|割补|空腔.*球|立方体.*顶[角点]|正方体.*顶[角点]|顶[角点].*电通量|正方形.*(?:中心|平面).*a\/2|立方体.*中心|正方体.*中心|各面.*电通量|缺口.*圆环|缺口/i, 12],
     ],
     title: '割补叠加与对称电通量',
     scenario: '带电体挖去球腔或点电荷位于正方体顶角时，使用割补叠加或补齐对称封闭面求解。',
@@ -94,7 +94,7 @@ const VISUAL_RULES: VisualRule[] = [
     chapters: ['ch11'],
     patterns: [
       [/等势面|电势梯度|\\nabla|场强线积分|保守场|环路定理.*静电|电势差|电场力.*功|电势能|电位能/i, 10],
-      [/电势|电位/i, 6],
+      [/电势|电位/i, 5],
     ],
     title: '等势面、电势梯度与静电场做功',
     scenario: '已知场强求电势差、由电势分布求场强分量，或根据电力线与等势面判断电势高低与电场力做功。',
@@ -112,7 +112,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch11_gauss_radial',
     chapters: ['ch11'],
     patterns: [
-      [/高斯定理|高斯面|电通量|同心.*带电球|均匀带电球|非均匀.*球|体电荷密度|无限长.*带电|无限大.*平面/i, 9],
+      [/高斯定理|高斯面|电通量|电场强度通量|同心.*带电球|均匀带电球|非均匀.*球|体电荷密度|无限长.*带电|无限大.*(?:平面|平行板)|均匀带电.*平行板/i, 10],
     ],
     title: '高斯定理对称场强与电势分布',
     scenario: '带电体具有球对称、无限长柱对称或无限大平面对称，选取同心高斯面并只计入面内净电荷求场强。',
@@ -169,7 +169,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch12_conductor_shield',
     chapters: ['ch12'],
     patterns: [
-      [/静电平衡|静电屏蔽|空腔导体|金属球壳|导体球壳|导体球|细导线.*连接|平行金属板|大金属板|接地|感应电荷|孤立导体/i, 10],
+      [/静电平衡|静电屏蔽|空腔导体|金属球壳|导体球壳|导体球|金属球|与地连接|同心.*金属|细导线.*连接|平行金属板|大金属板|接地|感应电荷|感应电量|孤立导体/i, 10],
       [/导体/i, 4],
     ],
     title: '导体静电平衡、空腔屏蔽与电荷分配',
@@ -208,7 +208,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch13_lorentz_orbit',
     chapters: ['ch13'],
     patterns: [
-      [/洛伦兹|回旋|曲率半径|轨道半径|螺距|螺旋线|速度选择器|质谱仪|正方形边框|缺口.*电子|垂直于磁场.*圆周/i, 11],
+      [/洛伦兹|回旋|曲率半径|轨道半径|螺距|螺旋线|速度选择器|质谱仪|正方形边框|缺口.*电子|垂直于磁场.*圆周|(?:电子|质子|离子|带电粒子|运动电荷).*磁场|(?:入射|射入).*(?:磁场|电子)|电子流.*螺线管|带电.*粒子.*速度.*长直导线/i, 12],
     ],
     title: '带电粒子磁场回旋轨迹与速度筛选',
     scenario: '带电粒子垂直或斜射入匀强磁场做圆周与螺旋运动，或穿过正交电磁场速度选择器求轨道半径与周期。',
@@ -227,7 +227,7 @@ const VISUAL_RULES: VisualRule[] = [
     chapters: ['ch13'],
     patterns: [
       [/顺磁|抗磁|铁磁|磁介质|相对磁导率|\\mu_r|磁滞|居里|磁化/i, 12],
-      [/安培力|弯曲.*导线.*磁力|圆弧.*磁力|磁力与重力平衡|两.*平行.*载流|磁矩|磁力矩|最大磁力矩/i, 10],
+      [/安培力|弯曲.*导线.*磁力|圆弧.*(?:磁力|安培力)|磁力与重力平衡|两.*平行.*载流|三根.*载流.*(?:力|并排|相互作用)|载流.*导线.*(?:受力|磁力|作用力|相互作用)|载流.*线圈.*(?:力矩|转动|运动|将)|固定不动.*线圈|磁矩|磁力矩|最大磁力矩/i, 11],
     ],
     title: '安培力等效弦长、磁力矩与磁介质特性',
     scenario: '匀强磁场中弯曲载流导线求等效安培力、载流线圈求磁力矩，或区分顺磁、抗磁与铁磁介质特性。',
@@ -245,7 +245,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch13_ampere_loop',
     chapters: ['ch13'],
     patterns: [
-      [/安培环路|环路定理|流出纸面|流进纸面|同轴电缆|螺线管|螺绕环|载流圆柱|实心圆柱|空心圆柱|偏心.*空腔|无限大.*载流|磁场.*高斯|磁通量/i, 10],
+      [/安培环路|环路定理|闭合积分回路|闭合.*(?:回路|路径).*积分|流出纸面|流进纸面|同轴电缆|螺线管|螺绕环|载流圆柱|实心圆柱|空心圆柱|圆柱.*挖去|挖去.*圆柱|偏心.*空腔|无限大.*载流|磁场.*高斯|磁通量/i, 11],
     ],
     title: '安培环路绕向判号与轴对称磁场分布',
     scenario: '多根载流直导线、长直载流圆柱、同轴电缆或螺线管具有轴对称性，按右手螺旋判号后用环路定理求磁场。',
@@ -284,7 +284,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch14_maxwell_wave',
     chapters: ['ch14'],
     patterns: [
-      [/位移电流|全电流|麦克斯韦|电磁波|坡印廷|能流密度|光压|辐射压|横波/i, 12],
+      [/位移电流|全电流|麦克斯韦|电磁波|坡印廷|能流密度|光压|辐射压|横波|电容器.*充电|充电.*电容器|磁场强度.*环流|环路.*磁场强度/i, 12],
     ],
     title: '位移电流与平面电磁波正交传播',
     scenario: '电容器充放电求解位移电流，或已知平面电磁波的电场、磁场与传播方向判断相位、能流密度与波速。',
@@ -320,7 +320,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch14_vortex_efield',
     chapters: ['ch14'],
     patterns: [
-      [/感生电场|感应电场|涡旋电场|圆柱.*磁场.*变化|贝塔加速器|电子感应加速器|变化.*磁场.*电场/i, 12],
+      [/感生电场|感应电场|感生电动势|涡旋电场|圆柱.*磁场.*(?:变化|增大|减小)|磁场.*圆柱.*(?:变化|增大|减小)|dB\/dt|\\mathrm\{d\}B\/\\mathrm\{d\}t|贝塔加速器|电子感应加速器|变化.*磁场.*电场/i, 12],
     ],
     title: '变化磁场激发的涡旋感生电场',
     scenario: '圆柱区域内磁感应强度随时间均匀变化，利用同心圆环路求柱内外涡旋感生电场的大小与方向。',
@@ -358,7 +358,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch15_energy_momentum',
     chapters: ['ch15'],
     patterns: [
-      [/质速|静止质量|静质量|静能|相对论动能|总能量|经典动能|加速.*做功|作多少功|动量.*能量|E\^2|衰变|碰撞|湮灭|MeV/i, 11],
+      [/质速|静止质量|静质量|静能|静止能|相对论动能|总能量|经典动能|加速.*做功|作多少功|动量.*能量|E\^2|衰变|碰撞|湮灭|MeV|光子/i, 11],
     ],
     title: '相对论质能关系与能量-动量直角三角形',
     scenario: '高速粒子速率可与光速相比时，使用洛伦兹因子计算相对论动量、总能、动能与加速所需外力做功。',
@@ -376,7 +376,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch15_vel_doppler',
     chapters: ['ch15'],
     patterns: [
-      [/多普勒|红移|蓝移|速度变换|速度合成|迎面|相向.*飞行|相对速率|垂直.*发射/i, 12],
+      [/多普勒|红移|蓝移|速度变换|速度合成|迎面|相向.*飞行|相对速率|垂直.*发射|向东.*发射|接收波长|雷达|微波信号.*飞船|地面观察者.*速度/i, 12],
     ],
     title: '相对论速度合成与多普勒频移',
     scenario: '两物体沿高速相向或同向运动求相对速度，或光源与观测者存在高速相对运动求多普勒频移。',
@@ -394,7 +394,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch15_spacetime_lorentz',
     chapters: ['ch15'],
     patterns: [
-      [/时间延缓|时间膨胀|寿命|介子|原时|固有时间|长度收缩|原长|固有长度|倾角|同时|洛伦兹变换|时空间隔|基本假设|光速不变|飞船|列车/i, 9],
+      [/时间延缓|时间膨胀|寿命|介子|原时|固有时间|长度收缩|原长|固有长度|倾角|同时性|同时.*(?:发生|到达|测|亮|闪)|不同时|洛伦兹变换|时空间隔|基本假设|光速不变|飞船|列车/i, 9],
       [/相对论|惯性系/i, 3],
     ],
     title: '狭义相对论时空收缩、时间膨胀与光锥',
@@ -415,7 +415,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch16_operators_qnum',
     chapters: ['ch16'],
     patterns: [
-      [/对易|算符|厄米|哈密顿|本征值|本征函数|四个量子数|量子数|简并|简并度|空间量子化|角动量.*投影|自旋|泡利|壳层|支壳层|施特恩|格拉赫|费米子|玻色子/i, 12],
+      [/对易|算符|厄米|哈密顿|本征值|本征函数|四个量子数|角量子数|磁量子数|自旋量子数|量子数.*(?:组合|取值|可能)|可能.*量子数|简并|简并度|空间量子化|角动量.*投影|自旋|泡利|壳层|支壳层|施特恩|格拉赫|费米子|玻色子/i, 12],
     ],
     title: '力学量算符对易、空间量子化与四个量子数',
     scenario: '判断两个力学量算符是否对易、核对四个量子数合法组合、计算角动量空间投影、能级简并度或泡利填充。',
@@ -433,7 +433,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch16_well_tunnel_osc',
     chapters: ['ch16'],
     patterns: [
-      [/无限深.*势阱|一维势阱|势阱|势垒|隧道效应|透射系数|扫描隧道|STM|衰减常数|谐振子|零点能|定态薛定谔|薛定谔方程|概率密度|几率密度|归一化|波函数/i, 11],
+      [/无限深.*势阱|一维势阱|势阱|势垒|隧道效应|隧道二极管|隧穿|透射系数|扫描隧道|STM|衰减常数|谐振子|零点能|定态薛定谔|薛定谔方程|概率密度|几率密度|归一化|波函数/i, 11],
     ],
     title: '波函数概率密度、一维势阱、势垒隧穿与谐振子',
     scenario: '一维无限深势阱求能级与波函数归一化概率、势垒隧穿比较透射系数变化，或计算量子谐振子零点能。',
@@ -451,7 +451,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch16_bohr_hydrogen',
     chapters: ['ch16'],
     patterns: [
-      [/玻尔|氢原子.*光谱|巴耳末|巴尔末|赖曼|帕邢|里德伯|能级.*跃迁|激发态.*跃迁|电离能|类氢|弗兰克|赫兹|杜安|X\s*射线.*最短/i, 11],
+      [/玻尔(?!兹曼)|氢原子.*(?:光谱|能级|跃迁|处于|主量子数)|巴耳末|巴尔末|赖曼|帕邢|里德伯|能级.*跃迁|激发态.*跃迁|电离能|类氢|弗兰克|赫兹|杜安|X\s*射线.*最短/i, 12],
     ],
     title: '玻尔氢原子能级阶梯与光谱跃迁',
     scenario: '氢原子能级跃迁求释放或吸收光子能量、波长与赖曼、巴耳末谱线系，以及大量激发态原子谱线条数。',
@@ -469,7 +469,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch16_compton',
     chapters: ['ch16'],
     patterns: [
-      [/康普顿|散射角|反冲电子|散射光子|散射波长|\\lambda_C/i, 12],
+      [/康普顿|散射角|反冲电子|散射光子|散射波长|\\lambda_C|光子.*自由电子|自由电子.*碰撞|光子碰撞|电子对效应/i, 12],
     ],
     title: '康普顿散射动量守恒与波长偏移',
     scenario: '高频光子与自由电子发生弹性碰撞，按散射角计算康普顿波长改变量及反冲电子获得的动能与动量。',
@@ -487,7 +487,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch16_blackbody_photo',
     chapters: ['ch16'],
     patterns: [
-      [/光电效应|光电子|遏止电压|红限|截止频率|逸出功|逸出电势|饱和光电流|光子波长|光子.*动量|黑体|斯特藩|维恩|普朗克|热辐射|紫外灾难/i, 10],
+      [/光电效应|光电子|遏止电压|红限|截止频率|逸出功|逸出电势|饱和光电流|光子波长|光子.*动量|黑体|斯特藩|斯忒潘|维恩|普朗克(?!常[量数])|热辐射|辐出度|紫外灾难/i, 11],
     ],
     title: '黑体辐射谱与光电效应遏止电压规律',
     scenario: '金属受单色光照射求光电子最大初动能、遏止电压与红限波长，或黑体按温度求解辐出度与峰值波长。',
@@ -505,7 +505,7 @@ const VISUAL_RULES: VisualRule[] = [
     kind: 'ch16_wave_uncertainty',
     chapters: ['ch16'],
     patterns: [
-      [/德布罗意|物质波|电子衍射|戴维孙|革末|不确定关系|测不准|海森堡|海森伯|不确定度|波包|自然线宽|单缝.*电子/i, 10],
+      [/德布罗意|物质波|电子衍射|戴维孙|革末|不确定关系|测不准|海森堡|海森伯|不确定[度量]|波包|自然线宽|单缝.*电子/i, 12],
       [/量子|光子/i, 2],
     ],
     title: '德布罗意物质波与海森堡不确定关系',
@@ -556,7 +556,19 @@ const RULE_BY_KIND: Record<PhysVisualKind, VisualRule> = Object.fromEntries(
   VISUAL_RULES.map((r) => [r.kind, r]),
 ) as Record<PhysVisualKind, VisualRule>;
 
-function extractQuestionParams(text: string, kind: PhysVisualKind): {
+function stripQuestionHeader(raw: string): string {
+  let s = raw || '';
+  s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
+  // Repeatedly strip leading homework/classroom/chapter tags like 【14-3 自感互感 作业(3) · 第1题】
+  for (let i = 0; i < 3; i++) {
+    const next = s.replace(/^\s*(?:\*{0,2})【[^】]*】(?:\*{0,2})\s*/g, '');
+    if (next === s) break;
+    s = next;
+  }
+  return s;
+}
+
+function extractQuestionParams(text: string, kind: PhysVisualKind, stemOnly = text): {
   subMode: string;
   params: QuestionVisualSpec['params'];
 } {
@@ -597,12 +609,12 @@ function extractQuestionParams(text: string, kind: PhysVisualKind): {
   const lMatch = text.match(/\bl\s*=\s*([0-3])\b/);
   if (lMatch) params.lQuantum = parseInt(lMatch[1], 10);
 
-  // Extract hydrogen transition e.g. 3 -> 2
-  const tr = text.match(/n\s*=\s*([2-6]).*?(?:到|至|\\to|跃迁).*?([1-5])/);
+  // Extract hydrogen transition e.g. 3 -> 2 (emission) or 1 -> 3 (absorption)
+  const tr = text.match(/n\s*=\s*([1-6]).*?(?:到|至|\\to|跃迁(?:到|至)?|激发(?:到|至)?)\s*(?:n\s*=\s*)?([1-6])/);
   if (tr) {
     const a = parseInt(tr[1], 10);
     const b = parseInt(tr[2], 10);
-    if (a > b) {
+    if (a !== b) {
       params.nFrom = a;
       params.nTo = b;
     }
@@ -620,11 +632,11 @@ function extractQuestionParams(text: string, kind: PhysVisualKind): {
       if (/非均匀|体电荷密度.*r/.test(text)) subMode = 'nonuniform';
       else if (/球面|球壳/.test(text)) subMode = 'shell';
       else if (/圆柱|直线/.test(text)) subMode = 'cylinder';
-      else if (/平面/.test(text)) subMode = 'plane';
+      else if (/平面|平行板/.test(text)) subMode = 'plane';
       else subMode = 'solid';
       break;
     case 'ch11_cavity_flux':
-      subMode = /正方体|立方体|顶角/.test(text) ? 'cube' : 'cavity';
+      subMode = /正方体|立方体|顶[角点]|正方形/.test(text) ? 'cube' : 'cavity';
       break;
     case 'ch11_coulomb_superpos':
       if (/偶极子/.test(text)) subMode = 'dipole';
@@ -633,16 +645,20 @@ function extractQuestionParams(text: string, kind: PhysVisualKind): {
       else subMode = 'ring';
       break;
     case 'ch12_conductor_shield':
-      if (/平行金属板|大金属板/.test(text)) subMode = 'plates';
+      if (/平行金属板|大金属板|金属板.*平行|两.*金属板/.test(text)) subMode = 'plates';
       else if (/细.*导线.*连|相距甚远/.test(text)) subMode = 'spheres';
       else subMode = 'shell';
       break;
-    case 'ch12_dielectric_cap':
-      params.isConstantU = /接电源|与电源连接|恒定.*电源|电压恒定|保持.*电压/.test(text);
+    case 'ch12_dielectric_cap': {
+      const isDisconnected = /断开电源|与电源断开|电源断开|脱离电源|电量保持不变|电量恒定|电荷量恒定|电荷\s*\$?Q\$?\s*恒定/.test(stemOnly);
+      params.isConstantU =
+        !isDisconnected &&
+        /接电源|与.*电源相[连联]|与.*电源连接|恒定.*电源|电压恒定|保持.*电压|端电压一定/.test(stemOnly);
       subMode = params.isConstantU ? 'constU' : 'constQ';
       break;
+    }
     case 'ch13_ampere_loop':
-      if (/流出纸面|流进纸面|L_1|L_2/.test(text)) subMode = 'wires';
+      if (/流出纸面|流进纸面|L_1|L_2|闭合积分回路|三根.*导线|多根.*导线/.test(text)) subMode = 'wires';
       else if (/同轴电缆/.test(text)) subMode = 'coaxial';
       else if (/螺线管|螺绕环/.test(text)) subMode = 'solenoid';
       else subMode = 'cylinder';
@@ -659,21 +675,24 @@ function extractQuestionParams(text: string, kind: PhysVisualKind): {
       subMode = /转动|轮子|辐条|旋转/.test(text) ? 'rotate' : 'rail';
       break;
     case 'ch14_inductance_rl':
-      if (/RL|暂态|时间常数/.test(text)) subMode = 'rl';
+      if (/RL|暂态|时间常数/.test(stemOnly)) subMode = 'rl';
+      else if (/互感|顺接|反接/.test(stemOnly)) subMode = 'mutual';
+      else if (/自感/.test(stemOnly)) subMode = 'self';
+      else if (/RL|暂态|时间常数/.test(text)) subMode = 'rl';
       else if (/互感|顺接|反接/.test(text)) subMode = 'mutual';
       else subMode = 'self';
       break;
     case 'ch14_maxwell_wave':
-      subMode = /位移电流|电容器.*充电/.test(text) ? 'displacement' : 'emwave';
+      subMode = /位移电流|电容器.*充电|充电.*电容器|充电时/.test(text) ? 'displacement' : 'emwave';
       break;
     case 'ch15_vel_doppler':
-      subMode = /多普勒|红移|蓝移/.test(text) ? 'doppler' : 'velocity';
+      subMode = /多普勒|红移|蓝移|接收波长|雷达/.test(text) ? 'doppler' : 'velocity';
       break;
     case 'ch16_blackbody_photo':
-      subMode = /黑体|斯特藩|维恩|热辐射/.test(text) ? 'blackbody' : 'photo';
+      subMode = /黑体|斯特藩|斯忒潘|维恩|热辐射|辐出度/.test(text) ? 'blackbody' : 'photo';
       break;
     case 'ch16_well_tunnel_osc':
-      if (/势垒|隧道|透射|STM|衰减/.test(text)) subMode = 'tunnel';
+      if (/势垒|隧道|隧穿|透射|STM|衰减/.test(text)) subMode = 'tunnel';
       else if (/谐振子|零点能/.test(text)) subMode = 'oscillator';
       else subMode = 'well';
       break;
@@ -687,8 +706,8 @@ function extractQuestionParams(text: string, kind: PhysVisualKind): {
       subMode = /德布罗意|物质波|电子衍射|加速电压/.test(text) ? 'debroglie' : 'uncertainty';
       break;
     case 'ch17_laser_band':
-      if (/能带|价带|导带|禁带|半导体|绝缘体|N\s*型|P\s*型|PN\s*结|超导|迈斯纳/.test(text)) {
-        subMode = /PN\s*结|N\s*型|P\s*型|施主|受主/.test(text) ? 'doping' : 'band';
+      if (/能带|价带|导带|禁带|半导体|绝缘体|N\s*型|P\s*型|PN\s*结|超导|迈斯纳|磷原子|硼原子/.test(text)) {
+        subMode = /PN\s*结|N\s*型|P\s*型|施主|受主|磷原子|硼原子/.test(text) ? 'doping' : 'band';
       } else {
         subMode = 'laser';
       }
@@ -704,24 +723,28 @@ function extractQuestionParams(text: string, kind: PhysVisualKind): {
  * Deterministic 100%-coverage visual analyzer for every single MockQuestion in the 763-question bank.
  */
 export function analyzeQuestionVisual(q: MockQuestion): QuestionVisualSpec {
-  const stem = q.stemMarkdown || '';
+  const cleanStem = stripQuestionHeader(q.stemMarkdown || '');
   const opts = (q.options || []).map((o) => o.text).join(' ');
-  const kw = q.searchKeyword || '';
-  const ans = (q.answerMarkdown || '').slice(0, 320);
-  const fullText = `${stem} ${opts} ${kw} ${ans}`;
+  const cleanKw = stripQuestionHeader(q.searchKeyword || '');
+  const ans = stripQuestionHeader((q.answerMarkdown || '').slice(0, 320));
+
+  // Restrict to rules matching this question's chapter so cross-chapter mismatches cannot occur
+  const chapterRules = VISUAL_RULES.filter((r) => r.chapters.includes(q.chapterId));
+  const candidates = chapterRules.length > 0 ? chapterRules : VISUAL_RULES;
 
   let bestRule: VisualRule | null = null;
   let bestScore = 0;
 
-  for (const rule of VISUAL_RULES) {
-    const chMatch = rule.chapters.includes(q.chapterId);
+  for (const rule of candidates) {
     let sc = 0;
     for (const [pat, w] of rule.patterns) {
-      if (pat.test(stem)) sc += w * 3;
-      else if (pat.test(`${opts} ${kw}`)) sc += w * 2;
-      else if (pat.test(ans)) sc += w;
+      let psc = 0;
+      if (pat.test(cleanStem)) psc = w * 3;
+      else if (pat.test(cleanKw)) psc = w * 2.2;
+      else if (pat.test(opts)) psc = w * 1.4;
+      else if (pat.test(ans)) psc = w;
+      if (psc > sc) sc = psc;
     }
-    if (sc > 0 && chMatch) sc += 10;
     if (sc > bestScore) {
       bestScore = sc;
       bestRule = rule;
@@ -733,7 +756,9 @@ export function analyzeQuestionVisual(q: MockQuestion): QuestionVisualSpec {
     bestRule = RULE_BY_KIND[fallbackKind];
   }
 
-  const { subMode, params } = extractQuestionParams(fullText, bestRule.kind);
+  // Use header-stripped stem + options + answer for subMode extraction to avoid homework-title pollution
+  const paramText = `${cleanStem} ${opts} ${ans}`;
+  const { subMode, params } = extractQuestionParams(paramText, bestRule.kind, cleanStem);
 
   return {
     kind: bestRule.kind,
@@ -779,7 +804,7 @@ export function getFormulaVisualSpec(formulaId: string, chapterId: string): Ques
     'fm-ch16-photoelectric': { kind: 'ch16_blackbody_photo', subMode: 'photo' },
     'fm-ch16-compton': { kind: 'ch16_compton', subMode: 'default' },
     'fm-ch16-bohr': { kind: 'ch16_bohr_hydrogen', subMode: 'default' },
-    'fm-ch16-debroglie': { kind: 'ch16_wave_uncertainty', subMode: 'uncertainty' },
+    'fm-ch16-debroglie': { kind: 'ch16_wave_uncertainty', subMode: 'debroglie' },
     'fm-ch16-well': { kind: 'ch16_well_tunnel_osc', subMode: 'well' },
     'fm-ch16-tunnel-osc': { kind: 'ch16_well_tunnel_osc', subMode: 'tunnel' },
     'fm-ch16-operators': { kind: 'ch16_operators_qnum', subMode: 'commutator' },

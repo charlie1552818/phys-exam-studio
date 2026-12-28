@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Check, ChevronDown, HelpCircle, Search, X } from 'lucide-react';
 import type { MockPaper } from '../types';
+import { groupPapersForUi } from '../utils/paperGrouping';
 
 /** Compact circular progress ring for top bar & status widgets */
 export function ProgressRing({
@@ -264,43 +265,7 @@ export function PaperCombobox({
     };
   }, [open]);
 
-  const grouped = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const groups: Array<{ label: string; items: MockPaper[] }> = [
-      { label: '历年真题与官方模拟', items: [] },
-      { label: '雨课堂 2026秋作业与随堂', items: [] },
-      { label: '死角补全与跨章交叉卷', items: [] },
-      { label: '课件经典例题', items: [] },
-      { label: '教材课后习题全量', items: [] },
-    ];
-    for (const p of papers) {
-      if (
-        q &&
-        !p.title.toLowerCase().includes(q) &&
-        !p.typeSummary.toLowerCase().includes(q) &&
-        !String(p.id).includes(q)
-      ) {
-        continue;
-      }
-      if (p.id <= 3 || p.id === 29 || p.id === 30 || p.title.includes('真题') || p.title.includes('官方模拟')) {
-        groups[0].items.push(p);
-      } else if (p.title.includes('雨课堂')) {
-        groups[1].items.push(p);
-      } else if (p.id >= 25 || p.title.includes('死角补全') || p.title.includes('跨章节')) {
-        groups[2].items.push(p);
-      } else if (p.title.includes('例题')) {
-        groups[3].items.push(p);
-      } else {
-        groups[4].items.push(p);
-      }
-    }
-    // Put 2026 Official Mock A & B right at the top of group 0 before 2024–2025 finals
-    groups[0].items.sort((a, b) => {
-      const rank = (id: number) => (id === 29 ? 0 : id === 30 ? 1 : id + 10);
-      return rank(a.id) - rank(b.id);
-    });
-    return groups.filter((g) => g.items.length > 0);
-  }, [papers, query]);
+  const grouped = useMemo(() => groupPapersForUi(papers, query), [papers, query]);
 
   return (
     <div className="combobox" ref={wrapRef}>

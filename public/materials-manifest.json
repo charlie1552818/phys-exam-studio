@@ -1,6 +1,6 @@
 {
-  "totalFiles": 65,
-  "totalSizeMB": 114.76,
+  "totalFiles": 67,
+  "totalSizeMB": 121.78,
   "pptSlidesIndexed": 813,
   "textbookParagraphsIndexed": 3107,
   "syllabusLinesIndexed": 112,
@@ -191,6 +191,36 @@
       "note": "18页完整试题与手写/排版解析，覆盖高斯定理、安培环路、电磁感应与量子物理",
       "previewPdfUrl": "materials/exams/2019-2020-2-final-ans.pdf",
       "pages": 18
+    },
+    {
+      "id": "exam-a1-paper",
+      "category": "真题试卷",
+      "title": "《大学物理 A(1)》历年期末试卷原件（21页）",
+      "fileName": "univ-physics-a1-exam-paper.pdf",
+      "urlPath": "materials/exams/univ-physics-a1-exam-paper.pdf",
+      "ext": "pdf",
+      "sizeBytes": 4411444,
+      "sizeLabel": "4.21 MB",
+      "chapterId": "all",
+      "indexed": true,
+      "note": "原件 PDF 归档，其中静电场与电磁学相关交叉题已梳理合入在线刷题套卷",
+      "previewPdfUrl": "materials/exams/univ-physics-a1-exam-paper.pdf",
+      "pages": 21
+    },
+    {
+      "id": "exam-eng-2018-1",
+      "category": "真题试卷",
+      "title": "2018–2019(1) 工科大学物理 B(I) 期末真题及参考答案（6页）",
+      "fileName": "2018-2019-1-final-ans.pdf",
+      "urlPath": "materials/exams/2018-2019-1-final-ans.pdf",
+      "ext": "pdf",
+      "sizeBytes": 2949907,
+      "sizeLabel": "2.81 MB",
+      "chapterId": "all",
+      "indexed": true,
+      "note": "含静电场、稳恒磁场与电磁感应核心选填及大题解析，对应电磁部分已合入在线刷题套卷",
+      "previewPdfUrl": "materials/exams/2018-2019-1-final-ans.pdf",
+      "pages": 6
     },
     {
       "id": "exam-review-2",

@@ -104,7 +104,7 @@ const NAV_ITEMS: Array<{
     id: 'framework',
     label: '导图与资料',
     shortLabel: '导图',
-    title: '8 张矢量思维导图、2026 秋官方复习要点、7 章蓝图与 65 份课程原始资料中心',
+    title: '8 张矢量思维导图、2026 秋官方复习要点、全套试卷直选、7 章蓝图与课程原始资料中心',
     icon: Network,
   },
   {
@@ -132,7 +132,7 @@ const NAV_ITEMS: Array<{
     id: 'mockbank',
     label: '在线刷题',
     shortLabel: '刷题',
-    title: '30 套卷 763 题全量循环刷题：2026 秋官方模拟 A/B 卷、广工真题、雨课堂 23 次作业与随堂、课件例题、教材习题、死角补全与跨章交叉卷',
+    title: '全量套卷循环刷题与 2026 复习要点 100 分自动组卷：涵盖官方模拟 A/B 卷、广工真题、外校真题、清华大物题库、雨课堂作业随堂、课件例题与教材习题',
     icon: Layers,
   },
   {
@@ -683,7 +683,7 @@ export default function App() {
 
   useEffect(() => {
     if (
-      (activeView === 'mockbank' || isMinimalTheme(theme)) &&
+      (activeView === 'framework' || activeView === 'mockbank' || isMinimalTheme(theme)) &&
       !mockDataset &&
       !mockLoading &&
       !mockError
@@ -1408,13 +1408,16 @@ export default function App() {
       }
     }
 
+    const totalPaperSets = mockDataset?.papers.length ?? 38;
     const donePapers = new Set(
-      mockPractice.paperSubmissions.filter((s) => s.paperId > 0 && s.paperId <= 22).map((s) => s.paperId),
+      mockPractice.paperSubmissions
+        .filter((s) => s.paperId > 0 && s.paperId <= totalPaperSets)
+        .map((s) => s.paperId),
     ).size;
-    const remainingSets = Math.max(0, 22 - donePapers);
+    const remainingSets = Math.max(0, totalPaperSets - donePapers);
 
     return { weakCount, weakestId, weakestLabel, remainingSets };
-  }, [userState.checkedIds, userState.solvedProblems, mockPractice.paperSubmissions]);
+  }, [userState.checkedIds, userState.solvedProblems, mockPractice.paperSubmissions, mockDataset]);
 
   const hasAnyProgress = useMemo(
     () =>
@@ -1764,6 +1767,8 @@ export default function App() {
                 problemIndex={STUDY_INDEX.problemIndex}
                 userState={userState}
                 mockPractice={mockPractice}
+                mockDataset={mockDataset}
+                mockLoading={mockLoading}
                 resumeState={resumeState}
                 dueSrsCount={dueSrsCount}
                 inWeChat={inWeChat}
@@ -1780,6 +1785,7 @@ export default function App() {
                 onJumpToChapterProblems={handleJumpToChapterProblems}
                 onJumpToChapterQuiz={handleJumpToChapterQuiz}
                 onJumpToPaper={handleJumpToPaper}
+                onJumpToComposeExam={handleJumpToComposeExam}
                 onJumpToSrsReview={handleJumpToSrsReview}
                 onJumpToReaderDoc={handleJumpToReaderDoc}
                 onOpenPptRef={handleOpenPptRef}
