@@ -883,7 +883,8 @@ export default function ThreePhysicsViewport({
     const updateLabels = () => {
       if (!labelHost) return;
       const w = host.clientWidth || 420;
-      const h = host.clientHeight || 290;
+      const h = host.clientHeight || 260;
+      const placed: Array<{ x: number; y: number; bw: number; bh: number }> = [];
       for (let i = 0; i < callouts.length; i++) {
         const co = callouts[i];
         const el = labelEls[i];
@@ -895,8 +896,35 @@ export default function ThreePhysicsViewport({
           el.style.opacity = '0';
           continue;
         }
-        const x = Math.max(8, Math.min(w - 110, (projVec.x * 0.5 + 0.5) * w));
-        const y = Math.max(8, Math.min(h - 26, (-projVec.y * 0.5 + 0.5) * h));
+        const bw = Math.max(64, el.offsetWidth || 92);
+        const bh = Math.max(20, el.offsetHeight || 22);
+        const rawX = (projVec.x * 0.5 + 0.5) * w - bw * 0.5;
+        let x = Math.max(8, Math.min(w - bw - 8, rawX));
+        let y = Math.max(8, Math.min(h - bh - 8, (-projVec.y * 0.5 + 0.5) * h - bh * 0.5));
+
+        // Repel vertically if colliding with any previously placed 3D tag
+        for (let attempt = 0; attempt < 6; attempt++) {
+          const hit = placed.find(
+            (b) =>
+              x < b.x + b.bw + 4 &&
+              x + bw + 4 > b.x &&
+              y < b.y + b.bh + 4 &&
+              y + bh + 4 > b.y,
+          );
+          if (!hit) break;
+          const tryDown = hit.y + hit.bh + 5;
+          const tryUp = hit.y - bh - 5;
+          if (tryDown + bh <= h - 6) {
+            y = tryDown;
+          } else if (tryUp >= 6) {
+            y = tryUp;
+          } else {
+            x = Math.max(8, Math.min(w - bw - 8, hit.x + hit.bw + 6));
+            break;
+          }
+        }
+
+        placed.push({ x, y, bw, bh });
         el.style.opacity = '1';
         el.style.transform = `translate3d(${x.toFixed(0)}px, ${y.toFixed(0)}px, 0)`;
       }

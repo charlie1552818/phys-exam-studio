@@ -16,6 +16,15 @@ interface PlotlyScientificChartProps {
   palette: LabPalette;
 }
 
+function getTraceColor(trace: PlotlyTrace, fallback: string): string {
+  if (trace.line?.color) return trace.line.color;
+  if (typeof trace.marker?.color === 'string') return trace.marker.color;
+  if (Array.isArray(trace.marker?.color) && trace.marker.color.length > 0) {
+    return trace.marker.color[0];
+  }
+  return fallback;
+}
+
 export default function PlotlyScientificChart({
   title,
   xAxisTitle,
@@ -32,15 +41,6 @@ export default function PlotlyScientificChart({
     if (!el) return;
 
     const layout: PlotlyLayout = {
-      title: {
-        text: title,
-        x: 0.02,
-        font: {
-          size: 13,
-          color: palette.ink,
-          family: 'PingFang SC, Noto Serif SC, system-ui, sans-serif',
-        },
-      },
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: palette.paper,
       font: {
@@ -48,9 +48,13 @@ export default function PlotlyScientificChart({
         size: 11,
         color: palette.ink,
       },
-      margin: { l: 48, r: 16, t: 38, b: 44 },
+      margin: { l: 60, r: 18, t: 14, b: 48 },
       xaxis: {
-        title: { text: xAxisTitle, font: { size: 11, color: palette.muted } },
+        title: {
+          text: xAxisTitle,
+          standoff: 8,
+          font: { size: 11, color: palette.muted },
+        },
         gridcolor: palette.grid,
         zerolinecolor: palette.grid,
         linecolor: palette.grid,
@@ -58,7 +62,11 @@ export default function PlotlyScientificChart({
         automargin: true,
       },
       yaxis: {
-        title: { text: yAxisTitle, font: { size: 11, color: palette.muted } },
+        title: {
+          text: yAxisTitle,
+          standoff: 10,
+          font: { size: 11, color: palette.muted },
+        },
         gridcolor: palette.grid,
         zerolinecolor: palette.grid,
         linecolor: palette.grid,
@@ -66,15 +74,7 @@ export default function PlotlyScientificChart({
         automargin: true,
       },
       barmode: barmode ?? 'group',
-      showlegend: true,
-      legend: {
-        orientation: 'h',
-        x: 0,
-        y: 1.02,
-        yanchor: 'bottom',
-        font: { size: 10, color: palette.ink },
-        bgcolor: 'rgba(0,0,0,0)',
-      },
+      showlegend: false,
       hovermode: 'x unified',
       annotations: annotations ?? [],
       autosize: true,
@@ -82,17 +82,10 @@ export default function PlotlyScientificChart({
 
     void Plotly.react(el, traces, layout, {
       responsive: true,
-      displayModeBar: 'hover',
+      displayModeBar: false,
       displaylogo: false,
-      modeBarButtonsToRemove: [
-        'select2d',
-        'lasso2d',
-        'autoScale2d',
-        'toggleSpikelines',
-        'hoverCompareCartesian',
-      ],
     });
-  }, [title, xAxisTitle, yAxisTitle, traces, barmode, annotations, palette]);
+  }, [xAxisTitle, yAxisTitle, traces, barmode, annotations, palette]);
 
   useEffect(() => {
     const el = hostRef.current;
@@ -120,6 +113,47 @@ export default function PlotlyScientificChart({
       className="physlab-plotly-wrap"
       aria-label={`交互科学曲线图：${title}`}
     >
+      <div className="physlab-plotly-head">
+        <span className="physlab-plotly-title">{title}</span>
+        {traces.length > 0 && (
+          <div className="physlab-plotly-legend" aria-label="曲线图例">
+            {traces.map((tr, idx) => {
+              const color = getTraceColor(tr, palette.b);
+              const isMarkerOnly = tr.mode === 'markers';
+              const isBar = tr.type === 'bar';
+              const isDashed = tr.line?.dash === 'dash' || tr.line?.dash === 'dot';
+              return (
+                <span key={`${tr.name ?? idx}-${idx}`} className="physlab-legend-chip">
+                  {isMarkerOnly ? (
+                    <span
+                      className="physlab-legend-dot"
+                      style={{ backgroundColor: color }}
+                      aria-hidden="true"
+                    />
+                  ) : isBar ? (
+                    <span
+                      className="physlab-legend-bar"
+                      style={{ backgroundColor: color }}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <span
+                      className={
+                        isDashed
+                          ? 'physlab-legend-line physlab-legend-line--dash'
+                          : 'physlab-legend-line'
+                      }
+                      style={{ borderTopColor: color }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="physlab-legend-name">{tr.name ?? `曲线 ${idx + 1}`}</span>
+                </span>
+              );
+            })}
+          </div>
+        )}
+      </div>
       <div ref={hostRef} className="physlab-plotly-host" />
     </div>
   );

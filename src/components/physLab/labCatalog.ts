@@ -181,12 +181,12 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
         statusLine: isShell
           ? `薄球壳模型在 r = ${r.toFixed(2)} R 处：壳内场强为零且电势保持常量，壳外场强按平方反比衰减。`
           : `实心球模型在 r = ${r.toFixed(2)} R 处：面内净电荷占比 ${(qFrac * 100).toFixed(1)}%，球心电势达到表面电势的 1.5 倍。`,
-        chartTitle: '径向场强 E(r) 与电势 U(r) 双曲线',
+        chartTitle: '径向场强与电势双曲线分布',
         xAxisTitle: '径向距离 r / R',
         yAxisTitle: '归一化幅值',
         traces: [
-          { type: 'scatter', mode: 'lines', name: '电场强度 E(r)/E_R', x: rs, y: eCurve, line: { color: pal.c, width: 2.6 } },
-          { type: 'scatter', mode: 'lines', name: '电势分布 U(r)/U_R', x: rs, y: uCurve, line: { color: pal.b, width: 2.2, dash: 'dash' } },
+          { type: 'scatter', mode: 'lines', name: '径向场强 E(r)', x: rs, y: eCurve, line: { color: pal.c, width: 2.6 } },
+          { type: 'scatter', mode: 'lines', name: '径向电势 U(r)', x: rs, y: uCurve, line: { color: pal.b, width: 2.2, dash: 'dash' } },
           { type: 'scatter', mode: 'markers', name: '当前高斯面 r', x: [r, r], y: [eCur, uCur], marker: { color: pal.a, size: 10, symbol: 'diamond', line: { color: pal.ink, width: 1.5 } } },
         ],
       };
@@ -499,9 +499,9 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
         statusLine: coax
           ? `同轴电缆模型在 r = ${r.toFixed(2)} R 处：外屏蔽层外侧净电流代数和为零，从而实现对外磁屏蔽。`
           : `实心载流圆柱在 r = ${r.toFixed(2)} R 处包围 ${(iFrac * 100).toFixed(1)}% 电流，磁感线沿切向同心闭合。`,
-        chartTitle: '轴对称载流导体径向磁感应强度 B(r)',
+        chartTitle: '轴对称载流导体径向磁感应强度分布',
         xAxisTitle: '距轴距离 r / R',
-        yAxisTitle: '归一化磁感应强度 B / B_R',
+        yAxisTitle: '归一化磁场强度',
         traces: [
           { type: 'scatter', mode: 'lines', name: '磁感应强度 B(r)', x: rs, y: bs, line: { color: pal.b, width: 2.6 }, fill: 'tozeroy', fillcolor: 'rgba(38, 92, 143, 0.12)' },
           { type: 'scatter', mode: 'markers', name: '当前环路半径 r', x: [r], y: [bCur], marker: { color: pal.c, size: 11, symbol: 'diamond', line: { color: pal.ink, width: 1.5 } } },
@@ -635,9 +635,9 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
         liveEquationTex:
           `\\theta = ${deg}^\\circ,\\quad M = p_m B\\sin\\theta = ${mVal.toFixed(3)}\\,p_m B,\\quad W_m = -p_m B\\cos\\theta = ${uVal.toFixed(3)}\\,p_m B`,
         statusLine: `夹角 ${deg}° 时磁力矩为最大值的 ${(mVal * 100).toFixed(1)}%，θ = 0° 为势能最低的稳定平衡态，θ = 180° 为非稳定平衡态。`,
-        chartTitle: '磁力矩 M(θ) 与磁势能 Wm(θ) 角度曲线',
+        chartTitle: '磁力矩与磁势能角度曲线',
         xAxisTitle: '夹角 θ (°)',
-        yAxisTitle: '归一化幅值 (p_m B)',
+        yAxisTitle: '归一化幅值',
         traces: [
           { type: 'scatter', mode: 'lines', name: '磁力矩 M = sinθ', x: degs, y: degs.map((d) => Math.sin((d * Math.PI) / 180)), line: { color: pal.c, width: 2.6 } },
           { type: 'scatter', mode: 'lines', name: '磁势能 Wm = -cosθ', x: degs, y: degs.map((d) => -Math.cos((d * Math.PI) / 180)), line: { color: pal.b, width: 2.1, dash: 'dash' } },

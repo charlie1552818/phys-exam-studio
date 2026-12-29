@@ -2120,17 +2120,87 @@ body {
 }
 
 .physlab-plotly-wrap {
-  min-height: 270px;
+  min-height: 290px;
   border: 1px solid var(--vis-border);
   border-radius: 4px;
   background: var(--min-surface, var(--vis-img-bg));
   overflow: hidden;
   display: flex;
+  flex-direction: column;
+}
+
+.physlab-plotly-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--vis-border);
+  background: var(--vis-surface-2);
+}
+
+.physlab-plotly-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--vis-ink);
+  line-height: 1.35;
+}
+
+.physlab-plotly-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.physlab-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--vis-ink-2);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.physlab-legend-line {
+  width: 18px;
+  height: 0;
+  border-top: 2.5px solid var(--vis-blue);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.physlab-legend-line--dash {
+  border-top-style: dashed;
+}
+
+.physlab-legend-dot {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.physlab-legend-bar {
+  width: 12px;
+  height: 10px;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .physlab-plotly-host {
   width: 100%;
-  height: 288px;
+  height: 248px;
+}
+
+/* Keep left Minimal formula pane clean single-column stacked viewports & flexible legend */
+.min-pane--formula .physlab-dual {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.min-pane--formula .fqa-legend {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
 .physlab-loading {
