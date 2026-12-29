@@ -47,6 +47,7 @@ import type { BackupMetaState } from './utils/backupMeta';
 import { loadExamDate, saveExamDate } from './utils/examPlanStore';
 import { isWeChatBrowser } from './utils/wechat';
 import { AppearanceMenu } from './components/AppearanceMenu';
+import { PwaInstallAction } from './components/PwaInstallAction';
 import {
   THEME_META,
   isMinimalTheme,
@@ -1680,6 +1681,8 @@ export default function App() {
             >
               <Keyboard size={16} aria-hidden="true" />
             </button>
+
+            <PwaInstallAction variant="classic" />
 
             <AppearanceMenu
               themeState={themeState}

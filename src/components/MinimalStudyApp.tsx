@@ -31,6 +31,7 @@ import {
   type CaptureAnswerTone,
 } from '../utils/questionScreenshot';
 import { AppearanceMenu } from './AppearanceMenu';
+import { PwaInstallAction } from './PwaInstallAction';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { QuestionPhysicsVisualizer } from './QuestionPhysicsVisualizer';
 import { PhysLabStudio } from './physLab/PhysLabStudio';
@@ -618,6 +619,8 @@ export function MinimalStudyApp({
                 <span>截图</span>
               </button>
             )}
+
+            <PwaInstallAction variant="minimal" />
 
             <AppearanceMenu
               themeState={themeState}
