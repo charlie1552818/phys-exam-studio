@@ -6436,7 +6436,7 @@
           "text": "$\\sqrt{2}\\pi R^2 E$"
         }
       ],
-      "answerMarkdown": "**参考答案**：A\n\n**解析**：用半径为 $R$ 的圆形底面将半球面封闭，构成无电荷包围的闭合高斯面，按闭合面外法线方向约定有 $\\Phi_{\\text{半球}} + \\Phi_{\\text{底}} = 0$。图示匀强电场 $\\vec{E}$ 垂直穿入圆形底面（与底面外法线反向），故 $\\Phi_{\\text{底}} = -\\pi R^2 E$，由此立即得通过半球面的电通量为 $\\Phi_{\\text{半球}} = \\pi R^2 E$，选 A。注意有效投影面积是底圆面积 $\\pi R^2$ 而非半球表面积 $2\\pi R^2$。",
+      "answerMarkdown": "**参考答案**：A\n\n**解析**：用半径为 $R$ 的圆形底面将半球面封闭，构成无电荷包围的闭合高斯面，按闭合面外法线方向约定有 $\\Phi_{\\text{半球}} + \\Phi_{\\text{底}} = 0$。图示匀强电场 $\\vec{E}$ 垂直穿入圆形底面（与底面外法线反向），故 $\\Phi_{\\text{底}} = -\\pi R^2 E$，由此立即得通过半球面的电通量为 $\\Phi_{\\text{半球}} = \\pi R^2 E$，选 A。注意有效投影面积是底圆面积 $\\pi R^2$ 而不是半球表面积 $2\\pi R^2$。",
       "answerKeys": [
         "A"
       ],
@@ -6862,7 +6862,7 @@
           "text": "$\\frac{\\lambda_1}{2\\pi\\varepsilon_0 (r - R_1)}$"
         }
       ],
-      "answerMarkdown": "**参考答案**：A\n\n**解析**：取与两圆柱面共轴、半径为 $r$（$R_1 < r < R_2$）、长度为 $l$ 的圆柱形高斯面，该高斯面仅包围内圆柱面上的电荷 $q_{\\text{内}} = \\lambda_1 l$。由轴对称性及高斯定理 $E \\cdot 2\\pi r l = \\frac{\\lambda_1 l}{\\varepsilon_0}$，解得 $E = \\frac{\\lambda_1}{2\\pi\\varepsilon_0 r}$，选 A。注意均匀带电外圆柱面在其内部不产生场强，且分母中是到轴线的距离 $r$ 而非到内柱面的距离 $r - R_1$。",
+      "answerMarkdown": "**参考答案**：A\n\n**解析**：取与两圆柱面共轴、半径为 $r$（$R_1 < r < R_2$）、长度为 $l$ 的圆柱形高斯面，该高斯面仅包围内圆柱面上的电荷 $q_{\\text{内}} = \\lambda_1 l$。由轴对称性及高斯定理 $E \\cdot 2\\pi r l = \\frac{\\lambda_1 l}{\\varepsilon_0}$，解得 $E = \\frac{\\lambda_1}{2\\pi\\varepsilon_0 r}$，选 A。注意均匀带电外圆柱面在其内部不产生场强，且分母中是到轴线的距离 $r$ 而不是到内柱面的距离 $r - R_1$。",
       "answerKeys": [
         "A"
       ],
@@ -7075,7 +7075,7 @@
           "text": "若有另一带电体移近该带电球面，则球内各点的场强不会发生改变"
         }
       ],
-      "answerMarkdown": "**参考答案**：D\n\n**解析**：题干给出的是均匀带电绝缘球面而非金属导体壳。孤立时球内合场强为零（A 正确），但这是球面上所有面元各自产生的非零库仑场强叠加抵消的结果（故单个面元在球内外有限远处场强均不为零，B、C 正确）。若移近另一带电体，绝缘球面上的电荷不会重新分布以产生静电屏蔽，外部带电体的电场会直接叠加到球内，使球内场强不再为零，故 D 结论错误，选 D。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：题干给出的是均匀带电绝缘球面而不是金属导体壳。孤立时球内合场强为零（A 正确），但这是球面上所有面元各自产生的非零库仑场强叠加抵消的结果（故单个面元在球内外有限远处场强均不为零，B、C 正确）。若移近另一带电体，绝缘球面上的电荷不会重新分布以产生静电屏蔽，外部带电体的电场会直接叠加到球内，使球内场强不再为零，故 D 结论错误，选 D。",
       "answerKeys": [
         "D"
       ],
@@ -7288,7 +7288,7 @@
           "text": "$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$，$U = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{b}{a}$"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：由图可知 $P$ 点位于半径为 $a$ 的内圆柱面内部（$r < a$）。根据高斯定理，内圆柱面内部场强处处为 $E = 0$，故 $P$ 点与内柱面等势；在两柱面之间（$a < r' < b$），场强 $E(r') = \\frac{\\lambda}{2\\pi\\varepsilon_0 r'}$，而外筒接地电势 $U(b) = 0$，因此 $U_P = U(a) - U(b) = \\int_a^b \\frac{\\lambda}{2\\pi\\varepsilon_0 r'}\\,\\mathrm{d}r' = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{b}{a}$，选 B。读图时须看清 $P$ 点在半径 $a$ 以内而非两柱面之间（否则易错选为 C 项）。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：由图可知 $P$ 点位于半径为 $a$ 的内圆柱面内部（$r < a$）。根据高斯定理，内圆柱面内部场强处处为 $E = 0$，故 $P$ 点与内柱面等势；在两柱面之间（$a < r' < b$），场强 $E(r') = \\frac{\\lambda}{2\\pi\\varepsilon_0 r'}$，而外筒接地电势 $U(b) = 0$，因此 $U_P = U(a) - U(b) = \\int_a^b \\frac{\\lambda}{2\\pi\\varepsilon_0 r'}\\,\\mathrm{d}r' = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{b}{a}$，选 B。读图时须看清 $P$ 点在半径 $a$ 以内而不是两柱面之间（否则易错选为 C 项）。",
       "answerKeys": [
         "B"
       ],
@@ -7359,7 +7359,7 @@
           "text": "$\\frac{Q_1}{4\\pi\\varepsilon_0 R_1} + \\frac{Q_2}{4\\pi\\varepsilon_0 r}$"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：利用电势叠加原理分别计算两球面在 $P$ 点（$R_1 < r < R_2$）产生的电势：$P$ 点位于内球面外部，故 $Q_1$ 产生的电势为 $\\frac{Q_1}{4\\pi\\varepsilon_0 r}$；$P$ 点位于外球面内部，故 $Q_2$ 产生的电势等于外球面自身电势 $\\frac{Q_2}{4\\pi\\varepsilon_0 R_2}$。两者相加得 $U = \\frac{Q_1}{4\\pi\\varepsilon_0 r} + \\frac{Q_2}{4\\pi\\varepsilon_0 R_2}$，选 C。切记外球面在内部场强为零但电势不为零（且分母是 $R_2$ 而非 $r$）。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：利用电势叠加原理分别计算两球面在 $P$ 点（$R_1 < r < R_2$）产生的电势：$P$ 点位于内球面外部，故 $Q_1$ 产生的电势为 $\\frac{Q_1}{4\\pi\\varepsilon_0 r}$；$P$ 点位于外球面内部，故 $Q_2$ 产生的电势等于外球面自身电势 $\\frac{Q_2}{4\\pi\\varepsilon_0 R_2}$。两者相加得 $U = \\frac{Q_1}{4\\pi\\varepsilon_0 r} + \\frac{Q_2}{4\\pi\\varepsilon_0 R_2}$，选 C。切记外球面在内部场强为零但电势不为零（且分母是 $R_2$ 而不是 $r$）。",
       "answerKeys": [
         "C"
       ],
@@ -15718,7 +15718,7 @@
           "text": "电势在某一区域内为常量，则电场强度在该区域内必定为零"
         }
       ],
-      "answerMarkdown": "**参考答案**：D\n\n**解析**：电场强度与电势的关系为 $\\vec{E} = -\\nabla U$，场强取决于电势的空间变化率而非电势本身的数值，故电势零点与场强零点无必然联系（如带电导体球壳内部 $E=0$ 而 $U\\neq 0$，电偶极子中垂面上 $U=0$ 而 $E\\neq 0$，A、B、C 错）。若某区域内电势处处为常量，则梯度 $\\nabla U = 0$，场强必处处为零（D 对）。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：电场强度与电势的关系为 $\\vec{E} = -\\nabla U$，场强取决于电势的空间变化率而不是电势本身的数值，故电势零点与场强零点无必然联系（如带电导体球壳内部 $E=0$ 而 $U\\neq 0$，电偶极子中垂面上 $U=0$ 而 $E\\neq 0$，A、B、C 错）。若某区域内电势处处为常量，则梯度 $\\nabla U = 0$，场强必处处为零（D 对）。",
       "answerKeys": [
         "D"
       ],
@@ -16384,7 +16384,7 @@
           "text": "错"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：若高斯面上场强处处为零，则电通量 $\\oint_S \\vec{E}\\cdot\\mathrm{d}\\vec{S} = 0$，由高斯定理只能推出高斯面内电荷的**代数和为零**（$\\sum q_{\\text{内}} = 0$），面内完全可能存在等量异号电荷，而非必无电荷。故说法错误，选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：若高斯面上场强处处为零，则电通量 $\\oint_S \\vec{E}\\cdot\\mathrm{d}\\vec{S} = 0$，由高斯定理只能推出高斯面内电荷的**代数和为零**（$\\sum q_{\\text{内}} = 0$），面内完全可能存在等量异号电荷，而不是必无电荷。故说法错误，选 B。",
       "answerKeys": [
         "B"
       ],
@@ -16718,7 +16718,7 @@
           "text": "无论接在什么位置，都将是正电荷导入大地"
         }
       ],
-      "answerMarkdown": "**参考答案**：D\n\n**解析**：右侧孤立导体处于左侧带正电球产生的正电势区域中，达到静电平衡时整个导体电势 $U > 0$（高于大地电势 $0$）。将导体任意位置接地时，电荷移动方向取决于电势差而非接地位置，大地中的自由电子流入导体（等效于正电荷流入大地），使导体电势降至零，最终导体带净负电荷。故选 D。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：右侧孤立导体处于左侧带正电球产生的正电势区域中，达到静电平衡时整个导体电势 $U > 0$（高于大地电势 $0$）。将导体任意位置接地时，电荷移动方向取决于电势差而不是接地位置，大地中的自由电子流入导体（等效于正电荷流入大地），使导体电势降至零，最终导体带净负电荷。故选 D。",
       "answerKeys": [
         "D"
       ],
@@ -17083,7 +17083,7 @@
           "text": "导体的电势为零"
         }
       ],
-      "answerMarkdown": "**参考答案**：D\n\n**解析**：孤立不带电导体置于带正电球右侧，达到静电平衡时左端感生负电荷、右端感生正电荷且代数和为零，导体内部场强处处为零（A、B、C 均正确）。但整个导体处于带正电球产生的正电势区域中（取无穷远为零势点），导体为等势体且其电势大于零而非零，故 D 不正确。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：孤立不带电导体置于带正电球右侧，达到静电平衡时左端感生负电荷、右端感生正电荷且代数和为零，导体内部场强处处为零（A、B、C 均正确）。但整个导体处于带正电球产生的正电势区域中（取无穷远为零势点），导体为等势体且其电势大于零而不是零，故 D 不正确。",
       "answerKeys": [
         "D"
       ],
@@ -17225,7 +17225,7 @@
           "text": "把单位正电荷从该点移到电势零点外力所作的功"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：由电势定义 $U_a = \\frac{W_a}{q_0} = \\int_a^\\infty \\vec{E}\\cdot\\mathrm{d}\\vec{l}$，某点电势在数值上等于单位**正**电荷置于该点具有的电势能，也等于把单位正电荷从该点移到电势零点时**电场力**（而非外力）所做的功。选项 B 未标明正负，D 误作外力做功，故选 C。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：由电势定义 $U_a = \\frac{W_a}{q_0} = \\int_a^\\infty \\vec{E}\\cdot\\mathrm{d}\\vec{l}$，某点电势在数值上等于单位**正**电荷置于该点具有的电势能，也等于把单位正电荷从该点移到电势零点时**电场力**（而不是外力）所做的功。选项 B 未标明正负，D 误作外力做功，故选 C。",
       "answerKeys": [
         "C"
       ],
@@ -21726,7 +21726,7 @@
           "text": "不确定关系只适用于电子、光子等微观粒子，对宏观物体完全不成立"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：海森堡不确定关系 $\\Delta x \\cdot \\Delta p_x \\ge \\frac{\\hbar}{2}$ 源于微观粒子的波粒二象性，是自然界的固有规律而非仪器精度限制（A 错、C 对）。位置不确定度 $\\Delta x$ 越小，动量不确定度 $\\Delta p_x$ 越大（B 错）；它对宏观物体同样成立，只是因 $\\hbar$ 极小而可忽略（D 错）。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：海森堡不确定关系 $\\Delta x \\cdot \\Delta p_x \\ge \\frac{\\hbar}{2}$ 源于微观粒子的波粒二象性，是自然界的固有规律而不是仪器精度限制（A 错、C 对）。位置不确定度 $\\Delta x$ 越小，动量不确定度 $\\Delta p_x$ 越大（B 错）；它对宏观物体同样成立，只是因 $\\hbar$ 极小而可忽略（D 错）。",
       "answerKeys": [
         "C"
       ],
@@ -21797,7 +21797,7 @@
           "text": "若某微观粒子处于某一状态的时间间隔越短，其能量的不确定度就越大"
         }
       ],
-      "answerMarkdown": "**参考答案**：D\n\n**解析**：由 $\\Delta E \\cdot \\Delta t \\ge \\frac{\\hbar}{2}$ 可知，粒子停留在某定态的时间（或激发态平均寿命）$\\Delta t$ 越短，该状态能量的不确定度（能级自然宽度）$\\Delta E$ 越大，故 D 正确、B 错误。该式约束的是能量与时间间隔而非空间位置（A 错），且时间是参数而非力学算符，物理意义与位置-动量不确定关系不同（C 错）。",
+      "answerMarkdown": "**参考答案**：D\n\n**解析**：由 $\\Delta E \\cdot \\Delta t \\ge \\frac{\\hbar}{2}$ 可知，粒子停留在某定态的时间（或激发态平均寿命）$\\Delta t$ 越短，该状态能量的不确定度（能级自然宽度）$\\Delta E$ 越大，故 D 正确、B 错误。该式约束的是能量与时间间隔而不是空间位置（A 错），且时间是参数而不是力学算符，物理意义与位置-动量不确定关系不同（C 错）。",
       "answerKeys": [
         "D"
       ],
@@ -21868,7 +21868,7 @@
           "text": "用普通白光手电筒照射氢气放电管，就能直接观测到氢原子的发射光谱"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：氢原子光谱是分立的线状光谱而非连续光带（A 错），其谱线涵盖紫外（赖曼系）、可见光（巴耳末系）和红外（帕邢系等）波段（C 错），其中可见光区特征亮线均属于巴耳末系（B 对）。观测氢原子发射光谱需通过高压放电等激发氢气发光，仅用白光照射无法产生发射光谱（D 错）。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：氢原子光谱是分立的线状光谱而不是连续光带（A 错），其谱线涵盖紫外（赖曼系）、可见光（巴耳末系）和红外（帕邢系等）波段（C 错），其中可见光区特征亮线均属于巴耳末系（B 对）。观测氢原子发射光谱需通过高压放电等激发氢气发光，仅用白光照射无法产生发射光谱（D 错）。",
       "answerKeys": [
         "B"
       ],
@@ -23635,7 +23635,7 @@
           "text": "有一时钟，在一个与它相对运动的观察者看来，比一个与它相对静止的观察者看来走得快一些"
         }
       ],
-      "answerMarkdown": "**参考答案**：C\n\n**解析**：根据狭义相对论的时间延缓效应（动钟变慢），$\\Delta t = \\frac{\\Delta\\tau}{\\sqrt{1 - v^2/c^2}} > \\Delta\\tau$，即相对观察者运动的时钟走得更慢而非更快，故 C 说法错误。A、B 均符合狭义相对论基本结论。",
+      "answerMarkdown": "**参考答案**：C\n\n**解析**：根据狭义相对论的时间延缓效应（动钟变慢），$\\Delta t = \\frac{\\Delta\\tau}{\\sqrt{1 - v^2/c^2}} > \\Delta\\tau$，即相对观察者运动的时钟走得更慢而不是更快，故 C 说法错误。A、B 均符合狭义相对论基本结论。",
       "answerKeys": [
         "C"
       ],
@@ -25592,7 +25592,7 @@
       "score": "10分",
       "stemMarkdown": "**无限长半圆形载流薄片（半圆柱面）轴线上的磁感应强度**（`cichangxiaojiexitike.pdf P12`）\n\n一半径为 $R$ 的无限长半圆形金属薄片（半圆柱面）沿母线方向均匀通有总稳恒电流 $I$（横截面图中半圆位于上半平面，电流垂直纸面向里 $\\otimes$，水平向右为 $+x$ 轴、竖直向下为 $+y$ 轴）。求其中心轴线上一点 $P$ 的磁感应强度 $\\vec{B}$。\n\n![课件例题原页（cichangxiaojiexitike.pdf P12）](diagrams/ppt-ex/cichangxiaojiexitike_p12.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：$B = \\frac{\\mu_0 I}{\\pi^2 R}$，方向沿 $-x$ 方向（向左）\n\n**解析**：**1. 分割为无限长直电流线元**：将通电半圆柱面看作无数根平行于轴线的无限长细直载流导线的集合。在方位角 $\\theta$（自 $+x$ 轴逆时针量起，$\\theta \\in [0, \\pi]$）处取弧元 $R\\,\\mathrm{d}\\theta$，流过其中的元电流为：\n$$\\mathrm{d}I = \\frac{I}{\\pi R}\\cdot R\\,\\mathrm{d}\\theta = \\frac{I\\,\\mathrm{d}\\theta}{\\pi}$$\n**2. 写出单根直电流在轴线 $P$ 点的元磁场**：每根直电流线元到轴线 $P$ 点的距离均为 $R$，由无限长直导线磁场公式：\n$$\\mathrm{d}B = \\frac{\\mu_0\\,\\mathrm{d}I}{2\\pi R} = \\frac{\\mu_0 I\\,\\mathrm{d}\\theta}{2\\pi^2 R}$$\n由右手螺旋定则（电流向里 $\\otimes$），$\\mathrm{d}\\vec{B}$ 垂直于径向指向左下方/左上方，其与 $-x$ 轴夹角为 $\\frac{\\pi}{2} - \\theta$。\n**3. 对称性分解与积分**：由左右对称性（$\\theta$ 与 $\\pi - \\theta$ 处的对称元电流），$y$ 分量相互抵消：$B_y = \\int \\mathrm{d}B_y = 0$；$-x$ 方向分量同向叠加，大小为 $\\mathrm{d}B\\sin\\theta$，故：\n$$B = \\int_0^\\pi \\mathrm{d}B\\sin\\theta = \\int_0^\\pi \\frac{\\mu_0 I\\sin\\theta\\,\\mathrm{d}\\theta}{2\\pi^2 R} = \\frac{\\mu_0 I}{2\\pi^2 R}\\left[-\\cos\\theta\\right]_0^\\pi = \\frac{\\mu_0 I}{\\pi^2 R}$$\n方向沿 $-x$ 方向。\n**考点提示**：本题是毕奥-萨伐尔定律“以长直导线为微元”的典型习题课母题（教材 11-28 题）。注意分母是 $\\pi^2 R$ 而非 $\\pi R$（一层 $\\pi$ 来自直导线公式 $2\\pi R$，另一层 $\\pi$ 来自弧长 $\\pi R$ 均分电流）。",
+      "answerMarkdown": "**参考答案**：$B = \\frac{\\mu_0 I}{\\pi^2 R}$，方向沿 $-x$ 方向（向左）\n\n**解析**：**1. 分割为无限长直电流线元**：将通电半圆柱面看作无数根平行于轴线的无限长细直载流导线的集合。在方位角 $\\theta$（自 $+x$ 轴逆时针量起，$\\theta \\in [0, \\pi]$）处取弧元 $R\\,\\mathrm{d}\\theta$，流过其中的元电流为：\n$$\\mathrm{d}I = \\frac{I}{\\pi R}\\cdot R\\,\\mathrm{d}\\theta = \\frac{I\\,\\mathrm{d}\\theta}{\\pi}$$\n**2. 写出单根直电流在轴线 $P$ 点的元磁场**：每根直电流线元到轴线 $P$ 点的距离均为 $R$，由无限长直导线磁场公式：\n$$\\mathrm{d}B = \\frac{\\mu_0\\,\\mathrm{d}I}{2\\pi R} = \\frac{\\mu_0 I\\,\\mathrm{d}\\theta}{2\\pi^2 R}$$\n由右手螺旋定则（电流向里 $\\otimes$），$\\mathrm{d}\\vec{B}$ 垂直于径向指向左下方/左上方，其与 $-x$ 轴夹角为 $\\frac{\\pi}{2} - \\theta$。\n**3. 对称性分解与积分**：由左右对称性（$\\theta$ 与 $\\pi - \\theta$ 处的对称元电流），$y$ 分量相互抵消：$B_y = \\int \\mathrm{d}B_y = 0$；$-x$ 方向分量同向叠加，大小为 $\\mathrm{d}B\\sin\\theta$，故：\n$$B = \\int_0^\\pi \\mathrm{d}B\\sin\\theta = \\int_0^\\pi \\frac{\\mu_0 I\\sin\\theta\\,\\mathrm{d}\\theta}{2\\pi^2 R} = \\frac{\\mu_0 I}{2\\pi^2 R}\\left[-\\cos\\theta\\right]_0^\\pi = \\frac{\\mu_0 I}{\\pi^2 R}$$\n方向沿 $-x$ 方向。\n**考点提示**：本题是毕奥-萨伐尔定律“以长直导线为微元”的典型习题课母题（教材 11-28 题）。注意分母是 $\\pi^2 R$ 而不是 $\\pi R$（一层 $\\pi$ 来自直导线公式 $2\\pi R$，另一层 $\\pi$ 来自弧长 $\\pi R$ 均分电流）。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -26918,7 +26918,7 @@
       "score": "10分",
       "stemMarkdown": "**黑体辐射规律估算太阳表面温度、总辐射功率与地球接收功率**（`liangzi1.pdf P9`）\n\n实验测得太阳辐射谱的峰值波长为 $\\lambda_m = 490\\ \\mathrm{nm}$。将太阳视为绝对黑体，已知太阳半径 $R = 6.96\\times 10^8\\ \\mathrm{m}$，地球半径 $r = 6.37\\times 10^6\\ \\mathrm{m}$，日地平均距离 $d = 1.496\\times 10^{11}\\ \\mathrm{m}$，维恩常量 $b = 2.897\\times 10^{-3}\\ \\mathrm{m\\cdot K}$，斯忒潘-玻尔兹曼常量 $\\sigma = 5.67\\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$。试计算：（1）太阳表面温度 $T$ 与总辐射功率 $P$；（2）地球每秒内接收到的太阳能（辐射功率 $P_E$）。\n\n![课件例题原页（liangzi1.pdf P9）](diagrams/ppt-ex/liangzi1_p09.webp)",
       "options": [],
-      "answerMarkdown": "**参考答案**：（1）$T \\approx 5.9\\times 10^3\\ \\mathrm{K}$，$P \\approx 4.2\\times 10^{26}\\ \\mathrm{W}$；（2）地球表面处太阳常数 $P'_E \\approx 1.5\\times 10^3\\ \\mathrm{W/m^2}$，地球接收总功率 $P_E \\approx 1.9\\times 10^{17}\\ \\mathrm{W}$（每秒接收 $1.9\\times 10^{17}\\ \\mathrm{J}$）\n\n**解析**：**1. 由维恩位移定律计算太阳表面温度 $T$**：\n$$T = \\frac{b}{\\lambda_m} = \\frac{2.897\\times 10^{-3}}{490\\times 10^{-9}} \\approx 5.9\\times 10^3\\ \\mathrm{K}$$\n**2. 由斯忒潘-玻尔兹曼定律计算太阳总辐出度 $E$ 与总辐射功率 $P$**：\n$$E = \\sigma T^4 = 5.67\\times 10^{-8}\\times (5.9\\times 10^3)^4 \\approx 6.9\\times 10^7\\ \\mathrm{W\\cdot m^{-2}}$$\n太阳总辐射功率等于辐出度乘以太阳球表面积 $4\\pi R^2$：\n$$P = E\\cdot 4\\pi R^2 = 6.9\\times 10^7\\times 4\\pi\\times (6.96\\times 10^8)^2 \\approx 4.2\\times 10^{26}\\ \\mathrm{W}$$\n**3. 计算地球接收到的辐射功率 $P_E$**：总功率均匀分布在以日地距离 $d$ 为半径的球面上，地球处垂直太阳光方向单位面积接收的功率（太阳常数）为：\n$$P'_E = \\frac{P}{4\\pi d^2} = \\frac{4.2\\times 10^{26}}{4\\pi\\times (1.496\\times 10^{11})^2} \\approx 1.5\\times 10^3\\ \\mathrm{W\\cdot m^{-2}}$$\n地球截获太阳光的有效面积是**大圆截面积 $\\pi r^2$**（而非球表面积 $4\\pi r^2$！），因此地球每秒接收的太阳能为：\n$$P_E = P'_E\\cdot\\pi r^2 = 1.5\\times 10^3\\times \\pi\\times (6.37\\times 10^6)^2 \\approx 1.9\\times 10^{17}\\ \\mathrm{W}$$\n**考点提示**：本题把维恩定律 $\\lambda_m T = b$、斯忒潘定律 $M(T)=\\sigma T^4$ 与几何反平方律完美串成一线！最易错处是把地球有效接收面积误写成 $4\\pi r^2$ 或 $2\\pi r^2$——记住平行光垂直照射球体时，有效截面积永远是投影圆面积 $\\pi r^2$！",
+      "answerMarkdown": "**参考答案**：（1）$T \\approx 5.9\\times 10^3\\ \\mathrm{K}$，$P \\approx 4.2\\times 10^{26}\\ \\mathrm{W}$；（2）地球表面处太阳常数 $P'_E \\approx 1.5\\times 10^3\\ \\mathrm{W/m^2}$，地球接收总功率 $P_E \\approx 1.9\\times 10^{17}\\ \\mathrm{W}$（每秒接收 $1.9\\times 10^{17}\\ \\mathrm{J}$）\n\n**解析**：**1. 由维恩位移定律计算太阳表面温度 $T$**：\n$$T = \\frac{b}{\\lambda_m} = \\frac{2.897\\times 10^{-3}}{490\\times 10^{-9}} \\approx 5.9\\times 10^3\\ \\mathrm{K}$$\n**2. 由斯忒潘-玻尔兹曼定律计算太阳总辐出度 $E$ 与总辐射功率 $P$**：\n$$E = \\sigma T^4 = 5.67\\times 10^{-8}\\times (5.9\\times 10^3)^4 \\approx 6.9\\times 10^7\\ \\mathrm{W\\cdot m^{-2}}$$\n太阳总辐射功率等于辐出度乘以太阳球表面积 $4\\pi R^2$：\n$$P = E\\cdot 4\\pi R^2 = 6.9\\times 10^7\\times 4\\pi\\times (6.96\\times 10^8)^2 \\approx 4.2\\times 10^{26}\\ \\mathrm{W}$$\n**3. 计算地球接收到的辐射功率 $P_E$**：总功率均匀分布在以日地距离 $d$ 为半径的球面上，地球处垂直太阳光方向单位面积接收的功率（太阳常数）为：\n$$P'_E = \\frac{P}{4\\pi d^2} = \\frac{4.2\\times 10^{26}}{4\\pi\\times (1.496\\times 10^{11})^2} \\approx 1.5\\times 10^3\\ \\mathrm{W\\cdot m^{-2}}$$\n地球截获太阳光的有效面积是**大圆截面积 $\\pi r^2$**（而不是球表面积 $4\\pi r^2$！），因此地球每秒接收的太阳能为：\n$$P_E = P'_E\\cdot\\pi r^2 = 1.5\\times 10^3\\times \\pi\\times (6.37\\times 10^6)^2 \\approx 1.9\\times 10^{17}\\ \\mathrm{W}$$\n**考点提示**：本题把维恩定律 $\\lambda_m T = b$、斯忒潘定律 $M(T)=\\sigma T^4$ 与几何反平方律完美串成一线！最易错处是把地球有效接收面积误写成 $4\\pi r^2$ 或 $2\\pi r^2$——记住平行光垂直照射球体时，有效截面积永远是投影圆面积 $\\pi r^2$！",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -32209,7 +32209,7 @@
           "text": "闭合电键 $\\text{S}$ 的瞬间，从左侧看金属环中将产生沿逆时针方向的感应电流"
         }
       ],
-      "answerMarkdown": "**参考答案**：D：闭合电键 $\\text{S}$ 的瞬间，从左侧看金属环中将产生沿逆时针方向的感应电流\n\n**解析**：闭合电键 $\\text{S}$ 瞬间，固定线圈电流从零突增，穿过金属环的磁通量增加。由楞次定律“增反减同、来拒去留”知：无论金属环放在线圈左侧还是右侧，或将电池正负极对调，金属环都会受斥力被弹射出去（A、C 错），且为阻碍磁通量增大，金属环有收缩趋势而非扩大趋势（B 错）。接通电源后固定线圈在环处产生向右增强的磁场，金属环中感应电流激发向左的磁场阻碍其增强，由右手螺旋定则，从左侧向右看该感应电流为逆时针方向，故选 D。",
+      "answerMarkdown": "**参考答案**：D：闭合电键 $\\text{S}$ 的瞬间，从左侧看金属环中将产生沿逆时针方向的感应电流\n\n**解析**：闭合电键 $\\text{S}$ 瞬间，固定线圈电流从零突增，穿过金属环的磁通量增加。由楞次定律“增反减同、来拒去留”知：无论金属环放在线圈左侧还是右侧，或将电池正负极对调，金属环都会受斥力被弹射出去（A、C 错），且为阻碍磁通量增大，金属环有收缩趋势而不是扩大趋势（B 错）。接通电源后固定线圈在环处产生向右增强的磁场，金属环中感应电流激发向左的磁场阻碍其增强，由右手螺旋定则，从左侧向右看该感应电流为逆时针方向，故选 D。",
       "answerKeys": [
         "D"
       ],
@@ -35363,7 +35363,7 @@
           "text": "粒子位置和动量不能同时确定"
         }
       ],
-      "answerMarkdown": "**参考答案**：D（粒子位置和动量不能同时确定）\n\n**解析**：海森伯不确定关系揭示了微观粒子波粒二象性的内在制约：在同一时刻，粒子沿 $y$ 方向的位置与动量分量不能同时具有确定值（$\\Delta y$ 越小则 $\\Delta p_y$ 越大），而非单独测量任一量时不能确定，故选 D。",
+      "answerMarkdown": "**参考答案**：D（粒子位置和动量不能同时确定）\n\n**解析**：海森伯不确定关系揭示了微观粒子波粒二象性的内在制约：在同一时刻，粒子沿 $y$ 方向的位置与动量分量不能同时具有确定值（$\\Delta y$ 越小则 $\\Delta p_y$ 越大），而不是单独测量任一量时不能确定，故选 D。",
       "answerKeys": [
         "D"
       ],
@@ -38063,7 +38063,7 @@
           "text": "$\\mathrm{n}$ 型半导体的导电性能优于 $\\mathrm{p}$ 型半导体，这是因为 $\\mathrm{n}$ 型半导体是负电子导电，而 $\\mathrm{p}$ 型半导体是正离子导电"
         }
       ],
-      "answerMarkdown": "**参考答案**：A（$\\mathrm{n}$ 型半导体中施主杂质能级靠近导带底，电子易激发进入导带，显著提高导电性能）\n\n**解析**：$\\mathrm{n}$ 型半导体中施主能级位于禁带中且紧靠导带底，电离能很小，多余电子极易热激发到导带成为多数载流子，大幅提高电导率，A 正确；杂质半导体中仍存在本征激发产生的少数载流子，且多数载流子浓度远高于本征半导体，故导电性能远优于本征半导体，B、C 错；$\\mathrm{p}$ 型半导体靠价带空穴（而非晶格中的正离子）为多数载流子导电，D 错。",
+      "answerMarkdown": "**参考答案**：A（$\\mathrm{n}$ 型半导体中施主杂质能级靠近导带底，电子易激发进入导带，显著提高导电性能）\n\n**解析**：$\\mathrm{n}$ 型半导体中施主能级位于禁带中且紧靠导带底，电离能很小，多余电子极易热激发到导带成为多数载流子，大幅提高电导率，A 正确；杂质半导体中仍存在本征激发产生的少数载流子，且多数载流子浓度远高于本征半导体，故导电性能远优于本征半导体，B、C 错；$\\mathrm{p}$ 型半导体靠价带空穴（而不是晶格中的正离子）为多数载流子导电，D 错。",
       "answerKeys": [
         "A"
       ],
@@ -39192,7 +39192,7 @@
       "num": 1,
       "type": "单选题",
       "score": "3分",
-      "stemMarkdown": "【雨课堂随堂 · 量子2(2026) 12-06 S23】氦氖激光器所发出的波长 $\\lambda = 6328\\,\\text{\\AA}$，谱线宽度 $\\Delta\\lambda = 10^{-7}\\,\\text{\\AA}$，则光子动量的不确定度可表为：",
+      "stemMarkdown": "【雨课堂随堂 · 量子2(2026) 12-06 S23】氦氖激光器所发出的波长 $\\lambda = 6328\\,\\mathring{\\mathrm{A}}$，谱线宽度 $\\Delta\\lambda = 10^{-7}\\,\\mathring{\\mathrm{A}}$，则光子动量的不确定度可表为：",
       "options": [
         {
           "key": "A",
@@ -39565,7 +39565,7 @@
           "text": "处于定态的粒子，其概率密度 $|\\Psi(x,t)|^2$ 与时间有关"
         }
       ],
-      "answerMarkdown": "**参考答案**：B\n\n**解析**：当势能 $U(\\vec{r})$ 不显含时间时，分离变量得定态波函数 $\\Psi(\\vec{r},t) = \\psi(\\vec{r})\\mathrm{e}^{-\\mathrm{i}Et/\\hbar}$，其中时间因子为 $\\exp(-\\mathrm{i}Et/\\hbar)$，$E$ 为确定的能量本征值，故 B 正确。因 $|\\mathrm{e}^{-\\mathrm{i}Et/\\hbar}|^2 = 1$，定态概率密度 $|\\Psi(\\vec{r},t)|^2 = |\\psi(\\vec{r})|^2$ **不随时间变化**，故 A、D 错；选项 C 是**含时**薛定谔方程而非定态方程（定态方程为 $\\hat{H}\\psi = E\\psi$）。选 B。",
+      "answerMarkdown": "**参考答案**：B\n\n**解析**：当势能 $U(\\vec{r})$ 不显含时间时，分离变量得定态波函数 $\\Psi(\\vec{r},t) = \\psi(\\vec{r})\\mathrm{e}^{-\\mathrm{i}Et/\\hbar}$，其中时间因子为 $\\exp(-\\mathrm{i}Et/\\hbar)$，$E$ 为确定的能量本征值，故 B 正确。因 $|\\mathrm{e}^{-\\mathrm{i}Et/\\hbar}|^2 = 1$，定态概率密度 $|\\Psi(\\vec{r},t)|^2 = |\\psi(\\vec{r})|^2$ **不随时间变化**，故 A、D 错；选项 C 是**含时**薛定谔方程而不是定态方程（定态方程为 $\\hat{H}\\psi = E\\psi$）。选 B。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -58430,29 +58430,29 @@
       "num": 1,
       "type": "单选题",
       "score": "3分",
-      "stemMarkdown": "已知一单色光照射在钠表面上，测得光电子的最大动能是 $1.2\\,\\mathrm{eV}$，而钠的红限波长是 $5400\\,\\text{\\AA}$，那么入射光的波长是",
+      "stemMarkdown": "已知一单色光照射在钠表面上，测得光电子的最大动能是 $1.2\\,\\mathrm{eV}$，而钠的红限波长是 $5400\\,\\mathring{\\mathrm{A}}$，那么入射光的波长是",
       "options": [
         {
           "key": "A",
-          "text": "$5350\\,\\text{\\AA}$"
+          "text": "$5350\\,\\mathring{\\mathrm{A}}$"
         },
         {
           "key": "B",
-          "text": "$5000\\,\\text{\\AA}$"
+          "text": "$5000\\,\\mathring{\\mathrm{A}}$"
         },
         {
           "key": "C",
-          "text": "$4350\\,\\text{\\AA}$"
+          "text": "$4350\\,\\mathring{\\mathrm{A}}$"
         },
         {
           "key": "D",
-          "text": "$3550\\,\\text{\\AA}$"
+          "text": "$3550\\,\\mathring{\\mathrm{A}}$"
         }
       ],
       "answerKeys": [
         "D"
       ],
-      "answerMarkdown": "**官方答案**：D\n\n**解析**：根据爱因斯坦光电效应方程，入射光子能量等于金属逸出功与光电子最大初动能之和：\n\n$$\\frac{hc}{\\lambda} = \\frac{hc}{\\lambda_0} + E_{K\\max}$$\n\n取 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$，$c = 3.00 \\times 10^8\\,\\mathrm{m/s}$，$1\\,\\mathrm{eV} = 1.60 \\times 10^{-19}\\,\\mathrm{J}$，由钠的红限波长 $\\lambda_0 = 5400\\,\\text{\\AA} = 5.40 \\times 10^{-7}\\,\\mathrm{m}$ 可求得钠的逸出功为：\n\n$$A = \\frac{hc}{\\lambda_0} = \\frac{6.63 \\times 10^{-34} \\times 3.00 \\times 10^8}{5.40 \\times 10^{-7} \\times 1.60 \\times 10^{-19}}\\,\\mathrm{eV} \\approx 2.30\\,\\mathrm{eV}$$\n\n因此入射光子的总能量为 $E = A + E_{K\\max} = 2.30 + 1.2 = 3.50\\,\\mathrm{eV}$，对应的入射光波长为：\n\n$$\\lambda = \\frac{hc}{E} = \\frac{6.63 \\times 10^{-34} \\times 3.00 \\times 10^8}{3.50 \\times 1.60 \\times 10^{-19}}\\,\\mathrm{m} \\approx 3.55 \\times 10^{-7}\\,\\mathrm{m} = 3550\\,\\text{\\AA}$$\n\n故正确选项为 D。",
+      "answerMarkdown": "**官方答案**：D\n\n**解析**：根据爱因斯坦光电效应方程，入射光子能量等于金属逸出功与光电子最大初动能之和：\n\n$$\\frac{hc}{\\lambda} = \\frac{hc}{\\lambda_0} + E_{K\\max}$$\n\n取 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$，$c = 3.00 \\times 10^8\\,\\mathrm{m/s}$，$1\\,\\mathrm{eV} = 1.60 \\times 10^{-19}\\,\\mathrm{J}$，由钠的红限波长 $\\lambda_0 = 5400\\,\\mathring{\\mathrm{A}} = 5.40 \\times 10^{-7}\\,\\mathrm{m}$ 可求得钠的逸出功为：\n\n$$A = \\frac{hc}{\\lambda_0} = \\frac{6.63 \\times 10^{-34} \\times 3.00 \\times 10^8}{5.40 \\times 10^{-7} \\times 1.60 \\times 10^{-19}}\\,\\mathrm{eV} \\approx 2.30\\,\\mathrm{eV}$$\n\n因此入射光子的总能量为 $E = A + E_{K\\max} = 2.30 + 1.2 = 3.50\\,\\mathrm{eV}$，对应的入射光波长为：\n\n$$\\lambda = \\frac{hc}{E} = \\frac{6.63 \\times 10^{-34} \\times 3.00 \\times 10^8}{3.50 \\times 1.60 \\times 10^{-19}}\\,\\mathrm{m} \\approx 3.55 \\times 10^{-7}\\,\\mathrm{m} = 3550\\,\\mathring{\\mathrm{A}}$$\n\n故正确选项为 D。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -58930,7 +58930,7 @@
       "num": 12,
       "type": "单选题",
       "score": "3分",
-      "stemMarkdown": "波长 $\\lambda = 5000\\,\\text{\\AA}$ 的光沿 $x$ 轴正向传播，若光的波长的不确定量 $\\Delta\\lambda = 10^{-3}\\,\\text{\\AA}$，则利用不确定关系式 $\\Delta p_x \\Delta x \\ge h$ 可得光子的 $x$ 坐标的不确定量至少为：",
+      "stemMarkdown": "波长 $\\lambda = 5000\\,\\mathring{\\mathrm{A}}$ 的光沿 $x$ 轴正向传播，若光的波长的不确定量 $\\Delta\\lambda = 10^{-3}\\,\\mathring{\\mathrm{A}}$，则利用不确定关系式 $\\Delta p_x \\Delta x \\ge h$ 可得光子的 $x$ 坐标的不确定量至少为：",
       "options": [
         {
           "key": "A",
@@ -59361,7 +59361,7 @@
       "num": 22,
       "type": "填空题",
       "score": "3分",
-      "stemMarkdown": "当波长为 $3000\\,\\text{\\AA}$ 的光照射在某金属表面时，光电子的能量范围从 $0$ 到 $4.0 \\times 10^{-19}\\,\\mathrm{J}$。在作上述光电效应实验时遏止电压为 $|U_a| =$ ______ $\\mathrm{V}$；此金属的红限频率 $\\nu_0 =$ ______ $\\mathrm{Hz}$。",
+      "stemMarkdown": "当波长为 $3000\\,\\mathring{\\mathrm{A}}$ 的光照射在某金属表面时，光电子的能量范围从 $0$ 到 $4.0 \\times 10^{-19}\\,\\mathrm{J}$。在作上述光电效应实验时遏止电压为 $|U_a| =$ ______ $\\mathrm{V}$；此金属的红限频率 $\\nu_0 =$ ______ $\\mathrm{Hz}$。",
       "options": [],
       "answerKeys": [],
       "answerMarkdown": "**官方答案**：$2.5$；$4.0 \\times 10^{14}$\n\n**解析**：由题意知光电子的最大初动能为 $E_{K\\max} = 4.0 \\times 10^{-19}\\,\\mathrm{J}$。根据遏止电压与最大初动能的关系 $e|U_a| = E_{K\\max}$，取 $e = 1.60 \\times 10^{-19}\\,\\mathrm{C}$，可得遏止电压大小为：\n\n$$|U_a| = \\frac{E_{K\\max}}{e} = \\frac{4.0 \\times 10^{-19}}{1.60 \\times 10^{-19}}\\,\\mathrm{V} = 2.5\\,\\mathrm{V}$$\n\n入射光频率为 $\\nu = \\frac{c}{\\lambda} = \\frac{3.00 \\times 10^8}{3000 \\times 10^{-10}}\\,\\mathrm{Hz} = 1.00 \\times 10^{15}\\,\\mathrm{Hz}$。由爱因斯坦光电方程 $h\\nu = h\\nu_0 + E_{K\\max}$，取 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$，解得红限频率为：\n\n$$\\nu_0 = \\nu - \\frac{E_{K\\max}}{h} = 1.00 \\times 10^{15} - \\frac{4.0 \\times 10^{-19}}{6.63 \\times 10^{-34}} \\approx 3.97 \\times 10^{14}\\,\\mathrm{Hz} \\approx 4.0 \\times 10^{14}\\,\\mathrm{Hz}$$",
@@ -59543,10 +59543,10 @@
       "num": 29,
       "type": "填空题",
       "score": "3分",
-      "stemMarkdown": "如果电子被限制在边界 $x$ 与 $x + \\Delta x$ 之间，$\\Delta x = 0.5\\,\\text{\\AA}$，则电子动量 $x$ 分量的不确定量近似地为 ______ $\\mathrm{kg\\cdot m/s}$。",
+      "stemMarkdown": "如果电子被限制在边界 $x$ 与 $x + \\Delta x$ 之间，$\\Delta x = 0.5\\,\\mathring{\\mathrm{A}}$，则电子动量 $x$ 分量的不确定量近似地为 ______ $\\mathrm{kg\\cdot m/s}$。",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**官方答案**：$1.33 \\times 10^{-23}$\n\n**解析**：题库在作物理量数量级估算时，采用海森堡不确定关系的近似形式 $\\Delta x \\cdot \\Delta p_x \\approx h$。第一步将埃单位换算为国际单位米：$\\Delta x = 0.5\\,\\text{\\AA} = 0.5 \\times 10^{-10}\\,\\mathrm{m}$，并取普朗克常量 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$。\n第二步将两数代入计算电子动量 $x$ 分量的不确定量：\n$$\\Delta p_x \\approx \\frac{h}{\\Delta x} = \\frac{6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}}{0.5 \\times 10^{-10}\\,\\mathrm{m}} = 1.326 \\times 10^{-23}\\,\\mathrm{kg\\cdot m/s} \\approx 1.33 \\times 10^{-23}\\,\\mathrm{kg\\cdot m/s}$$\n若改用严格均方根下限不等式 $\\Delta x \\cdot \\Delta p_x \\ge \\dfrac{\\hbar}{2}$ 计算，所得下限为 $1.05 \\times 10^{-24}\\,\\mathrm{kg\\cdot m/s}$；两者在物理估算中属相邻量级，题库标准填答结果对应采用 $\\Delta p_x \\approx h/\\Delta x$ 算得的 $1.33 \\times 10^{-23}$。",
+      "answerMarkdown": "**官方答案**：$1.33 \\times 10^{-23}$\n\n**解析**：题库在作物理量数量级估算时，采用海森堡不确定关系的近似形式 $\\Delta x \\cdot \\Delta p_x \\approx h$。第一步将埃单位换算为国际单位米：$\\Delta x = 0.5\\,\\mathring{\\mathrm{A}} = 0.5 \\times 10^{-10}\\,\\mathrm{m}$，并取普朗克常量 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$。\n第二步将两数代入计算电子动量 $x$ 分量的不确定量：\n$$\\Delta p_x \\approx \\frac{h}{\\Delta x} = \\frac{6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}}{0.5 \\times 10^{-10}\\,\\mathrm{m}} = 1.326 \\times 10^{-23}\\,\\mathrm{kg\\cdot m/s} \\approx 1.33 \\times 10^{-23}\\,\\mathrm{kg\\cdot m/s}$$\n若改用严格均方根下限不等式 $\\Delta x \\cdot \\Delta p_x \\ge \\dfrac{\\hbar}{2}$ 计算，所得下限为 $1.05 \\times 10^{-24}\\,\\mathrm{kg\\cdot m/s}$；两者在物理估算中属相邻量级，题库标准填答结果对应采用 $\\Delta p_x \\approx h/\\Delta x$ 算得的 $1.33 \\times 10^{-23}$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -59699,10 +59699,10 @@
       "num": 35,
       "type": "问答题",
       "score": "8分",
-      "stemMarkdown": "功率为 $P$ 的点光源，发出波长为 $\\lambda$ 的单色光，在距光源为 $d$ 处，每秒钟落在垂直于光线的单位面积上的光子数为多少？若 $\\lambda = 6630\\,\\text{\\AA}$，则光子的质量为多少？",
+      "stemMarkdown": "功率为 $P$ 的点光源，发出波长为 $\\lambda$ 的单色光，在距光源为 $d$ 处，每秒钟落在垂直于光线的单位面积上的光子数为多少？若 $\\lambda = 6630\\,\\mathring{\\mathrm{A}}$，则光子的质量为多少？",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**官方答案**：每秒落在垂直于光线的单位面积上的光子数为 $n_0 = \\dfrac{P\\lambda}{4\\pi d^2 hc}$；当 $\\lambda = 6630\\,\\text{\\AA}$ 时，光子质量为 $m = 3.33 \\times 10^{-36}\\,\\mathrm{kg}$。\n\n**解析**：设点光源每秒钟向全空间均匀发射的总光子数为 $n$，每个单色光子的能量为 $\\varepsilon = h\\nu = \\frac{hc}{\\lambda}$。由光源辐射功率定义得：\n\n$$P = n\\varepsilon = \\frac{nhc}{\\lambda} \\implies n = \\frac{P\\lambda}{hc}$$\n\n在距点光源 $d$ 处，光线垂直穿过半径为 $d$ 的球面，球面总面积为 $S = 4\\pi d^2$。因此每秒钟落在垂直于光线的单位面积上的光子数为：\n\n$$n_0 = \\frac{n}{S} = \\frac{n}{4\\pi d^2} = \\frac{P\\lambda}{4\\pi d^2 hc}$$\n\n由相对论质能关系 $\\varepsilon = mc^2 = \\frac{hc}{\\lambda}$，光子的质量为：\n\n$$m = \\frac{h}{c\\lambda}$$\n\n代入 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$、$c = 3.00 \\times 10^8\\,\\mathrm{m/s}$、$\\lambda = 6630\\,\\text{\\AA} = 6.63 \\times 10^{-7}\\,\\mathrm{m}$ 得：\n\n$$m = \\frac{6.63 \\times 10^{-34}}{3.00 \\times 10^8 \\times 6.63 \\times 10^{-7}}\\,\\mathrm{kg} = 3.33 \\times 10^{-36}\\,\\mathrm{kg}$$",
+      "answerMarkdown": "**官方答案**：每秒落在垂直于光线的单位面积上的光子数为 $n_0 = \\dfrac{P\\lambda}{4\\pi d^2 hc}$；当 $\\lambda = 6630\\,\\mathring{\\mathrm{A}}$ 时，光子质量为 $m = 3.33 \\times 10^{-36}\\,\\mathrm{kg}$。\n\n**解析**：设点光源每秒钟向全空间均匀发射的总光子数为 $n$，每个单色光子的能量为 $\\varepsilon = h\\nu = \\frac{hc}{\\lambda}$。由光源辐射功率定义得：\n\n$$P = n\\varepsilon = \\frac{nhc}{\\lambda} \\implies n = \\frac{P\\lambda}{hc}$$\n\n在距点光源 $d$ 处，光线垂直穿过半径为 $d$ 的球面，球面总面积为 $S = 4\\pi d^2$。因此每秒钟落在垂直于光线的单位面积上的光子数为：\n\n$$n_0 = \\frac{n}{S} = \\frac{n}{4\\pi d^2} = \\frac{P\\lambda}{4\\pi d^2 hc}$$\n\n由相对论质能关系 $\\varepsilon = mc^2 = \\frac{hc}{\\lambda}$，光子的质量为：\n\n$$m = \\frac{h}{c\\lambda}$$\n\n代入 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$、$c = 3.00 \\times 10^8\\,\\mathrm{m/s}$、$\\lambda = 6630\\,\\mathring{\\mathrm{A}} = 6.63 \\times 10^{-7}\\,\\mathrm{m}$ 得：\n\n$$m = \\frac{6.63 \\times 10^{-34}}{3.00 \\times 10^8 \\times 6.63 \\times 10^{-7}}\\,\\mathrm{kg} = 3.33 \\times 10^{-36}\\,\\mathrm{kg}$$",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -59751,10 +59751,10 @@
       "num": 37,
       "type": "问答题",
       "score": "8分",
-      "stemMarkdown": "若不考虑相对论效应，则波长为 $5500\\,\\text{\\AA}$ 的电子的动能是多少 $\\mathrm{eV}$？（普朗克常量 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$，电子静止质量 $m_e = 9.11 \\times 10^{-31}\\,\\mathrm{kg}$）",
+      "stemMarkdown": "若不考虑相对论效应，则波长为 $5500\\,\\mathring{\\mathrm{A}}$ 的电子的动能是多少 $\\mathrm{eV}$？（普朗克常量 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$，电子静止质量 $m_e = 9.11 \\times 10^{-31}\\,\\mathrm{kg}$）",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**官方答案**：$E_K = 4.98 \\times 10^{-6}\\,\\mathrm{eV}$。\n\n**解析**：在不考虑相对论效应的情况下，电子的动能与动量 $p = m_e v$ 满足关系：\n\n$$E_K = \\frac{1}{2}m_e v^2 = \\frac{p^2}{2m_e}$$\n\n结合德布罗意关系 $p = \\frac{h}{\\lambda}$，将动量代入动能表达式得：\n\n$$E_K = \\frac{h^2}{2m_e \\lambda^2}$$\n\n将 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$、$m_e = 9.11 \\times 10^{-31}\\,\\mathrm{kg}$、$\\lambda = 5500\\,\\text{\\AA} = 5.50 \\times 10^{-7}\\,\\mathrm{m}$ 及 $1\\,\\mathrm{eV} = 1.60 \\times 10^{-19}\\,\\mathrm{J}$ 代入计算：\n\n$$E_K = \\frac{(6.63 \\times 10^{-34})^2}{2 \\times 9.11 \\times 10^{-31} \\times (5.50 \\times 10^{-7})^2}\\,\\mathrm{J} = 7.975 \\times 10^{-25}\\,\\mathrm{J}$$\n\n换算为电子伏特单位：\n\n$$E_K = \\frac{7.975 \\times 10^{-25}}{1.60 \\times 10^{-19}}\\,\\mathrm{eV} \\approx 4.98 \\times 10^{-6}\\,\\mathrm{eV}$$",
+      "answerMarkdown": "**官方答案**：$E_K = 4.98 \\times 10^{-6}\\,\\mathrm{eV}$。\n\n**解析**：在不考虑相对论效应的情况下，电子的动能与动量 $p = m_e v$ 满足关系：\n\n$$E_K = \\frac{1}{2}m_e v^2 = \\frac{p^2}{2m_e}$$\n\n结合德布罗意关系 $p = \\frac{h}{\\lambda}$，将动量代入动能表达式得：\n\n$$E_K = \\frac{h^2}{2m_e \\lambda^2}$$\n\n将 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$、$m_e = 9.11 \\times 10^{-31}\\,\\mathrm{kg}$、$\\lambda = 5500\\,\\mathring{\\mathrm{A}} = 5.50 \\times 10^{-7}\\,\\mathrm{m}$ 及 $1\\,\\mathrm{eV} = 1.60 \\times 10^{-19}\\,\\mathrm{J}$ 代入计算：\n\n$$E_K = \\frac{(6.63 \\times 10^{-34})^2}{2 \\times 9.11 \\times 10^{-31} \\times (5.50 \\times 10^{-7})^2}\\,\\mathrm{J} = 7.975 \\times 10^{-25}\\,\\mathrm{J}$$\n\n换算为电子伏特单位：\n\n$$E_K = \\frac{7.975 \\times 10^{-25}}{1.60 \\times 10^{-19}}\\,\\mathrm{eV} \\approx 4.98 \\times 10^{-6}\\,\\mathrm{eV}$$",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -59808,10 +59808,10 @@
       "num": 39,
       "type": "问答题",
       "score": "8分",
-      "stemMarkdown": "如图所示，一电子以初速度 $v_0 = 6.0 \\times 10^6\\,\\mathrm{m/s}$ 逆着场强方向飞入电场强度为 $E = 500\\,\\mathrm{V/m}$ 的均匀电场中，问该电子在电场中要飞行多长距离 $d$，可使得电子的德布罗意波长达到 $\\lambda = 1\\,\\text{\\AA}$。（飞行过程中，电子的质量认为不变，即为静止质量 $m_e = 9.11 \\times 10^{-31}\\,\\mathrm{kg}$；基本电荷 $e = 1.60 \\times 10^{-19}\\,\\mathrm{C}$；普朗克常量 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$）。\n\n![清华大物量子力学第39题图](diagrams/tsinghua/p37_q39.png)",
+      "stemMarkdown": "如图所示，一电子以初速度 $v_0 = 6.0 \\times 10^6\\,\\mathrm{m/s}$ 逆着场强方向飞入电场强度为 $E = 500\\,\\mathrm{V/m}$ 的均匀电场中，问该电子在电场中要飞行多长距离 $d$，可使得电子的德布罗意波长达到 $\\lambda = 1\\,\\mathring{\\mathrm{A}}$。（飞行过程中，电子的质量认为不变，即为静止质量 $m_e = 9.11 \\times 10^{-31}\\,\\mathrm{kg}$；基本电荷 $e = 1.60 \\times 10^{-19}\\,\\mathrm{C}$；普朗克常量 $h = 6.63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}$）。\n\n![清华大物量子力学第39题图](diagrams/tsinghua/p37_q39.png)",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**官方答案**：$d = 0.0968\\,\\mathrm{m} = 9.68\\,\\mathrm{cm}$。\n\n**解析**：电子带负电，逆着场强方向飞入均匀电场时，所受电场力 $F = eE$ 与初速度 $v_0$ 方向相同，因此电子作初速度为 $v_0$ 的匀加速直线运动。由牛顿第二定律，加速度大小为：\n\n$$a = \\frac{eE}{m_e} = \\frac{1.60 \\times 10^{-19} \\times 500}{9.11 \\times 10^{-31}}\\,\\mathrm{m/s^2} \\approx 8.78 \\times 10^{13}\\,\\mathrm{m/s^2}$$\n\n当电子的德布罗意波长缩短至 $\\lambda = 1\\,\\text{\\AA} = 1.0 \\times 10^{-10}\\,\\mathrm{m}$ 时，由 $\\lambda = \\frac{h}{m_e v}$ 求得电子的末速度大小为：\n\n$$v = \\frac{h}{m_e \\lambda} = \\frac{6.63 \\times 10^{-34}}{9.11 \\times 10^{-31} \\times 1.0 \\times 10^{-10}}\\,\\mathrm{m/s} \\approx 7.28 \\times 10^6\\,\\mathrm{m/s}$$\n\n由匀加速直线运动速度位移公式 $v^2 - v_0^2 = 2ad$，代入上述三位有效数字结果得飞行距离为：\n\n$$d = \\frac{v^2 - v_0^2}{2a} = \\frac{(7.28 \\times 10^6)^2 - (6.0 \\times 10^6)^2}{2 \\times 8.78 \\times 10^{13}}\\,\\mathrm{m} \\approx 0.0968\\,\\mathrm{m} = 9.68\\,\\mathrm{cm}$$\n\n若中间过程全程保留高精度数值再统一修约，可得 $d = 9.66\\,\\mathrm{cm}$。",
+      "answerMarkdown": "**官方答案**：$d = 0.0968\\,\\mathrm{m} = 9.68\\,\\mathrm{cm}$。\n\n**解析**：电子带负电，逆着场强方向飞入均匀电场时，所受电场力 $F = eE$ 与初速度 $v_0$ 方向相同，因此电子作初速度为 $v_0$ 的匀加速直线运动。由牛顿第二定律，加速度大小为：\n\n$$a = \\frac{eE}{m_e} = \\frac{1.60 \\times 10^{-19} \\times 500}{9.11 \\times 10^{-31}}\\,\\mathrm{m/s^2} \\approx 8.78 \\times 10^{13}\\,\\mathrm{m/s^2}$$\n\n当电子的德布罗意波长缩短至 $\\lambda = 1\\,\\mathring{\\mathrm{A}} = 1.0 \\times 10^{-10}\\,\\mathrm{m}$ 时，由 $\\lambda = \\frac{h}{m_e v}$ 求得电子的末速度大小为：\n\n$$v = \\frac{h}{m_e \\lambda} = \\frac{6.63 \\times 10^{-34}}{9.11 \\times 10^{-31} \\times 1.0 \\times 10^{-10}}\\,\\mathrm{m/s} \\approx 7.28 \\times 10^6\\,\\mathrm{m/s}$$\n\n由匀加速直线运动速度位移公式 $v^2 - v_0^2 = 2ad$，代入上述三位有效数字结果得飞行距离为：\n\n$$d = \\frac{v^2 - v_0^2}{2a} = \\frac{(7.28 \\times 10^6)^2 - (6.0 \\times 10^6)^2}{2 \\times 8.78 \\times 10^{13}}\\,\\mathrm{m} \\approx 0.0968\\,\\mathrm{m} = 9.68\\,\\mathrm{cm}$$\n\n若中间过程全程保留高精度数值再统一修约，可得 $d = 9.66\\,\\mathrm{cm}$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
