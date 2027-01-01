@@ -3851,7 +3851,7 @@ export function MockExamBank({
                     </div>
                   )}
 
-                  <DiagramRenderer type={currentQ.diagramType} />
+                  {!currentQ.chapterId && <DiagramRenderer type={currentQ.diagramType} />}
 
                   <QuestionPhysicsVisualizer
                     question={currentQ}
@@ -4270,19 +4270,34 @@ export function MockExamBank({
                           </span>
                         </button>
                       ))}
-                      {currentQ.anchors.slice(0, 1).map((a) => (
-                        <button
-                          key={a.corpusId}
-                          type="button"
-                          className="source-chip source-chip--muted"
-                          onClick={() => onOpenContext(a.corpusId)}
-                        >
-                          <BookOpen size={13} aria-hidden="true" />
-                          <span>
-                            教材 {a.section.slice(0, 14)} {a.page}
-                          </span>
-                        </button>
-                      ))}
+                      {currentQ.anchors
+                        .filter(
+                          (a) =>
+                            !(currentQ.pptAnchors ?? []).some(
+                              (pa) => pa.pptId === a.corpusId,
+                            ),
+                        )
+                        .slice(0, 1)
+                        .map((a) => {
+                          const isPpt = a.corpusId.startsWith('ppt-');
+                          return (
+                            <button
+                              key={a.corpusId}
+                              type="button"
+                              className="source-chip source-chip--muted"
+                              onClick={() => onOpenContext(a.corpusId)}
+                            >
+                              {isPpt ? (
+                                <Presentation size={13} aria-hidden="true" />
+                              ) : (
+                                <BookOpen size={13} aria-hidden="true" />
+                              )}
+                              <span>
+                                {isPpt ? '延伸 PPT' : '教材'} {a.section.slice(0, 14)} {a.page}
+                              </span>
+                            </button>
+                          );
+                        })}
                       {currentQ.relatedProblemId && (
                         <button
                           type="button"

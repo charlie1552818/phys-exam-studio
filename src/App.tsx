@@ -1274,8 +1274,12 @@ export default function App() {
     void buildNotesAndExport('print');
   }, [buildNotesAndExport]);
 
-  // Cross-view jumps
+  // Cross-view jumps (route ppt-* anchors directly to PPT drawer instead of textbook corpus)
   const handleOpenContext = useCallback((corpusId: string, highlight?: string) => {
+    if (corpusId.startsWith('ppt-')) {
+      setDrawerTarget({ kind: 'ppt', pptId: corpusId, highlight });
+      return;
+    }
     setDrawerTarget({ kind: 'textbook', corpusId, highlight });
   }, []);
 

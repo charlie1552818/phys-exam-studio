@@ -232,11 +232,11 @@ function ConductorCapacitorDiagram() {
       <svg viewBox="0 0 640 198" className="diagram-svg" role="img" aria-label="插入电介质物理量变化对比">
         <rect x="0" y="0" width="640" height="198" fill="#F8F6F1" />
         <line x1="115" y1="20" x2="115" y2="180" stroke="#161614" strokeWidth="1.2" />
-        <line x1={115 + 72} y1="20" x2={115 + 72} y2="180" stroke="#A79F8F" strokeWidth="1" strokeDasharray="4 3" />
-        <text x={115 + 58} y="192" fontSize="10.5" fontFamily={SVG_FONT} fill="#5D574C">初始值 1.0×</text>
+        <line x1={115 + 66} y1="20" x2={115 + 66} y2="180" stroke="#A79F8F" strokeWidth="1" strokeDasharray="4 3" />
+        <text x={115 + 52} y="192" fontSize="10.5" fontFamily={SVG_FONT} fill="#5D574C">初始值 1.0×</text>
         {bars.map((b, i) => {
           const y = 26 + i * 31;
-          const bw = Math.min(340, Math.max(8, b.val * 72));
+          const bw = Math.min(340, Math.max(8, b.val * 66));
           return (
             <g key={b.label}>
               <text x="20" y={y + 15} fontSize="12" fontFamily={SVG_FONT} fontWeight="700" fill="#161614">{b.label}</text>

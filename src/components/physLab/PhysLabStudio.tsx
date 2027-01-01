@@ -142,6 +142,9 @@ interface PhysLabStudioProps {
   showFormulaHeader?: boolean;
   compact?: boolean;
   bypassPredictionGate?: boolean;
+  initialParams?: Record<string, number>;
+  collapsible?: boolean;
+  defaultExpanded?: boolean;
 }
 
 export function PhysLabStudio({
@@ -149,6 +152,9 @@ export function PhysLabStudio({
   showFormulaHeader = false,
   compact = false,
   bypassPredictionGate = false,
+  initialParams,
+  collapsible = false,
+  defaultExpanded = true,
 }: PhysLabStudioProps) {
   const spec = PHYS_LAB_CATALOG[kind] ?? PHYS_LAB_CATALOG.ch11_gauss_radial;
   const atlas = FORMULA_ATLAS[kind] ?? FORMULA_ATLAS.ch11_gauss_radial;
@@ -156,11 +162,19 @@ export function PhysLabStudio({
 
   const [labState, setLabState] = useState<LabShellPersistedState>(() => loadLabState());
   const [pickedPred, setPickedPred] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState<boolean>(collapsible ? defaultExpanded : true);
+
+  const initialParamsKey = initialParams ? JSON.stringify(initialParams) : '';
 
   const buildDefaults = () => {
     const map: Record<string, number> = {};
     for (const sl of spec.sliders) map[sl.key] = sl.defaultValue;
     if (spec.toggle) map[spec.toggle.key] = spec.toggle.defaultValue;
+    if (initialParams) {
+      for (const [k, v] of Object.entries(initialParams)) {
+        if (Number.isFinite(v)) map[k] = v;
+      }
+    }
     return map;
   };
 
@@ -170,7 +184,11 @@ export function PhysLabStudio({
     setParams(buildDefaults());
     setPickedPred(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kind]);
+  }, [kind, initialParamsKey]);
+
+  useEffect(() => {
+    setExpanded(collapsible ? defaultExpanded : true);
+  }, [collapsible, defaultExpanded]);
 
   const updateLabState = (updater: (prev: LabShellPersistedState) => LabShellPersistedState) => {
     setLabState((prev) => {
@@ -225,6 +243,34 @@ export function PhysLabStudio({
 
   const noteText = labState.notesByKind[kind] ?? '';
 
+  if (collapsible && !expanded) {
+    return (
+      <section
+        className={compact ? 'physlab-shell physlab-shell--compact' : 'physlab-shell'}
+        data-capture-ignore="true"
+        aria-label={spec.title}
+      >
+        <header className="physlab-head">
+          <div className="physlab-head__info">
+            <h4 className="physlab-head__title">{spec.title}</h4>
+            <p className="physlab-head__sub">{spec.subtitle}</p>
+          </div>
+          <div className="physlab-head__actions">
+            <button
+              type="button"
+              className="physlab-btn"
+              aria-expanded={false}
+              onClick={() => setExpanded(true)}
+            >
+              <Sparkles size={13} aria-hidden="true" />
+              <span>展开交互物理实验台</span>
+            </button>
+          </div>
+        </header>
+      </section>
+    );
+  }
+
   return (
     <section
       className={compact ? 'physlab-shell physlab-shell--compact' : 'physlab-shell'}
@@ -249,6 +295,16 @@ export function PhysLabStudio({
             <RotateCcw size={13} aria-hidden="true" />
             <span>重置参数</span>
           </button>
+          {collapsible && (
+            <button
+              type="button"
+              className="physlab-btn"
+              aria-expanded={true}
+              onClick={() => setExpanded(false)}
+            >
+              <span>收起实验台</span>
+            </button>
+          )}
         </div>
       </header>
 

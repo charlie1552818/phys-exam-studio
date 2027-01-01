@@ -79,5 +79,12 @@ export function groupPapersForUi(papers: MockPaper[], query = ''): PaperGroupBuc
     return rank(a.id) - rank(b.id);
   });
 
+  // Sort PPT & textbook group so Paper #39 (Ch 11-12 2026 syllabus textbook items) appears first before Ch 13-17
+  const pt = byId.get('ppt_textbook')!;
+  pt.items.sort((a, b) => {
+    const rank = (id: number) => (id === 39 ? 0 : id >= 18 && id <= 22 ? id - 17 : id + 20);
+    return rank(a.id) - rank(b.id);
+  });
+
   return buckets.filter((b) => b.items.length > 0);
 }

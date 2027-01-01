@@ -266,8 +266,8 @@ export function KnowledgeFramework({
   const baseUrl = import.meta.env.BASE_URL;
 
   const activeMap = MIND_MAPS.find((m) => m.id === activeMapId) ?? MIND_MAPS[0];
-  const totalPapersCount = mockDataset?.papers.length ?? 38;
-  const totalQuestionsCount = mockDataset?.summary.totalQuestions ?? 1000;
+  const totalPapersCount = mockDataset?.papers.length ?? 39;
+  const totalQuestionsCount = mockDataset?.summary.totalQuestions ?? 1159;
 
   const homePaperGroups = useMemo(() => {
     if (!mockDataset) return [];

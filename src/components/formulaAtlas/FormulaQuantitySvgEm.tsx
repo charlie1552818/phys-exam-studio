@@ -277,13 +277,13 @@ export function renderEmQuantitySvg(kind: FormulaAtlasKind, m: SvgMarkerIds): Re
     case 'ch13_lorentz_orbit':
       return (
         <g>
-          {/* Uniform B field crosses */}
+          {/* Uniform B field dots (out of page, so +q moving +x feels downward Fm = q v x B toward center) */}
           {[56, 118, 180, 242].map((x) =>
             [42, 96, 150].map((y) => (
-              <text key={`${x}-${y}`} x={x} y={y} className="fqa-txt-muted" opacity="0.55">⊗</text>
+              <text key={`${x}-${y}`} x={x} y={y} className="fqa-txt-muted" opacity="0.55">⊙</text>
             )),
           )}
-          <text x="28" y="28" className="fqa-txt-muted">B ⊗</text>
+          <text x="28" y="28" className="fqa-txt-muted">B ⊙</text>
           {/* Circular orbit */}
           <circle cx="148" cy="96" r="56" className="fqa-stroke-d" strokeWidth="2" strokeDasharray="5 4" fill="none" />
           <circle cx="148" cy="96" r="3.5" className="fqa-fill-ink" />

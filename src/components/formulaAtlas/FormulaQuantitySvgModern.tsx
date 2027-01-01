@@ -237,7 +237,7 @@ export function renderModernQuantitySvg(kind: FormulaAtlasKind, m: SvgMarkerIds)
           <text x="242" y="90" className="fqa-txt-ink">E &lt; U₀</text>
           {/* Incident wave -> exponential decay -> transmitted wave */}
           <path d="M 240 116 Q 254 80 268 116 Q 280 144 292 104 C 306 106, 322 118, 338 122 Q 354 114 370 124 Q 382 130 394 120" className="fqa-stroke-c" strokeWidth="2.3" fill="none" />
-          <text x="346" y="156" className="fqa-txt-c">透射波 e⁻²ᵏᵃ</text>
+          <text x="334" y="156" className="fqa-txt-c">透射率 T ∝ e⁻²ᵏᵃ</text>
         </g>
       );
 

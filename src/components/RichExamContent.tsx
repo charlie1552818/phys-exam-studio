@@ -274,8 +274,8 @@ function parseBlocks(markdown: string): Block[] {
       continue;
     }
 
-    // Standalone markdown image ![alt](src) — supports nested brackets in alt text
-    const imgMatch = trimmed.match(/^!\[(.+)\]\(([^()\s]+)\)$/);
+    // Standalone markdown image ![alt](src) — supports empty alt ![](src) and nested brackets
+    const imgMatch = trimmed.match(/^!\[(.*)\]\(([^()\s]+)\)$/);
     if (imgMatch) {
       blocks.push({ kind: 'image', alt: imgMatch[1].trim(), src: imgMatch[2].trim() });
       i += 1;
@@ -334,7 +334,7 @@ function parseBlocks(markdown: string): Block[] {
       i < lines.length &&
       lines[i].trim() !== '' &&
       !lines[i].trim().startsWith('```') &&
-      !/^!\[(.+)\]\(([^()\s]+)\)$/.test(lines[i].trim()) &&
+      !/^!\[(.*)\]\(([^()\s]+)\)$/.test(lines[i].trim()) &&
       !/^#{2,5}\s+/.test(lines[i].trim()) &&
       !lines[i].trim().startsWith('|') &&
       !/^\s*[-*]\s+/.test(lines[i]) &&
@@ -374,7 +374,7 @@ export function RichExamContent({ markdown }: { markdown: string }) {
             : `${import.meta.env.BASE_URL}${block.src.replace(/^\//, '')}`;
           return (
             <figure key={idx} className="rich-exam__figure">
-              <img src={resolvedSrc} alt={block.alt} className="rich-exam__img" loading="lazy" />
+              <img src={resolvedSrc} alt={block.alt || '物理题图'} className="rich-exam__img" loading="lazy" />
               {block.alt && <figcaption className="rich-exam__figcaption">{block.alt}</figcaption>}
             </figure>
           );

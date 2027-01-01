@@ -322,13 +322,17 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
       const grounded = (p.grounded ?? 0) === 1;
       const qInWall = -q;
       const qOutWall = grounded ? 0 : Q + q;
-      const rs = linspace(0.25, 2.8, 130);
-      // Shell inner radius R1 = 1.0, outer radius R2 = 1.5 (normalized to r / R1)
-      const eCurve = rs.map((r) => {
-        if (r < 1.0) return q / (r * r);
-        if (r < 1.5) return 0;
-        return qOutWall / (r * r);
-      });
+      const rSeg1 = linspace(0.42, 0.995, 42);
+      const rSeg2 = linspace(1.005, 1.495, 24);
+      const rSeg3 = linspace(1.505, 2.8, 56);
+      const xVals: Array<number | null> = [...rSeg1, null, ...rSeg2, null, ...rSeg3];
+      const yVals: Array<number | null> = [
+        ...rSeg1.map((r) => q / (r * r)),
+        null,
+        ...rSeg2.map(() => 0),
+        null,
+        ...rSeg3.map((r) => qOutWall / (r * r)),
+      ];
       return {
         liveEquationTex:
           `q_{\\text{内壁}} = ${qInWall.toFixed(1)}\\,\\mu\\mathrm{C},\\quad q_{\\text{外壁}} = ${qOutWall.toFixed(1)}\\,\\mu\\mathrm{C},\\quad \\vec{E}_{R_1<r<R_2} = 0`,
@@ -343,8 +347,9 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
             type: 'scatter',
             mode: 'lines',
             name: '径向电场 E(r)',
-            x: rs,
-            y: eCurve.map((v) => Math.max(-8, Math.min(8, v))),
+            x: xVals as number[],
+            y: yVals as number[],
+            connectgaps: false,
             line: { color: pal.c, width: 2.6 },
             fill: 'tozeroy',
             fillcolor: 'rgba(184, 74, 39, 0.10)',
@@ -731,7 +736,10 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
       return {
         liveEquationTex:
           `\\frac{r}{R} = ${r.toFixed(2)},\\quad \\frac{\\mathrm{d}B}{\\mathrm{d}t} = ${rate.toFixed(1)}\\,\\mathrm{T/s},\\quad E_i = ${yCur.toFixed(3)}\\,R\\,\\mathrm{V/m}`,
-        statusLine: `在 r = ${r.toFixed(2)} R 处，感生电场在柱面 r = R 处达到峰值 ${(0.5 * absRate).toFixed(2)} R V/m，${rate >= 0 ? '向上磁场增强时，按楞次定律俯视涡旋电场沿顺时针绕行' : '向上磁场减弱时，按楞次定律俯视涡旋电场沿逆时针绕行'}。`,
+        statusLine:
+          Math.abs(rate) < 1e-3
+            ? `在 r = ${r.toFixed(2)} R 处，磁场变化率为零（dB/dt = 0），空间中不激发感生涡旋电场（Ei = 0）。`
+            : `在 r = ${r.toFixed(2)} R 处，感生电场在柱面 r = R 处达到峰值 ${(0.5 * absRate).toFixed(2)} R V/m，${rate > 0 ? '向上磁场增强时，按楞次定律俯视涡旋电场沿顺时针绕行' : '向上磁场减弱时，按楞次定律俯视涡旋电场沿逆时针绕行'}。`,
         chartTitle: '涡旋感生电场强度径向分布 Ei(r)',
         xAxisTitle: '径向距离 r / R',
         yAxisTitle: '感生场强 Ei / R (V/m)',

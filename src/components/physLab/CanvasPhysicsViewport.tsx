@@ -62,6 +62,10 @@ export default function CanvasPhysicsViewport({
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
   const [resetTick, setResetTick] = useState(0);
+  const simTRef = useRef(0);
+  const fftSolverRef = useRef<SplitOperatorQuantumSolver | null>(null);
+  const slitHitsRef = useRef<Array<{ yNorm: number; xJitter: number }>>([]);
+  const simKeyRef = useRef('');
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -69,33 +73,40 @@ export default function CanvasPhysicsViewport({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const fftSolver =
-      kind === 'ch16_well_tunnel_osc' && (params.wellMode ?? 0) === 0
-        ? new SplitOperatorQuantumSolver(params.eRatio ?? 0.75, 4 + Math.round(params.barWidth ?? 2) * 3)
-        : null;
+    const simKey = `${kind}|${resetTick}|${JSON.stringify(params)}`;
+    if (simKeyRef.current !== simKey) {
+      simKeyRef.current = simKey;
+      simTRef.current = 0;
+      fftSolverRef.current =
+        kind === 'ch16_well_tunnel_osc' && (params.wellMode ?? 0) === 0
+          ? new SplitOperatorQuantumSolver(params.eRatio ?? 0.75, 4 + Math.round(params.barWidth ?? 2) * 3)
+          : null;
 
-    // Pre-generate stochastic single-slit electron hits coupled to BOTH slit width a AND acceleration voltage U
-    const slitHits: Array<{ yNorm: number; xJitter: number }> = [];
-    if (kind === 'ch16_wave_uncertainty') {
-      const a = params.slitA ?? 1.0;
-      const accU = params.accVolt ?? 150;
-      const lamNm = 1.2264 / Math.sqrt(Math.max(accU, 25));
-      const aOverLam = a / Math.max(lamNm, 0.02);
-      const rng = mulberry32(Math.round(a * 1000) + Math.round(accU) * 13 + 17);
-      let tries = 0;
-      while (slitHits.length < 280 && tries < 7500) {
-        tries++;
-        const sinTh = (rng() - 0.5) * 1.4;
-        const arg = Math.PI * aOverLam * sinTh;
-        const prob = Math.abs(arg) < 1e-4 ? 1 : (Math.sin(arg) / arg) ** 2;
-        if (rng() < prob) {
-          slitHits.push({ yNorm: sinTh / 0.7, xJitter: (rng() - 0.5) * 14 });
+      const hits: Array<{ yNorm: number; xJitter: number }> = [];
+      if (kind === 'ch16_wave_uncertainty') {
+        const a = params.slitA ?? 1.0;
+        const accU = params.accVolt ?? 150;
+        const lamNm = 1.2264 / Math.sqrt(Math.max(accU, 25));
+        const aOverLam = a / Math.max(lamNm, 0.02);
+        const rng = mulberry32(Math.round(a * 1000) + Math.round(accU) * 13 + 17);
+        let tries = 0;
+        while (hits.length < 280 && tries < 7500) {
+          tries++;
+          const sinTh = (rng() - 0.5) * 1.4;
+          const arg = Math.PI * aOverLam * sinTh;
+          const prob = Math.abs(arg) < 1e-4 ? 1 : (Math.sin(arg) / arg) ** 2;
+          if (rng() < prob) {
+            hits.push({ yNorm: sinTh / 0.7, xJitter: (rng() - 0.5) * 14 });
+          }
         }
       }
+      slitHitsRef.current = hits;
     }
 
+    const fftSolver = fftSolverRef.current;
+    const slitHits = slitHitsRef.current;
+
     let rafId = 0;
-    let simT = 0;
     let lastTs = performance.now();
 
     const drawFrame = (w: number, h: number, t: number) => {
@@ -183,7 +194,7 @@ export default function CanvasPhysicsViewport({
         ctx.fill();
         drawArrow2D(ctx, scX, scY, scX + (ex / emag) * 44, scY - (ey / emag) * 44, palette.d, 2.8);
         ctx.fillStyle = palette.ink;
-        ctx.fillText('热图红高势蓝低势，绿矢量为观测点场强 E = -∇U', 12, 20);
+        ctx.fillText('热图红高势蓝低势，绿矢量为观测点场强 E = -∇U', 12, 20, w - 24);
       } else if (kind === 'ch15_spacetime_lorentz') {
         const beta = params.beta ?? 0.8;
         const gamma = 1 / Math.sqrt(Math.max(1e-5, 1 - beta * beta));
@@ -280,12 +291,13 @@ export default function CanvasPhysicsViewport({
         const v = params.v1 ?? 0.6;
         const cx = w * 0.5;
         const cy = h * 0.52;
-        // Moving emitter emitting spherical wavefronts
+        // Moving emitter emitting spherical wavefronts (strictly subluminal: |emitX - sourceX| = |v|*rad < rad)
+        const sourceX = cx + v * 52;
         const nWaves = 7;
         for (let i = 0; i < nWaves; i++) {
           const age = ((t * 0.9 + i / nWaves) % 1) * 1.15;
-          const emitX = cx - v * age * w * 0.28 + v * 52;
           const rad = age * Math.min(w, h) * 0.42;
+          const emitX = sourceX - v * rad;
           ctx.beginPath();
           ctx.arc(emitX, cy, Math.max(2, rad), 0, Math.PI * 2);
           ctx.strokeStyle = v >= 0 ? palette.b : palette.c;
@@ -623,8 +635,8 @@ export default function CanvasPhysicsViewport({
         ctx.fillRect(slitX - 5, 16, 10, h * 0.5 - halfGap - 16);
         ctx.fillRect(slitX - 5, h * 0.5 + halfGap, 10, h - 16 - (h * 0.5 + halfGap));
 
-        // Diffraction spread rays proportional to lambda / a
-        const spread = Math.min(h * 0.44, (lamNm / Math.max(a, 0.35)) * h * 2.2);
+        // Diffraction first-minimum spread rays matched to simulated electron hits (0.42 * (lam / a) / 0.7 = 0.6 * lam/a)
+        const spread = Math.min(h * 0.44, (lamNm / Math.max(a, 0.35)) * h * 0.6);
         ctx.strokeStyle = palette.c;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
@@ -652,7 +664,7 @@ export default function CanvasPhysicsViewport({
         }
 
         ctx.fillStyle = palette.ink;
-        ctx.fillText(`Δx = ${a.toFixed(1)} nm，U = ${accU} V (λ=${lamNm.toFixed(3)} nm)`, 12, 20);
+        ctx.fillText(`Δx = ${a.toFixed(1)} nm，U = ${accU} V (λ=${lamNm.toFixed(3)} nm)`, 12, 20, w - 24);
       } else if (kind === 'ch16_well_tunnel_osc') {
         const isWell = (params.wellMode ?? 0) === 1;
         if (isWell) {
@@ -695,7 +707,7 @@ export default function CanvasPhysicsViewport({
           }
           ctx.stroke();
           ctx.fillStyle = palette.ink;
-          ctx.fillText(`一维无限深势阱 n = ${n} 定态驻波与概率密度 |ψ|²`, 14, 20);
+          ctx.fillText(`一维无限深势阱 n = ${n} 定态驻波与概率密度 |ψ|²`, 14, 20, w - 28);
         } else if (fftSolver) {
           if (!pausedRef.current) {
             fftSolver.step(2);
@@ -750,6 +762,7 @@ export default function CanvasPhysicsViewport({
             `FFT 量子隧穿，右侧透射概率 ${(fftSolver.transmittedProb() * 100).toFixed(1)}%`,
             12,
             20,
+            w - 24,
           );
         }
       } else if (kind === 'ch17_laser') {
@@ -792,6 +805,7 @@ export default function CanvasPhysicsViewport({
           inverted ? `粒子数反转已达标 (N₂=${(n2 * 100).toFixed(0)}%)，谐振腔受激放大中` : '泵浦尚未达到反转阈值，腔内无激光起振',
           14,
           22,
+          w - 28,
         );
       } else if (kind === 'ch17_band') {
         const eg = params.egEv ?? 1.1;
@@ -862,7 +876,7 @@ export default function CanvasPhysicsViewport({
         }
 
         ctx.fillStyle = palette.ink;
-        ctx.fillText(`Eg = ${eg.toFixed(1)} eV，T = ${tempK} K · 电子右漂 / 空穴左漂`, 14, 20);
+        ctx.fillText(`Eg = ${eg.toFixed(1)} eV，T = ${tempK} K · 电子右漂 / 空穴左漂`, 14, 20, w - 28);
       }
     };
 
@@ -876,13 +890,13 @@ export default function CanvasPhysicsViewport({
         canvas.height = Math.floor(cssH * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawFrame(cssW, cssH, simT);
+      drawFrame(cssW, cssH, simTRef.current);
     };
 
     const renderLoop = (now: number) => {
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
-      simT += dt;
+      simTRef.current += dt;
       renderOnce();
       if (!pausedRef.current) {
         rafId = window.requestAnimationFrame(renderLoop);
@@ -913,7 +927,11 @@ export default function CanvasPhysicsViewport({
       <canvas ref={canvasRef} className="physlab-2d-canvas" />
       <div className="physlab-viewport__hud">
         <span className="physlab-viewport__hint">
-          {kind === 'ch16_well_tunnel_osc' ? '基-2 快速傅里叶分裂算符实时演化' : '双倍分辨率实时物理仿真'}
+          {kind === 'ch16_well_tunnel_osc'
+            ? (params.wellMode ?? 0) === 1
+              ? '一维无限深势阱定态驻波解析演示'
+              : '基-2 快速傅里叶分裂算符实时演化'
+            : '双倍分辨率实时物理仿真'}
         </span>
         <div className="physlab-viewport__btns">
           <button

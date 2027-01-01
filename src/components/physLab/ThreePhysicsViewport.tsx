@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import type { FormulaAtlasKind, QuantityTone } from '../formulaAtlas/formulaQuantityData';
 import type { LabPalette } from './labCatalog';
-import { integrateLorentzHelix } from './physicsKernels';
+import { integrateLorentzHelix, integrateMotionalRail } from './physicsKernels';
 
 interface Callout3D {
   text: string;
@@ -338,14 +338,21 @@ export default function ThreePhysicsViewport({
       // Position vector r from dq to P
       const rVec = pPos.clone().sub(dqSphere.position);
       const rArrow = addVectorArrow(modelGroup, dqSphere.position, rVec, rVec.length() - 0.12, palette.b);
-      const eMag = 1.9 * ((params.xRatio ?? 0.71) / Math.pow(1 + (params.xRatio ?? 0.71) ** 2, 1.5)) * 2.5;
+      const xRatioVal = params.xRatio ?? 0.71;
+      const eMag = 1.9 * (xRatioVal / Math.pow(1 + xRatioVal ** 2, 1.5)) * 2.5;
       const dEArrow = addVectorArrow(modelGroup, pPos, rVec, 1.25, palette.c);
-      addVectorArrow(modelGroup, pPos, new THREE.Vector3(1, 0, 0), Math.max(0.25, eMag), palette.d, 0.32, 0.16);
+      if (xRatioVal >= 0.02) {
+        addVectorArrow(modelGroup, pPos, new THREE.Vector3(1, 0, 0), Math.max(0.25, eMag), palette.d, 0.32, 0.16);
+      }
 
       callouts.push(
         { text: '电荷元 dq', pos: new THREE.Vector3(-1.1, 1.62, 0), tone: 'a' },
         { text: '位矢 r, r̂', pos: new THREE.Vector3(-1.1 + xPos * 0.45, 0.85, 0), tone: 'b' },
-        { text: '合场强 Ex', pos: new THREE.Vector3(-1.1 + xPos + Math.max(0.4, eMag), 0.32, 0), tone: 'd' },
+        {
+          text: xRatioVal < 0.02 ? '圆心合场强 E = 0' : '合场强 Ex',
+          pos: new THREE.Vector3(-1.1 + xPos + (xRatioVal < 0.02 ? 0.25 : Math.max(0.4, eMag)), 0.32, 0),
+          tone: 'd',
+        },
         { text: '元场强 dE', pos: pPos.clone().add(rVec.clone().normalize().multiplyScalar(1.35)), tone: 'c' },
       );
 
@@ -408,7 +415,11 @@ export default function ThreePhysicsViewport({
         { text: isShell ? '薄球壳 R' : '带电球 q内 (R)', pos: new THREE.Vector3(-0.6, -0.4, 0.8), tone: 'a' },
         { text: `高斯面 S (r=${(params.rRatio ?? 1.35).toFixed(2)}R)`, pos: new THREE.Vector3(-rScaled * 0.8, rScaled * 0.85, 0), tone: 'b' },
         { text: '面元 dS', pos: dsDir.clone().multiplyScalar(rScaled + 0.85), tone: 'd' },
-        { text: '场强 E', pos: new THREE.Vector3(rScaled + Math.max(0.4, eScale), 0.2, 0), tone: 'c' },
+        {
+          text: eScale <= 0.05 ? '壳内场强 E = 0' : '场强 E',
+          pos: new THREE.Vector3(rScaled + Math.max(0.4, eScale), 0.2, 0),
+          tone: 'c',
+        },
       );
       animators.push((t) => {
         modelGroup.rotation.y = t * 0.22;
@@ -822,10 +833,25 @@ export default function ThreePhysicsViewport({
       callouts.push(
         { text: '外磁场 B', pos: new THREE.Vector3(2.2, 1.35, -0.8), tone: 'd' },
         { text: `磁矩 pm (θ=${deg}°)`, pos: new THREE.Vector3(Math.cos(rad) * 2.05, Math.sin(rad) * 2.05, 0), tone: 'b' },
-        { text: '磁力矩 M = pm×B', pos: new THREE.Vector3(0, -0.3, -1.65), tone: 'c' },
+        {
+          text: mScale <= 0.08 ? '磁力矩 M = 0' : '磁力矩 M = pm×B',
+          pos: new THREE.Vector3(0, -0.3, -1.65),
+          tone: 'c',
+        },
       );
     } else if (kind === 'ch14_motional_rail') {
       const B = params.B ?? 1.2;
+      const R = params.R ?? 1.2;
+      const driven = (params.driven ?? 0) === 1;
+      const railSamples = integrateMotionalRail(B, 1.0, R, 2.0, driven, 90);
+      const maxI = Math.max(0.1, ...railSamples.map((s) => s.current));
+      // Pre-integrate normalized unidirectional travel distance along +X
+      const distNorm: number[] = [0];
+      for (let i = 1; i < railSamples.length; i++) {
+        distNorm.push(distNorm[i - 1] + railSamples[i].v);
+      }
+      const totalDist = Math.max(1e-4, distNorm[distNorm.length - 1]);
+
       // U-shaped metallic rail in XZ plane
       const railMat = new THREE.MeshStandardMaterial({ color: palette.ink, metalness: 0.7, roughness: 0.3 });
       const topRail = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.1, 0.12), railMat);
@@ -841,7 +867,7 @@ export default function ThreePhysicsViewport({
         addVectorArrow(modelGroup, new THREE.Vector3(bx, 1.35, bz), new THREE.Vector3(0, -1, 0), 1.45 + B * 0.2, palette.b, 0.24, 0.11);
       }
 
-      // Sliding copper conductor rod
+      // Sliding copper conductor rod moving unidirectionally along +X
       const rodGroup = new THREE.Group();
       const rod = new THREE.Mesh(
         new THREE.CylinderGeometry(0.09, 0.09, 2.45, 20),
@@ -849,25 +875,35 @@ export default function ThreePhysicsViewport({
       );
       rod.rotation.x = Math.PI / 2;
       rodGroup.add(rod);
-      // v arrow (+X), v x B arrow (-Z toward high potential end)
-      addVectorArrow(rodGroup, new THREE.Vector3(0, 0.18, 0), new THREE.Vector3(1, 0, 0), 1.05, palette.a, 0.24, 0.12);
-      addVectorArrow(rodGroup, new THREE.Vector3(0, 0.18, 0.65), new THREE.Vector3(0, 0, -1), 1.3, palette.c, 0.24, 0.12);
-      addVectorArrow(rodGroup, new THREE.Vector3(0, 0.18, 0), new THREE.Vector3(-1, 0, 0), 0.78, palette.d, 0.22, 0.1);
+      // v arrow (+X), v x B arrow (-Z toward high potential end), F_amp (-X)
+      const vArrow = addVectorArrow(rodGroup, new THREE.Vector3(0, 0.18, 0), new THREE.Vector3(1, 0, 0), 1.05, palette.a, 0.24, 0.12);
+      const vxbArrow = addVectorArrow(rodGroup, new THREE.Vector3(0, 0.18, 0.65), new THREE.Vector3(0, 0, -1), 1.3, palette.c, 0.24, 0.12);
+      const fAmpArrow = addVectorArrow(rodGroup, new THREE.Vector3(0, 0.18, 0), new THREE.Vector3(-1, 0, 0), 0.78, palette.d, 0.22, 0.1);
       modelGroup.add(rodGroup);
 
       callouts.push(
         { text: '外磁场 B', pos: new THREE.Vector3(-1.1, 1.55, -0.45), tone: 'b' },
-        { text: '速度 v', pos: new THREE.Vector3(1.1, 0.45, 0), tone: 'a' },
+        { text: '速度 v (+X)', pos: new THREE.Vector3(1.1, 0.45, 0), tone: 'a' },
         { text: '非静电力 v×B (+极)', pos: new THREE.Vector3(0.2, 0.45, -1.25), tone: 'c' },
         { text: '安培阻力 F安', pos: new THREE.Vector3(-0.85, 0.45, 0.25), tone: 'd' },
       );
 
       animators.push((t) => {
-        rodGroup.position.x = -0.5 + 1.3 * (0.5 - 0.5 * Math.cos(t * 1.15));
+        const frac = (t * 0.28) % 1;
+        const idx = Math.min(railSamples.length - 1, Math.floor(frac * (railSamples.length - 1)));
+        const sample = railSamples[idx];
+        const xNorm = distNorm[idx] / totalDist;
+        rodGroup.position.x = -1.35 + xNorm * 2.85;
+        const vLen = Math.max(0.18, (sample.v / 2.0) * 1.15);
+        const iLen = Math.max(0.18, (sample.current / maxI) * 1.35);
+        vArrow.setLength(vLen, Math.min(0.24, vLen * 0.35), 0.11);
+        vxbArrow.setLength(iLen, Math.min(0.24, iLen * 0.35), 0.11);
+        fAmpArrow.setLength(Math.max(0.16, iLen * 0.72), Math.min(0.22, iLen * 0.3), 0.1);
       });
     } else if (kind === 'ch14_vortex_efield') {
       const rLoop = Math.max(0.25, (params.rRatio ?? 1.25) * 0.92);
       const rate = params.dBdt ?? 1.2;
+      const isZeroRate = Math.abs(rate) < 1e-3;
       // Cylindrical changing B core of radius R = 0.92
       const core = new THREE.Mesh(
         new THREE.CylinderGeometry(0.92, 0.92, 3.2, 32),
@@ -888,24 +924,32 @@ export default function ThreePhysicsViewport({
 
       // Lenz's law for upward (+Y) B: dB/dt > 0 induces clockwise E_i viewed from +Y (orig x tan = -Y)
       const cwSign = rate >= 0 ? 1 : -1;
-      for (let k = 0; k < 4; k++) {
-        const a = (k * Math.PI) / 2;
-        const orig = new THREE.Vector3(rLoop * Math.cos(a), 0, rLoop * Math.sin(a));
-        const tan = new THREE.Vector3(-Math.sin(a) * cwSign, 0, Math.cos(a) * cwSign);
-        addVectorArrow(ringGroup, orig, tan, 0.72, palette.c, 0.24, 0.11);
+      if (!isZeroRate) {
+        for (let k = 0; k < 4; k++) {
+          const a = (k * Math.PI) / 2;
+          const orig = new THREE.Vector3(rLoop * Math.cos(a), 0, rLoop * Math.sin(a));
+          const tan = new THREE.Vector3(-Math.sin(a) * cwSign, 0, Math.cos(a) * cwSign);
+          addVectorArrow(ringGroup, orig, tan, 0.72, palette.c, 0.24, 0.11);
+        }
       }
       modelGroup.add(ringGroup);
 
       callouts.push(
         { text: '变化磁场 B(t), R', pos: new THREE.Vector3(0.25, 1.75, 0), tone: 'a' },
         { text: `环路 r = ${(params.rRatio ?? 1.25).toFixed(2)} R`, pos: new THREE.Vector3(-rLoop - 0.1, 0.35, 0), tone: 'b' },
-        { text: rate >= 0 ? '顺时针涡旋场 Ei' : '逆时针涡旋场 Ei', pos: new THREE.Vector3(rLoop + 0.2, -0.3, 0.65), tone: 'c' },
+        {
+          text: isZeroRate ? 'dB/dt = 0，Ei = 0' : rate > 0 ? '顺时针涡旋场 Ei' : '逆时针涡旋场 Ei',
+          pos: new THREE.Vector3(rLoop + 0.2, -0.3, 0.65),
+          tone: 'c',
+        },
       );
 
-      // Negative rotation.y spins clockwise viewed from +Y, matching tangent arrows
-      animators.push((t) => {
-        ringGroup.rotation.y = -t * 0.55 * cwSign;
-      });
+      // Negative rotation.y spins clockwise viewed from +Y, matching tangent arrows; static when dB/dt = 0
+      if (!isZeroRate) {
+        animators.push((t) => {
+          ringGroup.rotation.y = -t * 0.55 * cwSign;
+        });
+      }
     } else if (kind === 'ch14_inductance_rl') {
       // 3D Helical primary solenoid + coupled coaxial secondary coil
       const pts: THREE.Vector3[] = [];

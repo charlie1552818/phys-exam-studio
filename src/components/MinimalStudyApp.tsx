@@ -33,9 +33,12 @@ import {
 import { AppearanceMenu } from './AppearanceMenu';
 import { PwaInstallAction } from './PwaInstallAction';
 import { DiagramRenderer } from './InteractiveDiagrams';
-import { QuestionPhysicsVisualizer } from './QuestionPhysicsVisualizer';
+import {
+  QuestionPhysicsVisualizer,
+  resolveLabKindFromSpec,
+  specToInitialParams,
+} from './QuestionPhysicsVisualizer';
 import { PhysLabStudio } from './physLab/PhysLabStudio';
-import { resolveFormulaAtlasKind } from './formulaAtlas/formulaQuantityData';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { ToastNotice } from './UiPrimitives';
 
@@ -674,12 +677,17 @@ export function MinimalStudyApp({
                   <p className="min-formula-hero__scene">{currentSpec.scenario}</p>
                 </div>
 
-                <PhysLabStudio
-                  kind={resolveFormulaAtlasKind(
-                    currentSpec.kind,
-                    `${currentQ.stemMarkdown} ${currentSpec.title}`,
-                  )}
-                />
+                {(() => {
+                  const extraText = `${currentQ.stemMarkdown} ${(currentQ.options ?? []).map((o) => o.text).join(' ')} ${currentQ.answerMarkdown ?? ''}`;
+                  const resolvedKind = resolveLabKindFromSpec(currentSpec, extraText);
+                  const initParams = specToInitialParams(currentSpec, resolvedKind, extraText);
+                  return (
+                    <PhysLabStudio
+                      kind={resolvedKind}
+                      initialParams={initParams}
+                    />
+                  );
+                })()}
 
                 <QuestionPhysicsVisualizer
                   question={currentQ}
@@ -747,7 +755,7 @@ export function MinimalStudyApp({
                     <RichExamContent markdown={currentQ.stemMarkdown} />
                   </div>
 
-                  <DiagramRenderer type={currentQ.diagramType} />
+                  {!currentSpec && <DiagramRenderer type={currentQ.diagramType} />}
 
                   {/* Objective MCQ options: clean before answering, highlight user pick & grading after submit */}
                   {currentQ.options.length > 0 && (
@@ -952,14 +960,22 @@ export function MinimalStudyApp({
                   </p>
                 </div>
                 <div className="min-f-row__vis">
-                  <PhysLabStudio
-                    kind={resolveFormulaAtlasKind(
-                      getFormulaVisualSpec(f.id, f.chapterId).kind,
-                      `${f.name} ${f.condition}`,
-                    )}
-                    compact
-                    bypassPredictionGate
-                  />
+                  {(() => {
+                    const fSpec = getFormulaVisualSpec(f.id, f.chapterId);
+                    const fText = `${f.name} ${f.condition}`;
+                    const fKind = resolveLabKindFromSpec(fSpec, fText);
+                    const fInit = specToInitialParams(fSpec, fKind, fText);
+                    return (
+                      <PhysLabStudio
+                        kind={fKind}
+                        initialParams={fInit}
+                        compact
+                        bypassPredictionGate
+                        collapsible
+                        defaultExpanded={false}
+                      />
+                    );
+                  })()}
                 </div>
               </article>
             ))}

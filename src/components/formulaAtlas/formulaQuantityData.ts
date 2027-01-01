@@ -465,9 +465,14 @@ export function resolveSlideAtlasKind(
 export function inferAtlasKindFromText(chapterId: string, text: string): FormulaAtlasKind {
   const s = text || '';
   if (chapterId === 'ch11') {
-    if (/偏心|挖去|割补|空腔|顶角|正方体.*中心|立方体/i.test(s)) return 'ch11_cavity_flux';
-    if (/电势|电位|等势|梯度|环路|电场力.*功/i.test(s)) return 'ch11_potential_grad';
-    if (/高斯|电通量|同心.*球|无限长|无限大.*平面/i.test(s)) return 'ch11_gauss_radial';
+    if (/偏心|挖去|割补|空腔|顶[角点]|正方体.*中心|立方体.*(?:顶[角点]|中心)|正方形.*(?:中心|平面).*(?:a\/2|\\d?frac\{a\}\{2\})/i.test(s)) {
+      return 'ch11_cavity_flux';
+    }
+    if (/等势|电势梯度|梯度|环路定理|电场力.*功|电势能|电位能/i.test(s)) return 'ch11_potential_grad';
+    if (/高斯|电通量|闭合曲面|均匀带电球面|电场线条数|同轴.*圆柱|同心.*球|无限长.*带电|无限大.*平面/i.test(s)) {
+      return 'ch11_gauss_radial';
+    }
+    if (/电势|电位/i.test(s)) return 'ch11_potential_grad';
     return 'ch11_coulomb_superpos';
   }
   if (chapterId === 'ch12') {
