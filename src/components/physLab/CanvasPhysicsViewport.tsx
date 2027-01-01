@@ -74,19 +74,22 @@ export default function CanvasPhysicsViewport({
         ? new SplitOperatorQuantumSolver(params.eRatio ?? 0.75, 4 + Math.round(params.barWidth ?? 2) * 3)
         : null;
 
-    // Pre-generate stochastic single-slit electron hits for deterministic crisp rendering
+    // Pre-generate stochastic single-slit electron hits coupled to BOTH slit width a AND acceleration voltage U
     const slitHits: Array<{ yNorm: number; xJitter: number }> = [];
     if (kind === 'ch16_wave_uncertainty') {
       const a = params.slitA ?? 1.0;
-      const rng = mulberry32(Math.round(a * 1000) + 17);
+      const accU = params.accVolt ?? 150;
+      const lamNm = 1.2264 / Math.sqrt(Math.max(accU, 25));
+      const aOverLam = a / Math.max(lamNm, 0.02);
+      const rng = mulberry32(Math.round(a * 1000) + Math.round(accU) * 13 + 17);
       let tries = 0;
-      while (slitHits.length < 280 && tries < 6000) {
+      while (slitHits.length < 280 && tries < 7500) {
         tries++;
-        const u = (rng() - 0.5) * 4.4;
-        const arg = Math.PI * a * u;
+        const sinTh = (rng() - 0.5) * 1.4;
+        const arg = Math.PI * aOverLam * sinTh;
         const prob = Math.abs(arg) < 1e-4 ? 1 : (Math.sin(arg) / arg) ** 2;
         if (rng() < prob) {
-          slitHits.push({ yNorm: u / 2.2, xJitter: (rng() - 0.5) * 14 });
+          slitHits.push({ yNorm: sinTh / 0.7, xJitter: (rng() - 0.5) * 14 });
         }
       }
     }
@@ -131,25 +134,30 @@ export default function CanvasPhysicsViewport({
           }
         }
 
-        // RK4 traced field lines from left positive charge
+        // RK4 traced field lines from every positive charge
         ctx.strokeStyle = palette.c;
         ctx.lineWidth = 1.5;
-        for (let k = 0; k < 12; k++) {
-          const ang = (k / 12) * Math.PI * 2;
-          let x = -0.9 + 0.14 * Math.cos(ang);
-          let y = 0.14 * Math.sin(ang);
-          ctx.beginPath();
-          ctx.moveTo(toX(x), toY(y));
-          for (let step = 0; step < 90; step++) {
-            const { ex, ey } = evalElectrostatic2D(x, y, charges);
-            const mag = Math.hypot(ex, ey);
-            if (mag < 1e-4) break;
-            x += (ex / mag) * 0.06;
-            y += (ey / mag) * 0.06;
-            ctx.lineTo(toX(x), toY(y));
-            if (Math.hypot(x - 0.9, y) < 0.14 || Math.abs(x) > 2.4 || Math.abs(y) > 1.6) break;
+        const posCharges = charges.filter((c) => c.q > 0);
+        for (const src of posCharges) {
+          const lineCount = posCharges.length > 1 ? 10 : 12;
+          for (let k = 0; k < lineCount; k++) {
+            const ang = (k / lineCount) * Math.PI * 2 + 0.12;
+            let x = src.x + 0.14 * Math.cos(ang);
+            let y = src.y + 0.14 * Math.sin(ang);
+            ctx.beginPath();
+            ctx.moveTo(toX(x), toY(y));
+            for (let step = 0; step < 90; step++) {
+              const { ex, ey } = evalElectrostatic2D(x, y, charges);
+              const mag = Math.hypot(ex, ey);
+              if (mag < 1e-4) break;
+              x += (ex / mag) * 0.06;
+              y += (ey / mag) * 0.06;
+              ctx.lineTo(toX(x), toY(y));
+              const hitSink = charges.some((c) => c.q < 0 && Math.hypot(x - c.x, y - c.y) < 0.14);
+              if (hitSink || Math.abs(x) > 2.4 || Math.abs(y) > 1.6) break;
+            }
+            ctx.stroke();
           }
-          ctx.stroke();
         }
 
         // Charges & probe vector E = -grad U
@@ -200,18 +208,18 @@ export default function CanvasPhysicsViewport({
         ctx.stroke();
         ctx.restore();
         ctx.fillStyle = palette.a;
-        ctx.fillText('光锥 x=ct', ox + axisLen * 0.65, oy - axisLen * 0.82);
+        ctx.fillText(w < 380 ? '光锥' : '光锥 x=ct', ox + axisLen * 0.34, oy - axisLen * 0.92);
 
         // Tilted ct' and x' axes by angle atan(beta)
         drawArrow2D(ctx, ox, oy, ox + axisLen * 0.9 * beta, oy - axisLen * 0.9, palette.c, 2.2);
         drawArrow2D(ctx, ox, oy, ox + axisLen * 0.9, oy - axisLen * 0.9 * beta, palette.b, 2.2);
         ctx.fillStyle = palette.c;
-        ctx.fillText("ct'", ox + axisLen * 0.9 * beta + 4, oy - axisLen * 0.88);
+        ctx.fillText("ct'", ox + axisLen * 0.9 * beta - 18, oy - axisLen * 0.92);
         ctx.fillStyle = palette.b;
-        ctx.fillText("x'", ox + axisLen * 0.92, oy - axisLen * 0.9 * beta);
+        ctx.fillText("x'", ox + axisLen * 0.91, Math.min(oy - 4, oy - axisLen * 0.9 * beta + 14));
 
         // Right half: animated light clock + contracted spacecraft bar
-        const rx = w * 0.56;
+        const rx = w * 0.55;
         ctx.strokeStyle = palette.grid;
         ctx.beginPath();
         ctx.moveTo(w * 0.51, 16);
@@ -219,20 +227,20 @@ export default function CanvasPhysicsViewport({
         ctx.stroke();
 
         // Proper rod vs contracted rod
-        const fullW = w * 0.36;
+        const fullW = w * 0.38;
         const contW = fullW / gamma;
         ctx.fillStyle = palette.b;
-        ctx.fillRect(rx, 38, fullW, 16);
+        ctx.fillRect(rx, 38, fullW, 14);
         ctx.fillStyle = palette.ink;
-        ctx.fillText('静止原长 l₀', rx, 32);
+        ctx.fillText('静止原长 l₀', rx, 31);
 
         ctx.fillStyle = palette.c;
-        ctx.fillRect(rx, 80, contW, 16);
+        ctx.fillRect(rx, 78, contW, 14);
         ctx.fillStyle = palette.ink;
-        ctx.fillText(`运动收缩 l = ${(1 / gamma).toFixed(2)} l₀`, rx, 74);
+        ctx.fillText(`收缩 l = ${(1 / gamma).toFixed(2)} l₀`, rx, 71);
 
-        // Animated bouncing photon in moving light clock
-        const topY = 128;
+        // Animated bouncing photon strictly synchronized with light-clock triangular path
+        const topY = 122;
         const botY = h - 32;
         ctx.strokeStyle = palette.ink;
         ctx.lineWidth = 2.6;
@@ -243,24 +251,31 @@ export default function CanvasPhysicsViewport({
         ctx.lineTo(rx + fullW, botY);
         ctx.stroke();
 
-        const cyc = (t * 0.7) % 2;
-        const frac = cyc < 1 ? cyc : 2 - cyc;
-        const px = rx + 16 + (fullW - 32) * ((t * 0.35 * Math.max(beta, 0.25)) % 1);
-        const py = botY - frac * (botY - topY);
+        const cyc = (t * 0.65) % 2; // 0..1 goes up, 1..2 goes down
+        const fracY = cyc < 1 ? cyc : 2 - cyc;
+        const fracX = cyc * 0.5; // 0 -> 0.5 at mirror peak -> 1.0 at bottom return
+        const horizSpan = (fullW - 28) * beta;
+        const startX = rx + 14 + (fullW - 28 - horizSpan) * 0.5;
+        const px = startX + horizSpan * fracX;
+        const py = botY - fracY * (botY - topY);
         ctx.strokeStyle = palette.a;
         ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(rx + 16, botY);
-        ctx.lineTo(rx + 16 + (fullW - 32) * 0.5, topY);
-        ctx.lineTo(rx + fullW - 16, botY);
+        ctx.moveTo(startX, botY);
+        ctx.lineTo(startX + horizSpan * 0.5, topY);
+        ctx.lineTo(startX + horizSpan, botY);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.arc(px, py, 5.5, 0, Math.PI * 2);
         ctx.fillStyle = palette.a;
         ctx.fill();
         ctx.fillStyle = palette.muted;
-        ctx.fillText(`光钟斜行路程放大 γ = ${gamma.toFixed(2)} 倍`, rx, h - 10);
+        ctx.fillText(
+          w < 380 ? `光钟 γ = ${gamma.toFixed(2)}` : `光钟斜行路程放大 γ = ${gamma.toFixed(2)} 倍`,
+          rx,
+          h - 10,
+        );
       } else if (kind === 'ch15_vel_doppler') {
         const v = params.v1 ?? 0.6;
         const cx = w * 0.5;
@@ -330,69 +345,141 @@ export default function CanvasPhysicsViewport({
         ctx.lineWidth = 1.4;
         ctx.strokeRect(baseX - 12, padB - 12, 12, 12);
 
+        // Non-overlapping energy-momentum readout panel (top-left) + base label
         ctx.fillStyle = palette.b;
-        ctx.fillText('静能 E₀ = m₀c² = 1.00', padL + 10, padB + 22);
-        ctx.fillStyle = palette.a;
-        ctx.fillText(`动量能 pc = ${pc.toFixed(2)} E₀`, baseX + 10, (padB + topY) * 0.5);
+        ctx.fillText('静能 E₀ = m₀c² = 1.00', padL, padB + 22);
+        const infoX = 14;
         ctx.fillStyle = palette.c;
-        ctx.fillText(`总能 E = ${gamma.toFixed(2)} E₀`, padL + 12, Math.max(24, (padB + topY) * 0.5 - 12));
+        ctx.fillText(`总能 E = ${gamma.toFixed(2)} E₀`, infoX, 22);
+        ctx.fillStyle = palette.a;
+        ctx.fillText(`动量能 pc = ${pc.toFixed(2)} E₀`, infoX, 40);
         ctx.fillStyle = palette.d;
-        ctx.fillText(`动能 Ek = ${(gamma - 1).toFixed(2)} E₀`, baseX + 10, Math.max(24, topY + 8));
+        ctx.fillText(`动能 Ek = ${(gamma - 1).toFixed(2)} E₀`, infoX, 58);
       } else if (kind === 'ch16_blackbody_photo') {
-        const lam = params.lambdaNm ?? 300;
-        const w0 = params.workEv ?? 2.3;
-        const ePh = 1239.84 / lam;
-        const ek = Math.max(0, ePh - w0);
-        const phColor = wavelengthToHex(lam);
+        const isBlackbody = (params.subTab ?? 0) === 1;
+        if (isBlackbody) {
+          const tempK = params.tempK ?? 5000;
+          const lamPeak = 2.89777e6 / tempK;
+          const glowHex = wavelengthToHex(Math.min(740, Math.max(390, lamPeak)));
 
-        // Vacuum tube silhouette
-        ctx.strokeStyle = palette.grid;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(32, 36, w - 64, h - 76);
+          // Heated blackbody isothermal cavity on left
+          const cavX = 28;
+          const cavY = 44;
+          const cavW = Math.min(130, w * 0.34);
+          const cavH = h - 94;
+          ctx.fillStyle = palette.ink;
+          ctx.fillRect(cavX, cavY, cavW, cavH);
+          const radGrad = ctx.createRadialGradient(
+            cavX + cavW * 0.5,
+            cavY + cavH * 0.5,
+            6,
+            cavX + cavW * 0.5,
+            cavY + cavH * 0.5,
+            cavW * 0.52,
+          );
+          radGrad.addColorStop(0, '#fff7ed');
+          radGrad.addColorStop(0.55, glowHex);
+          radGrad.addColorStop(1, 'rgba(28, 27, 24, 0.92)');
+          ctx.fillStyle = radGrad;
+          ctx.fillRect(cavX + 12, cavY + 12, cavW - 24, cavH - 24);
+          // Small pinhole aperture on right wall
+          ctx.fillStyle = '#fff7ed';
+          ctx.fillRect(cavX + cavW - 12, cavY + cavH * 0.5 - 6, 13, 12);
 
-        // Cathode & Anode plates
-        ctx.fillStyle = palette.d;
-        ctx.fillRect(46, 54, 16, h - 112);
-        ctx.fillStyle = palette.b;
-        ctx.fillRect(w - 64, 54, 12, h - 112);
-
-        // Animated colored photon wavepackets hitting cathode
-        for (let i = 0; i < 3; i++) {
-          const frac = (t * 0.65 + i / 3) % 1;
-          const x = 190 - frac * 124;
-          const y = 66 + i * 38 + frac * 18;
-          ctx.strokeStyle = phColor;
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          for (let dx = -18; dx <= 18; dx += 3) {
-            const wy = Math.sin(dx * 0.45 - t * 9) * 5;
-            if (dx === -18) ctx.moveTo(x + dx, y + wy);
-            else ctx.lineTo(x + dx, y + wy);
-          }
-          ctx.stroke();
-        }
-
-        // Photoelectrons ejected if ek > 0
-        if (ek > 0) {
-          const speed = 0.4 + Math.min(1.2, ek * 0.3);
-          for (let i = 0; i < 6; i++) {
-            const frac = (t * speed + i / 6) % 1;
-            const ex = 66 + frac * (w - 138);
-            const ey = 72 + ((i * 29) % Math.max(40, h - 140));
+          // Emitted thermal radiation wavepackets from pinhole
+          const beamX0 = cavX + cavW + 4;
+          const beamW = Math.max(60, w - beamX0 - 24);
+          for (let i = 0; i < 3; i++) {
+            const frac = (t * 0.75 + i / 3) % 1;
+            const px = beamX0 + frac * (beamW - 28);
+            const py = cavY + cavH * 0.5 + (i - 1) * 20;
+            ctx.strokeStyle = glowHex;
+            ctx.lineWidth = 2.4;
             ctx.beginPath();
-            ctx.arc(ex, ey, 5, 0, Math.PI * 2);
-            ctx.fillStyle = palette.c;
-            ctx.fill();
+            for (let dx = -14; dx <= 14; dx += 2) {
+              const wy = Math.sin(dx * (0.35 + (tempK - 2000) / 8000) - t * 10) * 5;
+              if (dx === -14) ctx.moveTo(px + dx, py + wy);
+              else ctx.lineTo(px + dx, py + wy);
+            }
+            ctx.stroke();
           }
+
+          // Visible spectrum bar + Wien peak marker at bottom right
+          const spY = h - 42;
+          const spH = 14;
+          const barGrad = ctx.createLinearGradient(beamX0, 0, beamX0 + beamW, 0);
+          barGrad.addColorStop(0, '#7C3AED');
+          barGrad.addColorStop(0.22, '#2563EB');
+          barGrad.addColorStop(0.42, '#16A34A');
+          barGrad.addColorStop(0.62, '#EAB308');
+          barGrad.addColorStop(0.82, '#DC2626');
+          barGrad.addColorStop(1, '#7F1D1D');
+          ctx.fillStyle = barGrad;
+          ctx.fillRect(beamX0, spY, beamW, spH);
+          const peakPos = Math.max(0, Math.min(1, (lamPeak - 300) / 900));
+          const mx = beamX0 + peakPos * beamW;
+          drawArrow2D(ctx, mx, spY - 18, mx, spY - 2, palette.ink, 2);
+
+          ctx.fillStyle = palette.ink;
+          ctx.fillText(`黑体空腔 T = ${tempK} K，峰值波长 λm = ${lamPeak.toFixed(0)} nm`, 14, 22);
+          ctx.fillStyle = palette.muted;
+          ctx.fillText('升温时峰位蓝移，总辐出度按 T⁴ 增长', 14, h - 10);
+        } else {
+          const lam = params.lambdaNm ?? 300;
+          const w0 = params.workEv ?? 2.3;
+          const ePh = 1239.84 / lam;
+          const ek = Math.max(0, ePh - w0);
+          const phColor = wavelengthToHex(lam);
+
+          // Vacuum tube silhouette
+          ctx.strokeStyle = palette.grid;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(32, 36, w - 64, h - 76);
+
+          // Cathode & Anode plates
+          ctx.fillStyle = palette.d;
+          ctx.fillRect(46, 54, 16, h - 112);
+          ctx.fillStyle = palette.b;
+          ctx.fillRect(w - 64, 54, 12, h - 112);
+
+          // Animated colored photon wavepackets hitting cathode
+          for (let i = 0; i < 3; i++) {
+            const frac = (t * 0.65 + i / 3) % 1;
+            const x = 190 - frac * 124;
+            const y = 66 + i * 38 + frac * 18;
+            ctx.strokeStyle = phColor;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            for (let dx = -18; dx <= 18; dx += 3) {
+              const wy = Math.sin(dx * 0.45 - t * 9) * 5;
+              if (dx === -18) ctx.moveTo(x + dx, y + wy);
+              else ctx.lineTo(x + dx, y + wy);
+            }
+            ctx.stroke();
+          }
+
+          // Photoelectrons ejected if ek > 0
+          if (ek > 0) {
+            const speed = 0.4 + Math.min(1.2, ek * 0.3);
+            for (let i = 0; i < 6; i++) {
+              const frac = (t * speed + i / 6) % 1;
+              const ex = 66 + frac * (w - 138);
+              const ey = 72 + ((i * 29) % Math.max(40, h - 140));
+              ctx.beginPath();
+              ctx.arc(ex, ey, 5, 0, Math.PI * 2);
+              ctx.fillStyle = palette.c;
+              ctx.fill();
+            }
+          }
+          ctx.fillStyle = palette.ink;
+          ctx.fillText(`入射光 λ = ${lam} nm，光子能量 ${ePh.toFixed(2)} eV`, 24, 22);
+          ctx.fillStyle = ek > 0 ? palette.c : palette.muted;
+          ctx.fillText(
+            ek > 0 ? `光电子最大初动能 Ek,max = ${ek.toFixed(2)} eV` : '低于红限频率，无光电子逸出',
+            24,
+            h - 14,
+          );
         }
-        ctx.fillStyle = palette.ink;
-        ctx.fillText(`入射光 λ = ${lam} nm，光子能量 ${ePh.toFixed(2)} eV`, 32, 22);
-        ctx.fillStyle = ek > 0 ? palette.c : palette.muted;
-        ctx.fillText(
-          ek > 0 ? `逸出光电子最大初动能 Ek,max = ${ek.toFixed(2)} eV` : `未达截止频率，无光电子逸出`,
-          32,
-          h - 14,
-        );
       } else if (kind === 'ch16_compton') {
         const phi = params.phiDeg ?? 90;
         const lam0 = params.lambda0 ?? 50;
@@ -451,24 +538,26 @@ export default function CanvasPhysicsViewport({
         }
 
         ctx.fillStyle = palette.a;
-        ctx.fillText(`入射 λ₀ = ${lam0} pm`, 24, cy - 14);
+        ctx.fillText(`入射 λ₀ = ${lam0} pm`, 16, cy - 16);
         ctx.fillStyle = palette.c;
-        ctx.fillText(`散射 φ=${phi}°, λ=${k.lambdaPm.toFixed(1)}pm`, Math.min(w - 155, Math.max(12, sx - 30)), Math.max(20, sy - 10));
+        const scLblY = phi >= 155 ? Math.max(22, cy - 42) : Math.max(22, sy - 10);
+        const scLblX = Math.min(w - 150, Math.max(16, sx - 28));
+        ctx.fillText(`散射 φ=${phi}°, λ=${k.lambdaPm.toFixed(1)}pm`, scLblX, scLblY);
         ctx.fillStyle = palette.d;
-        ctx.fillText(`反冲电子 θ=${k.thetaDeg.toFixed(1)}°`, Math.min(w - 125, Math.max(12, ex - 20)), Math.min(h - 12, ey + 16));
+        ctx.fillText(`反冲电子 θ=${k.thetaDeg.toFixed(1)}°`, Math.min(w - 125, Math.max(16, ex - 20)), Math.min(h - 12, ey + 18));
       } else if (kind === 'ch16_bohr_hydrogen') {
         const nH = Math.max(2, Math.round(params.nHigh ?? 4));
         const nL = Math.min(nH - 1, Math.max(1, Math.round(params.nLow ?? 2)));
         const dE = -13.6 / (nH * nH) - -13.6 / (nL * nL);
         const lamNm = 1239.84 / Math.max(dE, 1e-6);
         const phHex = wavelengthToHex(lamNm);
-        const cx = w * 0.48;
-        const cy = h * 0.52;
-        const maxR = Math.min(w, h) * 0.42;
+        const cx = w * 0.46;
+        const cy = h * 0.54;
+        const maxR = Math.min(w, h) * 0.40;
 
-        // Concentric quantized orbits
-        for (let n = 1; n <= 5; n++) {
-          const r = maxR * (0.14 + 0.86 * (n / 5) ** 1.45);
+        // Concentric quantized orbits n = 1 .. 6
+        for (let n = 1; n <= 6; n++) {
+          const r = maxR * (0.14 + 0.86 * (n / 6) ** 1.4);
           ctx.beginPath();
           ctx.arc(cx, cy, r, 0, Math.PI * 2);
           ctx.strokeStyle = n === nH ? palette.a : n === nL ? palette.c : palette.grid;
@@ -482,8 +571,8 @@ export default function CanvasPhysicsViewport({
         ctx.fill();
 
         // Orbiting electron jumping between nH and nL + radiating spectral photon
-        const rH = maxR * (0.14 + 0.86 * (Math.min(5, nH) / 5) ** 1.45);
-        const rL = maxR * (0.14 + 0.86 * (Math.min(5, nL) / 5) ** 1.45);
+        const rH = maxR * (0.14 + 0.86 * (Math.min(6, nH) / 6) ** 1.4);
+        const rL = maxR * (0.14 + 0.86 * (Math.min(6, nL) / 6) ** 1.4);
         const cyc = (t * 0.45) % 1;
         const rCur = cyc < 0.5 ? rH : rL;
         const ang = t * 2.2;
@@ -507,18 +596,22 @@ export default function CanvasPhysicsViewport({
           ctx.stroke();
         }
         ctx.fillStyle = palette.ink;
-        ctx.fillText(`n=${nH} 跃迁至 k=${nL}，辐射波长 λ = ${lamNm.toFixed(1)} nm`, 14, 22);
+        ctx.fillText(`n=${nH} 跃迁至 k=${nL}，λ = ${lamNm.toFixed(1)} nm`, 14, 22);
       } else if (kind === 'ch16_wave_uncertainty') {
         const a = params.slitA ?? 1.0;
+        const accU = params.accVolt ?? 150;
+        const lamNm = 1.2264 / Math.sqrt(Math.max(accU, 25));
         const slitX = w * 0.30;
         const screenX = w * 0.82;
         const halfGap = Math.max(8, a * 18);
 
-        // Animated incoming de Broglie plane waves
+        // Animated incoming de Broglie plane waves spaced proportionally to lambda(U)
+        const waveStep = Math.max(10, Math.min(30, lamNm * 180));
         ctx.strokeStyle = palette.a;
         ctx.lineWidth = 1.8;
-        for (let i = 0; i < 6; i++) {
-          const wx = ((i * 22 + t * 38) % (slitX - 18)) + 10;
+        const numWaves = Math.ceil((slitX - 18) / waveStep);
+        for (let i = 0; i < numWaves; i++) {
+          const wx = ((i * waveStep + t * 38) % (slitX - 18)) + 10;
           ctx.beginPath();
           ctx.moveTo(wx, 34);
           ctx.lineTo(wx, h - 26);
@@ -530,8 +623,8 @@ export default function CanvasPhysicsViewport({
         ctx.fillRect(slitX - 5, 16, 10, h * 0.5 - halfGap - 16);
         ctx.fillRect(slitX - 5, h * 0.5 + halfGap, 10, h - 16 - (h * 0.5 + halfGap));
 
-        // Diffraction spread rays
-        const spread = Math.min(h * 0.44, 58 / Math.max(a, 0.35));
+        // Diffraction spread rays proportional to lambda / a
+        const spread = Math.min(h * 0.44, (lamNm / Math.max(a, 0.35)) * h * 2.2);
         ctx.strokeStyle = palette.c;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
@@ -550,7 +643,7 @@ export default function CanvasPhysicsViewport({
         ctx.lineTo(screenX, h - 18);
         ctx.stroke();
 
-        const visibleHits = Math.min(slitHits.length, Math.floor(40 + ((t * 55) % (slitHits.length - 40))));
+        const visibleHits = Math.min(slitHits.length, Math.floor(40 + ((t * 55) % Math.max(1, slitHits.length - 40))));
         ctx.fillStyle = palette.b;
         for (let i = 0; i < visibleHits; i++) {
           const hit = slitHits[i];
@@ -559,7 +652,7 @@ export default function CanvasPhysicsViewport({
         }
 
         ctx.fillStyle = palette.ink;
-        ctx.fillText(`狭缝宽度 Δx = ${a.toFixed(1)} nm，右侧逐粒子累积衍射图样`, 12, 20);
+        ctx.fillText(`Δx = ${a.toFixed(1)} nm，U = ${accU} V (λ=${lamNm.toFixed(3)} nm)`, 12, 20);
       } else if (kind === 'ch16_well_tunnel_osc') {
         const isWell = (params.wellMode ?? 0) === 1;
         if (isWell) {
@@ -654,15 +747,15 @@ export default function CanvasPhysicsViewport({
 
           ctx.fillStyle = palette.ink;
           ctx.fillText(
-            `分裂算符 FFT 含时薛定谔求解器，当前右侧透射概率 ${(fftSolver.transmittedProb() * 100).toFixed(1)}%`,
+            `FFT 量子隧穿，右侧透射概率 ${(fftSolver.transmittedProb() * 100).toFixed(1)}%`,
             12,
             20,
           );
         }
       } else if (kind === 'ch17_laser') {
         const pump = params.pump ?? 1.4;
-        const n2 = Math.min(0.92, 0.25 + 0.42 * pump);
-        const inverted = n2 > 0.5;
+        const n2 = Math.min(0.92, Math.max(0.08, 0.10 + 0.40 * pump));
+        const inverted = pump > 1.0;
         // Cavity mirrors M1 (left) & M2 (right)
         const x1 = 44;
         const x2 = w - 82;
@@ -702,6 +795,7 @@ export default function CanvasPhysicsViewport({
         );
       } else if (kind === 'ch17_band') {
         const eg = params.egEv ?? 1.1;
+        const tempK = params.tempK ?? 300;
         const st = params.semiType ?? 1;
         const gapPx = Math.min(h * 0.44, 24 + eg * 24);
         const midY = h * 0.52;
@@ -746,18 +840,20 @@ export default function CanvasPhysicsViewport({
           ctx.fillText('受主能级 Ea (P型)', 52, valTop - 20);
         }
 
-        // Animated drifting electrons in conduction band (right) & holes in valence band (left)
-        const eCount = st === 1 ? 8 : st === 0 ? 4 : 2;
-        const hCount = st === 2 ? 8 : st === 0 ? 4 : 2;
+        // Animated drifting electrons (right) & holes (left) scaled by temperature T
+        const thermalBoost = Math.round(((tempK - 150) / 400) * 5);
+        const driftScale = 0.65 + ((tempK - 150) / 400) * 0.7;
+        const eCount = Math.min(12, (st === 1 ? 6 : st === 0 ? 2 : 1) + thermalBoost);
+        const hCount = Math.min(12, (st === 2 ? 6 : st === 0 ? 2 : 1) + thermalBoost);
         for (let i = 0; i < eCount; i++) {
-          const ex = 48 + (((t * 42 + i * 47) % (w - 96)));
+          const ex = 48 + (((t * 42 * driftScale + i * 43) % (w - 96)));
           ctx.beginPath();
           ctx.arc(ex, Math.max(40, condBot - 14), 5, 0, Math.PI * 2);
           ctx.fillStyle = palette.c;
           ctx.fill();
         }
         for (let i = 0; i < hCount; i++) {
-          const hx = w - 48 - (((t * 36 + i * 53) % (w - 96)));
+          const hx = w - 48 - (((t * 36 * driftScale + i * 47) % (w - 96)));
           ctx.beginPath();
           ctx.arc(hx, Math.min(h - 38, valTop + 16), 5, 0, Math.PI * 2);
           ctx.strokeStyle = palette.b;
@@ -766,16 +862,11 @@ export default function CanvasPhysicsViewport({
         }
 
         ctx.fillStyle = palette.ink;
-        ctx.fillText(`禁带宽度 Eg = ${eg.toFixed(1)} eV，导带电子向右漂移、价带空穴向左漂移`, 14, 20);
+        ctx.fillText(`Eg = ${eg.toFixed(1)} eV，T = ${tempK} K · 电子右漂 / 空穴左漂`, 14, 20);
       }
     };
 
-    const renderLoop = (now: number) => {
-      rafId = window.requestAnimationFrame(renderLoop);
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
-      lastTs = now;
-      if (!pausedRef.current) simT += dt;
-
+    const renderOnce = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       const cssW = Math.max(260, Math.floor(rect.width));
@@ -788,9 +879,34 @@ export default function CanvasPhysicsViewport({
       drawFrame(cssW, cssH, simT);
     };
 
-    rafId = window.requestAnimationFrame(renderLoop);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [kind, params, palette, resetTick]);
+    const renderLoop = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      simT += dt;
+      renderOnce();
+      if (!pausedRef.current) {
+        rafId = window.requestAnimationFrame(renderLoop);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    renderOnce();
+    if (!paused) {
+      lastTs = performance.now();
+      rafId = window.requestAnimationFrame(renderLoop);
+    }
+
+    const ro = new ResizeObserver(() => {
+      renderOnce();
+    });
+    ro.observe(canvas);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, [kind, params, palette, resetTick, paused]);
 
   return (
     <div className="physlab-viewport" aria-label={`高分辨率实时数值仿真画布：${kind}`}>

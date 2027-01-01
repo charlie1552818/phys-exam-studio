@@ -391,10 +391,12 @@ export function resolveFormulaAtlasKind(
   contextText = '',
 ): FormulaAtlasKind {
   if (physVisualKind === 'ch17_laser_band') {
-    if (/能带|价带|导带|禁带|半导体|绝缘体|施主|受主|PN|空穴|满带|超导/i.test(contextText)) {
-      return 'ch17_band';
-    }
-    return 'ch17_laser';
+    const hasLaser = /激光|受激辐射|粒子数反转|谐振腔|亚稳态|全息|纵模/i.test(contextText);
+    const hasBand = /能带|价带|导带|禁带|半导体|绝缘体|施主|受主|PN|空穴|满带|超导/i.test(contextText);
+    if (hasLaser && !hasBand) return 'ch17_laser';
+    if (hasBand && !hasLaser) return 'ch17_band';
+    if (hasLaser) return 'ch17_laser';
+    return 'ch17_band';
   }
   if (physVisualKind in FORMULA_ATLAS) {
     return physVisualKind as FormulaAtlasKind;
@@ -437,6 +439,29 @@ export const TOPIC_ID_TO_ATLAS_KIND: Record<string, FormulaAtlasKind> = {
   't32-semiconductor-bands': 'ch17_band',
 };
 
+export function resolveSlideAtlasKind(
+  topicId: string,
+  slideText: string,
+  fallbackChapter = 'ch11',
+): FormulaAtlasKind {
+  if (topicId === 't15-induced-e-emf' && /位移电流|麦克斯韦|电磁波|坡印廷/.test(slideText)) {
+    return 'ch14_maxwell_wave';
+  }
+  if (topicId === 't10-lorentz-ampere-force' && /安培力|弯曲.*导线|磁力矩/.test(slideText)) {
+    return 'ch13_ampere_force_media';
+  }
+  if (topicId === 't01-coulomb' && /电通量|高斯/.test(slideText)) {
+    return 'ch11_gauss_radial';
+  }
+  if (topicId === 't03-gauss-law' && /偏心|挖去|割补|空腔|顶角/.test(slideText)) {
+    return 'ch11_cavity_flux';
+  }
+  if (TOPIC_ID_TO_ATLAS_KIND[topicId]) {
+    return TOPIC_ID_TO_ATLAS_KIND[topicId];
+  }
+  return inferAtlasKindFromText(fallbackChapter, slideText);
+}
+
 export function inferAtlasKindFromText(chapterId: string, text: string): FormulaAtlasKind {
   const s = text || '';
   if (chapterId === 'ch11') {
@@ -450,16 +475,34 @@ export function inferAtlasKindFromText(chapterId: string, text: string): Formula
     return 'ch12_conductor_shield';
   }
   if (chapterId === 'ch13') {
-    if (/霍尔/i.test(s)) return 'ch13_hall_effect';
-    if (/洛伦兹|回旋|轨道半径|螺距|速度选择|质谱仪|带电粒子.*磁场/i.test(s)) return 'ch13_lorentz_orbit';
-    if (/磁矩|磁力矩|安培力|弯曲.*导线.*磁力|磁介质|顺磁|抗磁|铁磁/i.test(s)) return 'ch13_ampere_force_media';
-    if (/安培环路|环路定理|螺线管|螺绕环|同轴电缆|圆柱.*电流/i.test(s)) return 'ch13_ampere_loop';
+    if (/霍尔|矩形.*金属条.*电流.*磁场|横截面.*矩形.*金属条/i.test(s)) return 'ch13_hall_effect';
+    if (
+      /洛伦兹|回旋|轨道半径|螺距|速度选择|质谱仪|带电粒子.*磁场|电子.*射入.*磁场|电子.*穿过.*磁场|带电量为.*粒子.*平行.*导线/i.test(
+        s,
+      )
+    ) {
+      return 'ch13_lorentz_orbit';
+    }
+    if (/磁矩|磁力矩|安培力|弯曲.*导线.*磁力|磁介质|顺磁|抗磁|铁磁/i.test(s)) {
+      return 'ch13_ampere_force_media';
+    }
+    if (/安培环路|环路定理|螺线管|螺绕环|同轴电缆|圆柱.*电流|磁通量/i.test(s)) {
+      return 'ch13_ampere_loop';
+    }
     return 'ch13_biotsavart_arc';
   }
   if (chapterId === 'ch14') {
-    if (/位移电流|麦克斯韦|电磁波|坡印廷/i.test(s)) return 'ch14_maxwell_wave';
-    if (/自感|互感|磁能|磁能密度|RL/i.test(s)) return 'ch14_inductance_rl';
-    if (/感生电场|感应电场|涡旋|圆柱.*磁场.*变化|dB\/dt/i.test(s)) return 'ch14_vortex_efield';
+    if (/位移电流|麦克斯韦|电磁波|坡印廷|变化的电场.*磁场/i.test(s)) return 'ch14_maxwell_wave';
+    if (/自感|互感|磁能|磁能密度|RL|同心共面.*小圆.*大圆|两环同心共面/i.test(s)) {
+      return 'ch14_inductance_rl';
+    }
+    if (
+      /感生电场|感应电场|涡旋|圆柱.*磁场|磁场变化的空间|无导体.*电场|绝缘.*圆环.*磁铁|非金属.*圆环|dB\/dt/i.test(
+        s,
+      )
+    ) {
+      return 'ch14_vortex_efield';
+    }
     return 'ch14_motional_rail';
   }
   if (chapterId === 'ch15') {
@@ -468,11 +511,27 @@ export function inferAtlasKindFromText(chapterId: string, text: string): Formula
     return 'ch15_spacetime_lorentz';
   }
   if (chapterId === 'ch16') {
-    if (/算符|对易|四个量子数|角量子数|磁量子数|自旋|简并|泡利|费米子|玻色子|壳层/i.test(s)) return 'ch16_operators_qnum';
-    if (/势阱|势垒|隧穿|隧道|谐振子|波函数|概率密度|归一化|薛定谔/i.test(s)) return 'ch16_well_tunnel_osc';
-    if (/玻尔|氢原子|巴耳末|巴尔末|赖曼|帕邢|能级.*跃迁|光谱/i.test(s)) return 'ch16_bohr_hydrogen';
+    if (
+      /算符|对易|四个量子数|各组量子数|角量子数|磁量子数|角动量.*投影|L_z|自旋|简并|泡利|费米子|玻色子|壳层/i.test(
+        s,
+      )
+    ) {
+      return 'ch16_operators_qnum';
+    }
+    if (/势阱|势垒|隧穿|隧道|谐振子|波函数|概率密度|归一化|薛定谔/i.test(s)) {
+      return 'ch16_well_tunnel_osc';
+    }
+    if (/玻尔|氢原子|巴耳末|巴尔末|赖曼|莱曼|帕邢|能级.*跃迁|光谱|定态.*基态.*激发态/i.test(s)) {
+      return 'ch16_bohr_hydrogen';
+    }
     if (/康普顿|散射角|反冲电子/i.test(s)) return 'ch16_compton';
-    if (/光电效应|光电子|遏止电压|逸出功|红限|黑体|维恩|斯特藩/i.test(s)) return 'ch16_blackbody_photo';
+    if (
+      /光电效应|光电子|遏止电压|截止电压|逸出功|红限|黑体|维恩|斯特藩|照射金属|两束光.*照射/i.test(
+        s,
+      )
+    ) {
+      return 'ch16_blackbody_photo';
+    }
     return 'ch16_wave_uncertainty';
   }
   if (/激光|受激辐射|粒子数反转|谐振腔|亚稳态|纵模/i.test(s)) return 'ch17_laser';

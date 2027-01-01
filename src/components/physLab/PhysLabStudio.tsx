@@ -303,9 +303,26 @@ export function PhysLabStudio({
                     max={sl.max}
                     step={sl.step}
                     value={val}
-                    onChange={(e) =>
-                      setParams((prev) => ({ ...prev, [sl.key]: Number(e.target.value) }))
-                    }
+                    onChange={(e) => {
+                      const nextVal = Number(e.target.value);
+                      setParams((prev) => {
+                        const updated = { ...prev, [sl.key]: nextVal };
+                        if (kind === 'ch16_bohr_hydrogen') {
+                          if (sl.key === 'nHigh' && (updated.nLow ?? 2) >= nextVal) {
+                            updated.nLow = Math.max(1, nextVal - 1);
+                          } else if (sl.key === 'nLow' && nextVal >= (updated.nHigh ?? 4)) {
+                            updated.nHigh = Math.min(6, nextVal + 1);
+                          }
+                        } else if (kind === 'ch16_operators_qnum') {
+                          if (sl.key === 'nQ' && (updated.lQ ?? 2) >= nextVal) {
+                            updated.lQ = Math.max(0, nextVal - 1);
+                          } else if (sl.key === 'lQ' && nextVal >= (updated.nQ ?? 3)) {
+                            updated.nQ = Math.min(4, nextVal + 1);
+                          }
+                        }
+                        return updated;
+                      });
+                    }}
                   />
                 </label>
               );

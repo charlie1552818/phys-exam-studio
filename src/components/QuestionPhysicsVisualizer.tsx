@@ -70,7 +70,7 @@ export function QuestionPhysicsVisualizer({
 
   const atlasKind = resolveFormulaAtlasKind(
     spec.kind,
-    `${question?.stemMarkdown ?? ''} ${spec.title}`,
+    question ? question.stemMarkdown : `${formulaId ?? ''} ${spec.sceneLabel}`,
   );
 
   // In Minimal focus spread, PhysLabStudio sits immediately above; focus variant supplies the crisp 4-step derivation bar.

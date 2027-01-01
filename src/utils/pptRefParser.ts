@@ -36,8 +36,26 @@ const DECK_LABELS: Record<string, string> = {
   'liangzi5.pdf': '16-5 氢原子与自旋',
   'RC_08_Ch16_Quantum1_2026_20261129.pdf': '雨课堂 量子1(2026)',
   'RC_09_Ch16_Quantum2_2026_20261129.pdf': '雨课堂 量子2(2026)',
+  'RC_10_Ch16_Quantum2_WaveFunc_20261206.pdf': '雨课堂 量子2 不确定关系与波函数',
+  'RC_11_Ch16_Quantum2_Schrodinger_Well_Harmonic_20261213.pdf': '雨课堂 量子2 薛定谔方程与势阱',
+  'RC_12_Ch16_Quantum2_Operators_Degeneracy_20261220.pdf': '雨课堂 量子2 算符对易与简并度',
   'jiguang.pdf': '17-1 激光原理',
   'gutidenengdaijiegou.pdf': '17-2 固体能带结构',
+};
+
+const RC_SHORT_TO_PDF: Record<string, string> = {
+  RC_01: 'RC_01_JingDianChang_Summary_Part1_20260921.pdf',
+  RC_02: 'RC_02_JingDianChang_Summary_Part2_20260924.pdf',
+  RC_03: 'RC_03_Ch13_1_Current_Density_20260924.pdf',
+  RC_04: 'RC_04_Ch14_4_Magnetic_Energy_20261029.pdf',
+  RC_05: 'RC_05_Ch14_5_Displacement_Current_Maxwell_20261102.pdf',
+  RC_06: 'RC_06_Ch14_6_EM_Waves_20261102.pdf',
+  RC_07: 'RC_07_Ch13_14_Magnetic_Induction_Summary_20261102.pdf',
+  RC_08: 'RC_08_Ch16_Quantum1_2026_20261129.pdf',
+  RC_09: 'RC_09_Ch16_Quantum2_2026_20261129.pdf',
+  RC_10: 'RC_10_Ch16_Quantum2_WaveFunc_20261206.pdf',
+  RC_11: 'RC_11_Ch16_Quantum2_Schrodinger_Well_Harmonic_20261213.pdf',
+  RC_12: 'RC_12_Ch16_Quantum2_Operators_Degeneracy_20261220.pdf',
 };
 
 const CHAPTER_TO_DECK: Record<string, string> = {
@@ -71,6 +89,26 @@ export function parsePptRefChips(refText: string, chapterId: string): ParsedPptC
       slideNum,
       label: m[2] ? `${shortName} 第${slideNum}${rangeEnd}页` : `${shortName} 首页`,
     });
+  }
+
+  // Also recognize shorthand RC_10 / RC_11 / RC_12 references when full .pdf filename is abbreviated
+  const shortRe = /\b(RC_(?:0[1-9]|1[0-2]))(?:\s*[/,、]\s*(?:RC_)?(0[1-9]|1[0-2]))?/g;
+  let sm: RegExpExecArray | null;
+  while ((sm = shortRe.exec(refText)) !== null) {
+    const codes = [sm[1]];
+    if (sm[2]) codes.push(`RC_${sm[2]}`);
+    for (const code of codes) {
+      const docFile = RC_SHORT_TO_PDF[code];
+      if (!docFile || !DECK_LABELS[docFile]) continue;
+      const key = `${docFile}:1`;
+      if (seen.has(key) || chips.some((c) => c.docFile === docFile)) continue;
+      seen.add(key);
+      chips.push({
+        docFile,
+        slideNum: 1,
+        label: `${DECK_LABELS[docFile]} 首页`,
+      });
+    }
   }
 
   if (chips.length === 0) {

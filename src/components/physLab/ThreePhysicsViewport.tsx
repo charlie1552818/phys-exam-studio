@@ -83,6 +83,22 @@ export default function ThreePhysicsViewport({
   const resetCamRef = useRef<(() => void) | null>(null);
   const [webglFallback, setWebglFallback] = useState(false);
 
+  // Persistent WebGL runtime ref so slider drags keep camera orbit & never recreate WebGL contexts
+  const runtimeRef = useRef<{
+    renderer: THREE.WebGLRenderer;
+    scene: THREE.Scene;
+    camera: THREE.PerspectiveCamera;
+    controls: OrbitControls;
+    modelGroup: THREE.Group;
+    grid: THREE.GridHelper | null;
+    callouts: Callout3D[];
+    labelEls: HTMLSpanElement[];
+    labelSizes: Array<{ bw: number; bh: number }>;
+    animators: Array<(t: number) => void>;
+    simTime: number;
+  } | null>(null);
+
+  // Effect 1: Persistent WebGLRenderer, Camera, OrbitControls & rAF loop (created once on mount)
   useEffect(() => {
     const host = mountRef.current;
     if (!host) return;
@@ -134,15 +150,154 @@ export default function ThreePhysicsViewport({
     fillLight.position.set(-6, -3, -4);
     scene.add(fillLight);
 
-    // Subtle ground reference grid
+    const modelGroup = new THREE.Group();
+    scene.add(modelGroup);
+
+    const rt = {
+      renderer,
+      scene,
+      camera,
+      controls,
+      modelGroup,
+      grid: null as THREE.GridHelper | null,
+      callouts: [] as Callout3D[],
+      labelEls: [] as HTMLSpanElement[],
+      labelSizes: [] as Array<{ bw: number; bh: number }>,
+      animators: [] as Array<(t: number) => void>,
+      simTime: 0,
+    };
+    runtimeRef.current = rt;
+
+    const projVec = new THREE.Vector3();
+    const updateLabels = () => {
+      const labelHost = labelsRef.current;
+      if (!labelHost || rt.callouts.length === 0) return;
+      const w = host.clientWidth || 420;
+      const h = host.clientHeight || 260;
+
+      // Project all visible callouts without triggering per-frame DOM reflow
+      const items: Array<{ i: number; x: number; y: number; bw: number; bh: number }> = [];
+      for (let i = 0; i < rt.callouts.length; i++) {
+        const co = rt.callouts[i];
+        const el = rt.labelEls[i];
+        if (!el) continue;
+        projVec.copy(co.pos);
+        rt.modelGroup.localToWorld(projVec);
+        projVec.project(camera);
+        if (projVec.z > 1) {
+          el.style.opacity = '0';
+          continue;
+        }
+        const sz = rt.labelSizes[i] ?? { bw: 96, bh: 22 };
+        const rawX = (projVec.x * 0.5 + 0.5) * w - sz.bw * 0.5;
+        const x = Math.max(8, Math.min(w - sz.bw - 8, rawX));
+        const y = Math.max(8, Math.min(h - sz.bh - 8, (-projVec.y * 0.5 + 0.5) * h - sz.bh * 0.5));
+        items.push({ i, x, y, bw: sz.bw, bh: sz.bh });
+      }
+
+      // Deterministic top-to-bottom monotonic collision resolution (never oscillates)
+      items.sort((a, b) => a.y - b.y);
+      for (let k = 1; k < items.length; k++) {
+        for (let p = 0; p < k; p++) {
+          const a = items[p];
+          const b = items[k];
+          const xOverlap = b.x < a.x + a.bw + 4 && b.x + b.bw + 4 > a.x;
+          if (xOverlap && b.y < a.y + a.bh + 4) {
+            b.y = a.y + a.bh + 4;
+          }
+        }
+      }
+      // Clamp from bottom upward if any label pushed past bottom edge
+      for (let k = items.length - 1; k >= 0; k--) {
+        if (items[k].y + items[k].bh > h - 6) {
+          items[k].y = Math.max(6, h - 6 - items[k].bh);
+        }
+        for (let p = k - 1; p >= 0; p--) {
+          const a = items[p];
+          const b = items[k];
+          const xOverlap = b.x < a.x + a.bw + 4 && b.x + b.bw + 4 > a.x;
+          if (xOverlap && a.y + a.bh + 4 > b.y) {
+            a.y = Math.max(6, b.y - a.bh - 4);
+          }
+        }
+      }
+
+      for (const it of items) {
+        const el = rt.labelEls[it.i];
+        if (!el) continue;
+        el.style.opacity = '1';
+        el.style.transform = `translate3d(${it.x.toFixed(0)}px, ${it.y.toFixed(0)}px, 0)`;
+      }
+    };
+
+    let rafId = 0;
+    let lastTs = performance.now();
+    const animate = (now: number) => {
+      rafId = window.requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (!pausedRef.current) {
+        rt.simTime += dt;
+        for (const fn of rt.animators) fn(rt.simTime);
+      } else if (rt.simTime === 0) {
+        for (const fn of rt.animators) fn(0.6);
+      }
+      controls.update();
+      renderer.render(scene, camera);
+      updateLabels();
+    };
+    rafId = window.requestAnimationFrame(animate);
+
+    const ro = new ResizeObserver(() => {
+      const w = host.clientWidth || 420;
+      const h = host.clientHeight || 290;
+      camera.aspect = w / Math.max(h, 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    ro.observe(host);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+      controls.dispose();
+      disposeGroup(modelGroup);
+      if (rt.grid) {
+        rt.grid.geometry.dispose();
+        (rt.grid.material as THREE.Material).dispose();
+      }
+      renderer.dispose();
+      try {
+        renderer.forceContextLoss();
+      } catch {
+        // ignore context loss error on torn-down canvas
+      }
+      runtimeRef.current = null;
+    };
+  }, []);
+
+  // Effect 2: Lightweight scene rebuild on [kind, params, palette] without destroying WebGL context
+  useEffect(() => {
+    const rt = runtimeRef.current;
+    if (!rt) return;
+
+    const { scene, modelGroup } = rt;
+    disposeGroup(modelGroup);
+    modelGroup.clear();
+    modelGroup.rotation.set(0, 0, 0);
+    modelGroup.position.set(0, 0, 0);
+
+    if (rt.grid) {
+      scene.remove(rt.grid);
+      rt.grid.geometry.dispose();
+      (rt.grid.material as THREE.Material).dispose();
+    }
     const grid = new THREE.GridHelper(6.4, 12, palette.grid, palette.grid);
     grid.position.y = -2.15;
     (grid.material as THREE.Material).transparent = true;
     (grid.material as THREE.Material).opacity = 0.38;
     scene.add(grid);
-
-    const modelGroup = new THREE.Group();
-    scene.add(modelGroup);
+    rt.grid = grid;
 
     const callouts: Callout3D[] = [];
     const animators: Array<(t: number) => void> = [];
@@ -150,7 +305,7 @@ export default function ThreePhysicsViewport({
     const toneColor = (t: QuantityTone) =>
       t === 'a' ? palette.a : t === 'b' ? palette.b : t === 'c' ? palette.c : t === 'd' ? palette.d : palette.ink;
 
-    // Build physics-accurate 3D scene for each of the 15 3D models
+    // Build physics-accurate 3D scene for each of the 13 Three.js 3D models
     if (kind === 'ch11_coulomb_superpos') {
       const xPos = (params.xRatio ?? 0.71) * 1.35;
       const ring = addRingTube(modelGroup, 1.35, 0.08, palette.a);
@@ -421,15 +576,17 @@ export default function ThreePhysicsViewport({
       const deg = params.arcDeg ?? 180;
       const zOff = (params.zRatio ?? 0) * 1.3;
       const arcRad = (deg * Math.PI) / 180;
+      // Rotate -pi/2 around X so increasing angle runs counter-clockwise viewed from +Y (+X -> -Z -> -X),
+      // giving right-hand rule magnetic field B strictly along +Y upward!
       const arcGeo = new THREE.TorusGeometry(1.45, 0.08, 16, 64, arcRad);
       const arcMesh = new THREE.Mesh(
         arcGeo,
         new THREE.MeshStandardMaterial({ color: palette.a, metalness: 0.5, roughness: 0.3 }),
       );
-      arcMesh.rotation.x = Math.PI / 2;
+      arcMesh.rotation.x = -Math.PI / 2;
       modelGroup.add(arcMesh);
 
-      // Moving current bead along arc
+      // Moving current bead along counter-clockwise arc matching +Y magnetic field
       const bead = new THREE.Mesh(
         new THREE.SphereGeometry(0.14, 16, 16),
         new THREE.MeshStandardMaterial({ color: palette.c, emissive: palette.c, emissiveIntensity: 0.4 }),
@@ -446,15 +603,15 @@ export default function ThreePhysicsViewport({
       const rArrow = addVectorArrow(modelGroup, new THREE.Vector3(1.45, 0, 0), pPos.clone().sub(new THREE.Vector3(1.45, 0, 0)), 1.4, palette.b);
 
       callouts.push(
-        { text: `载流圆弧 θ=${deg}°`, pos: new THREE.Vector3(1.55, -0.25, 0.4), tone: 'a' },
-        { text: '位矢 r', pos: new THREE.Vector3(0.8, zOff * 0.5 + 0.15, 0.4), tone: 'b' },
-        { text: '轴线合磁场 B', pos: new THREE.Vector3(0.25, zOff + bLen + 0.2, 0), tone: 'c' },
+        { text: `载流圆弧 θ=${deg}° (逆时针 I)`, pos: new THREE.Vector3(1.55, -0.25, -0.4), tone: 'a' },
+        { text: '位矢 r', pos: new THREE.Vector3(0.8, zOff * 0.5 + 0.15, -0.35), tone: 'b' },
+        { text: '轴线合磁场 B (+y)', pos: new THREE.Vector3(0.25, zOff + bLen + 0.2, 0), tone: 'c' },
       );
 
       animators.push((t) => {
         const frac = (t * 0.45) % 1;
         const a = frac * arcRad;
-        bead.position.set(1.45 * Math.cos(a), 0, 1.45 * Math.sin(a));
+        bead.position.set(1.45 * Math.cos(a), 0, -1.45 * Math.sin(a));
         const rv = pPos.clone().sub(bead.position);
         rArrow.position.copy(bead.position);
         rArrow.setDirection(rv.clone().normalize());
@@ -488,13 +645,14 @@ export default function ThreePhysicsViewport({
       const loop = addRingTube(modelGroup, rLoop, 0.055, palette.b);
       loop.rotation.x = Math.PI / 2;
 
-      // Tangent B arrows around loop
+      // Tangent B arrows around loop obeying right-hand rule for +Y upward current (counter-clockwise from +Y)
       const bMag = (params.rRatio ?? 0.75) < 1 ? (params.rRatio ?? 0.75) : coax && (params.rRatio ?? 0.75) >= 1.9 ? 0 : 1 / (params.rRatio ?? 0.75);
       if (bMag > 0.04) {
         for (let k = 0; k < 4; k++) {
           const ang = (k * Math.PI) / 2;
           const orig = new THREE.Vector3(rLoop * Math.cos(ang), 0, rLoop * Math.sin(ang));
-          const tan = new THREE.Vector3(-Math.sin(ang), 0, Math.cos(ang));
+          // Right-hand curl around +Y: at (+r, 0, 0) tangent is (0, 0, -1) -> (+X) x (-Z) = +Y
+          const tan = new THREE.Vector3(Math.sin(ang), 0, -Math.cos(ang));
           addVectorArrow(modelGroup, orig, tan, Math.max(0.35, bMag * 0.9), palette.c, 0.24, 0.11);
         }
       }
@@ -504,7 +662,7 @@ export default function ThreePhysicsViewport({
       callouts.push(
         { text: '载流圆柱 I (R)', pos: new THREE.Vector3(0.3, 1.85, 0), tone: 'a' },
         { text: `环路 L (r=${(params.rRatio ?? 0.75).toFixed(2)}R)`, pos: new THREE.Vector3(-rLoop, 0.25, 0.3), tone: 'b' },
-        { text: '切向磁场 B', pos: new THREE.Vector3(rLoop + 0.3, 0.2, 0.6), tone: 'c' },
+        { text: '切向磁场 B', pos: new THREE.Vector3(rLoop + 0.3, 0.2, -0.6), tone: 'c' },
       );
       animators.push((t) => {
         modelGroup.rotation.y = t * 0.24;
@@ -514,7 +672,18 @@ export default function ThreePhysicsViewport({
       const vz = params.vPar ?? 0.6;
       const B = params.B ?? 1.2;
       const pts = integrateLorentzHelix(vp * 0.85, vz * 0.65, B, 1.0, 220, 0.042);
-      const vecs = pts.map((pt) => new THREE.Vector3(pt.x, pt.z * 0.55, pt.y));
+      // Scale cleanly to stay well-framed even at extreme vPerp/B, using right-handed map (x, z, -y) (det = +1)
+      const maxR = Math.max(...pts.map((pt) => Math.hypot(pt.x, pt.y)), 0.8);
+      const scaleXY = Math.min(1.0, 1.65 / maxR);
+      const zMin = pts[0]?.z ?? -2.2;
+      const zMax = pts[pts.length - 1]?.z ?? 2.2;
+      const zMid = 0.5 * (zMin + zMax);
+      const zSpan = Math.max(1.0, zMax - zMin);
+      const scaleZ = Math.min(0.58, 3.1 / zSpan);
+      const mapPt = (pt: { x: number; y: number; z: number }) =>
+        new THREE.Vector3(pt.x * scaleXY, (pt.z - zMid) * scaleZ, -pt.y * scaleXY);
+
+      const vecs = pts.map(mapPt);
       const curve = new THREE.CatmullRomCurve3(vecs);
       const tube = new THREE.Mesh(
         new THREE.TubeGeometry(curve, 180, 0.045, 10, false),
@@ -522,33 +691,34 @@ export default function ThreePhysicsViewport({
       );
       modelGroup.add(tube);
 
-      // Uniform B field arrows upward (+y in Three scene = z physics axis)
+      // Uniform B field arrows upward (+Y in Three scene = +z physics axis)
       for (const [bx, bz] of [[-1.9, -1.2], [1.9, -1.2], [-1.9, 1.2], [1.9, 1.2]]) {
         addVectorArrow(modelGroup, new THREE.Vector3(bx, -1.7, bz), new THREE.Vector3(0, 1, 0), 3.4, palette.d, 0.25, 0.11);
       }
 
-      // Animated particle with velocity & Lorentz force vectors
+      // Animated particle with velocity & exact right-handed Lorentz force vectors
       const particle = new THREE.Mesh(
         new THREE.SphereGeometry(0.16, 20, 20),
         new THREE.MeshStandardMaterial({ color: palette.a, emissive: palette.a, emissiveIntensity: 0.45 }),
       );
       modelGroup.add(particle);
       const vArrow = addVectorArrow(modelGroup, new THREE.Vector3(), new THREE.Vector3(1, 0, 0), 0.9, palette.b, 0.24, 0.11);
-      const fArrow = addVectorArrow(modelGroup, new THREE.Vector3(), new THREE.Vector3(0, 0, 1), 0.9, palette.c, 0.24, 0.11);
+      const fArrow = addVectorArrow(modelGroup, new THREE.Vector3(), new THREE.Vector3(-1, 0, 0), 0.9, palette.c, 0.24, 0.11);
 
       callouts.push(
-        { text: '匀强磁场 B', pos: new THREE.Vector3(2.05, 1.75, 1.2), tone: 'd' },
+        { text: '匀强磁场 B (+y)', pos: new THREE.Vector3(2.05, 1.75, 1.2), tone: 'd' },
         { text: `回旋半径 R = ${(vp / B).toFixed(2)}`, pos: new THREE.Vector3(-1.3, 0.4, 0.6), tone: 'b' },
-        { text: '洛伦兹力 Fm', pos: new THREE.Vector3(0.4, -0.4, 0.4), tone: 'c' },
+        { text: '向心洛伦兹力 Fm = qv×B', pos: new THREE.Vector3(0.4, -0.4, 0.4), tone: 'c' },
       );
 
       animators.push((t) => {
         const idx = Math.floor((t * 48) % (pts.length - 1));
         const p = pts[idx];
-        const pos = new THREE.Vector3(p.x, p.z * 0.55, p.y);
+        const pos = mapPt(p);
         particle.position.copy(pos);
-        const vDir = new THREE.Vector3(p.vx, p.vz * 0.55, p.vy).normalize();
-        const fDir = new THREE.Vector3(p.vy * B, 0, -p.vx * B).normalize();
+        // Right-handed transform (x, z, -y): v_scene = (vx, vz, -vy), f_scene = v_scene x (+Y) = (vy*B, 0, +vx*B)
+        const vDir = new THREE.Vector3(p.vx * scaleXY, p.vz * scaleZ, -p.vy * scaleXY).normalize();
+        const fDir = new THREE.Vector3(p.vy * B, 0, p.vx * B).normalize();
         vArrow.position.copy(pos);
         vArrow.setDirection(vDir);
         fArrow.position.copy(pos);
@@ -571,9 +741,9 @@ export default function ThreePhysicsViewport({
       );
       modelGroup.add(edges);
 
-      // Magnetic field arrows pointing downward (-Y) through thickness d
+      // Magnetic field arrows pointing UPWARD (+Y) through thickness d so F = q(v x B) pushes BOTH holes (+X) and electrons (-X) to front (+Z) face!
       for (const xPos of [-0.9, 0, 0.9]) {
-        addVectorArrow(modelGroup, new THREE.Vector3(xPos, dThick * 0.5 + 1.15, 0), new THREE.Vector3(0, -1, 0), 1.0 + B * 0.25, palette.c, 0.24, 0.11);
+        addVectorArrow(modelGroup, new THREE.Vector3(xPos, -dThick * 0.5 - 0.85, 0), new THREE.Vector3(0, 1, 0), 1.45 + B * 0.35, palette.c, 0.24, 0.11);
       }
       // Current I along +X
       addVectorArrow(modelGroup, new THREE.Vector3(-2.45, 0, 0), new THREE.Vector3(1, 0, 0), 0.72, palette.a, 0.24, 0.12);
@@ -589,7 +759,7 @@ export default function ThreePhysicsViewport({
         modelGroup.add(cF, cB);
       }
 
-      // Animated drifting carriers curving slightly toward +Z
+      // Animated drifting carriers curving toward front (+Z) face
       const carriers: THREE.Mesh[] = [];
       for (let i = 0; i < 6; i++) {
         const m = new THREE.Mesh(
@@ -600,14 +770,14 @@ export default function ThreePhysicsViewport({
         carriers.push(m);
       }
 
-      // Opposing Fm and Fe arrows at center
+      // Opposing Fm (+Z) and Fe (-Z) arrows at center
       addVectorArrow(modelGroup, new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 1), 0.78, palette.c, 0.2, 0.1);
       addVectorArrow(modelGroup, new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -1), 0.78, palette.d, 0.2, 0.1);
 
       callouts.push(
-        { text: '电流 I', pos: new THREE.Vector3(-2.2, 0.32, 0), tone: 'a' },
-        { text: `磁场 B (沿厚度 d=${(params.dThick ?? 0.8).toFixed(1)}mm)`, pos: new THREE.Vector3(0, dThick * 0.5 + 1.32, 0), tone: 'c' },
-        { text: isHole ? '高势正电荷侧 (+)' : '低势负电子侧 (-)', pos: new THREE.Vector3(0, -0.3, 1.15), tone: 'b' },
+        { text: '电流 I (+x)', pos: new THREE.Vector3(-2.2, 0.32, 0), tone: 'a' },
+        { text: `向上磁场 B (+y, 厚度 d=${(params.dThick ?? 0.8).toFixed(1)}mm)`, pos: new THREE.Vector3(0, dThick * 0.5 + 1.15, 0), tone: 'c' },
+        { text: isHole ? '前侧 (+z) 积累正空穴 (+)' : '前侧 (+z) 积累负电子 (-)', pos: new THREE.Vector3(0, -0.3, 1.15), tone: 'b' },
         { text: '横向宽度 b 测 UH', pos: new THREE.Vector3(1.9, -0.35, 0.6), tone: 'd' },
       );
 
@@ -716,23 +886,25 @@ export default function ThreePhysicsViewport({
       const probeRing = addRingTube(ringGroup, rLoop, 0.06, palette.b, 0.95);
       probeRing.rotation.x = Math.PI / 2;
 
-      const dirSign = rate >= 0 ? -1 : 1;
+      // Lenz's law for upward (+Y) B: dB/dt > 0 induces clockwise E_i viewed from +Y (orig x tan = -Y)
+      const cwSign = rate >= 0 ? 1 : -1;
       for (let k = 0; k < 4; k++) {
         const a = (k * Math.PI) / 2;
         const orig = new THREE.Vector3(rLoop * Math.cos(a), 0, rLoop * Math.sin(a));
-        const tan = new THREE.Vector3(-Math.sin(a) * dirSign, 0, Math.cos(a) * dirSign);
+        const tan = new THREE.Vector3(-Math.sin(a) * cwSign, 0, Math.cos(a) * cwSign);
         addVectorArrow(ringGroup, orig, tan, 0.72, palette.c, 0.24, 0.11);
       }
       modelGroup.add(ringGroup);
 
       callouts.push(
-        { text: `变化磁场 B(t), R`, pos: new THREE.Vector3(0.25, 1.75, 0), tone: 'a' },
+        { text: '变化磁场 B(t), R', pos: new THREE.Vector3(0.25, 1.75, 0), tone: 'a' },
         { text: `环路 r = ${(params.rRatio ?? 1.25).toFixed(2)} R`, pos: new THREE.Vector3(-rLoop - 0.1, 0.35, 0), tone: 'b' },
-        { text: '闭合涡旋场 Ei', pos: new THREE.Vector3(rLoop + 0.2, -0.3, 0.65), tone: 'c' },
+        { text: rate >= 0 ? '顺时针涡旋场 Ei' : '逆时针涡旋场 Ei', pos: new THREE.Vector3(rLoop + 0.2, -0.3, 0.65), tone: 'c' },
       );
 
+      // Negative rotation.y spins clockwise viewed from +Y, matching tangent arrows
       animators.push((t) => {
-        ringGroup.rotation.y = t * 0.55 * dirSign;
+        ringGroup.rotation.y = -t * 0.55 * cwSign;
       });
     } else if (kind === 'ch14_inductance_rl') {
       // 3D Helical primary solenoid + coupled coaxial secondary coil
@@ -816,57 +988,83 @@ export default function ThreePhysicsViewport({
     } else if (kind === 'ch16_operators_qnum') {
       const n = Math.max(1, Math.round(params.nQ ?? 3));
       const l = Math.min(n - 1, Math.max(0, Math.round(params.lQ ?? 2)));
-      const Lmag = Math.max(0.5, Math.sqrt(l * (l + 1)));
-      const scale = 1.75 / Math.max(Lmag, 1.2);
 
       // z-axis (vertical +Y in Three scene)
       addVectorArrow(modelGroup, new THREE.Vector3(0, -1.9, 0), new THREE.Vector3(0, 1, 0), 3.9, palette.ink, 0.28, 0.13);
 
-      // Precession cone rings for every ml = -l .. +l
-      for (let ml = -l; ml <= l; ml++) {
-        const y = ml * scale;
-        const rad = Math.sqrt(Math.max(0.02, (Lmag * scale) ** 2 - y * y));
-        const ring = addRingTube(modelGroup, rad, 0.028, ml === l ? palette.c : palette.b, ml === l ? 0.95 : 0.42);
-        ring.rotation.x = Math.PI / 2;
-        ring.position.y = y;
-
-        // Discrete Lz disc marker on z-axis
-        const dot = new THREE.Mesh(
-          new THREE.SphereGeometry(0.08, 12, 12),
+      if (l === 0) {
+        // Spherically symmetric s-state: zero orbital angular momentum L = 0, no precession cone
+        const sCloud = new THREE.Mesh(
+          new THREE.SphereGeometry(1.15, 28, 28),
+          new THREE.MeshPhysicalMaterial({
+            color: palette.b,
+            transparent: true,
+            opacity: 0.22,
+            roughness: 0.2,
+            depthWrite: false,
+          }),
+        );
+        const originDot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.11, 14, 14),
           new THREE.MeshStandardMaterial({ color: palette.c }),
         );
-        dot.position.set(0, y, 0);
-        modelGroup.add(dot);
+        modelGroup.add(sCloud, originDot);
+        callouts.push(
+          { text: '外磁场 z 轴', pos: new THREE.Vector3(0.25, 2.05, 0), tone: 'ink' },
+          { text: `${n}s 球对称态：L = 0`, pos: new THREE.Vector3(1.25, 0.35, 0), tone: 'a' },
+          { text: '仅 1 个投影态 mₗ = 0', pos: new THREE.Vector3(-1.2, -0.8, 0.2), tone: 'c' },
+        );
+      } else {
+        const Lmag = Math.sqrt(l * (l + 1));
+        const scale = 1.75 / Math.max(Lmag, 1.2);
+
+        // Precession cone rings for every ml = -l .. +l
+        for (let ml = -l; ml <= l; ml++) {
+          const y = ml * scale;
+          const rad = Math.sqrt(Math.max(0.02, (Lmag * scale) ** 2 - y * y));
+          const ring = addRingTube(modelGroup, rad, 0.028, ml === l ? palette.c : palette.b, ml === l ? 0.95 : 0.42);
+          ring.rotation.x = Math.PI / 2;
+          ring.position.y = y;
+
+          // Discrete Lz disc marker on z-axis
+          const dot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.08, 12, 12),
+            new THREE.MeshStandardMaterial({ color: palette.c }),
+          );
+          dot.position.set(0, y, 0);
+          modelGroup.add(dot);
+        }
+
+        // Animated precessing L vector for top ml = +l state
+        const yTop = l * scale;
+        const rTop = Math.sqrt(Math.max(0.02, (Lmag * scale) ** 2 - yTop * yTop));
+        const lArrow = addVectorArrow(
+          modelGroup,
+          new THREE.Vector3(0, 0, 0),
+          new THREE.Vector3(rTop, yTop, 0),
+          Lmag * scale,
+          palette.a,
+          0.28,
+          0.13,
+        );
+
+        callouts.push(
+          { text: '外磁场 z 轴', pos: new THREE.Vector3(0.25, 2.05, 0), tone: 'ink' },
+          { text: `角动量 L = √${l * (l + 1)} ħ`, pos: new THREE.Vector3(rTop + 0.35, yTop + 0.25, 0), tone: 'a' },
+          { text: `共 ${2 * l + 1} 个分立投影 Lz`, pos: new THREE.Vector3(-1.35, -0.9, 0.2), tone: 'c' },
+        );
+
+        animators.push((t) => {
+          const phi = t * 1.4;
+          lArrow.setDirection(new THREE.Vector3(rTop * Math.cos(phi), yTop, rTop * Math.sin(phi)).normalize());
+        });
       }
-
-      // Animated precessing L vector for top ml = +l state
-      const yTop = l * scale;
-      const rTop = Math.sqrt(Math.max(0.02, (Lmag * scale) ** 2 - yTop * yTop));
-      const lArrow = addVectorArrow(
-        modelGroup,
-        new THREE.Vector3(0, 0, 0),
-        new THREE.Vector3(rTop, yTop, 0),
-        Lmag * scale,
-        palette.a,
-        0.28,
-        0.13,
-      );
-
-      callouts.push(
-        { text: '外磁场 z 轴', pos: new THREE.Vector3(0.25, 2.05, 0), tone: 'ink' },
-        { text: `角动量 L = √${l * (l + 1)} ħ`, pos: new THREE.Vector3(rTop + 0.35, yTop + 0.25, 0), tone: 'a' },
-        { text: `共 ${2 * l + 1} 个分立投影 Lz`, pos: new THREE.Vector3(-1.35, -0.9, 0.2), tone: 'c' },
-      );
-
-      animators.push((t) => {
-        const phi = t * 1.4;
-        lArrow.setDirection(new THREE.Vector3(rTop * Math.cos(phi), yTop, rTop * Math.sin(phi)).normalize());
-      });
     }
 
-    // Build DOM overlay nodes for projected 3D callout labels
+    // Build DOM overlay nodes for projected 3D callout labels & cache sizes once (zero per-frame reflow)
     const labelHost = labelsRef.current;
     const labelEls: HTMLSpanElement[] = [];
+    const labelSizes: Array<{ bw: number; bh: number }> = [];
     if (labelHost) {
       labelHost.innerHTML = '';
       for (const co of callouts) {
@@ -877,97 +1075,19 @@ export default function ThreePhysicsViewport({
         labelHost.appendChild(span);
         labelEls.push(span);
       }
+      for (const el of labelEls) {
+        labelSizes.push({
+          bw: Math.max(64, el.offsetWidth || 96),
+          bh: Math.max(20, el.offsetHeight || 22),
+        });
+      }
     }
 
-    const projVec = new THREE.Vector3();
-    const updateLabels = () => {
-      if (!labelHost) return;
-      const w = host.clientWidth || 420;
-      const h = host.clientHeight || 260;
-      const placed: Array<{ x: number; y: number; bw: number; bh: number }> = [];
-      for (let i = 0; i < callouts.length; i++) {
-        const co = callouts[i];
-        const el = labelEls[i];
-        if (!el) continue;
-        projVec.copy(co.pos);
-        modelGroup.localToWorld(projVec);
-        projVec.project(camera);
-        if (projVec.z > 1) {
-          el.style.opacity = '0';
-          continue;
-        }
-        const bw = Math.max(64, el.offsetWidth || 92);
-        const bh = Math.max(20, el.offsetHeight || 22);
-        const rawX = (projVec.x * 0.5 + 0.5) * w - bw * 0.5;
-        let x = Math.max(8, Math.min(w - bw - 8, rawX));
-        let y = Math.max(8, Math.min(h - bh - 8, (-projVec.y * 0.5 + 0.5) * h - bh * 0.5));
-
-        // Repel vertically if colliding with any previously placed 3D tag
-        for (let attempt = 0; attempt < 6; attempt++) {
-          const hit = placed.find(
-            (b) =>
-              x < b.x + b.bw + 4 &&
-              x + bw + 4 > b.x &&
-              y < b.y + b.bh + 4 &&
-              y + bh + 4 > b.y,
-          );
-          if (!hit) break;
-          const tryDown = hit.y + hit.bh + 5;
-          const tryUp = hit.y - bh - 5;
-          if (tryDown + bh <= h - 6) {
-            y = tryDown;
-          } else if (tryUp >= 6) {
-            y = tryUp;
-          } else {
-            x = Math.max(8, Math.min(w - bw - 8, hit.x + hit.bw + 6));
-            break;
-          }
-        }
-
-        placed.push({ x, y, bw, bh });
-        el.style.opacity = '1';
-        el.style.transform = `translate3d(${x.toFixed(0)}px, ${y.toFixed(0)}px, 0)`;
-      }
-    };
-
-    let rafId = 0;
-    let simTime = 0;
-    let lastTs = performance.now();
-
-    const animate = (now: number) => {
-      rafId = window.requestAnimationFrame(animate);
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
-      lastTs = now;
-      if (!pausedRef.current) {
-        simTime += dt;
-        for (const fn of animators) fn(simTime);
-      } else if (simTime === 0) {
-        for (const fn of animators) fn(0.6);
-      }
-      controls.update();
-      renderer.render(scene, camera);
-      updateLabels();
-    };
-    rafId = window.requestAnimationFrame(animate);
-
-    const ro = new ResizeObserver(() => {
-      const w = host.clientWidth || 420;
-      const h = host.clientHeight || 290;
-      camera.aspect = w / Math.max(h, 1);
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    });
-    ro.observe(host);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      ro.disconnect();
-      controls.dispose();
-      disposeGroup(modelGroup);
-      grid.geometry.dispose();
-      (grid.material as THREE.Material).dispose();
-      renderer.dispose();
-    };
+    rt.callouts = callouts;
+    rt.labelEls = labelEls;
+    rt.labelSizes = labelSizes;
+    rt.animators = animators;
+    for (const fn of animators) fn(rt.simTime || 0.6);
   }, [kind, params, palette]);
 
   if (webglFallback) {

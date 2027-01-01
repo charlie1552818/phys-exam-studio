@@ -50,8 +50,10 @@ export function integrateLorentzHelix(
   dt = 0.035,
 ): HelixPoint[] {
   const pts: HelixPoint[] = [];
-  const R = Math.abs(vPerp / (qOverM * Math.max(B, 0.15)));
-  let s = [R, 0, -2.6, 0, vPerp, vPar];
+  const signQ = qOverM >= 0 ? 1 : -1;
+  const R = Math.abs(vPerp / (Math.max(Math.abs(qOverM), 0.1) * Math.max(B, 0.15)));
+  // Start at (+R, 0) with tangent velocity giving inward centripetal q(v x B) toward origin (0, 0)
+  let s = [R, 0, -2.2, 0, -signQ * vPerp, vPar];
   const deriv = (st: number[]) => {
     const [, , , vx, vy, vz] = st;
     return [vx, vy, vz, qOverM * vy * B, -qOverM * vx * B, 0];

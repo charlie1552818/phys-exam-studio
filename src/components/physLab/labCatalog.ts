@@ -323,10 +323,10 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
       const qInWall = -q;
       const qOutWall = grounded ? 0 : Q + q;
       const rs = linspace(0.25, 2.8, 130);
-      // Shell inner radius R1 = 0.9, outer radius R2 = 1.4
+      // Shell inner radius R1 = 1.0, outer radius R2 = 1.5 (normalized to r / R1)
       const eCurve = rs.map((r) => {
-        if (r < 0.9) return q / (r * r);
-        if (r < 1.4) return 0;
+        if (r < 1.0) return q / (r * r);
+        if (r < 1.5) return 0;
         return qOutWall / (r * r);
       });
       return {
@@ -592,8 +592,8 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
       const bGrid = linspace(0, 2.2, 60);
       return {
         liveEquationTex:
-          `U_H = \\frac{IB}{nqd} = ${uH.toFixed(2)}\\,\\mathrm{mV},\\quad \\text{载流子：}${isHole ? '\\text{正空穴，上侧高电势}' : '\\text{负电子，下侧高电势}'}`,
-        statusLine: `电流向右、磁场向下时，${isHole ? '空穴向右运动向内侧偏转，偏转侧呈正电高电势' : '电子向左逆流漂移仍偏向同一物理侧面，使该侧面带负电呈低电势'}。`,
+          `U_H = \\frac{IB}{nqd} = ${uH.toFixed(2)}\\,\\mathrm{mV},\\quad \\text{载流子：}${isHole ? '\\text{正空穴，前侧 (+z) 高电势}' : '\\text{负电子，前侧 (+z) 低电势}'}`,
+        statusLine: `电流向右 (+x)、磁场向上 (+y) 时，${isHole ? '正空穴向右运动受洛伦兹力向前侧 (+z) 偏转，前侧积累正电荷呈高电势' : '负电子向左逆流漂移同样受洛伦兹力向前侧 (+z) 偏转，前侧积累负电荷呈低电势'}。`,
         chartTitle: '霍尔电压 UH 随磁场 B 线性响应曲线',
         xAxisTitle: '磁感应强度 B (T)',
         yAxisTitle: '霍尔电压 UH (mV)',
@@ -731,7 +731,7 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
       return {
         liveEquationTex:
           `\\frac{r}{R} = ${r.toFixed(2)},\\quad \\frac{\\mathrm{d}B}{\\mathrm{d}t} = ${rate.toFixed(1)}\\,\\mathrm{T/s},\\quad E_i = ${yCur.toFixed(3)}\\,R\\,\\mathrm{V/m}`,
-        statusLine: `在 r = ${r.toFixed(2)} R 处，感生电场在柱面 r = R 处达到峰值 ${(0.5 * absRate).toFixed(2)} R V/m，${rate >= 0 ? '磁场增强使涡旋电场沿逆时针绕行' : '磁场减弱使涡旋电场沿顺时针绕行'}。`,
+        statusLine: `在 r = ${r.toFixed(2)} R 处，感生电场在柱面 r = R 处达到峰值 ${(0.5 * absRate).toFixed(2)} R V/m，${rate >= 0 ? '向上磁场增强时，按楞次定律俯视涡旋电场沿顺时针绕行' : '向上磁场减弱时，按楞次定律俯视涡旋电场沿逆时针绕行'}。`,
         chartTitle: '涡旋感生电场强度径向分布 Ei(r)',
         xAxisTitle: '径向距离 r / R',
         yAxisTitle: '感生场强 Ei / R (V/m)',
@@ -1002,19 +1002,21 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
       if (isBlackbody) {
         const lams = linspace(180, 2200, 120);
         const mCur = lams.map((l) => planckSpectralRadiance(l, tempK));
-        const peakM = Math.max(...mCur, 1e-30);
-        const mRef = lams.map((l) => planckSpectralRadiance(l, 4000) / peakM);
+        const peakCur = Math.max(...mCur, 1e-30);
+        const mRefRaw = lams.map((l) => planckSpectralRadiance(l, 4000));
+        const peakRef = Math.max(...mRefRaw, 1e-30);
+        const powerRatio = Math.pow(tempK / 4000, 4);
         const lamPeak = 2.89777e6 / tempK;
         return {
           liveEquationTex:
-            `T = ${tempK}\\,\\mathrm{K},\\quad \\lambda_m = \\frac{b}{T} = ${lamPeak.toFixed(0)}\\,\\mathrm{nm},\\quad M_B = \\sigma T^4`,
-          statusLine: `黑体温度升高至 ${tempK} K 时，维恩位移定律使峰值波长蓝移至 ${lamPeak.toFixed(0)} nm，总辐出度按温度四次方剧增。`,
-          chartTitle: '普朗克黑体辐射光谱分布曲线',
+            `T = ${tempK}\\,\\mathrm{K},\\quad \\lambda_m = \\frac{b}{T} = ${lamPeak.toFixed(0)}\\,\\mathrm{nm},\\quad \\frac{M_B(T)}{M_B(4000\\,\\mathrm{K})} = ${powerRatio.toFixed(2)}`,
+          statusLine: `温度 ${tempK} K 对应维恩峰值波长 ${lamPeak.toFixed(0)} nm，总辐出度为 4000 K 基准的 ${powerRatio.toFixed(2)} 倍；下方曲线各自按峰值归一化，清晰对照谱峰蓝移与红移。`,
+          chartTitle: '普朗克黑体辐射峰值归一化相对谱形',
           xAxisTitle: '波长 λ (nm)',
-          yAxisTitle: '归一化单色辐出度',
+          yAxisTitle: '峰值归一化相对辐出度',
           traces: [
-            { type: 'scatter', mode: 'lines', name: `当前 T = ${tempK} K`, x: lams, y: mCur.map((v) => v / peakM), line: { color: pal.c, width: 2.6 }, fill: 'tozeroy', fillcolor: 'rgba(184, 74, 39, 0.12)' },
-            { type: 'scatter', mode: 'lines', name: '对比 4000 K', x: lams, y: mRef, line: { color: pal.b, width: 1.8, dash: 'dash' } },
+            { type: 'scatter', mode: 'lines', name: `当前 T = ${tempK} K`, x: lams, y: mCur.map((v) => v / peakCur), line: { color: pal.c, width: 2.6 }, fill: 'tozeroy', fillcolor: 'rgba(184, 74, 39, 0.12)' },
+            { type: 'scatter', mode: 'lines', name: '对比 4000 K', x: lams, y: mRefRaw.map((v) => v / peakRef), line: { color: pal.b, width: 1.8, dash: 'dash' } },
           ],
         };
       }
@@ -1331,9 +1333,10 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
       const pump = p.pump ?? 1.4;
       const Lcm = p.cavityCm ?? 50;
       const deltaNuMhz = 15000 / Lcm; // c / (2L) in MHz
-      const n2 = Math.min(0.92, 0.25 + 0.42 * pump);
+      // Align exact inversion threshold N2 = N1 = 50% at pump = 1.0 Pth
+      const n2 = Math.min(0.92, Math.max(0.08, 0.10 + 0.40 * pump));
       const n1 = Math.max(0.08, 1 - n2);
-      const inverted = n2 > n1;
+      const inverted = pump > 1.0;
       const modes = [-3, -2, -1, 0, 1, 2, 3];
       const gainEnv = modes.map((k) => Math.exp(-0.22 * k * k) * (inverted ? pump : 0.25));
       return {
@@ -1390,19 +1393,19 @@ export const PHYS_LAB_CATALOG: Record<FormulaAtlasKind, PhysLabSpec> = {
       const ts = linspace(150, 550, 80);
       const kB_eV = 8.6173e-5;
       const relCond = (tk: number) => {
-        const intrinsic = Math.exp(-eg / (2 * kB_eV * tk)) * 1e9;
-        const doped = st === 0 ? 0 : 0.45 * Math.exp(-0.045 / (kB_eV * tk));
-        return Math.log10(Math.max(1e-3, intrinsic + doped)) + 3;
+        const intrinsic = 1e19 * Math.exp(-eg / (2 * kB_eV * tk));
+        const doped = st === 0 ? 0 : 1e15 / (1 + Math.exp(0.045 / (kB_eV * tk)));
+        return Math.log10(Math.max(1e6, intrinsic + doped));
       };
       const curCond = relCond(T);
       const labelType = st === 0 ? '本征半导体电子与空穴等数' : st === 1 ? 'N 型半导体多数载流子为自由电子' : 'P 型半导体多数载流子为价带空穴';
       return {
         liveEquationTex:
-          `E_g = ${eg.toFixed(1)}\\,\\mathrm{eV},\\quad \\lambda_{\\max} = \\frac{hc}{E_g} = ${lamMaxNm.toFixed(0)}\\,\\mathrm{nm},\\quad T = ${T}\\,\\mathrm{K}`,
-        statusLine: `${labelType}：本征光电导长波限为 ${lamMaxNm.toFixed(0)} nm，升温时载流子浓度激增使半导体电导率显著上升。`,
-        chartTitle: '半导体相对电导率对数随温度变化曲线',
+          `E_g = ${eg.toFixed(1)}\\,\\mathrm{eV},\\quad \\lambda_{\\max} = \\frac{hc}{E_g} = ${lamMaxNm.toFixed(0)}\\,\\mathrm{nm},\\quad \\lg n \\approx ${curCond.toFixed(2)}\\,(\\mathrm{cm}^{-3})`,
+        statusLine: `${labelType}：本征光电导长波限为 ${lamMaxNm.toFixed(0)} nm；常温 300 K 时掺杂杂质电离提供的载流子远高于本征激发，高温区本征激发迅速攀升。`,
+        chartTitle: '半导体载流子浓度对数 lg(n/cm⁻³) 随温度变化曲线',
         xAxisTitle: '温度 T (K)',
-        yAxisTitle: '相对电导率对数指数',
+        yAxisTitle: '载流子浓度对数 lg(n)',
         traces: [
           { type: 'scatter', mode: 'lines', name: '相对电导率趋势', x: ts, y: ts.map(relCond), line: { color: pal.d, width: 2.6 }, fill: 'tozeroy', fillcolor: 'rgba(46, 111, 64, 0.14)' },
           { type: 'scatter', mode: 'markers', name: '当前工作温度', x: [T], y: [curCond], marker: { color: pal.a, size: 11, symbol: 'diamond', line: { color: pal.ink, width: 1.5 } } },
