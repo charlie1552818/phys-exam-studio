@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'phys-studio-shell-v21';
-const RUNTIME_CACHE = 'phys-studio-runtime-v21';
+const SHELL_CACHE = 'phys-studio-shell-v22';
+const RUNTIME_CACHE = 'phys-studio-runtime-v22';
 const MAX_RUNTIME_ENTRIES = 260;
 
 const BASE = self.registration.scope;
